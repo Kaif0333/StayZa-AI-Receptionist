@@ -5,6 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppShell } from "../src/shell/app-shell";
+import { ThemePreview } from "../src/theme/theme-preview";
 import { ThemeProvider } from "../src/theme/theme-provider";
 import { ThemeSelector } from "../src/theme/theme-selector";
 
@@ -149,5 +150,21 @@ describe("AppShell", () => {
     expect(screen.getAllByRole("banner")).toHaveLength(1);
     expect(screen.getAllByRole("main")).toHaveLength(1);
     expect(screen.getByText("Synthetic demo data")).toBeVisible();
+  });
+
+  it("renders preview theme controls and the synthetic-data boundary", () => {
+    render(
+      <ThemeProvider>
+        <ThemePreview />
+      </ThemeProvider>,
+    );
+
+    expect(screen.getByText("Synthetic demo data")).toBeVisible();
+    expect(
+      screen.getByRole("radiogroup", { name: "Appearance" }),
+    ).toBeVisible();
+    for (const label of ["Light", "Sunset", "Dark"]) {
+      expect(screen.getByRole("radio", { name: label })).toBeVisible();
+    }
   });
 });

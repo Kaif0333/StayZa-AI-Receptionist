@@ -1894,7 +1894,7 @@ git commit -m "build: add cross-platform command contract"
 - Consumes: running dependencies, backend API, and three web applications.
 - Produces: real dependency health evidence, three-mode screenshots for every app, WCAG automated smoke results, and a bounded health load result.
 
-- [ ] **Step 1: Write the failing integration test**
+- [x] **Step 1: Write the failing integration test**
 
 ~~~python
 from __future__ import annotations
@@ -1919,7 +1919,7 @@ async def test_readiness_reports_real_database_and_redis() -> None:
 
 Run before the API is started and expect a connection failure.
 
-- [ ] **Step 2: Write the Playwright acceptance test**
+- [x] **Step 2: Write the Playwright acceptance test**
 
 For marketing:3000, hotel:3001, and admin:3002:
 
@@ -1932,11 +1932,11 @@ For marketing:3000, hotel:3001, and admin:3002:
 
 Store runtime screenshots below docs/implementation/evidence/milestone-00/runtime and keep only reviewer-approved images in the final evidence commit.
 
-- [ ] **Step 3: Implement a bounded health load smoke**
+- [x] **Step 3: Implement a bounded health load smoke**
 
 health_smoke.py must send 200 requests with concurrency 20 to /health/live and 50 requests with concurrency 10 to /health/ready. It must fail on any non-200 response and print count, failures, median milliseconds, and p95 milliseconds. It must not claim this is the Milestone 14 voice/load gate.
 
-- [ ] **Step 4: Run acceptance suites**
+- [x] **Step 4: Run acceptance suites**
 
 ~~~powershell
 pnpm dev
@@ -1948,7 +1948,7 @@ pnpm load:test
 
 Expected: dependency integration passes, nine desktop theme screenshots are produced, mobile shells do not overflow, Axe reports zero serious/critical violations, and health smoke has zero failures.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ~~~bash
 git add services/backend/tests/integration playwright.config.ts tests/e2e tests/load package.json docs/implementation/evidence/milestone-00

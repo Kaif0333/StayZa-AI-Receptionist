@@ -52,13 +52,13 @@
   --text-muted: #8796ac;
   --border: #25364f;
   --border-strong: #344963;
-  --primary: #5275ff;
+  --primary: #587cff;
   --primary-hover: #6e8bff;
   --success: #49d17d;
   --warning: #f7b955;
   --danger: #ff7a70;
   --room-available: #49d17d;
   --room-held: #f7b955;
-  --room-occupied: #5275ff;
+  --room-occupied: #6e8bff;
   --focus-ring: #27ddf4;
 }

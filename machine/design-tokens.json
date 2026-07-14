@@ -59,14 +59,14 @@
       "textMuted": "#8796AC",
       "border": "#25364F",
       "borderStrong": "#344963",
-      "primary": "#5275FF",
+      "primary": "#587CFF",
       "primaryHover": "#6E8BFF",
       "success": "#49D17D",
       "warning": "#F7B955",
       "danger": "#FF7A70",
       "roomAvailable": "#49D17D",
       "roomHeld": "#F7B955",
-      "roomOccupied": "#5275FF",
+      "roomOccupied": "#6E8BFF",
       "focusRing": "#27DDF4"
     }
   }

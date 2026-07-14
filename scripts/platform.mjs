@@ -1,4 +1,4 @@
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { copyFileSync, existsSync } from "node:fs";
 import { delimiter, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -236,7 +236,69 @@ function reset(args) {
 function integrationTest() {
   startDependencies();
   migrateAndSeed();
-  run(uv, ["run", "pytest", "-m", "integration"]);
+  const api = spawn(
+    uv,
+    [
+      "run",
+      "uvicorn",
+      "stayza.main:app",
+      "--app-dir",
+      "services/backend/src",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8000",
+    ],
+    {
+      cwd: ROOT,
+      detached: process.platform !== "win32",
+      env: environment,
+      shell: false,
+      stdio: "inherit",
+    },
+  );
+  try {
+    const readinessProbe = [
+      "import sys, time, httpx",
+      "for attempt in range(60):",
+      "    try:",
+      "        if httpx.get('http://127.0.0.1:8000/health/live', timeout=1).status_code == 200:",
+      "            sys.exit(0)",
+      "    except httpx.HTTPError:",
+      "        pass",
+      "    time.sleep(0.25)",
+      "sys.exit(1)",
+    ].join("\n");
+    run(uv, ["run", "python", "-c", readinessProbe]);
+    run(uv, ["run", "pytest", "-m", "integration"]);
+  } finally {
+    stopProcessTree(api.pid);
+  }
+}
+
+function stopProcessTree(processId) {
+  if (processId === undefined) {
+    return;
+  }
+  if (process.platform === "win32") {
+    const systemRoot = process.env.SystemRoot ?? "C:\\Windows";
+    spawnSync(
+      join(systemRoot, "System32", "taskkill.exe"),
+      ["/PID", String(processId), "/T", "/F"],
+      {
+        cwd: ROOT,
+        env: environment,
+        shell: false,
+        stdio: "ignore",
+      },
+    );
+    return;
+  }
+  try {
+    process.kill(-processId, "SIGTERM");
+  } catch {
+    // The process may already have exited after a startup failure.
+  }
 }
 
 function endToEndTest() {

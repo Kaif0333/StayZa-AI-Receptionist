@@ -6,7 +6,12 @@ export default defineConfig([
   ...nextCoreWebVitals,
   ...nextTypeScript,
   {
-    files: ["packages/**/*.{js,mjs,ts,tsx}"],
+    files: [
+      "packages/**/*.{js,mjs,ts,tsx}",
+      "scripts/**/*.{js,mjs,ts,tsx}",
+      "tests/**/*.{js,mjs,ts,tsx}",
+      "*.ts",
+    ],
     rules: {
       "@next/next/no-html-link-for-pages": "off",
     },

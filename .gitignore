@@ -49,6 +49,7 @@ venv/
 .cache/
 .tools/
 artifacts/
-docs/implementation/evidence/milestone-00/runtime/
+docs/implementation/evidence/milestone-00/runtime/*
+!docs/implementation/evidence/milestone-00/runtime/.gitkeep
 tmp/
 temp/

@@ -133,7 +133,7 @@ a {
 }
 
 .stayza-theme-label {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -192,6 +192,17 @@ a {
     color-mix(in srgb, var(--text-primary) 8%, transparent);
 }
 
+.stayza-preview-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+}
+
+.stayza-preview-header .stayza-synthetic-badge {
+  margin-top: 1.25rem;
+}
+
 .stayza-preview-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -238,7 +249,8 @@ a {
 
 @media (max-width: 48rem) {
   .stayza-header,
-  .stayza-hero {
+  .stayza-hero,
+  .stayza-preview-header {
     align-items: stretch;
     grid-template-columns: 1fr;
   }

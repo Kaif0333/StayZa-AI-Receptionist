@@ -1,18 +1,24 @@
+import { ThemeSelector } from "./theme-selector";
+
 export function ThemePreview() {
   return (
     <section
       aria-labelledby="theme-preview-title"
       className="stayza-theme-preview"
     >
-      <div>
-        <p className="stayza-eyebrow">Semantic interface preview</p>
-        <h2 id="theme-preview-title">
-          A stable shell across every appearance.
-        </h2>
-        <p className="stayza-description">
-          These controls use generated semantic tokens and synthetic local data
-          only.
-        </p>
+      <div className="stayza-preview-header">
+        <div>
+          <p className="stayza-eyebrow">Semantic interface preview</p>
+          <h2 id="theme-preview-title">
+            A stable shell across every appearance.
+          </h2>
+          <p className="stayza-description">
+            These controls use generated semantic tokens and synthetic local
+            data only.
+          </p>
+          <span className="stayza-synthetic-badge">Synthetic demo data</span>
+        </div>
+        <ThemeSelector />
       </div>
       <div className="stayza-preview-grid">
         <article className="stayza-preview-card">
