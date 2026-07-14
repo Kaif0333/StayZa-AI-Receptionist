@@ -404,7 +404,7 @@ git commit -m "build: pin milestone zero toolchain"
 - Consumes: Docker Compose and the fixed ports in this plan.
 - Produces: service names postgres, redis, minio, and minio-init; Docker health states; stayza-local object bucket; DATABASE_URL and REDIS_URL used by the backend.
 
-- [ ] **Step 1: Write the failing Compose contract test**
+- [x] **Step 1: Write the failing Compose contract test**
 
 Create tests/repository/test_compose_contract.py:
 
@@ -446,7 +446,7 @@ if __name__ == "__main__":
     unittest.main()
 ~~~
 
-- [ ] **Step 2: Verify the red state**
+- [x] **Step 2: Verify the red state**
 
 Run:
 
@@ -456,7 +456,7 @@ python -m unittest tests.repository.test_compose_contract -v
 
 Expected: FAIL because .env.example and compose.yaml do not exist.
 
-- [ ] **Step 3: Create safe local configuration**
+- [x] **Step 3: Create safe local configuration**
 
 Create .env.example:
 
@@ -560,7 +560,7 @@ volumes:
   stayza-minio:
 ~~~
 
-- [ ] **Step 4: Validate and start dependencies**
+- [x] **Step 4: Validate and start dependencies**
 
 Run:
 
@@ -572,7 +572,7 @@ docker compose ps
 
 Expected: postgres, redis, and minio report healthy; minio-init exits with code 0.
 
-- [ ] **Step 5: Run the Compose contract**
+- [x] **Step 5: Run the Compose contract**
 
 ~~~powershell
 python -m unittest tests.repository.test_compose_contract -v
@@ -580,7 +580,7 @@ python -m unittest tests.repository.test_compose_contract -v
 
 Expected: 2 tests pass.
 
-- [ ] **Step 6: Verify rollback**
+- [x] **Step 6: Verify rollback**
 
 Run:
 
@@ -591,7 +591,7 @@ docker compose ps
 
 Expected: no running StayZa Compose services; named volumes remain intact.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ~~~bash
 git add .env.example compose.yaml tests/repository/test_compose_contract.py
