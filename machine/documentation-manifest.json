@@ -5,7 +5,7 @@
   "last_verified": "2026-07-14",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 387,
+  "file_count_excluding_manifest": 389,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -515,8 +515,8 @@
     },
     {
       "path": "docs/00-governance/DECISION_LOG.md",
-      "size_bytes": 813,
-      "sha256": "369ee032912f34ef66ab05da9889a9bb631c3c4a10c1de3f47f335572ade1254"
+      "size_bytes": 895,
+      "sha256": "5298c6dc2caf3284aad8bd805b6b864c114a42f3b77de9bf81dc434c149f718b"
     },
     {
       "path": "docs/00-governance/DOCUMENT_PRECEDENCE.md",
@@ -1314,6 +1314,11 @@
       "sha256": "b791563a66032165436dc96d1fe861698f1b7a5da12ce9b9d5685975eada5e16"
     },
     {
+      "path": "docs/11-adrs/ADR-0011-auth-session-and-rls-boundaries.md",
+      "size_bytes": 8892,
+      "sha256": "ebb2c91ecfb87e3010d88e2d223764bc04fa5cf4f362d09203fa14266c204d18"
+    },
+    {
       "path": "docs/11-adrs/README.md",
       "size_bytes": 384,
       "sha256": "4861180b85cc687d71d9307a17b642c3f6fd1bc4af12cb1ecf1eef775d85b1a7"
@@ -1449,14 +1454,19 @@
       "sha256": "93d96baa127978d5127ef0bea885d5930ee55b136b7cb6565846b70f0fae9053"
     },
     {
+      "path": "docs/implementation/plans/MILESTONE_01_AUTHENTICATION_TENANCY_AND_RBAC_IMPLEMENTATION_PLAN.md",
+      "size_bytes": 43279,
+      "sha256": "49921d906bfb3c8265cc8be36bcbb92cd2ab3767178aca246e3e0e3347f818f8"
+    },
+    {
       "path": "docs/implementation/plans/README.md",
-      "size_bytes": 878,
-      "sha256": "19584c6ad4fe30ee8eb3c086b28b3cc6acdd5cf542a3fe8ed079e1767d1f4392"
+      "size_bytes": 1173,
+      "sha256": "c69fb199e25caa5cbcb91a49362713a63fb1d9435a15611d1c6cf50e74447fe9"
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 3034,
-      "sha256": "bbf5ae698b3cb8996c4899833150263dcd445cc99cc3fcc646828bc61c3052c5"
+      "size_bytes": 3581,
+      "sha256": "505871d1b537b50f8fa9f7b83c72a4ce51c9c4b341f2c6086aa5c5f61cdc466f"
     },
     {
       "path": "docs/runbooks/README.md",

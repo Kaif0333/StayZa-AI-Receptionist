@@ -3,11 +3,12 @@
 ## Current milestone
 
 Milestone 0 is implemented and accepted on
-`codex/milestone-00-local-platform`. Local gates and GitHub CI pass. The
-responsible human accepted the milestone on 14 July 2026 and authorized
-Milestone 1 work. Merge to `main` is intentionally deferred until one or two
-additional phases provide a meaningful review increment. Milestone 1 planning
-is the next active step.
+`codex/milestone-00-local-platform`. Local gates and GitHub CI pass. Milestone 1
+planning is complete on the stacked branch
+`codex/milestone-01-auth-tenancy-rbac`. The responsible human must approve the
+Milestone 1 implementation plan and proposed ADR-0011 before code work begins.
+Merge to `main` remains intentionally deferred until one or two additional
+phases provide a meaningful review increment.
 
 ## Completed
 
@@ -29,14 +30,21 @@ is the next active step.
 - Milestone 0 test and acceptance evidence recorded under `docs/implementation/evidence/milestone-00/`.
 - GitHub Actions run `29352336913` passed repository integrity, quality/build, security/SBOM, and integration/browser acceptance for commit `e00495e1b2c1d483894650a207a05781810174e0`.
 - Responsible-human Milestone 0 acceptance recorded on 14 July 2026.
+- GitHub Actions run `29354784819` passed every required job for the accepted
+  Milestone 0 head commit `26e4eaf2b95d9d48dce7a53391526804e0cc7a32`.
+- Exact file-level Milestone 1 authentication, tenancy, RBAC, support-access,
+  audit, migration, UI, verification, evidence, and rollback plan drafted.
+- Proposed ADR-0011 records the browser-session, CSRF, audience, database-role,
+  forced-RLS, and intentional global-table exemption boundaries.
 
 ## Next required action
 
-Keep the accepted Milestone 0 branch green and create a separate stacked branch
-for the exact Milestone 1 contract. Inspect the applicable authentication,
-tenancy, RBAC, audit, security, migration, and testing specifications before
-writing the Milestone 1 implementation plan. Do not merge to `main` until the
-project owner explicitly ends the current merge deferral.
+Obtain responsible-human approval of
+`docs/implementation/plans/MILESTONE_01_AUTHENTICATION_TENANCY_AND_RBAC_IMPLEMENTATION_PLAN.md`
+and `docs/11-adrs/ADR-0011-auth-session-and-rls-boundaries.md`. After approval,
+record reviewer/date in both documents and implement Task 1 using red-green-
+refactor. Do not merge to `main` until the project owner explicitly ends the
+current merge deferral.
 
 ## Blockers
 
