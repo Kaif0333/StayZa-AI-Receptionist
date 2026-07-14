@@ -9,7 +9,9 @@ responsible human approved the Milestone 1 implementation plan and ADR-0011 on
 `codex/milestone-01-auth-tenancy-rbac`. Task 1's accepted architecture,
 dependency, lockfile, license, audit, and SBOM gates pass locally and in GitHub
 CI. Task 2's schema, database-role, forced-RLS, context-isolation, schema-diff,
-and migration lifecycle gates pass locally. Merge to `main` remains
+and migration lifecycle gates pass locally and in GitHub CI. Task 3's
+versioned API, safe error, request-context, CORS, CSRF, and production-header
+gates pass locally. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -75,13 +77,35 @@ review increment.
 - The post-test database contains zero user, organization, or property records;
   Milestone 0's explicitly synthetic `dev_seed.scenarios` fixture remains
   isolated from the production-domain schema.
+- The documentation-manifest generator now derives its date from UTC, making
+  repository integrity deterministic across India-local and GitHub UTC date
+  boundaries. GitHub Actions run `29360076365` passed every required Task 2 job
+  for commit `05a148a` after that regression was fixed.
+- The backend now exposes a versioned `/api/v1` foundation with a catalog-backed
+  safe error envelope, normalized field errors, support references, validated
+  request/trace identifiers, and secret-free generic failure logging.
+- Exact credentialed CORS, allowed-origin CSRF issuance, signed binding tokens,
+  strict Origin/Referer checks, replay rejection, host-only cookie attributes,
+  and secure production cookie names are implemented and tested.
+- Security headers apply to success and error paths. Staging/production enable
+  HSTS and disable live API documentation; local Swagger documentation remains
+  available under a narrowly scoped content-security policy.
+- Task 3 local gates pass: formatting, lint, strict typing, 61 non-integration
+  Python tests, 6 live integration tests, all JavaScript tests, 6 Chromium
+  accessibility/responsiveness checks, 8 voice-simulator tests, production
+  builds, dependency/secret audits, schema-drift detection, and 577-component
+  JavaScript plus 100-component Python SBOM generation.
+- The local seed command now enforces its `APP_ENV=local` boundary before full
+  runtime configuration is constructed, preserving a clear fail-closed error
+  when production-only configuration is absent.
 
 ## Next required action
 
-Commit and publish Task 2, then confirm CI for its exact commit. Continue with
-Task 3 using red-green-refactor: common versioned API contracts, error envelope,
-request/trace context, strict CORS, and CSRF foundations. Do not merge to `main`
-until the project owner explicitly ends the current merge deferral.
+Commit and publish Task 3, then confirm CI for its exact commit. Continue with
+Task 4 using red-green-refactor: password policy, identifier normalization,
+registration, verification, single-use token handling, and atomic owner/tenant
+bootstrap. Do not merge to `main` until the project owner explicitly ends the
+current merge deferral.
 
 ## Blockers
 

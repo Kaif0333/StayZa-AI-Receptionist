@@ -1,8 +1,47 @@
 errors:
+  - code: AUTHENTICATION_REQUIRED
+    http: 401
+    retryable: false
+  - code: AUTH_INVALID_CREDENTIALS
+    http: 401
+    retryable: false
+  - code: AUTH_MFA_REQUIRED
+    http: 401
+    retryable: true
+  - code: CSRF_INVALID
+    http: 403
+    retryable: false
+  - code: FORBIDDEN
+    http: 403
+    retryable: false
+  - code: RESOURCE_NOT_FOUND
+    http: 404
+    retryable: false
+  - code: TENANT_SCOPE_VIOLATION
+    http: 404
+    retryable: false
+  - code: METHOD_NOT_ALLOWED
+    http: 405
+    retryable: false
+  - code: REQUEST_REJECTED
+    http: 400
+    retryable: false
+  - code: VALIDATION_ERROR
+    http: 422
+    retryable: false
+  - code: RESOURCE_CHANGED
+    http: 409
+    retryable: true
   - code: ROOM_NO_LONGER_AVAILABLE
     http: 409
     retryable: false
   - code: HOLD_EXPIRED
+    http: 409
+    retryable: false
+  - code: INVALID_STATE_TRANSITION
+    http: 409
+    retryable: false
+  - code: IDEMPOTENCY_CONFLICT
     http: 409
     retryable: false
   - code: PAYMENT_SIGNATURE_INVALID
@@ -14,6 +53,12 @@ errors:
   - code: PROVIDER_TEMPORARILY_UNAVAILABLE
     http: 503
     retryable: true
-  - code: TENANT_SCOPE_VIOLATION
-    http: 404
+  - code: RATE_LIMITED
+    http: 429
+    retryable: true
+  - code: DOCUMENT_ACCESS_DENIED
+    http: 403
+    retryable: false
+  - code: INTERNAL_ERROR
+    http: 500
     retryable: false

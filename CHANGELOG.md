@@ -1,5 +1,18 @@
 # Documentation Pack Changelog
 
+## Milestone 1 implementation in progress - 14 July 2026
+
+- Accepted the authentication/session/RLS architecture and locked the approved
+  authentication dependency set.
+- Added separate migration/runtime database roles, the Milestone 1 identity and
+  tenancy schema, forced RLS, transaction-local context, rollback proof, and
+  direct application-role isolation tests.
+- Added the versioned API foundation, stable safe errors, request tracing,
+  strict credentialed CORS, signed double-submit CSRF protection, security
+  headers, and environment-safe API documentation behavior.
+- Kept the work on `codex/milestone-01-auth-tenancy-rbac`; Milestone 1 is active,
+  not accepted, and remains intentionally unmerged from `main`.
+
 ## Milestone 0 implementation and local evidence — 14 July 2026
 
 - Implemented the pinned monorepo, local PostgreSQL/Redis/MinIO platform, migration, synthetic seed, health API, and deterministic provider simulators.

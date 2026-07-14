@@ -138,6 +138,33 @@ class MilestoneOneContractTest(unittest.TestCase):
             with self.subTest(path=relative_path):
                 self.assertTrue((ROOT / relative_path).is_file())
 
+    def test_api_security_foundation_and_error_catalog_exist(self) -> None:
+        required_files = (
+            "services/backend/src/stayza/api/router.py",
+            "services/backend/src/stayza/api/dependencies.py",
+            "services/backend/src/stayza/common/errors.py",
+            "services/backend/src/stayza/common/request_context.py",
+            "services/backend/src/stayza/common/security_headers.py",
+            "services/backend/src/stayza/auth/csrf.py",
+        )
+        for relative_path in required_files:
+            with self.subTest(path=relative_path):
+                self.assertTrue((ROOT / relative_path).is_file())
+
+        machine_catalog = (ROOT / "machine" / "api-error-catalog.yaml").read_text(encoding="utf-8")
+        human_catalog = (ROOT / "docs" / "03-architecture" / "API_ERROR_CATALOG.md").read_text(
+            encoding="utf-8"
+        )
+        for error_code in (
+            "AUTHENTICATION_REQUIRED",
+            "CSRF_INVALID",
+            "METHOD_NOT_ALLOWED",
+            "INTERNAL_ERROR",
+        ):
+            with self.subTest(error_code=error_code):
+                self.assertIn(error_code, machine_catalog)
+                self.assertIn(error_code, human_catalog)
+
 
 if __name__ == "__main__":
     unittest.main()

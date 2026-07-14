@@ -1,0 +1,1 @@
+"""Versioned StayZa HTTP API."""
