@@ -36,6 +36,7 @@ class RepositoryContractTest(unittest.TestCase):
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertIn("group: ci-stayza", workflow)
         self.assertIn("cancel-in-progress: false", workflow)
+        self.assertEqual(workflow.count("package-manager-cache: false"), 4)
         self.assertNotIn("contents: write", workflow)
         for action in re.findall(r"uses:\s+(\S+)", workflow):
             with self.subTest(pinned_action=action):
