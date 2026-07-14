@@ -332,7 +332,21 @@ function securityScan() {
   runPnpm(["audit", "--audit-level", "high"]);
   run(uv, ["run", "pip-audit"]);
   if (process.platform === "win32") {
-    run("pwsh", ["-NoProfile", "-File", "scripts/security/generate-sbom.ps1"]);
+    const systemRoot = process.env.SystemRoot ?? "C:\\Windows";
+    const powershell = join(
+      systemRoot,
+      "System32",
+      "WindowsPowerShell",
+      "v1.0",
+      "powershell.exe",
+    );
+    run(powershell, [
+      "-NoProfile",
+      "-ExecutionPolicy",
+      "Bypass",
+      "-File",
+      "scripts/security/generate-sbom.ps1",
+    ]);
   } else {
     run("sh", ["scripts/security/generate-sbom.sh"]);
   }

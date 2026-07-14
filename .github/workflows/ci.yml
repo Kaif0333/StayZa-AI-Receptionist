@@ -1,0 +1,168 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-stayza
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: 24.18.0
+  PNPM_VERSION: 11.13.0
+  PYTHON_VERSION: 3.13.14
+  UV_VERSION: 0.11.28
+
+jobs:
+  repository:
+    name: Repository integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Set up uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Activate pinned package managers
+        run: |
+          corepack enable
+          corepack prepare pnpm@${PNPM_VERSION} --activate
+          uv python install ${PYTHON_VERSION}
+      - name: Install locked dependencies
+        run: |
+          pnpm install --frozen-lockfile
+          uv sync --frozen --all-groups
+      - name: Validate repository contracts and manifests
+        run: |
+          uv run python -m unittest discover -s tests/repository -v
+          pnpm validate:repository
+      - name: Validate Compose and workspace YAML
+        run: |
+          docker compose config --quiet
+          pnpm install --frozen-lockfile
+      - name: Verify brand asset hashes
+        run: pnpm --filter @stayza/brand test
+      - name: Verify tracked files contain no supported secrets
+        run: uv run python scripts/security/scan-secrets.py
+
+  quality:
+    name: Quality and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Set up uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Activate pinned toolchain
+        run: |
+          corepack enable
+          corepack prepare pnpm@${PNPM_VERSION} --activate
+          uv python install ${PYTHON_VERSION}
+          pnpm install --frozen-lockfile
+          uv sync --frozen --all-groups
+      - name: Lint
+        run: pnpm lint
+      - name: Check formatting
+        run: pnpm format:check
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Run unit tests
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+
+  integration:
+    name: Integration and browser acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Set up uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Activate pinned toolchain
+        run: |
+          corepack enable
+          corepack prepare pnpm@${PNPM_VERSION} --activate
+          uv python install ${PYTHON_VERSION}
+          pnpm install --frozen-lockfile
+          uv sync --frozen --all-groups
+      - name: Start and seed local dependencies
+        run: pnpm bootstrap
+      - name: Run dependency integration tests
+        run: pnpm test:integration
+      - name: Install Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Run browser acceptance tests
+        run: pnpm test:e2e
+      - name: Upload browser failure evidence
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: milestone-00-browser-failure-evidence
+          path: |
+            docs/implementation/evidence/milestone-00/runtime/
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Stop local dependencies
+        if: always()
+        run: pnpm stop
+
+  security:
+    name: Security and SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Set up uv
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          version: ${{ env.UV_VERSION }}
+      - name: Activate pinned toolchain
+        run: |
+          corepack enable
+          corepack prepare pnpm@${PNPM_VERSION} --activate
+          uv python install ${PYTHON_VERSION}
+          pnpm install --frozen-lockfile
+          uv sync --frozen --all-groups
+      - name: Scan dependencies and generate SBOMs
+        run: pnpm security:scan
+      - name: Upload CycloneDX SBOMs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: milestone-00-cyclonedx-sboms
+          path: artifacts/sbom-*.json
+          if-no-files-found: warn
+          retention-days: 30

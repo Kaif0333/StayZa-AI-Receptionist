@@ -1971,7 +1971,7 @@ git commit -m "test(platform): verify milestone zero acceptance"
 - Consumes: all root commands and lockfiles.
 - Produces: required GitHub checks for docs integrity, JavaScript, Python, integration/E2E, security, build, and SBOM artifacts.
 
-- [ ] **Step 1: Write a failing workflow contract**
+- [x] **Step 1: Write a failing workflow contract**
 
 Extend test_repository_contract.py to parse .github/workflows/ci.yml as text and assert these pinned action SHAs:
 
@@ -1985,7 +1985,7 @@ Also assert the workflow invokes pnpm lint, pnpm typecheck, pnpm test, pnpm buil
 
 Run and expect failure because ci.yml does not exist.
 
-- [ ] **Step 2: Create least-privilege CI**
+- [x] **Step 2: Create least-privilege CI**
 
 ci.yml must use:
 
@@ -2014,13 +2014,13 @@ Jobs:
 
 No job receives repository write permission or production secrets.
 
-- [ ] **Step 3: Implement secret scanning**
+- [x] **Step 3: Implement secret scanning**
 
 scan-secrets.py scans tracked files from git ls-files -z and fails on private-key headers plus GitHub, AWS, OpenAI, Stripe, Google, Slack, and Twilio secret formats. It prints only path, line number, and pattern name; it never prints the matching secret.
 
 Add unit tests with synthetic invalid tokens assembled from string fragments so the repository itself never contains a scanner-triggering literal.
 
-- [ ] **Step 4: Generate SBOMs from lockfiles**
+- [x] **Step 4: Generate SBOMs from lockfiles**
 
 JavaScript:
 
@@ -2036,13 +2036,13 @@ uv run cyclonedx-py environment --output-file artifacts/sbom-python.json --outpu
 
 Both scripts create artifacts, validate non-empty component lists, and keep artifacts ignored locally while CI uploads them with the build record.
 
-- [ ] **Step 5: Update the license register**
+- [x] **Step 5: Update the license register**
 
 Record every direct dependency, the four Compose images, purpose, source URL, license/terms, distribution implication, credential/data implication, approval state “Milestone 0 local/CI use”, and review date 14 July 2026.
 
 Explicitly record MinIO as local-development object storage only and not the approved production storage selection.
 
-- [ ] **Step 6: Run CI-equivalent checks locally**
+- [x] **Step 6: Run CI-equivalent checks locally**
 
 ~~~powershell
 pnpm lint
@@ -2057,7 +2057,7 @@ pnpm test:e2e
 
 Expected: every command exits 0; SBOMs contain components; no secret hit is printed.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ~~~bash
 git add .github scripts/security package.json docs/07-engineering/THIRD_PARTY_LICENSE_REGISTER.md tests

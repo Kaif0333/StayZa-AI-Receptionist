@@ -20,7 +20,14 @@ services:
 
   redis:
     image: redis:8.6.4@sha256:aa6acc8e590894b180ebc89fdb701e9dd64fdd33cde018e4b6bf170d4fc3bbe9
-    command: ["redis-server", "--appendonly", "yes", "--requirepass", "stayza-local-redis-only"]
+    command:
+      [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--requirepass",
+        "stayza-local-redis-only",
+      ]
     ports:
       - "6379:6379"
     volumes:

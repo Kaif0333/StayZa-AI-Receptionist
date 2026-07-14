@@ -12,7 +12,7 @@
     "doctor": "node scripts/platform.mjs doctor",
     "stop": "node scripts/platform.mjs stop",
     "reset": "node scripts/platform.mjs reset",
-    "lint": "turbo run lint && eslint scripts/platform.mjs playwright.config.ts tests/e2e && uv run ruff check .",
+    "lint": "turbo run lint && eslint scripts/**/*.mjs playwright.config.ts tests/e2e && uv run ruff check .",
     "format:check": "prettier --check . && uv run ruff format --check .",
     "typecheck": "turbo run typecheck && tsc --project tsconfig.playwright.json && uv run mypy services/backend/src services/backend/tests",
     "test": "turbo run test && uv run pytest -m \"not integration\"",
@@ -26,7 +26,8 @@
     "seed": "uv run python services/backend/scripts/seed_local.py",
     "build": "turbo run build",
     "security:scan": "node scripts/platform.mjs security-scan",
-    "load:test": "node scripts/platform.mjs load-test"
+    "load:test": "node scripts/platform.mjs load-test",
+    "validate:repository": "uv run python scripts/validate-repository.py"
   },
   "devDependencies": {
     "@axe-core/playwright": "catalog:",

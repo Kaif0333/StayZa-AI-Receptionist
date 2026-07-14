@@ -1,0 +1,21 @@
+# Approved source-of-truth prose is reviewed as content, not mechanically rewritten.
+**/*.md
+
+# Generated lockfiles, manifests, and synthetic fixtures have their own validators.
+pnpm-lock.yaml
+uv.lock
+machine/documentation-manifest.json
+machine/roadmap.json
+machine/state-machines.json
+packages/test-data/*.json
+
+# Runtime and tool outputs.
+artifacts/
+coverage/
+dist/
+node_modules/
+playwright-report/
+test-results/
+.next/
+.tools/
+.turbo/

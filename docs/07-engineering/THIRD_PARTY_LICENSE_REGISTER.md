@@ -1,27 +1,76 @@
 # Third-Party License Register
 
-This is an operational register, not legal advice.
+This operational register records the dependencies directly declared by the Milestone 0 workspace. It is not legal advice and does not approve any production provider, hosted service, or redistribution model. Transitive packages remain recorded in the pnpm and uv lockfiles and in generated CycloneDX SBOMs.
 
-For every dependency/service record:
+Evidence baseline: `package.json`, workspace package manifests, `pyproject.toml`, `pnpm-lock.yaml`, `uv.lock`, and `compose.yaml` at the Milestone 0 implementation commit. Unless a row is more restrictive, “M0 local/CI” means approval for development and CI use only, reviewed 14 July 2026.
 
-- Name/version
-- Purpose
-- License/terms
-- Source URL
-- Distribution implications
-- Commercial restriction
-- Attribution requirement
-- Data/credential implication
-- Approval status
-- Review date
+## JavaScript and TypeScript direct dependencies
 
-Special attention:
+| Dependency | Purpose | Source | License, distribution, commercial, and attribution implication | Credential or data implication | Approval / review |
+|---|---|---|---|---|---|
+| @axe-core/playwright 4.12.1 | Automated browser accessibility smoke | [Deque axe-core-npm](https://github.com/dequelabs/axe-core-npm) | MPL-2.0. Retain notices; distributed modifications to MPL-covered files remain MPL. No paid-use restriction. | Reads rendered synthetic test pages; no credentials. | M0 local/CI / 2026-07-14 |
+| @cyclonedx/cyclonedx-npm 6.0.0 | JavaScript CycloneDX SBOM generation | [CycloneDX cyclonedx-node-npm](https://github.com/CycloneDX/cyclonedx-node-npm) | Apache-2.0. Retain license and NOTICE material and identify distributed modifications. | Reads package metadata and local dependency paths; no application data or credentials. | M0 local/CI / 2026-07-14 |
+| @playwright/test 1.61.1 | Browser acceptance testing | [Microsoft Playwright](https://github.com/microsoft/playwright) | Apache-2.0. Retain license and NOTICE material and identify distributed modifications. | Controls local Chromium and captures synthetic screenshots; no production credentials. | M0 local/CI / 2026-07-14 |
+| @radix-ui/react-slot 1.3.0 | Accessible component composition | [Radix Primitives](https://github.com/radix-ui/primitives) | MIT. Bundling is permitted; retain copyright and license notice. No known commercial restriction. | Client-side composition only; no independent transmission or credential access. | M0 local/CI / 2026-07-14 |
+| @radix-ui/react-toggle-group 1.1.15 | Accessible theme selector control | [Radix Primitives](https://github.com/radix-ui/primitives) | MIT. Bundling is permitted; retain copyright and license notice. No known commercial restriction. | Handles UI selection state only; no independent transmission or credential access. | M0 local/CI / 2026-07-14 |
+| @tailwindcss/postcss 4.3.2 | Tailwind PostCSS integration | [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) | MIT. Bundling is permitted; retain copyright and license notice. No known commercial restriction. | Build-time CSS processing only. | M0 local/CI / 2026-07-14 |
+| @testing-library/jest-dom 6.9.1 | DOM test assertions | [Testing Library jest-dom](https://github.com/testing-library/jest-dom) | MIT. Development use and redistribution permitted with notice. | Test DOM only; no credentials. | M0 local/CI / 2026-07-14 |
+| @testing-library/react 16.3.2 | React component testing | [Testing Library React](https://github.com/testing-library/react-testing-library) | MIT. Development use and redistribution permitted with notice. | Renders synthetic components in tests; no credentials. | M0 local/CI / 2026-07-14 |
+| @testing-library/user-event 14.6.1 | Simulated accessible user input | [Testing Library user-event](https://github.com/testing-library/user-event) | MIT. Development use and redistribution permitted with notice. | Generates synthetic UI events only. | M0 local/CI / 2026-07-14 |
+| @types/node 24.13.3 | Node.js TypeScript declarations | [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT. Type-only development artifact; retain notice if redistributed. | No runtime access. | M0 local/CI / 2026-07-14 |
+| @types/react 19.2.17 | React TypeScript declarations | [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT. Type-only development artifact; retain notice if redistributed. | No runtime access. | M0 local/CI / 2026-07-14 |
+| @types/react-dom 19.2.3 | React DOM TypeScript declarations | [DefinitelyTyped](https://github.com/DefinitelyTyped/DefinitelyTyped) | MIT. Type-only development artifact; retain notice if redistributed. | No runtime access. | M0 local/CI / 2026-07-14 |
+| class-variance-authority 0.7.1 | Typed UI variant definitions | [Class Variance Authority](https://github.com/joe-bell/cva) | Apache-2.0. Retain license and NOTICE material and identify distributed modifications. | Pure client-side class composition. | M0 local/CI / 2026-07-14 |
+| clsx 2.1.1 | Conditional CSS class composition | [clsx](https://github.com/lukeed/clsx) | MIT. Bundling is permitted; retain copyright and license notice. | Pure client-side utility. | M0 local/CI / 2026-07-14 |
+| concurrently 10.0.3 | Coordinated local API and web processes | [open-cli-tools concurrently](https://github.com/open-cli-tools/concurrently) | MIT. Development use and redistribution permitted with notice. | Starts local commands; inherits only the local process environment. | M0 local/CI / 2026-07-14 |
+| eslint 9.39.5 | JavaScript and TypeScript static analysis | [ESLint](https://github.com/eslint/eslint) | MIT. Development use and redistribution permitted with notice. | Reads source files only. | M0 local/CI / 2026-07-14 |
+| eslint-config-next 16.2.10 | Next.js lint rules | [Next.js](https://github.com/vercel/next.js) | MIT. Development use and redistribution permitted with notice. | Reads source and configuration only. | M0 local/CI / 2026-07-14 |
+| jsdom 29.1.1 | Browser-like component-test environment | [jsdom](https://github.com/jsdom/jsdom) | MIT. Development use and redistribution permitted with notice. | Processes synthetic test markup only. | M0 local/CI / 2026-07-14 |
+| lucide-react 1.24.0 | Interface icons paired with text labels | [Lucide](https://github.com/lucide-icons/lucide) | ISC. Bundling is permitted; retain copyright and permission notice. | Static client-side SVG components; no transmission. | M0 local/CI / 2026-07-14 |
+| next 16.2.10 | Marketing, hotel, and admin web application framework | [Next.js](https://github.com/vercel/next.js) | MIT. Bundling and commercial use permitted with notice. | Will process HTTP data when product features exist; Milestone 0 pages contain synthetic data only. | M0 local/CI / 2026-07-14 |
+| prettier 3.9.5 | Source formatting gate | [Prettier](https://github.com/prettier/prettier) | MIT. Development use and redistribution permitted with notice. | Reads source files only. | M0 local/CI / 2026-07-14 |
+| react 19.2.7 | Web UI rendering | [React](https://github.com/facebook/react) | MIT. Bundling and commercial use permitted with notice. | Renders application state in the browser; no independent transmission. | M0 local/CI / 2026-07-14 |
+| react-dom 19.2.7 | Browser DOM integration for React | [React](https://github.com/facebook/react) | MIT. Bundling and commercial use permitted with notice. | Renders application state in the browser; no independent transmission. | M0 local/CI / 2026-07-14 |
+| tailwindcss 4.3.2 | Design-token and utility CSS compilation | [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) | MIT. Bundling and commercial use permitted with notice. | Build-time source processing only. | M0 local/CI / 2026-07-14 |
+| tailwind-merge 3.6.0 | Deterministic Tailwind class merging | [tailwind-merge](https://github.com/dcastil/tailwind-merge) | MIT. Bundling and commercial use permitted with notice. | Pure client-side string processing. | M0 local/CI / 2026-07-14 |
+| turbo 2.10.5 | Monorepo task orchestration | [Turborepo](https://github.com/vercel/turborepo) | MIT. Development use and redistribution permitted with notice. | Reads source, task metadata, and local build cache; no production data. | M0 local/CI / 2026-07-14 |
+| typescript 6.0.3 | Static type checking and compilation | [TypeScript](https://github.com/microsoft/TypeScript) | Apache-2.0. Retain license and NOTICE material and identify distributed modifications. | Reads source files only. | M0 local/CI / 2026-07-14 |
+| vitest 4.1.10 | JavaScript and component unit tests | [Vitest](https://github.com/vitest-dev/vitest) | MIT. Development use and redistribution permitted with notice. | Executes synthetic unit tests; no production credentials. | M0 local/CI / 2026-07-14 |
 
-- n8n Sustainable Use License
-- Fonts and icon assets
-- Rive/Three.js/GSAP commercial terms
-- AI provider terms
-- Generated/vectorized brand assets
-- Model or dataset licenses
+## Python direct and build dependencies
 
-Generate the final register from actual lockfiles before release.
+| Dependency | Purpose | Source | License, distribution, commercial, and attribution implication | Credential or data implication | Approval / review |
+|---|---|---|---|---|---|
+| hatchling 1.31.0 | Python build backend | [Hatch](https://github.com/pypa/hatch) | MIT. Development and redistribution permitted with notice. | Build metadata only. | M0 local/CI / 2026-07-14 |
+| alembic 1.18.5 | Versioned database migrations | [Alembic](https://github.com/sqlalchemy/alembic) | MIT. Redistribution permitted with notice. | Uses the database DSN; migration output must not expose credentials. | M0 local/CI / 2026-07-14 |
+| asyncpg 0.31.0 | Async PostgreSQL driver | [asyncpg](https://github.com/MagicStack/asyncpg) | Apache-2.0. Retain license and NOTICE material and identify distributed modifications. | Receives PostgreSQL credentials and transports local synthetic data. | M0 local/CI / 2026-07-14 |
+| fastapi 0.139.0 | Typed backend HTTP API | [FastAPI](https://github.com/fastapi/fastapi) | MIT. Redistribution and commercial use permitted with notice. | Processes health and simulator requests; no tenant data accepted in Milestone 0. | M0 local/CI / 2026-07-14 |
+| httpx 0.28.1 | Async health/integration HTTP client | [HTTPX](https://github.com/encode/httpx) | BSD-3-Clause. Retain copyright, conditions, and disclaimer; no endorsement. | Milestone 0 calls local endpoints only; later provider use requires separate review. | M0 local/CI / 2026-07-14 |
+| pydantic-settings 2.14.2 | Typed environment configuration | [pydantic-settings](https://github.com/pydantic/pydantic-settings) | MIT. Redistribution and commercial use permitted with notice. | Reads DSNs and local credentials from environment; values must never be logged or serialized. | M0 local/CI / 2026-07-14 |
+| redis 8.0.1 | Python Redis client | [redis-py](https://github.com/redis/redis-py) | MIT. Client library redistribution permitted with notice; distinct from Redis server terms. | Receives the Redis credential and local synthetic/cache data. | M0 local/CI / 2026-07-14 |
+| sqlalchemy 2.0.51 | Database engine and transaction abstraction | [SQLAlchemy](https://github.com/sqlalchemy/sqlalchemy) | MIT. Redistribution and commercial use permitted with notice. | Uses the database DSN and processes local synthetic records. | M0 local/CI / 2026-07-14 |
+| uvicorn 0.51.0 | Local ASGI server | [Uvicorn](https://github.com/Kludex/uvicorn) | BSD-3-Clause. Retain copyright, conditions, and disclaimer; no endorsement. | Terminates local HTTP requests; production deployment is not approved by this row. | M0 local/CI / 2026-07-14 |
+| cyclonedx-bom 7.3.0 | Python CycloneDX SBOM generation | [CycloneDX Python](https://github.com/CycloneDX/cyclonedx-python) | Apache-2.0. Retain license and NOTICE material and identify distributed modifications. | Reads installed Python metadata only. | M0 local/CI / 2026-07-14 |
+| mypy 2.3.0 | Strict Python type checking | [mypy](https://github.com/python/mypy) | MIT. Development and redistribution permitted with notice. | Reads Python source and type metadata only. | M0 local/CI / 2026-07-14 |
+| pip-audit 2.10.1 | Python vulnerability audit | [PyPA pip-audit](https://github.com/pypa/pip-audit) | Apache-2.0. Retain license and NOTICE material and identify distributed modifications. | Sends package names and versions to vulnerability-data services; no application data or credentials should be supplied. | M0 local/CI / 2026-07-14 |
+| pytest 9.1.1 | Python unit and integration tests | [pytest](https://github.com/pytest-dev/pytest) | MIT. Development and redistribution permitted with notice. | Executes synthetic tests; integration tests access local dependency credentials. | M0 local/CI / 2026-07-14 |
+| pytest-asyncio 1.4.0 | Async pytest support | [pytest-asyncio](https://github.com/pytest-dev/pytest-asyncio) | Apache-2.0. Retain license and NOTICE material and identify distributed modifications. | Test scheduling only. | M0 local/CI / 2026-07-14 |
+| pytest-cov 7.1.0 | Python coverage measurement | [pytest-cov](https://github.com/pytest-dev/pytest-cov) | MIT. Development and redistribution permitted with notice. | Reads executed source and writes local coverage artifacts. | M0 local/CI / 2026-07-14 |
+| ruff 0.15.21 | Python lint and format gate | [Ruff](https://github.com/astral-sh/ruff) | MIT. Development and redistribution permitted with notice. | Reads source files only. | M0 local/CI / 2026-07-14 |
+
+## Pinned local infrastructure images
+
+| Image | Purpose | Source and terms | Distribution, commercial, and attribution implication | Credential or data implication | Approval / review |
+|---|---|---|---|---|---|
+| postgres:18.4-bookworm at pinned SHA-256 | Local relational database | [PostgreSQL](https://www.postgresql.org/about/licence/) and [Docker image source](https://github.com/docker-library/postgres) — PostgreSQL License plus base-image component notices | Permissive use. Preserve applicable image/component notices if redistributed. | Holds synthetic local platform metadata; local-only credential is declared in Compose. | M0 local/CI / 2026-07-14 |
+| redis:8.6.4 at pinned SHA-256 | Local cache/readiness dependency | [Redis license terms](https://redis.io/legal/licenses/) and [Docker image source](https://github.com/docker-library/redis) — choice of RSALv2, SSPLv1, or AGPLv3 for Redis 8 | Local unmodified use only at M0. Production, managed-service, modification, or redistribution terms require legal selection and review. | Holds local synthetic/cache data; password is local only. | M0 local only; production not approved / 2026-07-14 |
+| minio/minio RELEASE.2025-09-07T16-13-09Z at pinned SHA-256 | Local-development object storage | [MinIO server](https://github.com/minio/minio) — AGPL-3.0 | Network copyleft and source obligations can apply to modifications or service use. This image is not the approved production object-storage selection. | Holds synthetic local objects; root credential is local only. | M0 local only; production not approved / 2026-07-14 |
+| minio/mc RELEASE.2025-08-13T08-35-41Z at pinned SHA-256 | One-shot local bucket initialization | [MinIO client](https://github.com/minio/mc) — AGPL-3.0 | Network copyleft and source obligations require review beyond unmodified local initialization. | Receives local MinIO root credentials to create a private synthetic bucket. | M0 local only; production not approved / 2026-07-14 |
+
+## Toolchain boundary
+
+Node.js 24.18.0, pnpm 11.13.0, Python 3.13.14, uv 0.11.28, Docker Engine, Docker Compose, and GitHub-hosted runner images are build/runtime tools rather than application dependencies. Their versions are pinned where the repository controls them. Any redistribution of those tools or a move to a managed production service requires a separate license and provider review.
+
+## Release rule
+
+Before any production or distributable release, regenerate both SBOMs, reconcile this register against the two lockfiles and image digests, preserve required notices, and obtain responsible legal/security approval for AGPL, Redis tri-license, provider, font, icon, model, dataset, and generated-brand-asset terms. Milestone 0 grants no production approval.
