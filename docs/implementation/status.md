@@ -12,8 +12,8 @@ CI. Task 2's schema, database-role, forced-RLS, context-isolation, schema-diff,
 and migration lifecycle gates pass locally and in GitHub CI. Task 3's
 versioned API, safe error, request-context, CORS, CSRF, and production-header
 gates pass locally and in GitHub CI. Task 4's password, identifier,
-registration, owner-bootstrap, and verification gates pass locally. Merge to
-`main` remains
+registration, owner-bootstrap, and verification gates pass locally and in
+GitHub CI. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -131,14 +131,16 @@ review increment.
   tests, 6 Chromium checks, all three production builds, dependency/secret
   audits, zero schema drift, and 577-component JavaScript plus 100-component
   Python SBOM generation.
+- GitHub Actions run `29363949326` passed repository integrity, quality/build,
+  security/SBOM, and integration/browser acceptance for exact Task 4 commit
+  `f2b06f6`.
 
 ## Next required action
 
-Commit and publish Task 4, then confirm CI for its exact commit. Continue with
-Task 5 using red-green-refactor: fixed-algorithm EdDSA access tokens, login,
-server-side sessions, rotating refresh tokens, logout, recovery, and Redis abuse
-controls. Do not merge to `main` until the project owner explicitly ends the
-current merge deferral.
+Continue with Task 5 using red-green-refactor: fixed-algorithm EdDSA access
+tokens, login, server-side sessions, rotating refresh tokens, logout, recovery,
+and Redis abuse controls. Do not merge to `main` until the project owner
+explicitly ends the current merge deferral.
 
 ## Blockers
 

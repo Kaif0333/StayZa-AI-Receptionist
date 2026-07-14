@@ -12,8 +12,8 @@ Milestone 1 planning and architecture approval are complete. Tasks 1 through 4
 pass their dependency, database-role, forced-RLS, schema-diff,
 rollback/reapply, versioned API, safe-error, CORS, CSRF, password, identifier,
 registration, verification, and full local repository gates. Tasks 1 through 3
-have exact published commits that are GitHub CI-green; Task 4 awaits its exact
-published-commit CI confirmation.
+have exact published commits that are GitHub CI-green; Task 4's exact published
+commit is also GitHub CI-green.
 Implementation must continue in the approved task order with red-green-refactor
 and the milestone boundary. Merge to `main` remains deferred by the project
 owner.
