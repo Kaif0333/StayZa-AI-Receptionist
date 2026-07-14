@@ -30,6 +30,10 @@ class ComposeContractTest(unittest.TestCase):
         ):
             self.assertIn(digest, compose)
 
+    def test_one_shot_initializer_is_not_part_of_default_wait(self) -> None:
+        compose = (ROOT / "compose.yaml").read_text(encoding="utf-8")
+        self.assertIn('profiles: ["bootstrap"]', compose)
+
 
 if __name__ == "__main__":
     unittest.main()

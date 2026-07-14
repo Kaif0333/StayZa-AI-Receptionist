@@ -404,6 +404,12 @@ git commit -m "build: pin milestone zero toolchain"
 - Consumes: Docker Compose and the fixed ports in this plan.
 - Produces: service names postgres, redis, minio, and minio-init; Docker health states; stayza-local object bucket; DATABASE_URL and REDIS_URL used by the backend.
 
+**Execution correction (14 July 2026):** Docker Compose treats an exited
+one-shot service as a failed `up -d --wait` operation even when that service
+exits with code 0. `minio-init` therefore belongs to the `bootstrap` profile:
+the three long-running dependencies are health-waited first, then the
+initializer is run explicitly and must exit successfully.
+
 - [x] **Step 1: Write the failing Compose contract test**
 
 Create tests/repository/test_compose_contract.py:
@@ -567,6 +573,7 @@ Run:
 ~~~powershell
 docker compose --env-file .env.example config --quiet
 docker compose --env-file .env.example up -d --wait
+docker compose --env-file .env.example run --rm minio-init
 docker compose ps
 ~~~
 
