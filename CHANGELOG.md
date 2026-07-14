@@ -7,7 +7,8 @@
 - Added cross-platform bootstrap/maintenance commands, least-privilege CI, secret and dependency scans, license decisions, and CycloneDX SBOM generation.
 - Passed the local lint, format, type-check, unit, integration, Playwright, build, migration rollback/reapply, security, and bounded health-smoke gates.
 - Added deterministic documentation-manifest reconciliation and Milestone 0 test/acceptance reports.
-- Kept Milestone 1 blocked pending GitHub CI, manual accessibility review, and explicit responsible-human acceptance.
+- Passed the pull-request CI gates for repository integrity, quality/build, security/SBOM, and integration/browser acceptance.
+- Kept Milestone 1 blocked pending manual accessibility review and explicit responsible-human acceptance.
 
 ## Milestone 0 planning — 14 July 2026
 

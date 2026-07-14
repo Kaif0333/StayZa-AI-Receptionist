@@ -2,20 +2,20 @@
 
 **Evidence date:** 14 July 2026
 
-**Implementation commit under local validation:** `5dbcd986cf0aa9ab3861fb91605d4ff2d38e4f27`
+**CI-validated implementation commit:** `5021544c45f8ec588ba8c967f995cef3e4341ae9`
 
-**Overall state:** Awaiting GitHub CI and responsible-human review. Milestone 1 remains blocked.
+**Overall state:** Awaiting manual accessibility and responsible-human review. Milestone 1 remains blocked.
 
 ## Exit-criterion map
 
 | Milestone 0 criterion | State | Evidence |
 |---|---|---|
 | One command starts local stack | LOCAL PASS | `pnpm bootstrap` completed frozen installs, healthy Compose dependencies, private object-store bucket initialization, migration, and synthetic seed, then printed Marketing `:3000`, Hotel `:3001`, Admin `:3002`, API `:8000`, and MinIO `:9001` URLs. |
-| CI passes | PENDING | The least-privilege workflow is committed, but it runs only for pull requests and pushes to `main`. A branch push is intentionally insufficient; record the GitHub Actions run URL and its commit SHA here after the review PR is opened. |
+| CI passes | PASS | [GitHub Actions run 29352029841](https://github.com/Kaif0333/StayZa-AI-Receptionist/actions/runs/29352029841) passed repository integrity, quality/build, security/SBOM, and integration/browser acceptance for commit `5021544c45f8ec588ba8c967f995cef3e4341ae9`; GitGuardian also passed. |
 | Three theme shells render | LOCAL PASS | 9 desktop screenshots cover three applications by three themes; 3 mobile screenshots and 6 Playwright journeys cover responsive/reduced-motion behavior. Axe reported zero serious or critical findings in all 9 theme combinations. |
 | API/database health visible | LOCAL PASS | All five health endpoints returned safe responses; the live dependency integration test passed against PostgreSQL and Redis; migration downgrade/reapply passed. |
 
-The local PASS labels above are not final milestone acceptance. CI, manual accessibility review, and responsible-human approval are blocking.
+The PASS labels above are not final milestone acceptance. Manual accessibility review and responsible-human approval remain blocking.
 
 ## Bootstrap transcript summary
 
@@ -54,13 +54,13 @@ Docker reported PostgreSQL, Redis, and MinIO healthy; the `stayza-local` bucket 
 - No production provider credentials, cloud environment, production secrets, or real provider integrations are configured.
 - No authentication, tenant isolation, booking, inventory, payment, billing, voice runtime, analytics, or operational product behavior is implemented.
 - Manual keyboard order, visible-focus, 200% text zoom, and screen-reader review remain required before responsible-human acceptance.
-- CI run evidence is pending until the branch review PR exists.
+- The final review head must retain green CI before merge; the recorded implementation run is green.
 
 ## Reviewer decision
 
 - **Reviewer:** Awaiting responsible human review
 - **Decision:** Not yet accepted
-- **GitHub Actions run:** Pending
+- **GitHub Actions run:** PASS — [run 29352029841](https://github.com/Kaif0333/StayZa-AI-Receptionist/actions/runs/29352029841), commit `5021544c45f8ec588ba8c967f995cef3e4341ae9`
 - **Manual accessibility review:** Pending
 - **Approval date:** Pending
-- **Approval notes:** Milestone 1 must not begin until the reviewer records a green CI run, completes the manual accessibility checks, and explicitly accepts this evidence.
+- **Approval notes:** Milestone 1 must not begin until the reviewer completes the manual accessibility checks and explicitly accepts this evidence. The final review head must remain green before merge.

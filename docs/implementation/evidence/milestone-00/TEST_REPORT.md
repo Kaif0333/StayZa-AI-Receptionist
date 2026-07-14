@@ -2,9 +2,11 @@
 
 **Evidence date:** 14 July 2026
 
-**Tested implementation commit:** `5dbcd986cf0aa9ab3861fb91605d4ff2d38e4f27`
+**Locally tested implementation baseline:** `5dbcd986cf0aa9ab3861fb91605d4ff2d38e4f27`
 
-**Evidence state:** Local gates pass; GitHub CI and responsible-human acceptance remain pending.
+**CI-validated branch head:** `5021544c45f8ec588ba8c967f995cef3e4341ae9`
+
+**Evidence state:** Local gates and GitHub CI pass; manual accessibility review and responsible-human acceptance remain pending.
 
 ## Environment
 
@@ -44,7 +46,17 @@ The following commands were run from the dedicated `codex/milestone-00-local-pla
 | `pnpm bootstrap` | PASS | Frozen installs, Compose health, object-store initialization, migration, and synthetic seed completed; five local URLs were printed. |
 | `pnpm load:test` | PASS | 250 bounded HTTP requests completed with zero failures. |
 
-No command in this table is marked PASS unless it was run locally. The POSIX wrapper scripts were inspected and contract-tested but were not executed on this Windows host because no `sh` runtime is installed; GitHub's Linux CI remains the execution gate for those paths.
+No command in this table is marked PASS unless it was run locally. POSIX syntax was checked with Git's `sh`, and the CI security job executed the POSIX SBOM wrapper successfully on Ubuntu. The broader setup and maintenance wrappers remain contract-tested rather than end-to-end executed on this Windows host.
+
+## GitHub CI evidence
+
+[GitHub Actions run 29352029841](https://github.com/Kaif0333/StayZa-AI-Receptionist/actions/runs/29352029841) completed successfully for commit `5021544c45f8ec588ba8c967f995cef3e4341ae9`:
+
+- Repository integrity: PASS in 41 seconds.
+- Quality and build: PASS in 1 minute 44 seconds.
+- Security and SBOM: PASS in 45 seconds, including artifact upload.
+- Integration and browser acceptance: PASS in 2 minutes 31 seconds.
+- GitGuardian Security Checks: PASS.
 
 ## Security and software inventory
 
@@ -101,10 +113,10 @@ This is a Milestone 0 HTTP smoke, not the later production voice/load gate.
 
 ## Coverage gaps and recommendation
 
-- GitHub CI has not yet run because branch pushes intentionally do not trigger it; open the review PR and require a green CI run before acceptance.
+- GitHub CI is green for the recorded implementation commit; require the final review head to remain green before merge.
 - Browser automation currently covers Chromium only. Add Firefox/WebKit coverage when the product browser-support policy is approved.
 - A responsible human still needs to complete the manual keyboard order, visible-focus, 200% text zoom, and screen-reader review. Automated 360 px and reduced-motion checks do not replace that gate.
 - No authentication, tenancy, booking, payment, real provider, or production behavior exists in Milestone 0; later quality gates for those domains are not claimed.
 - Code-coverage thresholds and production SLO/load evidence are later gates. The present load result is a bounded local health smoke only.
 
-**Recommendation:** keep Milestone 1 blocked until the branch CI is green and the responsible reviewer records both manual accessibility review and explicit Milestone 0 acceptance.
+**Recommendation:** keep Milestone 1 blocked until the responsible reviewer records both manual accessibility review and explicit Milestone 0 acceptance.

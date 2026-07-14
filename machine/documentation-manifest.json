@@ -205,8 +205,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 3595,
-      "sha256": "6eeceb139f00beaf094ee972f283ee24b7e4eed3458030741dcb5cc8db01acd6"
+      "size_bytes": 3710,
+      "sha256": "fbca996c6ed6e4fb0d6b3aceffcae76ac129e8cca41913757d2f022d11003279"
     },
     {
       "path": "CLAUDE.md",
@@ -1430,13 +1430,13 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-00/ACCEPTANCE_REPORT.md",
-      "size_bytes": 4596,
-      "sha256": "18fe2e2f93d1928f6a2fb49af5dcc890885d31fd90befb53e044b62a47385505"
+      "size_bytes": 4849,
+      "sha256": "5445c2c1c1e63bd3bd9a8f21ce300554ff38963e1685b4ded6abfee0fa04090b"
     },
     {
       "path": "docs/implementation/evidence/milestone-00/TEST_REPORT.md",
-      "size_bytes": 6727,
-      "sha256": "fd6552c86b00671d5813dad0ecafaf2e2bc14967d037e4d19071685ad7375206"
+      "size_bytes": 7307,
+      "sha256": "5abf00d5ae6ceba3a680e4c88e8968d9562a2e40a53be977457618a2b1b5c596"
     },
     {
       "path": "docs/implementation/evidence/milestone-00/runtime/.gitkeep",
@@ -1455,8 +1455,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 2679,
-      "sha256": "718b856b54209a3390a41030c22df9f2145b32866dcc3800202f3456af09d31c"
+      "size_bytes": 2690,
+      "sha256": "3d80befe5a8222b0621c148fec20eb83b180bd811f0c233f3f0c662d55e101a8"
     },
     {
       "path": "docs/runbooks/README.md",
