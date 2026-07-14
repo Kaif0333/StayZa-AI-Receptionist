@@ -2,7 +2,7 @@
   "pack": "StayZa Complete Development Documentation Pack",
   "version": "3.1",
   "generated": "2026-07-14",
-  "last_verified": "2026-07-15",
+  "last_verified": "2026-07-14",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
   "file_count_excluding_manifest": 410,
@@ -1800,8 +1800,8 @@
     },
     {
       "path": "scripts/refresh_documentation_manifest.py",
-      "size_bytes": 6861,
-      "sha256": "ff6dd3c140a8391b6e9ed83e50b0db5a506f3f3884a1335ab9ebc0dced8d9f32"
+      "size_bytes": 6876,
+      "sha256": "ab5e38bd7c85dab5633c458623ec51c9470487ec33b21b6fdcbe7223a9828f64"
     },
     {
       "path": "scripts/security/generate-sbom.ps1",
@@ -2085,8 +2085,8 @@
     },
     {
       "path": "tests/repository/test_documentation_manifest_refresh.py",
-      "size_bytes": 6017,
-      "sha256": "e5ec32f553dec0c7949a5c1bb5cecc441dbc5ee64695c42af85f9cc9a2e55640"
+      "size_bytes": 6602,
+      "sha256": "ff6a9defa0b46058267a9d9e51b85cc9b01b9e091bc6ed4156a5674b40988737"
     },
     {
       "path": "tests/repository/test_milestone_one_contract.py",

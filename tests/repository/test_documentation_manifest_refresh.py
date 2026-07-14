@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import json
 import pathlib
@@ -77,8 +78,10 @@ class DocumentationManifestRefreshTest(unittest.TestCase):
         )
 
     def test_refresh_writes_exact_sorted_manifest_and_preserves_metadata(self) -> None:
+        utc_date_before_refresh = dt.datetime.now(dt.UTC).date().isoformat()
         result = self.run_refresh()
         self.assertEqual(result.returncode, 0, result.stderr)
+        utc_date_after_refresh = dt.datetime.now(dt.UTC).date().isoformat()
 
         raw_manifest = self.manifest_path.read_bytes()
         self.assertFalse(raw_manifest.startswith(b"\xef\xbb\xbf"))
@@ -88,6 +91,10 @@ class DocumentationManifestRefreshTest(unittest.TestCase):
         self.assertEqual(manifest["version"], "3.1")
         self.assertEqual(manifest["generated"], "2026-07-14")
         self.assertEqual(manifest["audit_result"], "PASS_WITH_DECLARED_GAPS")
+        self.assertIn(
+            manifest["last_verified"],
+            {utc_date_before_refresh, utc_date_after_refresh},
+        )
         self.assertEqual(manifest["received_manifest_notes"], ["Preserve this note."])
         self.assertEqual(manifest["known_missing_artifacts"], self.known_missing)
 
@@ -104,6 +111,12 @@ class DocumentationManifestRefreshTest(unittest.TestCase):
 
         check_result = self.run_refresh("--check")
         self.assertEqual(check_result.returncode, 0, check_result.stderr)
+
+    def test_verification_date_is_timezone_stable_utc(self) -> None:
+        implementation = SCRIPT.read_text(encoding="utf-8")
+
+        self.assertIn("dt.datetime.now(dt.UTC).date().isoformat()", implementation)
+        self.assertNotIn("dt.date.today()", implementation)
 
     def test_check_reports_drift_without_modifying_manifest(self) -> None:
         self.assertEqual(self.run_refresh().returncode, 0)

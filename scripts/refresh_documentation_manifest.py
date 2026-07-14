@@ -107,7 +107,7 @@ def build_manifest(root: pathlib.Path, current: dict[str, Any]) -> dict[str, Any
         )
 
     refreshed = dict(current)
-    refreshed["last_verified"] = dt.date.today().isoformat()
+    refreshed["last_verified"] = dt.datetime.now(dt.UTC).date().isoformat()
     refreshed["self_entry_excluded"] = True
     refreshed["file_count_excluding_manifest"] = len(entries)
     refreshed["files"] = entries
