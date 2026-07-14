@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling==1.31.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "stayza-backend"
+version = "0.0.0"
+requires-python = "==3.13.14"
+dependencies = [
+  "alembic==1.18.5",
+  "asyncpg==0.31.0",
+  "fastapi==0.139.0",
+  "httpx==0.28.1",
+  "pydantic-settings==2.14.2",
+  "redis==8.0.1",
+  "sqlalchemy==2.0.51",
+  "uvicorn[standard]==0.51.0"
+]
+
+[dependency-groups]
+dev = [
+  "cyclonedx-bom==7.3.0",
+  "mypy==2.3.0",
+  "pip-audit==2.10.1",
+  "pytest==9.1.1",
+  "pytest-asyncio==1.4.0",
+  "pytest-cov==7.1.0",
+  "ruff==0.15.21"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["services/backend/src/stayza"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+asyncio_mode = "auto"
+testpaths = ["services/backend/tests", "tests"]
+markers = [
+  "unit: isolated tests without network or containers",
+  "integration: tests requiring local dependencies"
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "S"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+packages = ["stayza"]
+mypy_path = "services/backend/src"

@@ -95,6 +95,8 @@ Runtime sources:
 - Generate: pnpm-lock.yaml
 - Generate: uv.lock
 - Create: tests/repository/test_repository_contract.py
+- Modify: .editorconfig
+- Modify: .gitattributes
 - Modify: .gitignore
 
 **Interfaces:**
@@ -102,7 +104,16 @@ Runtime sources:
 - Consumes: the version and repository contracts in the Global Constraints section.
 - Produces: Node 24.18.0, Python 3.13.14, pnpm 11.13.0, uv 0.11.28, workspace package globs, and root task names used by every later task.
 
-- [ ] **Step 1: Write the failing repository-contract test**
+**Execution correction (14 July 2026):** The first isolated Windows checkout
+proved that `.editorconfig`, `.gitattributes`, and `.gitignore` were being
+materialized with CRLF despite the byte-level documentation manifest. The
+repository contract now requires `* text=auto eol=lf`, verifies those root
+files contain no CRLF bytes, and explicitly allowlists only `libxmljs2` for the
+SBOM tool's pinned native build. Corepack's shim is installed under ignored
+`.tools/bin` because the system Node directory is not writable without
+administrator privileges.
+
+- [x] **Step 1: Write the failing repository-contract test**
 
 Create tests/repository/test_repository_contract.py:
 
@@ -141,7 +152,7 @@ if __name__ == "__main__":
     unittest.main()
 ~~~
 
-- [ ] **Step 2: Run the test and confirm the expected red state**
+- [x] **Step 2: Run the test and confirm the expected red state**
 
 Run:
 
@@ -151,7 +162,7 @@ python -m unittest tests.repository.test_repository_contract -v
 
 Expected: FAIL because .node-version, .python-version, package.json, and the lockfiles do not exist.
 
-- [ ] **Step 3: Create the pinned root configuration**
+- [x] **Step 3: Create the pinned root configuration**
 
 Create .node-version:
 
@@ -350,7 +361,7 @@ artifacts/
 docs/implementation/evidence/milestone-00/runtime/
 ~~~
 
-- [ ] **Step 4: Generate exact lockfiles**
+- [x] **Step 4: Generate exact lockfiles**
 
 Run:
 
@@ -363,7 +374,7 @@ uv lock --python 3.13.14
 
 Expected: pnpm-lock.yaml and uv.lock are created; neither command resolves an unpinned direct dependency.
 
-- [ ] **Step 5: Run the repository contract**
+- [x] **Step 5: Run the repository contract**
 
 Run:
 
@@ -373,7 +384,7 @@ python -m unittest tests.repository.test_repository_contract -v
 
 Expected: 2 tests pass.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ~~~bash
 git add .node-version .python-version .gitignore package.json pnpm-workspace.yaml pnpm-lock.yaml turbo.json pyproject.toml uv.lock tests/repository/test_repository_contract.py

@@ -1,0 +1,38 @@
+{
+  "name": "stayza",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.13.0",
+  "engines": {
+    "node": "24.18.0"
+  },
+  "scripts": {
+    "dev": "node scripts/platform.mjs dev",
+    "bootstrap": "node scripts/platform.mjs bootstrap",
+    "stop": "node scripts/platform.mjs stop",
+    "reset": "node scripts/platform.mjs reset",
+    "lint": "turbo run lint && uv run ruff check .",
+    "format:check": "prettier --check . && uv run ruff format --check .",
+    "typecheck": "turbo run typecheck && uv run mypy services/backend/src services/backend/tests",
+    "test": "turbo run test && uv run pytest",
+    "test:unit": "turbo run test:unit && uv run pytest -m unit",
+    "test:integration": "node scripts/platform.mjs test-integration",
+    "test:e2e": "node scripts/platform.mjs test-e2e",
+    "test:voice": "node scripts/platform.mjs test-voice",
+    "migrate": "uv run alembic upgrade head",
+    "migration:down": "uv run alembic downgrade -1",
+    "seed": "uv run python services/backend/scripts/seed_local.py",
+    "build": "turbo run build",
+    "security:scan": "node scripts/platform.mjs security-scan",
+    "load:test": "node scripts/platform.mjs load-test"
+  },
+  "devDependencies": {
+    "@cyclonedx/cyclonedx-npm": "6.0.0",
+    "@playwright/test": "catalog:",
+    "concurrently": "10.0.3",
+    "eslint": "catalog:",
+    "prettier": "catalog:",
+    "turbo": "2.10.5",
+    "typescript": "catalog:"
+  }
+}

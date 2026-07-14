@@ -1,3 +1,4 @@
+# Git attributes enforce these LF rules in fresh cross-platform checkouts.
 root = true
 
 [*]

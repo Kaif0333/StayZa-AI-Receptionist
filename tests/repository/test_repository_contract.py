@@ -1,0 +1,45 @@
+from __future__ import annotations
+
+import json
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+
+class RepositoryContractTest(unittest.TestCase):
+    def test_runtime_and_workspace_files_are_pinned(self) -> None:
+        self.assertEqual((ROOT / ".node-version").read_text().strip(), "24.18.0")
+        self.assertEqual((ROOT / ".python-version").read_text().strip(), "3.13.14")
+
+        package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        self.assertEqual(package["packageManager"].split("+", 1)[0], "pnpm@11.13.0")
+        self.assertEqual(package["engines"]["node"], "24.18.0")
+
+        workspace = (ROOT / "pnpm-workspace.yaml").read_text(encoding="utf-8")
+        for member in ("apps/*", "packages/*"):
+            self.assertIn(member, workspace)
+
+        pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn('requires-python = "==3.13.14"', pyproject)
+
+    def test_required_lockfiles_exist(self) -> None:
+        self.assertTrue((ROOT / "pnpm-lock.yaml").is_file())
+        self.assertTrue((ROOT / "uv.lock").is_file())
+
+    def test_dependency_build_scripts_are_explicitly_allowlisted(self) -> None:
+        workspace = (ROOT / "pnpm-workspace.yaml").read_text(encoding="utf-8")
+        self.assertIn("libxmljs2: true", workspace)
+        self.assertNotIn("set this to true or false", workspace)
+
+    def test_root_text_files_are_stable_in_fresh_checkouts(self) -> None:
+        attributes = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+        self.assertIn("* text=auto eol=lf", attributes.splitlines())
+
+        for relative_path in (".editorconfig", ".gitattributes", ".gitignore"):
+            with self.subTest(path=relative_path):
+                self.assertNotIn(b"\r\n", (ROOT / relative_path).read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()

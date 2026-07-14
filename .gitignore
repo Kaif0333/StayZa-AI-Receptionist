@@ -23,6 +23,7 @@ Desktop.ini
 
 # JavaScript and frontend outputs
 node_modules/
+.pnpm-store/
 .next/
 .turbo/
 dist/
@@ -41,9 +42,13 @@ __pycache__/
 htmlcov/
 .venv/
 venv/
+.uv-cache/
 
 # Local logs, caches, and temporary files
 *.log
 .cache/
+.tools/
+artifacts/
+docs/implementation/evidence/milestone-00/runtime/
 tmp/
 temp/
