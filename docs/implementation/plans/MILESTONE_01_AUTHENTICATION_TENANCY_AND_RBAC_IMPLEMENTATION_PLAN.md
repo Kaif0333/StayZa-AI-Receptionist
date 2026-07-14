@@ -1,6 +1,6 @@
 # Milestone 1 Authentication, Tenancy, and RBAC Implementation Plan
 
-**Status:** Draft - responsible-human approval required before implementation
+**Status:** Approved for implementation
 
 **Prepared:** 14 July 2026
 
@@ -850,9 +850,13 @@ Milestone 1 is complete only when all of the following are true:
 
 ## Responsible-human planning approval
 
-- Plan reviewer: Pending
-- ADR-0011 reviewer: Pending
-- Decision: Pending
-- Date: Pending
-- Notes: Implementation is forbidden until this section records explicit
-  approval.
+- Plan reviewer: Responsible human / project owner
+- ADR-0011 reviewer: Responsible human / project owner
+- Decision: Approved for implementation
+- Date: 14 July 2026
+- Notes: The project owner explicitly authorized implementation with “Yes you
+  can start it.” The supplied StayZa brand board remains the visual north star;
+  accessibility, responsive behavior, operational clarity, and consistent real
+  states may improve the execution without replacing the approved identity,
+  typography, palette, or three semantic themes. Merge to `main` remains
+  deferred.

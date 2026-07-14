@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed - responsible-human approval pending
+Accepted
 
 ## Context
 
@@ -198,8 +198,9 @@ audit/session evidence.
 
 ## Approval
 
-- Reviewer: Pending
-- Decision: Pending
-- Date: Pending
-- Notes: Approval is paired with the Milestone 1 implementation plan. No
-  implementation may begin while this ADR remains proposed.
+- Reviewer: Responsible human / project owner
+- Decision: Accepted for Milestone 1 implementation
+- Date: 14 July 2026
+- Notes: Approved together with the Milestone 1 implementation plan. Changes to
+  the recorded session, CSRF, database-role, RLS, exemption, or support-access
+  boundary require explicit review.

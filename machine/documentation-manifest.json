@@ -5,7 +5,7 @@
   "last_verified": "2026-07-14",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 389,
+  "file_count_excluding_manifest": 390,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -515,8 +515,8 @@
     },
     {
       "path": "docs/00-governance/DECISION_LOG.md",
-      "size_bytes": 895,
-      "sha256": "5298c6dc2caf3284aad8bd805b6b864c114a42f3b77de9bf81dc434c149f718b"
+      "size_bytes": 866,
+      "sha256": "c4db278ec39101334014df8c6df30c241b22a0840abeaeb206722bdfa32df229"
     },
     {
       "path": "docs/00-governance/DOCUMENT_PRECEDENCE.md",
@@ -1055,8 +1055,8 @@
     },
     {
       "path": "docs/07-engineering/THIRD_PARTY_LICENSE_REGISTER.md",
-      "size_bytes": 15731,
-      "sha256": "504be18ba98d965dd0f1331e9457519e2c3681cf4e55ddb29f6bf937dc320186"
+      "size_bytes": 17838,
+      "sha256": "86dc4c68a8823ee5a1e11a49a16085f89926c8ed91aa02e66fa0122bf52bbf8b"
     },
     {
       "path": "docs/08-roadmap/CUSTOMER_ONBOARDING_AND_SUCCESS_PLAYBOOK.md",
@@ -1315,8 +1315,8 @@
     },
     {
       "path": "docs/11-adrs/ADR-0011-auth-session-and-rls-boundaries.md",
-      "size_bytes": 8892,
-      "sha256": "ebb2c91ecfb87e3010d88e2d223764bc04fa5cf4f362d09203fa14266c204d18"
+      "size_bytes": 8980,
+      "sha256": "c396a477a054e8b8bbcd652fd9eb6f378cd848a632e6ef21f551cf3cbc3937eb"
     },
     {
       "path": "docs/11-adrs/README.md",
@@ -1455,18 +1455,18 @@
     },
     {
       "path": "docs/implementation/plans/MILESTONE_01_AUTHENTICATION_TENANCY_AND_RBAC_IMPLEMENTATION_PLAN.md",
-      "size_bytes": 43279,
-      "sha256": "49921d906bfb3c8265cc8be36bcbb92cd2ab3767178aca246e3e0e3347f818f8"
+      "size_bytes": 43635,
+      "sha256": "2ca351685c2132dc8d8c258596618089db3181cc4d3039b1ff5564c230f230e7"
     },
     {
       "path": "docs/implementation/plans/README.md",
-      "size_bytes": 1173,
-      "sha256": "c69fb199e25caa5cbcb91a49362713a63fb1d9435a15611d1c6cf50e74447fe9"
+      "size_bytes": 1171,
+      "sha256": "b1d7d666edf607fd09de3b01588011a8c2b4d8d1481943465674be293d546f6c"
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 3581,
-      "sha256": "505871d1b537b50f8fa9f7b83c72a4ce51c9c4b341f2c6086aa5c5f61cdc466f"
+      "size_bytes": 4449,
+      "sha256": "bfdeaaa49b5c96f35ccbc01c6dea0ae59525a3b4acf48e7515f0764fbbcaf70a"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -1760,8 +1760,8 @@
     },
     {
       "path": "pyproject.toml",
-      "size_bytes": 1253,
-      "sha256": "9bbb35ce5dbe2c8f3598fbb1e9ffe66207da54b3bd9e55b5bc70fb6a1925b24e"
+      "size_bytes": 1380,
+      "sha256": "d4eb436584d9dc88518daa9fe19c82098e7e1ea1990c6f967e46d70cfe4b24d8"
     },
     {
       "path": "scripts/bootstrap-uv.ps1",
@@ -1989,6 +1989,11 @@
       "sha256": "e5ec32f553dec0c7949a5c1bb5cecc441dbc5ee64695c42af85f9cc9a2e55640"
     },
     {
+      "path": "tests/repository/test_milestone_one_contract.py",
+      "size_bytes": 2898,
+      "sha256": "8d463e08e93159202cb27316ff4974680c9c0f3ba281cf990fa2e5eba5ff65df"
+    },
+    {
       "path": "tests/repository/test_repository_contract.py",
       "size_bytes": 4004,
       "sha256": "712ffce682268c4dbb78ef057a57fda5c17bdb43f4d50bed0d75e5d8f462a4a0"
@@ -2010,8 +2015,8 @@
     },
     {
       "path": "uv.lock",
-      "size_bytes": 149725,
-      "sha256": "0246f017234f275b201cd04ed17da2dcf4b86f8de838a9dc78389315e61bb349"
+      "size_bytes": 172925,
+      "sha256": "c0243202202ff3041345b00a18d5d1c2353d6c092b513422b574520907018efc"
     }
   ]
 }

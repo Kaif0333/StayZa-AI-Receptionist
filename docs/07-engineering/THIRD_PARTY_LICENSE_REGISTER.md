@@ -1,8 +1,16 @@
 # Third-Party License Register
 
-This operational register records the dependencies directly declared by the Milestone 0 workspace. It is not legal advice and does not approve any production provider, hosted service, or redistribution model. Transitive packages remain recorded in the pnpm and uv lockfiles and in generated CycloneDX SBOMs.
+This operational register records dependencies directly declared by the current
+StayZa workspace. It is not legal advice and does not approve any production
+provider, hosted service, or redistribution model. Transitive packages remain
+recorded in the pnpm and uv lockfiles and in generated CycloneDX SBOMs.
 
-Evidence baseline: `package.json`, workspace package manifests, `pyproject.toml`, `pnpm-lock.yaml`, `uv.lock`, and `compose.yaml` at the Milestone 0 implementation commit. Unless a row is more restrictive, “M0 local/CI” means approval for development and CI use only, reviewed 14 July 2026.
+Evidence baseline: `package.json`, workspace package manifests,
+`pyproject.toml`, `pnpm-lock.yaml`, `uv.lock`, and `compose.yaml`. Unless a row is
+more restrictive, “M0 local/CI” means approval for Milestone 0 development and
+CI only. “M1 implementation” covers development and CI for the approved
+Milestone 1 authentication/tenancy scope only. All entries were last reviewed
+14 July 2026.
 
 ## JavaScript and TypeScript direct dependencies
 
@@ -44,9 +52,14 @@ Evidence baseline: `package.json`, workspace package manifests, `pyproject.toml`
 | hatchling 1.31.0 | Python build backend | [Hatch](https://github.com/pypa/hatch) | MIT. Development and redistribution permitted with notice. | Build metadata only. | M0 local/CI / 2026-07-14 |
 | alembic 1.18.5 | Versioned database migrations | [Alembic](https://github.com/sqlalchemy/alembic) | MIT. Redistribution permitted with notice. | Uses the database DSN; migration output must not expose credentials. | M0 local/CI / 2026-07-14 |
 | asyncpg 0.31.0 | Async PostgreSQL driver | [asyncpg](https://github.com/MagicStack/asyncpg) | Apache-2.0. Retain license and NOTICE material and identify distributed modifications. | Receives PostgreSQL credentials and transports local synthetic data. | M0 local/CI / 2026-07-14 |
+| cryptography 49.0.0 | Ed25519 JWT key handling and authenticated encryption of MFA material | [PyCA cryptography](https://github.com/pyca/cryptography) | Dual-licensed Apache-2.0 OR BSD-3-Clause. Preserve the selected license text, notices, conditions, and disclaimer when redistributed. | Processes private signing keys and encrypted MFA secrets locally; no independent network transmission. Key material must never be logged or committed. | M1 implementation / 2026-07-14 |
+| email-validator 2.3.0 | Canonical email syntax validation and normalization | [python-email-validator](https://github.com/JoshData/python-email-validator) | Unlicense/public-domain dedication. Preserve the included license text for provenance when redistributed. | Processes confidential account identifiers in memory. Deliverability/DNS checks are disabled on login and must not disclose identifiers. | M1 implementation / 2026-07-14 |
 | fastapi 0.139.0 | Typed backend HTTP API | [FastAPI](https://github.com/fastapi/fastapi) | MIT. Redistribution and commercial use permitted with notice. | Processes health and simulator requests; no tenant data accepted in Milestone 0. | M0 local/CI / 2026-07-14 |
 | httpx 0.28.1 | Async health/integration HTTP client | [HTTPX](https://github.com/encode/httpx) | BSD-3-Clause. Retain copyright, conditions, and disclaimer; no endorsement. | Milestone 0 calls local endpoints only; later provider use requires separate review. | M0 local/CI / 2026-07-14 |
 | pydantic-settings 2.14.2 | Typed environment configuration | [pydantic-settings](https://github.com/pydantic/pydantic-settings) | MIT. Redistribution and commercial use permitted with notice. | Reads DSNs and local credentials from environment; values must never be logged or serialized. | M0 local/CI / 2026-07-14 |
+| pwdlib 0.3.0 | Argon2id password hashing and verified parameter upgrades | [pwdlib](https://github.com/frankie567/pwdlib) | MIT. Redistribution and commercial use permitted with copyright and permission notice. | Processes passwords and the application pepper in memory and stores only password hashes. Secret values must never be logged. | M1 implementation / 2026-07-14 |
+| PyJWT 2.13.0 | Fixed-algorithm, audience-bound EdDSA access tokens | [PyJWT](https://github.com/jpadilla/pyjwt) | MIT. Redistribution and commercial use permitted with copyright and permission notice. | Processes signing/verification keys and minimal identity/session claims locally; no independent network transmission. | M1 implementation / 2026-07-14 |
+| pyotp 2.10.0 | TOTP enrollment, challenge, and verification | [PyOTP](https://github.com/pyauth/pyotp) | MIT. Redistribution and commercial use permitted with copyright and permission notice. | Processes MFA secrets and one-time codes locally. Secrets/codes must be encrypted or hashed as specified and never logged. | M1 implementation / 2026-07-14 |
 | redis 8.0.1 | Python Redis client | [redis-py](https://github.com/redis/redis-py) | MIT. Client library redistribution permitted with notice; distinct from Redis server terms. | Receives the Redis credential and local synthetic/cache data. | M0 local/CI / 2026-07-14 |
 | sqlalchemy 2.0.51 | Database engine and transaction abstraction | [SQLAlchemy](https://github.com/sqlalchemy/sqlalchemy) | MIT. Redistribution and commercial use permitted with notice. | Uses the database DSN and processes local synthetic records. | M0 local/CI / 2026-07-14 |
 | uvicorn 0.51.0 | Local ASGI server | [Uvicorn](https://github.com/Kludex/uvicorn) | BSD-3-Clause. Retain copyright, conditions, and disclaimer; no endorsement. | Terminates local HTTP requests; production deployment is not approved by this row. | M0 local/CI / 2026-07-14 |

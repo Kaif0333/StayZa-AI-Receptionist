@@ -14,6 +14,6 @@ Approved architecture decisions are stored under `docs/11-adrs/`. Legacy paths n
 | 0008 | Voice-to-WhatsApp default booking |
 | 0009 | Customer-funded production activation |
 | 0010 | Separate guest payments and platform billing |
-| 0011 | Authentication session and RLS boundaries (Proposed; approval pending) |
+| 0011 | Authentication session and RLS boundaries |
 
 A new decision that changes architecture must use the ADR template and update this log.

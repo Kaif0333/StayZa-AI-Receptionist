@@ -3,12 +3,13 @@
 ## Current milestone
 
 Milestone 0 is implemented and accepted on
-`codex/milestone-00-local-platform`. Local gates and GitHub CI pass. Milestone 1
-planning is complete on the stacked branch
-`codex/milestone-01-auth-tenancy-rbac`. The responsible human must approve the
-Milestone 1 implementation plan and proposed ADR-0011 before code work begins.
-Merge to `main` remains intentionally deferred until one or two additional
-phases provide a meaningful review increment.
+`codex/milestone-00-local-platform`. Local gates and GitHub CI pass. The
+responsible human approved the Milestone 1 implementation plan and ADR-0011 on
+14 July 2026. Milestone 1 implementation is active on the stacked branch
+`codex/milestone-01-auth-tenancy-rbac`. Task 1's accepted architecture,
+dependency, lockfile, license, audit, and SBOM gates pass locally. Merge to
+`main` remains intentionally deferred until one or two additional phases
+provide a meaningful review increment.
 
 ## Completed
 
@@ -34,17 +35,27 @@ phases provide a meaningful review increment.
   Milestone 0 head commit `26e4eaf2b95d9d48dce7a53391526804e0cc7a32`.
 - Exact file-level Milestone 1 authentication, tenancy, RBAC, support-access,
   audit, migration, UI, verification, evidence, and rollback plan drafted.
-- Proposed ADR-0011 records the browser-session, CSRF, audience, database-role,
+- Accepted ADR-0011 records the browser-session, CSRF, audience, database-role,
   forced-RLS, and intentional global-table exemption boundaries.
+- Responsible-human approval of the Milestone 1 plan and ADR-0011 recorded on
+  14 July 2026; the StayZa brand board was reconfirmed as the visual north star.
+- Task 1 red-green repository contract added for accepted ADR status, exact
+  authentication dependencies, lockfile resolution, and license registration.
+- `pwdlib[argon2]` 0.3.0, PyJWT 2.13.0, email-validator 2.3.0, PyOTP 2.10.0,
+  and cryptography 49.0.0 added with exact pins and a regenerated `uv.lock`.
+- Authentication dependency license/data-handling implications added to the
+  third-party register from authoritative package metadata.
+- Task 1 formatting, lint, strict type checking, 40 non-integration Python
+  tests, JavaScript tests, repository integrity, secret scanning, dependency
+  audits, and JavaScript/Python SBOM generation pass locally.
 
 ## Next required action
 
-Obtain responsible-human approval of
-`docs/implementation/plans/MILESTONE_01_AUTHENTICATION_TENANCY_AND_RBAC_IMPLEMENTATION_PLAN.md`
-and `docs/11-adrs/ADR-0011-auth-session-and-rls-boundaries.md`. After approval,
-record reviewer/date in both documents and implement Task 1 using red-green-
-refactor. Do not merge to `main` until the project owner explicitly ends the
-current merge deferral.
+Publish Task 1 and confirm CI for its exact commit. Then implement Task 2 using
+red-green-refactor: the authentication/tenancy schema, separate migration and
+runtime database roles, forced RLS policies, transaction-local context, and
+migration downgrade/reapply proof. Do not merge to `main` until the project
+owner explicitly ends the current merge deferral.
 
 ## Blockers
 
