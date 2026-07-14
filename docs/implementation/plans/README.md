@@ -11,9 +11,10 @@ reviewable implementation steps after the current repository has been inspected.
 Milestone 1 planning and architecture approval are complete. Tasks 1 through 3
 pass their dependency, database-role, forced-RLS, schema-diff,
 rollback/reapply, versioned API, safe-error, CORS, CSRF, and full local
-repository gates. Implementation must continue in the approved task order with
-red-green-refactor and the milestone boundary. Merge to `main` remains deferred
-by the project owner.
+repository gates; their exact published commits are GitHub CI-green.
+Implementation must continue in the approved task order with red-green-refactor
+and the milestone boundary. Merge to `main` remains deferred by the project
+owner.
 
 Future plans must be generated one milestone at a time using:
 

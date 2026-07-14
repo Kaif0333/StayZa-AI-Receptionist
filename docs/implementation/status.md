@@ -11,7 +11,7 @@ dependency, lockfile, license, audit, and SBOM gates pass locally and in GitHub
 CI. Task 2's schema, database-role, forced-RLS, context-isolation, schema-diff,
 and migration lifecycle gates pass locally and in GitHub CI. Task 3's
 versioned API, safe error, request-context, CORS, CSRF, and production-header
-gates pass locally. Merge to `main` remains
+gates pass locally and in GitHub CI. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -98,14 +98,16 @@ review increment.
 - The local seed command now enforces its `APP_ENV=local` boundary before full
   runtime configuration is constructed, preserving a clear fail-closed error
   when production-only configuration is absent.
+- GitHub Actions run `29361964153` passed repository integrity, quality/build,
+  security/SBOM, and integration/browser acceptance for exact Task 3 commit
+  `e3d4005`.
 
 ## Next required action
 
-Commit and publish Task 3, then confirm CI for its exact commit. Continue with
-Task 4 using red-green-refactor: password policy, identifier normalization,
-registration, verification, single-use token handling, and atomic owner/tenant
-bootstrap. Do not merge to `main` until the project owner explicitly ends the
-current merge deferral.
+Continue with Task 4 using red-green-refactor: password policy, identifier
+normalization, registration, verification, single-use token handling, and
+atomic owner/tenant bootstrap. Do not merge to `main` until the project owner
+explicitly ends the current merge deferral.
 
 ## Blockers
 
