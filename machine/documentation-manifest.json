@@ -135,8 +135,8 @@
                   },
                   {
                       "path":  ".gitignore",
-                      "size_bytes":  598,
-                      "sha256":  "25aeaa70708bddb30be4ac1c824c7a50f6acc48b7b3d61406664873c7d56ecda"
+                      "size_bytes":  610,
+                      "sha256":  "a92ac5d4ad9df9ef166db2ff2211c8b6818143101ccf51d386cdfb7ad7b5d993"
                   },
                   {
                       "path":  "AGENTS.md",

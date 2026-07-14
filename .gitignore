@@ -9,6 +9,7 @@
 
 # Local agent and editor state
 .agents/
+.worktrees/
 .codex/config.toml
 .claude/settings.local.json
 .idea/
