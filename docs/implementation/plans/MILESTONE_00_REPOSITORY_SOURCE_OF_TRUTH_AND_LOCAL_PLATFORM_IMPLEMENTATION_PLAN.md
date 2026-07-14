@@ -1376,17 +1376,25 @@ git commit -m "feat(platform): add deterministic provider simulators"
 - Create: packages/brand/src/assets.ts
 - Create: packages/brand/src/image.d.ts
 - Create: packages/brand/tests/brand-manifest.test.ts
+- Create: packages/brand/tsconfig.json
 - Create: packages/ui/package.json
 - Create: packages/ui/scripts/generate-tokens.mjs
 - Create: packages/ui/src/styles/tokens.css
 - Create: packages/ui/tests/design-tokens.test.ts
+- Create: packages/ui/tsconfig.json
 
 **Interfaces:**
 
 - Consumes: packages/brand/manifest.json, the nine source JPG files, and the approved UI/UX theme values.
 - Produces: @stayza/brand source asset exports, a complete machine token document, and generated CSS custom properties for three themes.
 
-- [ ] **Step 1: Write failing brand and token tests**
+**Execution hardening (14 July 2026):** Brand tests recompute byte size and
+SHA-256 for all nine originals, confirm all five derivatives remain absent, and
+statically prevent derivative exports. Token generation is single-source,
+deterministic, LF-terminated, checkable without writing, and type-checked in
+strict package configurations.
+
+- [x] **Step 1: Write failing brand and token tests**
 
 The brand test must read packages/brand/manifest.json, verify every present asset exists, compare byte size and SHA-256, verify every absent asset does not exist, and assert exactly nine present originals plus five absent approved derivatives.
 
@@ -1422,7 +1430,7 @@ pnpm --dir packages/ui test
 
 Expected: FAIL because the packages and complete token keys do not exist.
 
-- [ ] **Step 2: Expand machine/design-tokens.json**
+- [x] **Step 2: Expand machine/design-tokens.json**
 
 Keep the permanent brand colors unchanged. Use these exact theme additions:
 
@@ -1443,7 +1451,7 @@ Keep the permanent brand colors unchanged. Use these exact theme additions:
 
 Keep every already-approved page, surface, text, border, and primary value exactly as written in docs/02-design/UI_UX_SPEC.md.
 
-- [ ] **Step 3: Export brand originals without copying or modifying them**
+- [x] **Step 3: Export brand originals without copying or modifying them**
 
 packages/brand/src/assets.ts must statically export StayZa Logo lockup.jpg, Stayza white Lockup.jpg, StayZa App icon.jpg, and StayZa Profile.jpg from source/drive-originals. No derivative path may be exported while its manifest present value is false.
 
@@ -1473,7 +1481,7 @@ packages/brand/package.json:
 }
 ~~~
 
-- [ ] **Step 4: Generate CSS from the machine token source**
+- [x] **Step 4: Generate CSS from the machine token source**
 
 packages/ui/scripts/generate-tokens.mjs must:
 
@@ -1487,7 +1495,7 @@ packages/ui/scripts/generate-tokens.mjs must:
 
 Do not maintain a second handwritten color map.
 
-- [ ] **Step 5: Verify tokens and brand integrity**
+- [x] **Step 5: Verify tokens and brand integrity**
 
 ~~~powershell
 pnpm install
@@ -1499,7 +1507,7 @@ pnpm --dir packages/ui generate:tokens --check
 
 Expected: all tests pass and generated tokens are current.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ~~~bash
 git add machine/design-tokens.json packages/brand packages/ui

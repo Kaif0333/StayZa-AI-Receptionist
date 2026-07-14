@@ -1,0 +1,64 @@
+/* Generated from machine/design-tokens.json. Do not edit. */
+:root,
+[data-theme="cloud-light"] {
+  --page: #f8faff;
+  --page-secondary: #f1f5ff;
+  --surface: #ffffff;
+  --surface-raised: #f7f9fe;
+  --text-primary: #081026;
+  --text-secondary: #536178;
+  --text-muted: #748198;
+  --border: #dce5f3;
+  --border-strong: #c8d5e8;
+  --primary: #0a3dff;
+  --primary-hover: #0632d6;
+  --success: #067647;
+  --warning: #b54708;
+  --danger: #b42318;
+  --room-available: #067647;
+  --room-held: #b54708;
+  --room-occupied: #0a3dff;
+  --focus-ring: #0a3dff;
+}
+
+[data-theme="warm-horizon-sunset"] {
+  --page: #fff7f1;
+  --page-secondary: #f9efe8;
+  --surface: #fffdfc;
+  --surface-raised: #fff4ec;
+  --text-primary: #182039;
+  --text-secondary: #655f68;
+  --text-muted: #847a7b;
+  --border: #eadbd2;
+  --border-strong: #dbc7bb;
+  --primary: #164aef;
+  --primary-hover: #0a3dcc;
+  --success: #067647;
+  --warning: #b54708;
+  --danger: #b42318;
+  --room-available: #067647;
+  --room-held: #b54708;
+  --room-occupied: #164aef;
+  --focus-ring: #164aef;
+}
+
+[data-theme="midnight-stay-dark"] {
+  --page: #07101f;
+  --page-secondary: #0a1527;
+  --surface: #0e1a2d;
+  --surface-raised: #15243a;
+  --text-primary: #f7faff;
+  --text-secondary: #b8c3d3;
+  --text-muted: #8796ac;
+  --border: #25364f;
+  --border-strong: #344963;
+  --primary: #5275ff;
+  --primary-hover: #6e8bff;
+  --success: #49d17d;
+  --warning: #f7b955;
+  --danger: #ff7a70;
+  --room-available: #49d17d;
+  --room-held: #f7b955;
+  --room-occupied: #5275ff;
+  --focus-ring: #27ddf4;
+}

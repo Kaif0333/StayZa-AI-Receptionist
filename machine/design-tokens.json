@@ -11,27 +11,63 @@
   "themes": {
     "cloudLight": {
       "page": "#F8FAFF",
+      "pageSecondary": "#F1F5FF",
       "surface": "#FFFFFF",
+      "surfaceRaised": "#F7F9FE",
       "textPrimary": "#081026",
       "textSecondary": "#536178",
+      "textMuted": "#748198",
       "border": "#DCE5F3",
-      "primary": "#0A3DFF"
+      "borderStrong": "#C8D5E8",
+      "primary": "#0A3DFF",
+      "primaryHover": "#0632D6",
+      "success": "#067647",
+      "warning": "#B54708",
+      "danger": "#B42318",
+      "roomAvailable": "#067647",
+      "roomHeld": "#B54708",
+      "roomOccupied": "#0A3DFF",
+      "focusRing": "#0A3DFF"
     },
     "warmHorizonSunset": {
       "page": "#FFF7F1",
+      "pageSecondary": "#F9EFE8",
       "surface": "#FFFDFC",
+      "surfaceRaised": "#FFF4EC",
       "textPrimary": "#182039",
       "textSecondary": "#655F68",
+      "textMuted": "#847A7B",
       "border": "#EADBD2",
-      "primary": "#164AEF"
+      "borderStrong": "#DBC7BB",
+      "primary": "#164AEF",
+      "primaryHover": "#0A3DCC",
+      "success": "#067647",
+      "warning": "#B54708",
+      "danger": "#B42318",
+      "roomAvailable": "#067647",
+      "roomHeld": "#B54708",
+      "roomOccupied": "#164AEF",
+      "focusRing": "#164AEF"
     },
     "midnightStayDark": {
       "page": "#07101F",
+      "pageSecondary": "#0A1527",
       "surface": "#0E1A2D",
+      "surfaceRaised": "#15243A",
       "textPrimary": "#F7FAFF",
       "textSecondary": "#B8C3D3",
+      "textMuted": "#8796AC",
       "border": "#25364F",
-      "primary": "#5275FF"
+      "borderStrong": "#344963",
+      "primary": "#5275FF",
+      "primaryHover": "#6E8BFF",
+      "success": "#49D17D",
+      "warning": "#F7B955",
+      "danger": "#FF7A70",
+      "roomAvailable": "#49D17D",
+      "roomHeld": "#F7B955",
+      "roomOccupied": "#5275FF",
+      "focusRing": "#27DDF4"
     }
   }
 }

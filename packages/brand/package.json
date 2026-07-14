@@ -1,0 +1,21 @@
+{
+  "name": "@stayza/brand",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/assets.ts",
+    "./manifest": "./manifest.json"
+  },
+  "scripts": {
+    "test": "vitest run tests/brand-manifest.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "build": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
