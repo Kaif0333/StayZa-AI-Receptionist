@@ -132,6 +132,9 @@ function output(command, args) {
 }
 
 function runPnpm(args, options = {}) {
+  if (process.platform !== "win32") {
+    return run("pnpm", args, options);
+  }
   if (!existsSync(corepackPnpm)) {
     throw new Error(`Corepack pnpm entrypoint is missing: ${corepackPnpm}`);
   }

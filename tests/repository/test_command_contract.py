@@ -101,6 +101,7 @@ class CommandContractTest(unittest.TestCase):
         platform = (ROOT / "scripts/platform.mjs").read_text(encoding="utf-8")
         self.assertIn("spawnSync", platform)
         self.assertIn("shell: false", platform)
+        self.assertIn('return run("pnpm", args, options);', platform)
         self.assertNotIn("execSync", platform)
 
     @unittest.skipIf(

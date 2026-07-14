@@ -1765,8 +1765,8 @@
     },
     {
       "path": "scripts/platform.mjs",
-      "size_bytes": 10080,
-      "sha256": "45597bc337bf29b62291e506e85964ea91bb0631faba117208321bfcfbfb69eb"
+      "size_bytes": 10161,
+      "sha256": "703d4178368854a08241d6e3797e3311c9fb77837be1e10ba29f864e28fc9b95"
     },
     {
       "path": "scripts/refresh-documentation-manifest.ps1",
@@ -1965,8 +1965,8 @@
     },
     {
       "path": "tests/repository/test_command_contract.py",
-      "size_bytes": 5416,
-      "sha256": "b2ff7b9f5fd13d95157bbb6ad9d53a87f9e06dfc9b0786de05cbe2670f962ed2"
+      "size_bytes": 5486,
+      "sha256": "6c9151b69341cb40c15617e4fa4ef934d6272833a3771db09f473e6d49218cf7"
     },
     {
       "path": "tests/repository/test_compose_contract.py",
