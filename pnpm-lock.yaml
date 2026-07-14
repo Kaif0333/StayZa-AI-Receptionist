@@ -45,6 +45,8 @@ importers:
         specifier: 'catalog:'
         version: 7.0.2
 
+  packages/test-data: {}
+
 packages:
 
   '@cyclonedx/cyclonedx-library@10.1.0':

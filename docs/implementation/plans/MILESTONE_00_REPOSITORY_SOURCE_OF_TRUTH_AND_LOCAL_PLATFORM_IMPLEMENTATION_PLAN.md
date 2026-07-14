@@ -986,7 +986,13 @@ git commit -m "feat(platform): add typed health contracts"
 - Produces: public.platform_metadata for migration identity and local-only dev_seed.scenarios with scenario key stayza-demo-v1.
 - Does not produce authentication, tenant authorization, room availability, booking, payment, or call-domain authority.
 
-- [ ] **Step 1: Write the failing seed contract**
+**Execution hardening (14 July 2026):** A subprocess test proves the seed
+refuses every non-local environment before opening a database connection. The
+seed disposes its engine in a `finally` block, the test-data workspace importer
+is recorded in `pnpm-lock.yaml`, and migration validation confirms downgrade
+drops only `public.platform_metadata` while repeat seeding keeps one scenario.
+
+- [x] **Step 1: Write the failing seed contract**
 
 Create services/backend/tests/unit/test_demo_seed.py:
 
@@ -1022,7 +1028,7 @@ def test_demo_property_has_required_synthetic_shape() -> None:
     assert "aadhaar" not in serialized
 ~~~
 
-- [ ] **Step 2: Verify the red state**
+- [x] **Step 2: Verify the red state**
 
 ~~~powershell
 uv run pytest services/backend/tests/unit/test_demo_seed.py -v
@@ -1030,7 +1036,7 @@ uv run pytest services/backend/tests/unit/test_demo_seed.py -v
 
 Expected: FAIL because demo-property.v1.json does not exist.
 
-- [ ] **Step 3: Create the exact synthetic fixture**
+- [x] **Step 3: Create the exact synthetic fixture**
 
 Create packages/test-data/package.json:
 
@@ -1113,7 +1119,7 @@ Create packages/test-data/demo-property.v1.json:
 }
 ~~~
 
-- [ ] **Step 4: Create the platform migration**
+- [x] **Step 4: Create the platform migration**
 
 Create migration 0001_platform_metadata.py with upgrade SQL that creates public.platform_metadata(key text primary key, value jsonb not null, created_at timestamptz not null default now()) and inserts schema_version = "0001". The downgrade must drop only public.platform_metadata.
 
@@ -1128,7 +1134,7 @@ depends_on = None
 
 Configure services/backend/alembic/env.py to read DATABASE_URL from Settings, replace the asyncpg driver with psycopg only if Alembic is switched to a synchronous driver, and otherwise execute migrations through AsyncEngine.run_sync. Do not embed credentials in alembic.ini.
 
-- [ ] **Step 5: Implement local-only seed storage**
+- [x] **Step 5: Implement local-only seed storage**
 
 Create services/backend/scripts/seed_local.py:
 
@@ -1185,7 +1191,7 @@ if __name__ == "__main__":
     asyncio.run(seed())
 ~~~
 
-- [ ] **Step 6: Run migration and seed validation**
+- [x] **Step 6: Run migration and seed validation**
 
 ~~~powershell
 Copy-Item .env.example .env
@@ -1197,7 +1203,7 @@ docker compose exec -T postgres psql -U stayza_local -d stayza_local -c "SELECT 
 
 Expected: Alembic reaches 0001_platform_metadata and PostgreSQL returns stayza-demo-v1.
 
-- [ ] **Step 7: Run unit checks and migration rollback/reapply**
+- [x] **Step 7: Run unit checks and migration rollback/reapply**
 
 ~~~powershell
 uv run pytest services/backend/tests/unit/test_demo_seed.py -v
@@ -1208,7 +1214,7 @@ uv run python services/backend/scripts/seed_local.py
 
 Expected: fixture test passes; migration downgrades and reapplies; local seed remains repeatable.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ~~~bash
 git add alembic.ini services/backend/alembic services/backend/scripts packages/test-data services/backend/tests/unit/test_demo_seed.py

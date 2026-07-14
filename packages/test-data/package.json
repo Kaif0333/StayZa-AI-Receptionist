@@ -1,0 +1,8 @@
+{
+  "name": "@stayza/test-data",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./demo-property": "./demo-property.v1.json"
+  }
+}

@@ -1,0 +1,52 @@
+from __future__ import annotations
+
+import asyncio
+import json
+import pathlib
+
+from sqlalchemy import text
+from stayza.config import get_settings
+from stayza.infrastructure.database import create_database_engine
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+FIXTURE = ROOT / "packages/test-data/demo-property.v1.json"
+
+
+async def seed() -> None:
+    settings = get_settings()
+    if settings.app_env != "local":
+        raise RuntimeError("Local demo seed is permitted only when APP_ENV=local")
+    payload = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    if payload.get("synthetic") is not True:
+        raise RuntimeError("Demo seed must be explicitly synthetic")
+
+    engine = create_database_engine(settings.database_url)
+    try:
+        async with engine.begin() as connection:
+            await connection.execute(text("CREATE SCHEMA IF NOT EXISTS dev_seed"))
+            await connection.execute(
+                text(
+                    "CREATE TABLE IF NOT EXISTS dev_seed.scenarios ("
+                    "scenario_key text PRIMARY KEY, "
+                    "payload jsonb NOT NULL, "
+                    "seeded_at timestamptz NOT NULL DEFAULT now())"
+                )
+            )
+            await connection.execute(
+                text(
+                    "INSERT INTO dev_seed.scenarios (scenario_key, payload) "
+                    "VALUES (:scenario_key, CAST(:payload AS jsonb)) "
+                    "ON CONFLICT (scenario_key) DO UPDATE "
+                    "SET payload = EXCLUDED.payload, seeded_at = now()"
+                ),
+                {
+                    "scenario_key": payload["scenario_key"],
+                    "payload": json.dumps(payload),
+                },
+            )
+    finally:
+        await engine.dispose()
+
+
+if __name__ == "__main__":
+    asyncio.run(seed())

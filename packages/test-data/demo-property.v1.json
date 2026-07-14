@@ -1,0 +1,63 @@
+{
+  "scenario_key": "stayza-demo-v1",
+  "synthetic": true,
+  "organizations": [
+    {"id": "org_demo_001", "name": "StayZa Demo Hospitality"}
+  ],
+  "properties": [
+    {
+      "id": "prop_demo_001",
+      "organization_id": "org_demo_001",
+      "name": "StayZa Demo Hotel",
+      "timezone": "Asia/Kolkata",
+      "currency": "INR"
+    }
+  ],
+  "floors": [
+    {"id": "floor_demo_001", "property_id": "prop_demo_001", "name": "Ground Floor"},
+    {"id": "floor_demo_002", "property_id": "prop_demo_001", "name": "First Floor"}
+  ],
+  "room_types": [
+    {"id": "type_demo_standard", "name": "Standard", "max_adults": 2},
+    {"id": "type_demo_deluxe", "name": "Deluxe", "max_adults": 3},
+    {"id": "type_demo_suite", "name": "Suite", "max_adults": 4}
+  ],
+  "rooms": [
+    {"id": "room_demo_001", "floor_id": "floor_demo_001", "room_type_id": "type_demo_standard", "number": "101"},
+    {"id": "room_demo_002", "floor_id": "floor_demo_001", "room_type_id": "type_demo_standard", "number": "102"},
+    {"id": "room_demo_003", "floor_id": "floor_demo_001", "room_type_id": "type_demo_deluxe", "number": "103"},
+    {"id": "room_demo_004", "floor_id": "floor_demo_001", "room_type_id": "type_demo_deluxe", "number": "104"},
+    {"id": "room_demo_005", "floor_id": "floor_demo_001", "room_type_id": "type_demo_suite", "number": "105"},
+    {"id": "room_demo_006", "floor_id": "floor_demo_002", "room_type_id": "type_demo_standard", "number": "201"},
+    {"id": "room_demo_007", "floor_id": "floor_demo_002", "room_type_id": "type_demo_standard", "number": "202"},
+    {"id": "room_demo_008", "floor_id": "floor_demo_002", "room_type_id": "type_demo_deluxe", "number": "203"},
+    {"id": "room_demo_009", "floor_id": "floor_demo_002", "room_type_id": "type_demo_deluxe", "number": "204"},
+    {"id": "room_demo_010", "floor_id": "floor_demo_002", "room_type_id": "type_demo_suite", "number": "205"}
+  ],
+  "rates": [
+    {"room_type_id": "type_demo_standard", "nightly_minor": 320000},
+    {"room_type_id": "type_demo_deluxe", "nightly_minor": 460000},
+    {"room_type_id": "type_demo_suite", "nightly_minor": 680000}
+  ],
+  "taxes": [
+    {"code": "DEMO_GST", "label": "Synthetic GST example", "rate_basis_points": 1200}
+  ],
+  "policies": [
+    {"code": "DEMO_CHECK_IN", "text": "Synthetic check-in time is 2:00 PM."},
+    {"code": "DEMO_CANCELLATION", "text": "Synthetic cancellation policy for local testing only."}
+  ],
+  "staff": [
+    {"id": "staff_demo_owner", "role": "owner", "email": "owner@demo.stayza.local"},
+    {"id": "staff_demo_manager", "role": "manager", "email": "manager@demo.stayza.local"},
+    {"id": "staff_demo_reception", "role": "receptionist", "email": "reception@demo.stayza.local"}
+  ],
+  "enquiries": [
+    {"id": "enquiry_demo_001", "channel": "voice", "status": "synthetic"}
+  ],
+  "bookings": [
+    {"id": "booking_demo_001", "status": "synthetic_preview", "room_id": "room_demo_003"}
+  ],
+  "calls": [
+    {"id": "call_demo_001", "status": "synthetic_completed", "language": "en-IN"}
+  ]
+}
