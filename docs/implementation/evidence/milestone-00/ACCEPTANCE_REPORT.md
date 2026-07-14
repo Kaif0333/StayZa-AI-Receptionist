@@ -2,20 +2,20 @@
 
 **Evidence date:** 14 July 2026
 
-**CI-validated implementation commit:** `5021544c45f8ec588ba8c967f995cef3e4341ae9`
+**CI-validated implementation commit:** `e00495e1b2c1d483894650a207a05781810174e0`
 
-**Overall state:** Awaiting manual accessibility and responsible-human review. Milestone 1 remains blocked.
+**Overall state:** Accepted by the responsible human on 14 July 2026. Milestone 1 may begin on a separate stacked branch; merge to `main` is intentionally deferred by the project owner until one or two additional phases provide a meaningful review increment.
 
 ## Exit-criterion map
 
 | Milestone 0 criterion | State | Evidence |
 |---|---|---|
 | One command starts local stack | LOCAL PASS | `pnpm bootstrap` completed frozen installs, healthy Compose dependencies, private object-store bucket initialization, migration, and synthetic seed, then printed Marketing `:3000`, Hotel `:3001`, Admin `:3002`, API `:8000`, and MinIO `:9001` URLs. |
-| CI passes | PASS | [GitHub Actions run 29352029841](https://github.com/Kaif0333/StayZa-AI-Receptionist/actions/runs/29352029841) passed repository integrity, quality/build, security/SBOM, and integration/browser acceptance for commit `5021544c45f8ec588ba8c967f995cef3e4341ae9`; GitGuardian also passed. |
+| CI passes | PASS | [GitHub Actions run 29352336913](https://github.com/Kaif0333/StayZa-AI-Receptionist/actions/runs/29352336913) passed repository integrity, quality/build, security/SBOM, and integration/browser acceptance for commit `e00495e1b2c1d483894650a207a05781810174e0`; GitGuardian also passed. |
 | Three theme shells render | LOCAL PASS | 9 desktop screenshots cover three applications by three themes; 3 mobile screenshots and 6 Playwright journeys cover responsive/reduced-motion behavior. Axe reported zero serious or critical findings in all 9 theme combinations. |
 | API/database health visible | LOCAL PASS | All five health endpoints returned safe responses; the live dependency integration test passed against PostgreSQL and Redis; migration downgrade/reapply passed. |
 
-The PASS labels above are not final milestone acceptance. Manual accessibility review and responsible-human approval remain blocking.
+The responsible human reviewed the running Milestone 0 surfaces and explicitly accepted the milestone on 14 July 2026. No independent assistive-technology audit transcript was supplied; later accessibility gates must not present this acceptance as one.
 
 ## Bootstrap transcript summary
 
@@ -53,14 +53,14 @@ Docker reported PostgreSQL, Redis, and MinIO healthy; the `stayza-local` bucket 
 - Several machine catalogs intentionally describe future modules outside Milestone 0; they are specifications, not implemented behavior.
 - No production provider credentials, cloud environment, production secrets, or real provider integrations are configured.
 - No authentication, tenant isolation, booking, inventory, payment, billing, voice runtime, analytics, or operational product behavior is implemented.
-- Manual keyboard order, visible-focus, 200% text zoom, and screen-reader review remain required before responsible-human acceptance.
-- The final review head must retain green CI before merge; the recorded implementation run is green.
+- Manual keyboard order, visible-focus, 200% text zoom, and screen-reader checks were presented to the responsible human as the acceptance checklist. The responsible human explicitly accepted the milestone; no separate assistive-technology audit transcript was supplied.
+- The final review head must retain green CI before merge. The implementation head recorded above is green; later stacked milestone heads require their own CI evidence.
 
 ## Reviewer decision
 
-- **Reviewer:** Awaiting responsible human review
-- **Decision:** Not yet accepted
-- **GitHub Actions run:** PASS — [run 29352029841](https://github.com/Kaif0333/StayZa-AI-Receptionist/actions/runs/29352029841), commit `5021544c45f8ec588ba8c967f995cef3e4341ae9`
-- **Manual accessibility review:** Pending
-- **Approval date:** Pending
-- **Approval notes:** Milestone 1 must not begin until the reviewer completes the manual accessibility checks and explicitly accepts this evidence. The final review head must remain green before merge.
+- **Reviewer:** Responsible human / project owner
+- **Decision:** Accepted
+- **GitHub Actions run:** PASS — [run 29352336913](https://github.com/Kaif0333/StayZa-AI-Receptionist/actions/runs/29352336913), commit `e00495e1b2c1d483894650a207a05781810174e0`
+- **Manual accessibility review:** Accepted by responsible-human decision; no independent audit transcript supplied
+- **Approval date:** 14 July 2026
+- **Approval notes:** The project owner explicitly stated, "I accept Milestone 0" and authorized work on the next building phase. Merge to `main` is deferred until one or two additional phases have produced a meaningful review increment.

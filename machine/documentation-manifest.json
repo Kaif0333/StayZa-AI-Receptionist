@@ -1425,18 +1425,18 @@
     },
     {
       "path": "docs/implementation/STAYZA_CODEX_HANDOFF_CHECKLIST.md",
-      "size_bytes": 2392,
-      "sha256": "fafbd615be0721197aa17efb30412ed1b83b66ee0b5418311045ed73eaf992f3"
+      "size_bytes": 2416,
+      "sha256": "bca56ec52c85e7ec803fc0a3310f71629b15afad8d1b67294822c4b574439a1f"
     },
     {
       "path": "docs/implementation/evidence/milestone-00/ACCEPTANCE_REPORT.md",
-      "size_bytes": 4849,
-      "sha256": "5445c2c1c1e63bd3bd9a8f21ce300554ff38963e1685b4ded6abfee0fa04090b"
+      "size_bytes": 5430,
+      "sha256": "dd0ca27c917c07ac014321d0ce1b6d21efcb71a623d45730391d29fc45f5a4a2"
     },
     {
       "path": "docs/implementation/evidence/milestone-00/TEST_REPORT.md",
-      "size_bytes": 7307,
-      "sha256": "5abf00d5ae6ceba3a680e4c88e8968d9562a2e40a53be977457618a2b1b5c596"
+      "size_bytes": 7430,
+      "sha256": "a3fd0091e39de578ada8ca601a4d24c9626621583a857ef8908e46a7e2e272d5"
     },
     {
       "path": "docs/implementation/evidence/milestone-00/runtime/.gitkeep",
@@ -1450,13 +1450,13 @@
     },
     {
       "path": "docs/implementation/plans/README.md",
-      "size_bytes": 703,
-      "sha256": "ab72a16b8ab93b26cff733ac3f2dabec10638a65c184254eff8b47606d7d729d"
+      "size_bytes": 878,
+      "sha256": "19584c6ad4fe30ee8eb3c086b28b3cc6acdd5cf542a3fe8ed079e1767d1f4392"
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 2690,
-      "sha256": "3d80befe5a8222b0621c148fec20eb83b180bd811f0c233f3f0c662d55e101a8"
+      "size_bytes": 3034,
+      "sha256": "bbf5ae698b3cb8996c4899833150263dcd445cc99cc3fcc646828bc61c3052c5"
     },
     {
       "path": "docs/runbooks/README.md",

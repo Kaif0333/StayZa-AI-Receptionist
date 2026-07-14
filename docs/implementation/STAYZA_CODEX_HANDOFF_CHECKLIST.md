@@ -10,7 +10,7 @@
 - [x] Received original brand assets are repository-local and checksum-recorded.
 - [x] Missing received-package artifacts are declared rather than fabricated.
 - [x] Repository-specific Milestone 0 implementation plan is created.
-- [ ] Milestone 0 plan is reviewed and approved by the responsible human.
+- [x] Milestone 0 plan and delivered evidence are reviewed and accepted by the responsible human.
 
 ## Milestone 0 deliverables before feature implementation
 

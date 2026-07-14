@@ -4,9 +4,9 @@
 
 **Locally tested implementation baseline:** `5dbcd986cf0aa9ab3861fb91605d4ff2d38e4f27`
 
-**CI-validated branch head:** `5021544c45f8ec588ba8c967f995cef3e4341ae9`
+**CI-validated branch head:** `e00495e1b2c1d483894650a207a05781810174e0`
 
-**Evidence state:** Local gates and GitHub CI pass; manual accessibility review and responsible-human acceptance remain pending.
+**Evidence state:** Local gates and GitHub CI pass. The responsible human accepted Milestone 0 on 14 July 2026; no independent assistive-technology audit transcript was supplied.
 
 ## Environment
 
@@ -119,4 +119,4 @@ This is a Milestone 0 HTTP smoke, not the later production voice/load gate.
 - No authentication, tenancy, booking, payment, real provider, or production behavior exists in Milestone 0; later quality gates for those domains are not claimed.
 - Code-coverage thresholds and production SLO/load evidence are later gates. The present load result is a bounded local health smoke only.
 
-**Recommendation:** keep Milestone 1 blocked until the responsible reviewer records both manual accessibility review and explicit Milestone 0 acceptance.
+**Recommendation:** Milestone 1 may begin on a separate stacked branch. Keep `main` unchanged until the project owner authorizes the deferred merge, and require fresh CI and milestone-specific evidence for every stacked phase.
