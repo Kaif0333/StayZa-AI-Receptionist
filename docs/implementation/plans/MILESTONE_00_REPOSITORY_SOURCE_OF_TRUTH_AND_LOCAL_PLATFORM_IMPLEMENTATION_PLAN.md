@@ -1777,7 +1777,7 @@ git commit -m "feat(web): scaffold StayZa application shells"
 - Consumes: Node/Corepack, uv, Docker, .env.example, workspace scripts, Alembic, and seed_local.py.
 - Produces: bootstrap, dev, stop, reset, lint, typecheck, test, test-unit, test-integration, test-e2e, test-voice, migrate, migration, seed, build, security-scan, and load-test root commands.
 
-- [ ] **Step 1: Write the failing command contract**
+- [x] **Step 1: Write the failing command contract**
 
 test_command_contract.py must parse Makefile and package.json and assert every command named in Appendix M exists. It must run node scripts/platform.mjs doctor and assert:
 
@@ -1793,7 +1793,7 @@ test_command_contract.py must parse Makefile and package.json and assert every c
 
 The test may skip doctor only when STAYZA_SKIP_TOOLCHAIN_DOCTOR=1 is set in a documentation-only CI job.
 
-- [ ] **Step 2: Verify the red state**
+- [x] **Step 2: Verify the red state**
 
 ~~~powershell
 python -m unittest tests.repository.test_command_contract -v
@@ -1801,7 +1801,7 @@ python -m unittest tests.repository.test_command_contract -v
 
 Expected: FAIL because Makefile and scripts/platform.mjs do not exist.
 
-- [ ] **Step 3: Implement verified uv bootstrap scripts**
+- [x] **Step 3: Implement verified uv bootstrap scripts**
 
 bootstrap-uv.ps1 downloads https://astral.sh/uv/0.11.28/install.ps1 to a temporary file, verifies SHA-256 09ac738e5c5eea1d94284b80ceb49b81097891218a79751d08116cd8552b492d, executes it only after the hash matches, then removes the temporary file.
 
@@ -1809,7 +1809,7 @@ bootstrap-uv.sh downloads https://astral.sh/uv/0.11.28/install.sh, verifies SHA-
 
 Neither script may disable TLS validation or modify repository files other than the uv-managed tool location.
 
-- [ ] **Step 4: Implement platform.mjs command behavior**
+- [x] **Step 4: Implement platform.mjs command behavior**
 
 Use child_process.spawnSync with shell false and explicit argument arrays. Required behavior:
 
@@ -1828,7 +1828,7 @@ Use child_process.spawnSync with shell false and explicit argument arrays. Requi
 
 Reject unknown commands with exit code 2 and print the supported command list.
 
-- [ ] **Step 5: Create Makefile and Codex wrappers**
+- [x] **Step 5: Create Makefile and Codex wrappers**
 
 Every Makefile target delegates to the matching package script or explicit Alembic command. Use a concrete example migration name:
 
@@ -1843,27 +1843,35 @@ The target must fail when name is empty.
 
 .codex/maintenance.ps1 and .codex/maintenance.sh run frozen dependency sync, migrate, lint, typecheck, test, and build without deleting volumes.
 
-- [ ] **Step 6: Verify bootstrap from a stopped stack**
+- [x] **Step 6: Verify bootstrap from a stopped stack**
 
-On the current Windows machine, run:
+On the current Windows machine, run the setup wrapper using PowerShell 7 or the available Windows PowerShell host:
 
 ~~~powershell
-pwsh -File .codex/setup.ps1
-Invoke-RestMethod http://localhost:8000/health/ready
+if (Get-Command pwsh -ErrorAction SilentlyContinue) {
+  pwsh -File .codex/setup.ps1
+} else {
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File .codex/setup.ps1
+}
 ~~~
 
-Expected: bootstrap succeeds in one command and readiness returns ready with database and redis up.
+Bootstrap intentionally prepares dependencies, migrations, and synthetic data while `pnpm dev` owns long-running application processes. Start a bounded API process, request `http://127.0.0.1:8000/health/ready`, assert database and Redis are up, and stop that process after the probe.
+
+Expected: bootstrap succeeds in one command and the bounded readiness probe returns ready with database and redis up, without leaving an orphan API process.
 
 In CI/Linux, run:
 
 ~~~bash
 make bootstrap
-curl --fail http://localhost:8000/health/ready
+uv run uvicorn stayza.main:app --app-dir services/backend/src --host 127.0.0.1 --port 8000 &
+api_pid=$!
+trap 'kill "$api_pid"' EXIT
+curl --retry 20 --retry-delay 1 --retry-connrefused --fail http://127.0.0.1:8000/health/ready
 ~~~
 
 Expected: the same readiness contract passes.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ~~~bash
 git add Makefile scripts .codex package.json tests/repository/test_command_contract.py

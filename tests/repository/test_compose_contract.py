@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import pathlib
+import shutil
 import subprocess
 import unittest
 
@@ -9,8 +10,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 class ComposeContractTest(unittest.TestCase):
     def test_compose_configuration_is_valid(self) -> None:
+        docker = shutil.which("docker")
+        self.assertIsNotNone(docker, "Docker must be available for the Compose contract")
         result = subprocess.run(
-            ["docker", "compose", "--env-file", ".env.example", "config", "--quiet"],
+            [docker, "compose", "--env-file", ".env.example", "config", "--quiet"],
             cwd=ROOT,
             capture_output=True,
             text=True,
