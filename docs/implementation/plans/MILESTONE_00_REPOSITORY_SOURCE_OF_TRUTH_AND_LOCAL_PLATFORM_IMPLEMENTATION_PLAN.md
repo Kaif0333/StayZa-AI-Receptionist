@@ -1237,7 +1237,12 @@ git commit -m "feat(platform): add migration and synthetic seed"
 - Consumes: PROVIDER_MODE=simulated.
 - Produces: ProviderKind, SimulatorMode, ProviderRequest, ProviderResult, ProviderSimulator.execute, and GET /health/providers.
 
-- [ ] **Step 1: Write failing simulator tests**
+**Execution hardening (14 July 2026):** The simulator returns a safe synthetic
+outcome envelope rather than echoing arbitrary input payloads. A parameterized
+test covers all six modes, including retryability, usage, and zero-cost rules;
+provider health is tested as an exact explicitly simulated response.
+
+- [x] **Step 1: Write failing simulator tests**
 
 ~~~python
 from __future__ import annotations
@@ -1269,7 +1274,7 @@ async def test_timeout_is_a_typed_failure() -> None:
     assert result.retryable is True
 ~~~
 
-- [ ] **Step 2: Verify the red state**
+- [x] **Step 2: Verify the red state**
 
 ~~~powershell
 uv run pytest services/backend/tests/unit/test_provider_simulator.py -v
@@ -1277,7 +1282,7 @@ uv run pytest services/backend/tests/unit/test_provider_simulator.py -v
 
 Expected: import failure because stayza.providers does not exist.
 
-- [ ] **Step 3: Implement the exact provider and failure vocabulary**
+- [x] **Step 3: Implement the exact provider and failure vocabulary**
 
 ProviderKind must contain telephony, stt, tts, llm, whatsapp, email, sms, guest_payment, platform_billing, object_storage, and n8n_callback.
 
@@ -1319,7 +1324,7 @@ ProviderSimulator.execute must map modes exactly:
 
 No mode may sleep, access the internet, or use real provider credentials.
 
-- [ ] **Step 4: Add provider health**
+- [x] **Step 4: Add provider health**
 
 GET /health/providers must return HTTP 200:
 
@@ -1345,7 +1350,7 @@ GET /health/providers must return HTTP 200:
 
 The endpoint must never return credentials, provider URLs, raw exceptions, or invented production availability.
 
-- [ ] **Step 5: Run focused verification**
+- [x] **Step 5: Run focused verification**
 
 ~~~powershell
 uv run pytest services/backend/tests/unit/test_provider_simulator.py services/backend/tests/unit/test_provider_health_api.py -v
@@ -1355,7 +1360,7 @@ uv run mypy services/backend/src
 
 Expected: all checks pass.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ~~~bash
 git add services/backend/src/stayza/providers services/backend/src/stayza/health services/backend/tests/unit/test_provider_simulator.py services/backend/tests/unit/test_provider_health_api.py

@@ -9,6 +9,8 @@ from stayza.health.models import CheckStatus, ReadinessStatus
 from stayza.health.service import HealthService
 from stayza.infrastructure.database import DatabaseProbe
 from stayza.infrastructure.redis import RedisProbe
+from stayza.providers.models import ProviderHealth
+from stayza.providers.registry import ALL_PROVIDERS
 
 router = APIRouter(prefix="/health", tags=["health"])
 
@@ -48,3 +50,13 @@ async def redis(request: Request, response: Response) -> CheckStatus:
     if result.status == "down":
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     return result
+
+
+@router.get("/providers", response_model=ProviderHealth)
+async def providers(request: Request) -> ProviderHealth:
+    settings = cast(Settings, request.app.state.settings)
+    return ProviderHealth(
+        mode=settings.provider_mode,
+        status="up",
+        providers=list(ALL_PROVIDERS),
+    )
