@@ -1,5 +1,14 @@
 # Documentation Pack Changelog
 
+## Milestone 0 planning — 14 July 2026
+
+- Added the repository-specific Milestone 0 implementation plan after inspecting
+  the normalized repository and applicable specifications.
+- Locked the proposed monorepo, local platform, health, simulator, brand, theme,
+  test, CI, security, evidence, and rollback contracts at file and command level.
+- Recorded the local toolchain gaps and preserved the responsible-human approval
+  gate; no product implementation was started.
+
 ## Repository normalization — 14 July 2026
 
 - Flattened the accidental double-nested documentation package into the canonical repository root.

@@ -9,7 +9,7 @@
 - [x] Implementation status and plans directory are present.
 - [x] Received original brand assets are repository-local and checksum-recorded.
 - [x] Missing received-package artifacts are declared rather than fabricated.
-- [ ] Repository-specific Milestone 0 implementation plan is created.
+- [x] Repository-specific Milestone 0 implementation plan is created.
 - [ ] Milestone 0 plan is reviewed and approved by the responsible human.
 
 ## Milestone 0 deliverables before feature implementation

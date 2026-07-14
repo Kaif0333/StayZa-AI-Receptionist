@@ -1,11 +1,11 @@
-{
+﻿{
     "pack":  "StayZa Complete Development Documentation Pack",
     "version":  "3.1",
     "generated":  "2026-07-14",
     "last_verified":  "2026-07-14",
     "audit_result":  "PASS_WITH_DECLARED_GAPS",
     "self_entry_excluded":  true,
-    "file_count_excluding_manifest":  265,
+    "file_count_excluding_manifest":  266,
     "received_manifest_notes":  [
                                     "The received v3.1 manifest omitted six root governance files that were physically present.",
                                     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -165,8 +165,8 @@
                   },
                   {
                       "path":  "CHANGELOG.md",
-                      "size_bytes":  2232,
-                      "sha256":  "441d13f1482d23c2d51370ed582b20283b7fc8617c3305e5d8a4769a5fd10d6f"
+                      "size_bytes":  2706,
+                      "sha256":  "3fad7bbdc76f3b55f847a86b9847a802e953705316ee21d048da4dddb368d7f7"
                   },
                   {
                       "path":  "CLAUDE.md",
@@ -1119,19 +1119,24 @@
                       "sha256":  "e0f93a32999ce25e6858478087b93e73aa1be4bcad3cbabc842c285c353aaecf"
                   },
                   {
+                      "path":  "docs/implementation/plans/MILESTONE_00_REPOSITORY_SOURCE_OF_TRUTH_AND_LOCAL_PLATFORM_IMPLEMENTATION_PLAN.md",
+                      "size_bytes":  73190,
+                      "sha256":  "d0f107610b3e96fb2f8f49a1f0774ee1bc33769389510e9ab03ee73642925c8e"
+                  },
+                  {
                       "path":  "docs/implementation/plans/README.md",
-                      "size_bytes":  340,
-                      "sha256":  "998d6c007afacd748510a08a476ce980c890e36bd943595fb4b25b24f756d29b"
+                      "size_bytes":  703,
+                      "sha256":  "ab72a16b8ab93b26cff733ac3f2dabec10638a65c184254eff8b47606d7d729d"
                   },
                   {
                       "path":  "docs/implementation/status.md",
-                      "size_bytes":  1072,
-                      "sha256":  "ac4418327b005659193b8978c31eec9b81eb62c727e35898d24475b59645f4b2"
+                      "size_bytes":  1814,
+                      "sha256":  "b54c46745a88735584c2f6fc8486a09d705de114e161ab3e69d318dbe445e8d2"
                   },
                   {
                       "path":  "docs/implementation/STAYZA_CODEX_HANDOFF_CHECKLIST.md",
                       "size_bytes":  2099,
-                      "sha256":  "fabd6ab752b3ecae86d6138c0dfafff4701417637c332c6bba96ca9e75c249ea"
+                      "sha256":  "8ea6083f829b34e462171b61912ab1c3095498dc8aa792d34d83d47c1573b4a5"
                   },
                   {
                       "path":  "docs/runbooks/local-development.md",
