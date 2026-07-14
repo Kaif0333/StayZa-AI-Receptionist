@@ -11,7 +11,9 @@ dependency, lockfile, license, audit, and SBOM gates pass locally and in GitHub
 CI. Task 2's schema, database-role, forced-RLS, context-isolation, schema-diff,
 and migration lifecycle gates pass locally and in GitHub CI. Task 3's
 versioned API, safe error, request-context, CORS, CSRF, and production-header
-gates pass locally and in GitHub CI. Merge to `main` remains
+gates pass locally and in GitHub CI. Task 4's password, identifier,
+registration, owner-bootstrap, and verification gates pass locally. Merge to
+`main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -101,13 +103,42 @@ review increment.
 - GitHub Actions run `29361964153` passed repository integrity, quality/build,
   security/SBOM, and integration/browser acceptance for exact Task 3 commit
   `e3d4005`.
+- Password establishment now enforces the NIST SP 800-63B-4 single-factor
+  baseline: Unicode NFC, 15-128 characters, no composition rules, exact
+  common/context blocklisting, and actionable rejection codes. Passwords use
+  salted Argon2id (`m=19456`, `t=2`, `p=1`) after keyed pre-hashing with a
+  separately configured secret pepper, and verified hashes can be upgraded.
+- Email identifiers are syntax-normalized without network lookups. Phone input
+  accepts common Indian local forms and explicit international forms, then
+  stores only canonical E.164 values.
+- `POST /api/v1/auth/register` returns an enumeration-safe 202 response and
+  atomically creates a pending user, organization, owner membership, noninternal
+  `ORG_OWNER` assignment, hashed verification token, and redacted audit event
+  behind the runtime role and forced RLS.
+- Registration verification tokens are random, purpose-bound, keyed-hashed,
+  expiring, tenant-scoped, and single-use. Successful verification atomically
+  activates the user, organization, and membership and consumes all outstanding
+  registration-verification tokens for that user.
+- Delivery failure rolls back the full bootstrap. Duplicate email/phone races
+  return the same generic response while unrelated integrity failures remain
+  safe 500s rather than being hidden as duplicates.
+- Tests use a capturing notifier and local runtime uses an explicitly labelled
+  in-memory non-delivery simulator. Staging/production app creation fails closed
+  unless an explicitly configured production-ready notifier is supplied; no
+  real email/SMS delivery is claimed in Milestone 1 yet.
+- Task 4 local gates pass: formatting, lint, strict typing across 56 Python
+  files, 78 non-integration tests, 11 live integration tests, all JavaScript
+  tests, 6 Chromium checks, all three production builds, dependency/secret
+  audits, zero schema drift, and 577-component JavaScript plus 100-component
+  Python SBOM generation.
 
 ## Next required action
 
-Continue with Task 4 using red-green-refactor: password policy, identifier
-normalization, registration, verification, single-use token handling, and
-atomic owner/tenant bootstrap. Do not merge to `main` until the project owner
-explicitly ends the current merge deferral.
+Commit and publish Task 4, then confirm CI for its exact commit. Continue with
+Task 5 using red-green-refactor: fixed-algorithm EdDSA access tokens, login,
+server-side sessions, rotating refresh tokens, logout, recovery, and Redis abuse
+controls. Do not merge to `main` until the project owner explicitly ends the
+current merge deferral.
 
 ## Blockers
 

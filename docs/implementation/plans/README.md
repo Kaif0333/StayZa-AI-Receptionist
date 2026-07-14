@@ -8,10 +8,12 @@ reviewable implementation steps after the current repository has been inspected.
 - [Milestone 0 — Repository, Source of Truth, and Local Platform](MILESTONE_00_REPOSITORY_SOURCE_OF_TRUTH_AND_LOCAL_PLATFORM_IMPLEMENTATION_PLAN.md) — implemented, CI-validated, and accepted by the responsible human on 14 July 2026.
 - [Milestone 1 - Authentication, Tenancy, and RBAC](MILESTONE_01_AUTHENTICATION_TENANCY_AND_RBAC_IMPLEMENTATION_PLAN.md) - approved with ADR-0011 by the responsible human on 14 July 2026; implementation is active on the stacked Milestone 1 branch.
 
-Milestone 1 planning and architecture approval are complete. Tasks 1 through 3
+Milestone 1 planning and architecture approval are complete. Tasks 1 through 4
 pass their dependency, database-role, forced-RLS, schema-diff,
-rollback/reapply, versioned API, safe-error, CORS, CSRF, and full local
-repository gates; their exact published commits are GitHub CI-green.
+rollback/reapply, versioned API, safe-error, CORS, CSRF, password, identifier,
+registration, verification, and full local repository gates. Tasks 1 through 3
+have exact published commits that are GitHub CI-green; Task 4 awaits its exact
+published-commit CI confirmation.
 Implementation must continue in the approved task order with red-green-refactor
 and the milestone boundary. Merge to `main` remains deferred by the project
 owner.

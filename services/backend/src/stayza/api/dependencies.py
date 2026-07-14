@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from typing import Annotated, cast
 
 from fastapi import Depends, Request
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from stayza.auth.csrf import browser_source_is_allowed
+from stayza.auth.notifier import AuthNotifier
+from stayza.auth.passwords import PasswordManager
 from stayza.common.errors import CSRF_INVALID, APIError
 from stayza.common.request_context import request_id_from_scope, trace_id_from_scope
 from stayza.config import Settings
@@ -28,6 +32,20 @@ def request_identifiers(request: Request) -> RequestIdentifiers:
     )
 
 
+async def database_session(request: Request) -> AsyncIterator[AsyncSession]:
+    factory = cast(async_sessionmaker[AsyncSession], request.app.state.database_session_factory)
+    async with factory() as session:
+        yield session
+
+
+def active_password_manager(request: Request) -> PasswordManager:
+    return cast(PasswordManager, request.app.state.password_manager)
+
+
+def active_auth_notifier(request: Request) -> AuthNotifier:
+    return cast(AuthNotifier, request.app.state.auth_notifier)
+
+
 def require_allowed_browser_source(
     request: Request,
     settings: Annotated[Settings, Depends(active_settings)],
@@ -38,3 +56,6 @@ def require_allowed_browser_source(
 
 SettingsDependency = Annotated[Settings, Depends(active_settings)]
 BrowserSourceDependency = Annotated[None, Depends(require_allowed_browser_source)]
+DatabaseSessionDependency = Annotated[AsyncSession, Depends(database_session)]
+PasswordManagerDependency = Annotated[PasswordManager, Depends(active_password_manager)]
+AuthNotifierDependency = Annotated[AuthNotifier, Depends(active_auth_notifier)]

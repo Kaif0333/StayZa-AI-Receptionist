@@ -1,0 +1,45 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+from datetime import datetime
+from typing import Literal, Protocol
+
+IdentifierKind = Literal["email", "phone"]
+
+
+@dataclass(frozen=True, slots=True, repr=False)
+class VerificationDelivery:
+    identifier_kind: IdentifierKind
+    destination: str
+    token: str
+    expires_at: datetime
+
+
+class NotificationDeliveryError(RuntimeError):
+    def __init__(self) -> None:
+        super().__init__("Verification delivery failed")
+
+
+class AuthNotifier(Protocol):
+    production_ready: bool
+
+    async def send_verification(self, delivery: VerificationDelivery) -> None: ...
+
+
+class CapturingAuthNotifier:
+    """Deterministic test notifier; it never represents real message delivery."""
+
+    production_ready = False
+
+    def __init__(self, *, fail_delivery: bool = False) -> None:
+        self.deliveries: list[VerificationDelivery] = []
+        self._fail_delivery = fail_delivery
+
+    async def send_verification(self, delivery: VerificationDelivery) -> None:
+        if self._fail_delivery:
+            raise NotificationDeliveryError
+        self.deliveries.append(delivery)
+
+
+class LocalSimulatorAuthNotifier(CapturingAuthNotifier):
+    """In-memory local simulator. It sends no email, SMS, or WhatsApp message."""

@@ -6,8 +6,9 @@ from datetime import UTC, datetime, timedelta
 import httpx
 import pytest
 from fastapi import FastAPI
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, SecretStr, ValidationError
 from stayza.auth.csrf import create_csrf_token, validate_csrf_token
+from stayza.auth.notifier import CapturingAuthNotifier
 from stayza.config import Settings
 from stayza.main import create_app
 
@@ -15,6 +16,10 @@ ALLOWED_ORIGIN = "http://localhost:3001"
 EVIL_ORIGIN = "https://evil.example"
 REQUEST_ID_PATTERN = re.compile(r"^req_[0-9a-f]{32}$")
 TRACE_ID_PATTERN = re.compile(r"^trace_[0-9a-f]{32}$")
+
+
+class ProductionReadyTestNotifier(CapturingAuthNotifier):
+    production_ready = True
 
 
 class MutationBody(BaseModel):
@@ -59,6 +64,8 @@ async def test_versioned_api_and_openapi_error_contract_are_present() -> None:
     schema = application.openapi()
     assert "/api/v1" in schema["paths"]
     assert "/api/v1/security/csrf" in schema["paths"]
+    assert "/api/v1/auth/register" in schema["paths"]
+    assert "/api/v1/auth/verify" in schema["paths"]
     assert "ErrorEnvelope" in schema["components"]["schemas"]
 
 
@@ -343,9 +350,13 @@ async def test_production_responses_enable_hsts() -> None:
     settings = Settings(
         app_env="production",
         csrf_signing_key="production-test-key-with-at-least-32-bytes",
+        password_pepper=SecretStr("production-password-pepper-with-at-least-32-bytes"),
+        verification_token_pepper=SecretStr("production-token-pepper-with-at-least-32-bytes"),
         cors_allowed_origins=("https://app.stayza.example",),
     )
-    transport = httpx.ASGITransport(app=create_app(settings))
+    transport = httpx.ASGITransport(
+        app=create_app(settings, auth_notifier=ProductionReadyTestNotifier())
+    )
     async with httpx.AsyncClient(
         transport=transport, base_url="https://api.stayza.example"
     ) as client:

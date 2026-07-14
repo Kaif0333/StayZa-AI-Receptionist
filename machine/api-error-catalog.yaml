@@ -8,6 +8,9 @@ errors:
   - code: AUTH_MFA_REQUIRED
     http: 401
     retryable: true
+  - code: AUTH_VERIFICATION_INVALID
+    http: 400
+    retryable: false
   - code: CSRF_INVALID
     http: 403
     retryable: false

@@ -10,6 +10,10 @@
 - Added the versioned API foundation, stable safe errors, request tracing,
   strict credentialed CORS, signed double-submit CSRF protection, security
   headers, and environment-safe API documentation behavior.
+- Added NIST-aligned Unicode password policy and Argon2id/pepper storage,
+  canonical email/phone identifiers, enumeration-safe registration, atomic
+  owner/organization bootstrap, hashed single-use verification, and fail-closed
+  notification configuration.
 - Kept the work on `codex/milestone-01-auth-tenancy-rbac`; Milestone 1 is active,
   not accepted, and remains intentionally unmerged from `main`.
 

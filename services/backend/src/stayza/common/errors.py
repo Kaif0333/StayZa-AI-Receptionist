@@ -44,6 +44,11 @@ class ErrorSpec:
 
 
 AUTHENTICATION_REQUIRED = ErrorSpec("AUTHENTICATION_REQUIRED", 401, "Sign in to continue.")
+AUTH_VERIFICATION_INVALID = ErrorSpec(
+    "AUTH_VERIFICATION_INVALID",
+    400,
+    "This verification link is invalid or expired.",
+)
 CSRF_INVALID = ErrorSpec("CSRF_INVALID", 403, "Refresh the page and try again.")
 FORBIDDEN = ErrorSpec("FORBIDDEN", 403, "You do not have permission for this action.")
 RESOURCE_NOT_FOUND = ErrorSpec("RESOURCE_NOT_FOUND", 404, "The requested item was not found.")

@@ -157,6 +157,7 @@ class MilestoneOneContractTest(unittest.TestCase):
         )
         for error_code in (
             "AUTHENTICATION_REQUIRED",
+            "AUTH_VERIFICATION_INVALID",
             "CSRF_INVALID",
             "METHOD_NOT_ALLOWED",
             "INTERNAL_ERROR",
@@ -164,6 +165,23 @@ class MilestoneOneContractTest(unittest.TestCase):
             with self.subTest(error_code=error_code):
                 self.assertIn(error_code, machine_catalog)
                 self.assertIn(error_code, human_catalog)
+
+    def test_registration_and_verification_modules_exist(self) -> None:
+        required_files = (
+            "services/backend/src/stayza/auth/identifiers.py",
+            "services/backend/src/stayza/auth/notifier.py",
+            "services/backend/src/stayza/auth/passwords.py",
+            "services/backend/src/stayza/auth/repository.py",
+            "services/backend/src/stayza/auth/router.py",
+            "services/backend/src/stayza/auth/schemas.py",
+            "services/backend/src/stayza/auth/service.py",
+            "services/backend/src/stayza/auth/tokens.py",
+            "services/backend/tests/unit/test_auth_registration.py",
+            "services/backend/tests/integration/test_auth_registration_integration.py",
+        )
+        for relative_path in required_files:
+            with self.subTest(path=relative_path):
+                self.assertTrue((ROOT / relative_path).is_file())
 
 
 if __name__ == "__main__":

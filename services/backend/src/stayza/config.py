@@ -4,10 +4,16 @@ from functools import lru_cache
 from typing import Literal, Self
 from urllib.parse import urlsplit
 
-from pydantic import Field, field_validator, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 LOCAL_CSRF_SIGNING_KEY = "stayza-local-csrf-signing-key-only-change-outside-local"
+LOCAL_PASSWORD_PEPPER = (  # Deliberately public local-only fixture.
+    "stayza-local-password-pepper-only-change-outside-local"  # noqa: S105
+)
+LOCAL_VERIFICATION_TOKEN_PEPPER = (  # Deliberately public local-only fixture.
+    "stayza-local-verification-token-pepper-only-change-outside-local"  # noqa: S105
+)
 LOCAL_CORS_ORIGINS = (
     "http://localhost:3000",
     "http://localhost:3001",
@@ -43,6 +49,9 @@ class Settings(BaseSettings):
     cors_allowed_origins: tuple[str, ...] = LOCAL_CORS_ORIGINS
     csrf_signing_key: str = LOCAL_CSRF_SIGNING_KEY
     csrf_token_ttl_seconds: int = Field(default=3600, ge=300, le=86400)
+    password_pepper: SecretStr = SecretStr(LOCAL_PASSWORD_PEPPER)
+    verification_token_pepper: SecretStr = SecretStr(LOCAL_VERIFICATION_TOKEN_PEPPER)
+    verification_token_ttl_seconds: int = Field(default=86400, ge=300, le=604800)
     migration_database_url: str = (
         "postgresql+asyncpg://stayza_local:stayza-local-postgres-only@localhost:5432/stayza_local"
     )
@@ -69,11 +78,24 @@ class Settings(BaseSettings):
             raise ValueError("CSRF signing key must contain at least 32 bytes")
         return signing_key
 
+    @field_validator("password_pepper", "verification_token_pepper")
+    @classmethod
+    def validate_pepper(cls, pepper: SecretStr) -> SecretStr:
+        if len(pepper.get_secret_value().encode("utf-8")) < 32:
+            raise ValueError("Authentication peppers must contain at least 32 bytes")
+        return pepper
+
     @model_validator(mode="after")
     def validate_environment_security(self) -> Self:
         if self.app_env in {"staging", "production"}:
             if self.csrf_signing_key == LOCAL_CSRF_SIGNING_KEY:
                 raise ValueError("Non-local environments require a dedicated CSRF signing key")
+            if self.password_pepper.get_secret_value() == LOCAL_PASSWORD_PEPPER:
+                raise ValueError("Non-local environments require a dedicated password pepper")
+            if self.verification_token_pepper.get_secret_value() == LOCAL_VERIFICATION_TOKEN_PEPPER:
+                raise ValueError(
+                    "Non-local environments require a dedicated verification token pepper"
+                )
             if any(not origin.startswith("https://") for origin in self.cors_allowed_origins):
                 raise ValueError("Non-local CORS origins must use HTTPS")
         return self

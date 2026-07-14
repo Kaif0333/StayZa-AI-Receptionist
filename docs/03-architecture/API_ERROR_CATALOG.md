@@ -7,6 +7,7 @@ All errors use the standard error envelope and a safe support reference.
 | `AUTHENTICATION_REQUIRED` | 401 | No | Sign in to continue. |
 | `AUTH_INVALID_CREDENTIALS` | 401 | No | Email/phone or password is incorrect. |
 | `AUTH_MFA_REQUIRED` | 401 | Yes | Complete verification to continue. |
+| `AUTH_VERIFICATION_INVALID` | 400 | No | This verification link is invalid or expired. |
 | `CSRF_INVALID` | 403 | No | Refresh the page and try again. |
 | `FORBIDDEN` | 403 | No | You do not have permission for this action. |
 | `RESOURCE_NOT_FOUND` | 404 | No | The requested item was not found. |

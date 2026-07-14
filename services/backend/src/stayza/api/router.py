@@ -7,6 +7,7 @@ from fastapi import APIRouter, Response
 
 from stayza.api.dependencies import BrowserSourceDependency, SettingsDependency
 from stayza.auth.csrf import CsrfTokenPayload, create_csrf_token, set_csrf_cookies
+from stayza.auth.router import router as auth_router
 from stayza.common.errors import ErrorEnvelope
 
 COMMON_ERROR_RESPONSES: dict[int | str, dict[str, Any]] = {
@@ -19,6 +20,7 @@ router = APIRouter(
     tags=["api-v1"],
     responses=COMMON_ERROR_RESPONSES,
 )
+router.include_router(auth_router)
 
 
 @router.get("")

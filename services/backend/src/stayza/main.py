@@ -4,11 +4,15 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from sqlalchemy.ext.asyncio import async_sessionmaker
 from starlette.middleware.cors import CORSMiddleware
 from starlette.types import ASGIApp
 
+import stayza.models  # noqa: F401 - register the complete runtime mapper graph
 from stayza.api.router import router as api_router
 from stayza.auth.csrf import CSRFMiddleware
+from stayza.auth.notifier import AuthNotifier, LocalSimulatorAuthNotifier
+from stayza.auth.passwords import PasswordManager
 from stayza.common.errors import SafeExceptionBoundaryMiddleware, install_exception_handlers
 from stayza.common.request_context import RequestContextMiddleware
 from stayza.common.security_headers import SecurityHeadersMiddleware
@@ -46,9 +50,21 @@ class StayZaFastAPI(FastAPI):
         return RequestContextMiddleware(stack)
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    auth_notifier: AuthNotifier | None = None,
+) -> FastAPI:
     active = settings or get_settings()
+    if active.secure_cookies and (
+        auth_notifier is None or auth_notifier.production_ready is not True
+    ):
+        raise ValueError(
+            "Staging and production require an explicitly configured approved auth notifier"
+        )
+    active_notifier = auth_notifier or LocalSimulatorAuthNotifier()
     database_engine = create_database_engine(active.database_url)
+    database_session_factory = async_sessionmaker(database_engine, expire_on_commit=False)
     redis_client = create_redis_client(active.redis_url)
 
     @asynccontextmanager
@@ -75,6 +91,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     database_probe = DatabaseProbe(database_engine)
     redis_probe = RedisProbe(redis_client)
     app.state.settings = active
+    app.state.database_engine = database_engine
+    app.state.database_session_factory = database_session_factory
+    app.state.password_manager = PasswordManager(active.password_pepper.get_secret_value())
+    app.state.auth_notifier = active_notifier
     app.state.database_probe = database_probe
     app.state.redis_probe = redis_probe
     app.state.health = HealthService(database_probe, redis_probe)
