@@ -1,0 +1,15 @@
+notifications:
+  booking.confirmed:
+    guest: [whatsapp]
+    staff: [in_app]
+  payment.failed:
+    guest: [whatsapp]
+    staff: [in_app]
+  handoff.requested:
+    staff: [in_app, transfer]
+    escalation: [sms, whatsapp]
+  usage.threshold_reached:
+    owner: [in_app, email, whatsapp]
+  subscription.payment_failed:
+    owner: [email, in_app]
+    stayza_ops: [in_app]

@@ -1,0 +1,31 @@
+flags:
+  voice.language.en_in:
+    default: false
+    class: release
+  voice.language.hi_in:
+    default: false
+    class: release
+  voice.language.te_in:
+    default: false
+    class: release
+  voice.language.mr_in:
+    default: false
+    class: release
+  voice.language.ml_in:
+    default: false
+    class: release
+  voice.recording:
+    default: false
+    class: safety
+  documents.upload:
+    default: false
+    class: release
+  precheckin:
+    default: false
+    class: release
+  group_booking:
+    default: false
+    class: release
+  ai.pause:
+    default: false
+    class: kill_switch

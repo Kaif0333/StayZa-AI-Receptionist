@@ -1,0 +1,331 @@
+[
+  {
+    "milestone": 0,
+    "title": "Repository, source of truth, and local platform",
+    "scope": [
+      "Monorepo",
+      "Agent instructions",
+      "Documentation",
+      "Local dependencies",
+      "CI",
+      "health endpoints",
+      "brand import",
+      "theme tokens"
+    ],
+    "exit_criteria": [
+      "One command starts local stack",
+      "CI passes",
+      "Three theme shells render",
+      "API/database health visible"
+    ]
+  },
+  {
+    "milestone": 1,
+    "title": "Authentication, tenancy, and RBAC",
+    "scope": [
+      "Registration/login",
+      "sessions",
+      "organizations",
+      "properties",
+      "memberships",
+      "permissions",
+      "audit",
+      "support grants"
+    ],
+    "exit_criteria": [
+      "Cross-tenant denial",
+      "permission denial",
+      "session expiry",
+      "support grant expiry"
+    ]
+  },
+  {
+    "milestone": 2,
+    "title": "Public website and lead/pilot flow",
+    "scope": [
+      "Marketing routes",
+      "demo form",
+      "pricing",
+      "pilot",
+      "security",
+      "SEO",
+      "analytics consent",
+      "lead automation"
+    ],
+    "exit_criteria": [
+      "Mobile performance",
+      "no fake claims",
+      "brand consistency",
+      "lead reaches internal workflow"
+    ]
+  },
+  {
+    "milestone": 3,
+    "title": "Hotel onboarding",
+    "scope": [
+      "All onboarding steps",
+      "autosave",
+      "bulk room generation",
+      "CSV import",
+      "validation",
+      "review and readiness"
+    ],
+    "exit_criteria": [
+      "Ten rooms produce ten cards",
+      "policies validated",
+      "progress persists",
+      "admin can request changes"
+    ]
+  },
+  {
+    "milestone": 4,
+    "title": "Rooms, rates, policies, and availability",
+    "scope": [
+      "Room types",
+      "rooms",
+      "conditions/blocks",
+      "rates",
+      "taxes",
+      "policies",
+      "knowledge",
+      "availability and quote"
+    ],
+    "exit_criteria": [
+      "Capacity, policy, rate, tax, condition, unavailable-room, and tenant tests"
+    ]
+  },
+  {
+    "milestone": 5,
+    "title": "Holds and reservations",
+    "scope": [
+      "Enquiry",
+      "quote",
+      "hold",
+      "expiry",
+      "approval",
+      "state machines",
+      "manual confirmation",
+      "check-in/out",
+      "move",
+      "outbox"
+    ],
+    "exit_criteria": [
+      "Last-room concurrency",
+      "expiry",
+      "idempotency",
+      "transition denial",
+      "overlap constraint"
+    ]
+  },
+  {
+    "milestone": 6,
+    "title": "Guest payments and platform billing",
+    "scope": [
+      "Property payment adapter",
+      "platform billing adapter",
+      "links",
+      "webhooks",
+      "idempotency",
+      "invoice",
+      "reconciliation",
+      "refund requests"
+    ],
+    "exit_criteria": [
+      "No screenshot confirmation",
+      "duplicate webhooks safe",
+      "wrong amount rejected",
+      "subscription and guest payments separated"
+    ]
+  },
+  {
+    "milestone": 7,
+    "title": "Hotel dashboard",
+    "scope": [
+      "Owner overview",
+      "front desk",
+      "room grid/calendar/list/timeline",
+      "bookings",
+      "guests",
+      "payments",
+      "mobile",
+      "themes",
+      "SSE"
+    ],
+    "exit_criteria": [
+      "Usability, mobile urgent actions, realtime updates, accessibility"
+    ]
+  },
+  {
+    "milestone": 8,
+    "title": "Voice foundation",
+    "scope": [
+      "Pipecat runtime",
+      "transport",
+      "STT/TTS/LLM adapters",
+      "session state",
+      "VAD",
+      "barge-in",
+      "flows",
+      "tool auth",
+      "test harness"
+    ],
+    "exit_criteria": [
+      "Synthetic availability call",
+      "typed tools",
+      "unknown policy handoff",
+      "provider swappable"
+    ]
+  },
+  {
+    "milestone": 9,
+    "title": "Language flows and evaluation",
+    "scope": [
+      "English",
+      "Hindi/Hinglish",
+      "Telugu",
+      "Marathi",
+      "Malayalam",
+      "pronunciation",
+      "datasets",
+      "native review",
+      "latency"
+    ],
+    "exit_criteria": [
+      "Enable only passing languages"
+    ]
+  },
+  {
+    "milestone": 10,
+    "title": "Telephony and human transfer",
+    "scope": [
+      "AgentStream/SIP-capable adapter",
+      "incoming calls",
+      "streaming",
+      "status webhooks",
+      "transfer",
+      "recording config",
+      "fallback",
+      "metering"
+    ],
+    "exit_criteria": [
+      "Real call",
+      "transfer success",
+      "transfer failure fallback",
+      "no invented booking"
+    ]
+  },
+  {
+    "milestone": 11,
+    "title": "WhatsApp and guest booking",
+    "scope": [
+      "Templates",
+      "booking card",
+      "pre-filled page",
+      "payment continuation",
+      "confirmation",
+      "reminders",
+      "opt-out",
+      "localization"
+    ],
+    "exit_criteria": [
+      "Voice-to-WhatsApp-to-verified-booking",
+      "low-end mobile",
+      "duplicate prevention"
+    ]
+  },
+  {
+    "milestone": 12,
+    "title": "n8n automation",
+    "scope": [
+      "n8n deployment",
+      "queue mode",
+      "workflow catalog",
+      "settings UI",
+      "signed events",
+      "execution results",
+      "backups"
+    ],
+    "exit_criteria": [
+      "Hotel timing",
+      "disabled workflows respected",
+      "no booking-table access",
+      "retry-safe"
+    ]
+  },
+  {
+    "milestone": 13,
+    "title": "Insights, usage, plans, and billing",
+    "scope": [
+      "Call/booking metrics",
+      "usage",
+      "plans",
+      "balance",
+      "thresholds",
+      "top-ups",
+      "billing UI",
+      "daily summary",
+      "cost"
+    ],
+    "exit_criteria": [
+      "Usage reconciles",
+      "active calls not cut",
+      "configuration-driven pricing"
+    ]
+  },
+  {
+    "milestone": 14,
+    "title": "Security and production hardening",
+    "scope": [
+      "Threat model",
+      "security scans",
+      "tenant tests",
+      "file scanning",
+      "secrets",
+      "rate limits",
+      "restore",
+      "incident",
+      "load",
+      "accessibility",
+      "privacy"
+    ],
+    "exit_criteria": [
+      "All production gates pass",
+      "20 concurrent calls tested",
+      "restore evidence"
+    ]
+  },
+  {
+    "milestone": 15,
+    "title": "Paid pilot",
+    "scope": [
+      "1\u20133 design partners",
+      "supervised mode",
+      "training",
+      "daily review",
+      "500\u20131,000 minutes",
+      "cost/conversion/voice review"
+    ],
+    "exit_criteria": [
+      "Pilot report",
+      "go/no-go",
+      "pricing/provider decisions"
+    ]
+  },
+  {
+    "milestone": 16,
+    "title": "5, 10, and 20 hotel rollout",
+    "scope": [
+      "Capacity upgrades",
+      "provider fallback",
+      "support",
+      "multi-instance",
+      "DR",
+      "SLOs",
+      "status page",
+      "customer success"
+    ],
+    "exit_criteria": [
+      "Stable staged expansion and evidence before each capacity step"
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+# Optional user-level Codex configuration example.
+# Copy reviewed values into ~/.codex/config.toml; do not rely on this file being auto-loaded.
+
+project_doc_max_bytes = 65536
+project_doc_fallback_filenames = ["TEAM_GUIDE.md", ".agents.md"]

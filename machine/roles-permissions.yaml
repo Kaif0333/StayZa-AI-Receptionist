@@ -1,0 +1,27 @@
+roles:
+  ORG_OWNER:
+    description: Organization owner with property and billing control
+  PROPERTY_MANAGER:
+    description: Operational manager with configurable sensitive permissions
+  FRONT_DESK_AGENT:
+    description: Booking, room, guest, call, and handoff operations
+  STAYZA_SUPPORT:
+    description: Time-limited audited support access
+  STAYZA_ADMIN:
+    description: Internal platform administration
+critical_permissions:
+  - bookings.create
+  - bookings.modify
+  - bookings.cancel_unpaid
+  - payments.create_link
+  - payments.refund_request
+  - rates.edit
+  - policies.edit
+  - documents.view
+  - integrations.manage
+  - billing.manage
+  - ai.pause
+rules:
+  backend_enforcement_required: true
+  support_access_time_limited: true
+  sensitive_actions_require_audit: true

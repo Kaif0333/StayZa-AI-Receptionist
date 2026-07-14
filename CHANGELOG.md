@@ -1,0 +1,43 @@
+# Documentation Pack Changelog
+
+## Repository normalization — 14 July 2026
+
+- Flattened the accidental double-nested documentation package into the canonical repository root.
+- Removed one byte-identical outer copy of the Master Bible while preserving the canonical source-of-truth file unchanged.
+- Moved received original brand files into `packages/brand/source/drive-originals/` as required by the Master Bible.
+- Added the execution baseline, live review report, handoff checklist, stable runbook/ADR compatibility pointers, and repository hygiene files.
+- Reconciled the stale documentation and brand manifests with the files physically present in the received workspace.
+- Did not start product code or Milestone 0 implementation.
+
+## 3.1 — 14 July 2026
+
+- Added final production policies for API compatibility, database indexing, queues, deletion/export, SLO/SLA, FinOps, and SEO.
+- Added root specification pointer documents.
+- Re-ran full structural, spelling, JSON/YAML, link, placeholder, and archive integrity audit.
+
+
+## 3.0 — 14 July 2026
+
+- Completed second full documentation audit.
+- Added formal PRD, SRS, stories, traceability, configuration, and notification specifications.
+- Added detailed architecture, voice, security, engineering, operations, and production-readiness specifications.
+- Added detailed implementation specifications for all planned future modules.
+- Added Claude path-scoped rules and Codex configuration guidance.
+- Added machine-readable feature flags, errors, notifications, and traceability.
+
+
+## 2.0 — 14 July 2026
+
+- Created a complete repository-ready Codex and Claude documentation system.
+- Added root and nested agent instructions.
+- Added focused product, design, architecture, voice, automation, security, engineering, and roadmap specifications.
+- Added 17 milestone contracts.
+- Added architecture decision records.
+- Added controlled prompts and reusable evidence templates.
+- Added machine-readable roles, events, state machines, providers, roadmap, and design tokens.
+- Added repository-local brand assets and checksum manifest.
+- Preserved the Master Bible as the sole product source of truth.
+
+## 1.3
+
+- Final Master Bible Codex handoff and license review edition.

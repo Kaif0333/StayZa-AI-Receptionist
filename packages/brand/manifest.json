@@ -1,0 +1,176 @@
+{
+  "brand": "StayZa",
+  "manifest_version": "2.0",
+  "generated_on": "2026-07-14",
+  "last_verified_on": "2026-07-14",
+  "asset_root": "packages/brand",
+  "source_drive_folder": "https://drive.google.com/drive/folders/1nW9TApaDUVrU9_2oO_3QGZVLc8sEALbW",
+  "availability_summary": {
+    "available_originals": 9,
+    "available_derivatives": 0,
+    "missing_approved_derivatives": 5
+  },
+  "rules": [
+    "Preserve originals unchanged.",
+    "Do not recolor or distort the official logo.",
+    "Approve vector recreations and generated derivatives visually before use.",
+    "Do not rely on Google Drive at build time or runtime.",
+    "Do not claim a missing derivative is available."
+  ],
+  "assets": [
+    {
+      "filename": "Stayza Luxury Gold.jpg",
+      "path": "source/drive-originals/Stayza Luxury Gold.jpg",
+      "purpose": "luxury-gold-brand-board-reference",
+      "dimensions": { "width": 1448, "height": 1086 },
+      "size_bytes": 129401,
+      "sha256": "9ff136970b7c2bf8c8dcf6f03df6617499de7d916e1811e5f5c7fe87d64c2ada",
+      "source": "received Google Drive original",
+      "status": "source",
+      "present": true
+    },
+    {
+      "filename": "Wordmark Tagline.jpg",
+      "path": "source/drive-originals/Wordmark Tagline.jpg",
+      "purpose": "wordmark-and-tagline-reference",
+      "dimensions": { "width": 620, "height": 255 },
+      "size_bytes": 21037,
+      "sha256": "a7feb9c8c8ee94092e7859ec1228ac4349699acb7d3d131f34a8bdfc9a9e6ac8",
+      "source": "received Google Drive original",
+      "status": "source",
+      "present": true
+    },
+    {
+      "filename": "Monogram Blur.jpg",
+      "path": "source/drive-originals/Monogram Blur.jpg",
+      "purpose": "monogram-reference",
+      "dimensions": { "width": 320, "height": 260 },
+      "size_bytes": 15362,
+      "sha256": "1c1fb2236e5fa5e7ba079be6b1914707826a5f9975f1d3d98e800bd22ab3ba26",
+      "source": "received Google Drive original",
+      "status": "source",
+      "present": true
+    },
+    {
+      "filename": "StayZa Logo lockup.jpg",
+      "path": "source/drive-originals/StayZa Logo lockup.jpg",
+      "purpose": "primary-logo-lockup-reference",
+      "dimensions": { "width": 980, "height": 275 },
+      "size_bytes": 36159,
+      "sha256": "94a261aee7c9e6e34490dde3062a39af8476f262d467c02d09d5e697adb08f63",
+      "source": "received Google Drive original",
+      "status": "source",
+      "present": true
+    },
+    {
+      "filename": "StayZa Brand board.jpg",
+      "path": "source/drive-originals/StayZa Brand board.jpg",
+      "purpose": "brand-board-reference",
+      "dimensions": { "width": 1448, "height": 1086 },
+      "size_bytes": 129401,
+      "sha256": "9ff136970b7c2bf8c8dcf6f03df6617499de7d916e1811e5f5c7fe87d64c2ada",
+      "source": "received Google Drive original",
+      "status": "source",
+      "present": true
+    },
+    {
+      "filename": "StayZa Profile.jpg",
+      "path": "source/drive-originals/StayZa Profile.jpg",
+      "purpose": "profile-avatar-reference",
+      "dimensions": { "width": 1254, "height": 1254 },
+      "size_bytes": 68929,
+      "sha256": "b35157a1ab106ca9d528001715b17d056636dce3f8ddae9c589439f46377f76a",
+      "source": "received Google Drive original",
+      "status": "source",
+      "present": true
+    },
+    {
+      "filename": "StayZa App icon.jpg",
+      "path": "source/drive-originals/StayZa App icon.jpg",
+      "purpose": "app-icon-reference",
+      "dimensions": { "width": 1254, "height": 1254 },
+      "size_bytes": 89018,
+      "sha256": "1ecdd9660c7ca9ded7f352f5cd13f54038b8ac731ac6b3c7f7c79999f39df982",
+      "source": "received Google Drive original",
+      "status": "source",
+      "present": true
+    },
+    {
+      "filename": "Stayza Logo.jpg",
+      "path": "source/drive-originals/Stayza Logo.jpg",
+      "purpose": "high-resolution-logo-lockup-reference",
+      "dimensions": { "width": 3920, "height": 1100 },
+      "size_bytes": 198205,
+      "sha256": "e0644e1f29f52399e4e315834148e85cb913365574dca123c914e9e942d2a73d",
+      "source": "received Google Drive original",
+      "status": "source",
+      "present": true
+    },
+    {
+      "filename": "Stayza white Lockup.jpg",
+      "path": "source/drive-originals/Stayza white Lockup.jpg",
+      "purpose": "dark-background-logo-lockup-reference",
+      "dimensions": { "width": 980, "height": 275 },
+      "size_bytes": 25939,
+      "sha256": "e3670e73cc7b48b0de96f5cf0c3fc3cbeecd6220b9102cf89f4fe84d43fad6b9",
+      "source": "received Google Drive original",
+      "status": "source",
+      "present": true
+    },
+    {
+      "filename": "StayZa_logo_lockup_HQ_4x.png",
+      "path": "derived/StayZa_logo_lockup_HQ_4x.png",
+      "purpose": "high-resolution-logo-lockup-derivative",
+      "dimensions": null,
+      "size_bytes": 1212488,
+      "sha256": "293cac5d24578ded7f6905be928a44335563fddfdccfd5f3a4f99f94f8c113c5",
+      "source": "expected by original v3.1 manifest; absent from received workspace",
+      "status": "approved-derivative",
+      "present": false
+    },
+    {
+      "filename": "StayZa_monogram_HQ_4x.png",
+      "path": "derived/StayZa_monogram_HQ_4x.png",
+      "purpose": "high-resolution-monogram-derivative",
+      "dimensions": null,
+      "size_bytes": 473596,
+      "sha256": "8ec9baf02081dec6ef766a93382c6e0e09bd765d1e60b6bb1ebe6f98a86b76c1",
+      "source": "expected by original v3.1 manifest; absent from received workspace",
+      "status": "approved-derivative",
+      "present": false
+    },
+    {
+      "filename": "StayZa_wordmark_tagline_HQ_4x.png",
+      "path": "derived/StayZa_wordmark_tagline_HQ_4x.png",
+      "purpose": "high-resolution-wordmark-tagline-derivative",
+      "dimensions": null,
+      "size_bytes": 724405,
+      "sha256": "76317835d8e15812bf3e18fa845c2b117a2b7225378e52222a43b688e4bd2ecc",
+      "source": "expected by original v3.1 manifest; absent from received workspace",
+      "status": "approved-derivative",
+      "present": false
+    },
+    {
+      "filename": "StayZa_app_icon.png",
+      "path": "derived/StayZa_app_icon.png",
+      "purpose": "production-app-icon-derivative",
+      "dimensions": null,
+      "size_bytes": 94018,
+      "sha256": "e83ac870e5aa35d9b8a8c2c93bc646e449c827f6980be6c73d07e446c159c11a",
+      "source": "expected by original v3.1 manifest; absent from received workspace",
+      "status": "approved-derivative",
+      "present": false
+    },
+    {
+      "filename": "StayZa_Animated_Icon.gif",
+      "path": "derived/StayZa_Animated_Icon.gif",
+      "purpose": "animated-app-icon-derivative",
+      "dimensions": null,
+      "size_bytes": 86320,
+      "sha256": "01a7c1fe98ad685daca5443dc03b8ff41496e29c159e3c3f069b8c3f3bef3b0a",
+      "source": "expected by original v3.1 manifest; absent from received workspace",
+      "status": "approved-derivative",
+      "present": false
+    }
+  ]
+}

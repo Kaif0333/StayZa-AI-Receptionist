@@ -1,0 +1,31 @@
+{
+  "telephony": {
+    "primary_candidate": "Exotel AgentStream",
+    "production_gate": "technical test and commercial quotation"
+  },
+  "stt": {
+    "candidates": [
+      "Google Cloud Speech-to-Text V2",
+      "ElevenLabs Scribe Realtime",
+      "Azure Speech"
+    ],
+    "selection": "per-language benchmark"
+  },
+  "tts": {
+    "candidates": [
+      "Google Cloud Chirp 3 HD",
+      "ElevenLabs TTS",
+      "Azure Neural TTS"
+    ],
+    "selection": "per-language blind native-speaker test"
+  },
+  "llm": {
+    "live_baseline": "gemini-3.5-flash",
+    "background_baseline": "gemini-3.1-flash-lite",
+    "rule": "pin exact stable model IDs and revalidate before production"
+  },
+  "automation": {
+    "engine": "self-hosted n8n",
+    "restriction": "no core business truth; customer credential use requires approved license path"
+  }
+}

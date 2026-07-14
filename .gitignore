@@ -1,0 +1,48 @@
+# Secrets and local environment overrides
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local agent and editor state
+.agents/
+.codex/config.toml
+.claude/settings.local.json
+.idea/
+.vscode/
+*.code-workspace
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# JavaScript and frontend outputs
+node_modules/
+.next/
+.turbo/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Python outputs and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Local logs, caches, and temporary files
+*.log
+.cache/
+tmp/
+temp/

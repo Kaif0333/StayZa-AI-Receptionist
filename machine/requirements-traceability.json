@@ -1,0 +1,107 @@
+[
+  {
+    "id": "REQ-001",
+    "requirement": "Tenant isolation",
+    "milestone": "Milestone 1",
+    "area": "services/backend",
+    "verification": "Security tenant tests"
+  },
+  {
+    "id": "REQ-002",
+    "requirement": "Ten rooms create ten cards",
+    "milestone": "Milestone 3",
+    "area": "onboarding/rooms",
+    "verification": "Bulk room integration + UI test"
+  },
+  {
+    "id": "REQ-003",
+    "requirement": "No overlapping allocations",
+    "milestone": "Milestone 5",
+    "area": "bookings/database",
+    "verification": "Concurrency/exclusion tests"
+  },
+  {
+    "id": "REQ-004",
+    "requirement": "Verified online payment only",
+    "milestone": "Milestone 6",
+    "area": "payments",
+    "verification": "Webhook/signature/idempotency tests"
+  },
+  {
+    "id": "REQ-005",
+    "requirement": "Separate platform billing",
+    "milestone": "Milestone 6",
+    "area": "billing/payments",
+    "verification": "Merchant-context tests"
+  },
+  {
+    "id": "REQ-006",
+    "requirement": "Three modes",
+    "milestone": "Milestone 7",
+    "area": "apps/packages/ui",
+    "verification": "Visual/accessibility tests"
+  },
+  {
+    "id": "REQ-007",
+    "requirement": "Typed voice tools",
+    "milestone": "Milestone 8",
+    "area": "voice-agent/backend",
+    "verification": "Contract tests"
+  },
+  {
+    "id": "REQ-008",
+    "requirement": "Critical field confirmation",
+    "milestone": "Milestone 9",
+    "area": "voice flows/evals",
+    "verification": "Audio conversation tests"
+  },
+  {
+    "id": "REQ-009",
+    "requirement": "Human fallback",
+    "milestone": "Milestone 10",
+    "area": "telephony/handoffs",
+    "verification": "Transfer/fallback e2e"
+  },
+  {
+    "id": "REQ-010",
+    "requirement": "Minimal WhatsApp booking",
+    "milestone": "Milestone 11",
+    "area": "messaging/guest web",
+    "verification": "Mobile e2e"
+  },
+  {
+    "id": "REQ-011",
+    "requirement": "n8n safety boundary",
+    "milestone": "Milestone 12",
+    "area": "automation",
+    "verification": "No DB credential/write tests"
+  },
+  {
+    "id": "REQ-012",
+    "requirement": "Usage not cutting active calls",
+    "milestone": "Milestone 13",
+    "area": "billing/voice",
+    "verification": "Threshold integration test"
+  },
+  {
+    "id": "REQ-013",
+    "requirement": "20 concurrent calls",
+    "milestone": "Milestone 14",
+    "area": "voice/infra",
+    "verification": "Load test"
+  },
+  {
+    "id": "REQ-014",
+    "requirement": "Backup restore",
+    "milestone": "Milestone 14",
+    "area": "infra/database",
+    "verification": "Restore evidence"
+  },
+  {
+    "id": "REQ-015",
+    "requirement": "Native voice approval",
+    "milestone": "Milestone 15",
+    "area": "voice eval",
+    "verification": "Human benchmark report"
+  }
+]

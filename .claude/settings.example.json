@@ -1,0 +1,10 @@
+{
+  "autoMemoryEnabled": true,
+  "permissions": {
+    "deny": [
+      "Bash(rm -rf /:*)",
+      "Bash(git push --force:*)",
+      "Bash(terraform destroy:*)"
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "brand": {
+    "coreBlue": "#0A3DFF",
+    "brightBlue": "#007BFF",
+    "cyan": "#00E5FF",
+    "teal": "#00FFC6",
+    "deepNavy": "#081026",
+    "warmCoral": "#FF9B66",
+    "softPeach": "#FFE3D2"
+  },
+  "themes": {
+    "cloudLight": {
+      "page": "#F8FAFF",
+      "surface": "#FFFFFF",
+      "textPrimary": "#081026",
+      "textSecondary": "#536178",
+      "border": "#DCE5F3",
+      "primary": "#0A3DFF"
+    },
+    "warmHorizonSunset": {
+      "page": "#FFF7F1",
+      "surface": "#FFFDFC",
+      "textPrimary": "#182039",
+      "textSecondary": "#655F68",
+      "border": "#EADBD2",
+      "primary": "#164AEF"
+    },
+    "midnightStayDark": {
+      "page": "#07101F",
+      "surface": "#0E1A2D",
+      "textPrimary": "#F7FAFF",
+      "textSecondary": "#B8C3D3",
+      "border": "#25364F",
+      "primary": "#5275FF"
+    }
+  }
+}

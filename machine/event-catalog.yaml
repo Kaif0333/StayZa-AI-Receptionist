@@ -1,0 +1,26 @@
+events:
+  - organization.created
+  - property.created
+  - property.onboarding_submitted
+  - property.go_live_approved
+  - room.created
+  - room.condition_changed
+  - enquiry.created
+  - hold.created
+  - hold.extended
+  - hold.expired
+  - payment.link_created
+  - payment.succeeded
+  - payment.failed
+  - payment.refunded
+  - booking.confirmed
+  - booking.cancelled
+  - guest.checked_in
+  - guest.checked_out
+  - call.started
+  - call.completed
+  - call.failed
+  - handoff.requested
+  - handoff.connected
+  - usage.threshold_reached
+  - subscription.payment_failed

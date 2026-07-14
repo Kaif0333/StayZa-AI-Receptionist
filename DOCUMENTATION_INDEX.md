@@ -1,0 +1,97 @@
+# StayZa Documentation Index
+
+## Authority
+
+| Priority | Source | Purpose |
+|---:|---|---|
+| 1 | Safety, legal, privacy, tenant, booking, and payment integrity rules | Non-negotiable protection boundary |
+| 2 | Master Bible | Product and engineering source of truth |
+| 3 | Approved ADRs | Locked architecture decisions |
+| 4 | Approved supplements | Controlled specification additions |
+| 5 | Approved change requests | Controlled amendments and clarifications |
+| 6 | Active milestone implementation plan | Exact repository-specific execution plan |
+| 7 | Focused specification documents | Task-specific views of the Bible |
+| 8 | Code and automated tests | Implemented behavior and evidence |
+| 9 | Mockups and exploratory notes | Non-authoritative inspiration |
+
+A lower-priority source cannot silently override a higher-priority source.
+
+## Directory map
+
+- `docs/00-governance/` — authority, decisions, constraints, glossary, change control
+- `docs/01-product/` — vision, goals, requirements, scope, personas, journeys, pricing
+- `docs/02-design/` — brand, UI/UX, information architecture, accessibility, motion
+- `docs/03-architecture/` — system, domain, database, APIs, events, tenancy
+- `docs/04-voice-ai/` — voice runtime, providers, flows, tools, evaluation
+- `docs/05-automation-messaging/` — n8n, jobs, events, WhatsApp/email/SMS
+- `docs/06-security/` — security, privacy, threat model, incident response
+- `docs/07-engineering/` — repository, coding, setup, tests, CI/CD, deployment, runbooks
+- `docs/08-roadmap/` — roadmap, milestone contracts, pilot, go-live
+- `docs/09-prompts/` — controlled agent prompts
+- `docs/10-templates/` — reusable documentation and evidence templates
+- `docs/11-adrs/` — architecture decision records
+- `docs/12-future/` — post-MVP specialist module specifications
+- `docs/decisions/` — compatibility pointers for legacy Master Bible ADR paths
+- `docs/runbooks/` — stable entry points into the detailed engineering runbooks
+- `docs/implementation/` — current status, handoff checklist, and milestone plans
+- `docs/source-of-truth/` — canonical Master Bible and live review report
+- `machine/` — machine-readable decision aids; read `machine/README.md` before using them
+- `packages/brand/source/drive-originals/` — received approved original brand assets
+- `packages/brand/derived/` — approved generated derivatives, currently unavailable
+- `packages/brand/manifest.json` — brand asset checksums and intended use
+
+## Task-specific reading
+
+### Frontend work
+
+Read:
+
+- `apps/AGENTS.md`
+- `docs/02-design/`
+- `docs/01-product/USER_JOURNEYS.md`
+- relevant route and API documents
+
+### Backend work
+
+Read:
+
+- `services/backend/AGENTS.md`
+- `docs/03-architecture/`
+- `docs/06-security/`
+- active milestone contract
+
+### Booking/payment work
+
+Also read the closer `AGENTS.override.md`.
+
+### Voice work
+
+Read:
+
+- `services/voice-agent/AGENTS.md`
+- all `docs/04-voice-ai/`
+- provider validation gates
+
+### Automation work
+
+Read:
+
+- `n8n/AGENTS.md`
+- `docs/05-automation-messaging/`
+- n8n license boundary
+
+### Infrastructure work
+
+Read:
+
+- `infra/AGENTS.md`
+- deployment, observability, backup, incident, and release docs
+
+
+## Version 3.0 detailed specifications
+
+Start at `SPECIFICATIONS.md`.
+
+Future modules are under `docs/12-future/`.
+
+Claude Code uses `.claude/rules/` for path-scoped guidance. Codex uses the root and nested `AGENTS.md` hierarchy.
