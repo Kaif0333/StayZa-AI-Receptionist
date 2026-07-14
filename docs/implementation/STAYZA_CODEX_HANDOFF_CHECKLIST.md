@@ -14,11 +14,11 @@
 
 ## Milestone 0 deliverables before feature implementation
 
-- [ ] `.env.example` contains names and safe examples only, never secrets.
+- [x] `.env.example` contains names and safe examples only, never secrets.
 - [ ] `.codex/setup.sh` and `.codex/maintenance.sh` are implemented and tested.
-- [ ] Local PostgreSQL, Redis, object storage, and provider simulators are defined.
-- [ ] Root bootstrap, lint, type-check, test, migration, build, security, and load-test commands are implemented.
-- [ ] CI, dependency pinning, secret scanning, and evidence locations are established.
+- [x] Local PostgreSQL, Redis, object storage, and provider simulators are defined.
+- [x] Root bootstrap, lint, type-check, test, migration, build, security, and load-test commands are implemented.
+- [x] CI, dependency pinning, secret scanning, and evidence locations are established.
 - [ ] Missing approved brand derivatives are recovered from an authorized source or regenerated and visually approved before visual implementation depends on them.
 
 ## Every milestone
@@ -32,3 +32,5 @@
 - [ ] Stop at the milestone acceptance gate.
 
 No unchecked item may be reported as completed. Missing credentials or external approvals must be marked as simulated, deferred, or blocked.
+
+The POSIX setup and maintenance scripts are implemented and contract-tested, but remain unchecked until they execute successfully on Linux CI. Missing derivatives are also intentionally unchecked because they have not been recovered or visually approved; Milestone 0 does not depend on them.

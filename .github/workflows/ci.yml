@@ -46,6 +46,7 @@ jobs:
       - name: Validate repository contracts and manifests
         run: |
           uv run python -m unittest discover -s tests/repository -v
+          uv run python scripts/refresh_documentation_manifest.py --check
           pnpm validate:repository
       - name: Validate Compose and workspace YAML
         run: |

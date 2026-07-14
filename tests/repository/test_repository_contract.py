@@ -28,6 +28,7 @@ class RepositoryContractTest(unittest.TestCase):
             "pnpm build",
             "pnpm security:scan",
             "pnpm test:e2e",
+            "uv run python scripts/refresh_documentation_manifest.py --check",
         ):
             with self.subTest(command=command):
                 self.assertIn(command, workflow)

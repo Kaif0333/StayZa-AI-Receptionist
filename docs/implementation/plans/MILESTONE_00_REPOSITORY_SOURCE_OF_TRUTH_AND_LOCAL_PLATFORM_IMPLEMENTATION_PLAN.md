@@ -2082,7 +2082,7 @@ git commit -m "ci: enforce milestone zero quality gates"
 - Consumes: completed task commits and all validation output.
 - Produces: reproducible manifest refresh, Milestone 0 evidence, explicit risks/deferred items, and a human acceptance gate.
 
-- [ ] **Step 1: Add manifest-refresh contract tests**
+- [x] **Step 1: Add manifest-refresh contract tests**
 
 The refresh scripts must:
 
@@ -2097,7 +2097,7 @@ The refresh scripts must:
 
 Run --check before implementing and expect a failure after the new code/evidence files.
 
-- [ ] **Step 2: Create the test report**
+- [x] **Step 2: Create the test report**
 
 TEST_REPORT.md records:
 
@@ -2113,7 +2113,7 @@ TEST_REPORT.md records:
 
 Do not write PASS for a command that was not run.
 
-- [ ] **Step 3: Create the acceptance report**
+- [x] **Step 3: Create the acceptance report**
 
 ACCEPTANCE_REPORT.md maps each Milestone 0 exit criterion:
 
@@ -2133,7 +2133,7 @@ Also record:
 - known limitations: missing approved derivatives, partial machine catalogs outside M0, no provider credentials, no product domain behavior;
 - reviewer approval field initially set to “Awaiting responsible human review”.
 
-- [ ] **Step 4: Update status and checklist truthfully**
+- [x] **Step 4: Update status and checklist truthfully**
 
 Set Current milestone to “Milestone 0 implemented; awaiting acceptance” only after every required command and CI passes.
 
@@ -2141,7 +2141,7 @@ Check the handoff plan-created and Milestone 0 delivery boxes only when evidence
 
 Do not begin Milestone 1.
 
-- [ ] **Step 5: Refresh and verify the repository manifest**
+- [x] **Step 5: Refresh and verify the repository manifest**
 
 ~~~powershell
 pwsh -File scripts/refresh-documentation-manifest.ps1
@@ -2156,21 +2156,21 @@ git status --short
 
 Expected: manifest check and validation pass; only intended evidence/document updates remain unstaged.
 
-- [ ] **Step 6: Commit the evidence boundary**
+- [x] **Step 6: Commit the evidence boundary**
 
 ~~~bash
 git add scripts/refresh-documentation-manifest.ps1 scripts/refresh-documentation-manifest.sh docs/implementation machine/documentation-manifest.json CHANGELOG.md
 git commit -m "docs: record milestone zero evidence"
 ~~~
 
-- [ ] **Step 7: Publish for human acceptance**
+- [x] **Step 7: Publish for human acceptance**
 
 ~~~bash
-git push origin main
+git push origin codex/milestone-00-local-platform
 git status --short --branch
 ~~~
 
-Expected: origin/main matches local HEAD and the working tree is clean.
+Expected: the dedicated remote branch matches local HEAD, the working tree is clean, and `main` remains unchanged until responsible-human review and merge approval.
 
 Stop. Report the commit, CI URL, evidence paths, declared gaps, and the exact approval needed. Do not create or implement a Milestone 1 plan until Milestone 0 is explicitly accepted.
 

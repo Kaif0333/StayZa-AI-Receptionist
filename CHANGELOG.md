@@ -1,5 +1,14 @@
 # Documentation Pack Changelog
 
+## Milestone 0 implementation and local evidence — 14 July 2026
+
+- Implemented the pinned monorepo, local PostgreSQL/Redis/MinIO platform, migration, synthetic seed, health API, and deterministic provider simulators.
+- Implemented StayZa semantic tokens, three appearance modes, a shared accessible shell, and marketing, hotel, and admin Next.js applications.
+- Added cross-platform bootstrap/maintenance commands, least-privilege CI, secret and dependency scans, license decisions, and CycloneDX SBOM generation.
+- Passed the local lint, format, type-check, unit, integration, Playwright, build, migration rollback/reapply, security, and bounded health-smoke gates.
+- Added deterministic documentation-manifest reconciliation and Milestone 0 test/acceptance reports.
+- Kept Milestone 1 blocked pending GitHub CI, manual accessibility review, and explicit responsible-human acceptance.
+
 ## Milestone 0 planning — 14 July 2026
 
 - Added the repository-specific Milestone 0 implementation plan after inspecting

@@ -2,8 +2,9 @@
 
 ## Current milestone
 
-Milestone 0 planning is complete and awaiting responsible-human review and
-approval. Product implementation has not started.
+Milestone 0 is implemented and locally validated on
+`codex/milestone-00-local-platform`. GitHub CI, manual accessibility review, and
+responsible-human acceptance remain pending. Milestone 1 has not started.
 
 ## Completed
 
@@ -16,19 +17,24 @@ approval. Product implementation has not started.
   security controls, testing gates, and current repository state.
 - Runtime, dependency, container, local-service, test, evidence, rollback, and
   task-level file contracts pinned in the plan.
+- Pinned monorepo toolchain and frozen JavaScript/Python dependency graphs implemented.
+- Local PostgreSQL, Redis, private MinIO object storage, migration, and guarded synthetic seed implemented.
+- Typed health endpoints and deterministic provider simulators implemented and integration-tested.
+- StayZa tokens, three themes, shared accessible UI shell, and marketing/hotel/admin application shells implemented.
+- Cross-platform bootstrap and maintenance commands, CI, security scanning, dependency audits, and CycloneDX SBOM generation implemented.
+- Local lint, formatting, type-check, unit, integration, browser, build, security, migration rollback/reapply, and bounded health-smoke gates passed.
+- Milestone 0 test and acceptance evidence recorded under `docs/implementation/evidence/milestone-00/`.
 
 ## Next required action
 
-The responsible human reviews
-`docs/implementation/plans/MILESTONE_00_REPOSITORY_SOURCE_OF_TRUTH_AND_LOCAL_PLATFORM_IMPLEMENTATION_PLAN.md`.
-Implementation may begin only after explicit approval, and must then follow the
-plan task by task without widening into Milestone 1.
+Publish the dedicated branch for review, obtain a green GitHub CI run, complete
+the declared manual accessibility checks, and have the responsible human review
+`docs/implementation/evidence/milestone-00/ACCEPTANCE_REPORT.md`. Merge to
+`main` only after that review. Do not begin Milestone 1 before explicit acceptance.
 
 ## Blockers
 
-- Five approved brand derivative files referenced by the original v3.1 manifest were not present in the received workspace.
+- Five approved brand derivative files referenced by the original v3.1 manifest were not present in the received workspace; Milestone 0 does not depend on them.
+- GitHub CI has not yet run for the dedicated branch because the workflow intentionally triggers on pull requests and `main`, not ordinary branch pushes.
+- Manual keyboard order, visible-focus, 200% text zoom, and screen-reader review remain responsible-human accessibility gates.
 - Production accounts, credentials, native-language evaluation, legal approval, and pilot properties are external gates, not Milestone 0 blockers.
-- Environment bootstrap scripts and `.env.example` remain Milestone 0 deliverables; they were not fabricated during documentation reorganization.
-- The local workstation currently has Docker and Corepack, but its Node.js and
-  Python patch versions do not match the plan pins; pnpm, uv, and Make are not
-  currently installed. Task 1 and Task 9 explicitly handle these prerequisites.
