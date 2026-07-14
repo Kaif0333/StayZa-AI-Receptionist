@@ -625,7 +625,12 @@ git commit -m "build: add pinned local dependencies"
 - Consumes: DATABASE_URL, REDIS_URL, APP_NAME, APP_VERSION, and APP_ENV.
 - Produces: GET /health/live, /health/ready, /health/database, /health/redis, and a HealthProbe protocol reused by real dependency probes and tests.
 
-- [ ] **Step 1: Write failing health-service tests**
+**Execution hardening (14 July 2026):** API tests use `httpx.ASGITransport`
+instead of FastAPI's deprecated TestClient compatibility layer. The application
+lifespan closes Redis and SQLAlchemy resources deterministically, and strict
+typing uses explicit casts at Starlette's dynamic `app.state` boundary.
+
+- [x] **Step 1: Write failing health-service tests**
 
 Create services/backend/tests/unit/test_health_service.py:
 
@@ -689,7 +694,7 @@ def test_liveness_has_stable_safe_payload() -> None:
     }
 ~~~
 
-- [ ] **Step 2: Verify the red state**
+- [x] **Step 2: Verify the red state**
 
 Run:
 
@@ -700,7 +705,7 @@ uv run pytest services/backend/tests/unit/test_health_service.py services/backen
 
 Expected: collection fails because stayza.health and stayza.main do not exist.
 
-- [ ] **Step 3: Implement typed health models and orchestration**
+- [x] **Step 3: Implement typed health models and orchestration**
 
 Create services/backend/src/stayza/health/models.py:
 
@@ -761,7 +766,7 @@ class HealthService:
         )
 ~~~
 
-- [ ] **Step 4: Implement configuration and real probes**
+- [x] **Step 4: Implement configuration and real probes**
 
 Create services/backend/src/stayza/config.py:
 
@@ -865,7 +870,7 @@ def create_redis_client(url: str) -> Redis:
     return Redis.from_url(url, decode_responses=True)
 ~~~
 
-- [ ] **Step 5: Implement stable HTTP contracts**
+- [x] **Step 5: Implement stable HTTP contracts**
 
 Create services/backend/src/stayza/health/router.py:
 
@@ -945,7 +950,7 @@ app = create_app()
 
 Create empty __init__.py files under stayza, health, and infrastructure.
 
-- [ ] **Step 6: Run unit checks**
+- [x] **Step 6: Run unit checks**
 
 ~~~powershell
 uv run pytest services/backend/tests/unit/test_health_service.py services/backend/tests/unit/test_health_api.py -v
@@ -955,7 +960,7 @@ uv run mypy services/backend/src
 
 Expected: all tests, lint, and strict typing pass.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ~~~bash
 git add services/backend
