@@ -6,7 +6,7 @@
 
 **Architecture:** Use a pnpm/Turborepo workspace for three Next.js App Router applications and shared TypeScript packages, plus one uv-managed FastAPI modular-monolith package reused by future API, worker, and scheduler entry points. Docker Compose owns local PostgreSQL, Redis, and MinIO only; application processes run through pinned workspace commands so local development and CI exercise the same lockfiles. A local-only dev_seed PostgreSQL schema stores the deterministic demo scenario without creating premature Milestone 1–5 production domain tables.
 
-**Tech Stack:** Node.js 24.18.0 LTS, pnpm 11.13.0, TypeScript 7.0.2, Next.js 16.2.10, React 19.2.7, Tailwind CSS 4.3.2, Vitest 4.1.10, Playwright 1.61.1, Python 3.13.14, uv 0.11.28, FastAPI 0.139.0, SQLAlchemy 2.0.51, Alembic 1.18.5, PostgreSQL 18.4, Redis 8.6.4, MinIO RELEASE.2025-09-07T16-13-09Z, Docker Compose, GitHub Actions.
+**Tech Stack:** Node.js 24.18.0 LTS, pnpm 11.13.0, TypeScript 6.0.3, Next.js 16.2.10, React 19.2.7, Tailwind CSS 4.3.2, Vitest 4.1.10, Playwright 1.61.1, Python 3.13.14, uv 0.11.28, FastAPI 0.139.0, SQLAlchemy 2.0.51, Alembic 1.18.5, PostgreSQL 18.4, Redis 8.6.4, MinIO RELEASE.2025-09-07T16-13-09Z, Docker Compose, GitHub Actions.
 
 ## Global Constraints
 
@@ -187,11 +187,11 @@ catalog:
   next: 16.2.10
   react: 19.2.7
   react-dom: 19.2.7
-  typescript: 7.0.2
+  typescript: 6.0.3
   tailwindcss: 4.3.2
   "@tailwindcss/postcss": 4.3.2
   postcss: 8.5.19
-  eslint: 10.7.0
+  eslint: 9.39.5
   eslint-config-next: 16.2.10
   prettier: 3.9.5
   vitest: 4.1.10
@@ -1523,18 +1523,33 @@ git commit -m "feat(ui): establish brand and theme token contracts"
 - Create: packages/ui/src/theme/theme-selector.tsx
 - Create: packages/ui/src/theme/theme-preview.tsx
 - Create: packages/ui/src/shell/app-shell.tsx
+- Create: packages/ui/src/styles/shell.css
 - Create: packages/ui/src/index.ts
 - Create: packages/ui/tests/theme-provider.test.tsx
 - Create: packages/i18n/package.json
 - Create: packages/i18n/messages/en.json
 - Create: packages/i18n/src/index.ts
+- Create: packages/i18n/tsconfig.json
+- Create: eslint.config.mjs
+- Modify: package.json
+- Modify: pnpm-workspace.yaml
+- Modify: tests/repository/test_repository_contract.py
 
 **Interfaces:**
 
 - Consumes: generated tokens.css and approved English copy resources.
 - Produces: StayZaTheme, ThemeProvider, ThemeSelector, ThemePreview, and AppShell used identically by all three applications.
 
-- [ ] **Step 1: Write failing theme behavior tests**
+**Execution correction and hardening (14 July 2026):** The current Next lint
+stack declares TypeScript `>=4.8.4 <6.1.0`, and its React plugin supports ESLint
+through major 9. The repository pins TypeScript 6.0.3 and ESLint 9.39.5 instead
+of the incompatible original 7.0.2/10.7.0 pair. Theme state uses
+`useSyncExternalStore` for hydration-safe system, storage, and cross-tab
+synchronization. Radix renders native buttons with radiogroup/radio semantics,
+visible labels, icons, `aria-checked`, roving keyboard focus, and persistent
+reduced-motion-safe state feedback.
+
+- [x] **Step 1: Write failing theme behavior tests**
 
 Test these exact behaviors with Vitest, Testing Library, user-event, and jsdom:
 
@@ -1553,7 +1568,7 @@ pnpm --dir packages/ui test
 
 Expected: FAIL because theme components do not exist.
 
-- [ ] **Step 2: Implement the stable theme vocabulary**
+- [x] **Step 2: Implement the stable theme vocabulary**
 
 Create theme-types.ts:
 
@@ -1578,7 +1593,7 @@ ThemeProvider must:
 - expose theme and setTheme through a typed context;
 - use a hydration-safe client component.
 
-- [ ] **Step 3: Implement the selector and shell**
+- [x] **Step 3: Implement the selector and shell**
 
 ThemeSelector uses Radix ToggleGroup and Lucide Sun, CloudSun, and Moon icons. Each item has visible text and an aria-label matching Light, Sunset, or Dark.
 
@@ -1596,7 +1611,7 @@ export interface AppShellProps {
 
 AppShell renders one header, one main landmark, one theme selector, a simulated-data badge, and no metrics, certifications, or customer claims.
 
-- [ ] **Step 4: Create translation resources**
+- [x] **Step 4: Create translation resources**
 
 packages/i18n/messages/en.json:
 
@@ -1627,7 +1642,7 @@ packages/i18n/messages/en.json:
 }
 ~~~
 
-- [ ] **Step 5: Run focused tests**
+- [x] **Step 5: Run focused tests**
 
 ~~~powershell
 pnpm --dir packages/ui test
@@ -1637,7 +1652,7 @@ pnpm --dir packages/ui lint
 
 Expected: behavior, typing, and lint pass.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ~~~bash
 git add packages/ui packages/i18n

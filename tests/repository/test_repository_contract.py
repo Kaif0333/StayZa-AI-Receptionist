@@ -19,6 +19,8 @@ class RepositoryContractTest(unittest.TestCase):
         workspace = (ROOT / "pnpm-workspace.yaml").read_text(encoding="utf-8")
         for member in ("apps/*", "packages/*"):
             self.assertIn(member, workspace)
+        self.assertIn("typescript: 6.0.3", workspace)
+        self.assertIn("eslint: 9.39.5", workspace)
 
         pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         self.assertIn('requires-python = "==3.13.14"', pyproject)
@@ -30,6 +32,8 @@ class RepositoryContractTest(unittest.TestCase):
     def test_dependency_build_scripts_are_explicitly_allowlisted(self) -> None:
         workspace = (ROOT / "pnpm-workspace.yaml").read_text(encoding="utf-8")
         self.assertIn("libxmljs2: true", workspace)
+        self.assertIn("sharp: true", workspace)
+        self.assertIn("unrs-resolver: true", workspace)
         self.assertNotIn("set this to true or false", workspace)
 
     def test_root_text_files_are_stable_in_fresh_checkouts(self) -> None:

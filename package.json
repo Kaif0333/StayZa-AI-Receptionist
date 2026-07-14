@@ -31,7 +31,11 @@
     "@playwright/test": "catalog:",
     "concurrently": "10.0.3",
     "eslint": "catalog:",
+    "eslint-config-next": "catalog:",
+    "next": "catalog:",
     "prettier": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "turbo": "2.10.5",
     "typescript": "catalog:"
   }

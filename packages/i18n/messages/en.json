@@ -1,0 +1,24 @@
+{
+  "common": {
+    "simulatedData": "Synthetic demo data",
+    "themeLabel": "Appearance",
+    "light": "Light",
+    "sunset": "Sunset",
+    "dark": "Dark"
+  },
+  "marketing": {
+    "eyebrow": "AI receptionist for hospitality",
+    "title": "Answer Every Call. Capture Every Opportunity.",
+    "description": "StayZa answers hotel calls, checks rooms, handles enquiries, and helps guests continue bookings through WhatsApp."
+  },
+  "hotel": {
+    "eyebrow": "Hotel workspace preview",
+    "title": "A calm front desk for every shift.",
+    "description": "This Milestone 0 shell proves layout, themes, accessibility, and local platform health without implementing hotel operations."
+  },
+  "admin": {
+    "eyebrow": "StayZa operations preview",
+    "title": "Platform controls with stronger boundaries.",
+    "description": "This Milestone 0 shell contains no customer data, support access, or production provider controls."
+  }
+}

@@ -1,0 +1,268 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+  color: var(--text-primary);
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+.stayza-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 85% 5%,
+      color-mix(in srgb, var(--primary) 12%, transparent),
+      transparent 28rem
+    ),
+    var(--page);
+}
+
+.stayza-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.stayza-product {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text-primary);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.stayza-product-mark {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--primary);
+  color: var(--surface);
+  font-weight: 800;
+}
+
+.stayza-main {
+  display: grid;
+  gap: 3rem;
+  width: min(100% - 2rem, 75rem);
+  margin-inline: auto;
+  padding-block: clamp(3rem, 8vw, 7rem);
+}
+
+.stayza-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 2rem;
+}
+
+.stayza-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.stayza-hero h1,
+.stayza-theme-preview h2 {
+  max-width: 17ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 7vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+}
+
+.stayza-theme-preview h2 {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+}
+
+.stayza-description {
+  max-width: 48rem;
+  margin: 1.25rem 0 0;
+  color: var(--text-secondary);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.7;
+}
+
+.stayza-synthetic-badge,
+.stayza-status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.55rem 0.8rem;
+}
+
+.stayza-theme-control {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.stayza-theme-label {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.stayza-theme-selector {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.85rem;
+  background: var(--surface);
+}
+
+.stayza-theme-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  border: 0;
+  border-radius: 0.62rem;
+  padding-inline: 0.7rem;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.stayza-theme-option:hover {
+  background: var(--page-secondary);
+  color: var(--text-primary);
+}
+
+.stayza-theme-option[data-state="on"] {
+  background: var(--primary);
+  color: var(--surface);
+  box-shadow: 0 0 0 1px var(--primary-hover);
+}
+
+.stayza-theme-option:focus-visible,
+.stayza-product:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.stayza-theme-preview {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background: var(--surface);
+  box-shadow: 0 1rem 4rem
+    color-mix(in srgb, var(--text-primary) 8%, transparent);
+}
+
+.stayza-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.stayza-preview-card {
+  min-height: 13rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--page-secondary);
+}
+
+.stayza-preview-card--raised {
+  background: var(--surface-raised);
+}
+
+.stayza-preview-card h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.stayza-preview-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.stayza-status--available {
+  border-color: var(--room-available);
+  color: var(--room-available);
+}
+
+.stayza-status--held {
+  border-color: var(--room-held);
+  color: var(--room-held);
+}
+
+.stayza-status--occupied {
+  border-color: var(--room-occupied);
+  color: var(--room-occupied);
+}
+
+@media (max-width: 48rem) {
+  .stayza-header,
+  .stayza-hero {
+    align-items: stretch;
+    grid-template-columns: 1fr;
+  }
+
+  .stayza-header {
+    display: grid;
+  }
+
+  .stayza-theme-selector {
+    width: 100%;
+  }
+
+  .stayza-theme-option {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .stayza-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stayza-theme-option {
+    transition-duration: 0.01ms;
+  }
+}
