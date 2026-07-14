@@ -1673,7 +1673,7 @@ git commit -m "feat(ui): add accessible three-theme shell"
 - Consumes: @stayza/ui, @stayza/brand, and @stayza/i18n.
 - Produces: three App Router applications, main shell routes, theme-preview routes, and ports 3000, 3001, and 3002.
 
-- [ ] **Step 1: Write the failing app contract**
+- [x] **Step 1: Write the failing app contract**
 
 The test must assert for each application:
 
@@ -1693,7 +1693,7 @@ python -m unittest tests.repository.test_app_contract -v
 
 Expected: FAIL because the app directories do not exist.
 
-- [ ] **Step 2: Generate exact Next.js 16 applications**
+- [x] **Step 2: Generate exact Next.js 16 applications**
 
 ~~~powershell
 pnpm dlx create-next-app@16.2.10 apps/marketing-web --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-pnpm --yes
@@ -1703,7 +1703,7 @@ pnpm dlx create-next-app@16.2.10 apps/admin-web --ts --tailwind --eslint --app -
 
 Replace generated dependency versions with catalog: entries from pnpm-workspace.yaml and remove starter images/copy.
 
-- [ ] **Step 3: Configure each application explicitly**
+- [x] **Step 3: Configure each application explicitly**
 
 Each next.config.ts must use:
 
@@ -1740,7 +1740,7 @@ Application scripts:
 | hotel-web | next dev --port 3001 | next start --port 3001 |
 | admin-web | next dev --port 3002 | next start --port 3002 |
 
-- [ ] **Step 4: Verify all shells**
+- [x] **Step 4: Verify all shells**
 
 ~~~powershell
 pnpm install
@@ -1750,7 +1750,7 @@ pnpm turbo run lint typecheck build
 
 Expected: app contract passes and all three Next.js applications lint, type-check, and build.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ~~~bash
 git add apps packages pnpm-lock.yaml tests/repository/test_app_contract.py

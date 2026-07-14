@@ -21,7 +21,7 @@
       "outputs": ["coverage/**"]
     },
     "build": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["^build", "typecheck"],
       "outputs": [".next/**", "dist/**", "!.next/cache/**"]
     }
   }
