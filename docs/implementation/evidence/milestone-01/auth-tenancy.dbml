@@ -1,0 +1,253 @@
+// StayZa Milestone 1 authentication, tenancy, RBAC, support, and audit schema.
+// Generated/reviewed with migration 0002_auth_tenancy_rbac.
+// Forced-RLS tables are marked in their table notes.
+
+Table users [note: 'Global identity table; intentionally RLS-exempt per ADR-0011'] {
+  id uuid [pk]
+  email_canonical text [unique]
+  phone_canonical text [unique]
+  password_hash text [not null]
+  status text [not null]
+  email_verified_at timestamptz
+  phone_verified_at timestamptz
+  password_changed_at timestamptz [not null]
+  disabled_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  version int [not null]
+}
+
+Table organizations [note: 'Tenant root; ENABLE and FORCE RLS'] {
+  id uuid [pk]
+  legal_name text [not null]
+  display_name text [not null]
+  slug text [not null, unique]
+  status text [not null]
+  default_locale text [not null]
+  timezone text [not null]
+  currency text [not null]
+  created_by_user_id uuid [not null, ref: > users.id]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  version int [not null]
+}
+
+Table properties [note: 'Organization/property scoped; ENABLE and FORCE RLS'] {
+  id uuid [pk]
+  organization_id uuid [not null, ref: > organizations.id]
+  code text [not null]
+  name text [not null]
+  status text [not null]
+  timezone text [not null]
+  currency text [not null]
+  address jsonb [not null]
+  contact jsonb [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  version int [not null]
+
+  indexes {
+    (organization_id, code) [unique]
+    (id, organization_id) [unique]
+    (organization_id, status)
+  }
+}
+
+Table memberships [note: 'User-to-organization relationship; ENABLE and FORCE RLS'] {
+  id uuid [pk]
+  organization_id uuid [not null, ref: > organizations.id]
+  user_id uuid [not null, ref: > users.id]
+  status text [not null]
+  invited_by_user_id uuid [ref: > users.id]
+  joined_at timestamptz
+  suspended_at timestamptz
+  revoked_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  version int [not null]
+
+  indexes {
+    (organization_id, user_id) [unique]
+    (id, organization_id) [unique]
+    (organization_id, status)
+  }
+}
+
+Table roles [note: 'Immutable global catalog; RLS-exempt and runtime read-only'] {
+  id uuid [pk]
+  code text [not null, unique]
+  display_name text [not null]
+  description text [not null]
+  is_internal boolean [not null]
+}
+
+Table permissions [note: 'Immutable global catalog; RLS-exempt and runtime read-only'] {
+  id uuid [pk]
+  code text [not null, unique]
+  description text [not null]
+  risk_level text [not null]
+}
+
+Table role_permissions [note: 'Immutable global role default catalog'] {
+  role_id uuid [not null, ref: > roles.id]
+  permission_id uuid [not null, ref: > permissions.id]
+
+  indexes {
+    (role_id, permission_id) [pk]
+  }
+}
+
+Table membership_roles [note: 'Organization/property-scoped assignments; ENABLE and FORCE RLS'] {
+  id uuid [pk]
+  organization_id uuid [not null]
+  membership_id uuid [not null]
+  role_id uuid [not null, ref: > roles.id]
+  property_id uuid
+  assigned_by_user_id uuid [not null, ref: > users.id]
+  assigned_at timestamptz [not null]
+
+  indexes {
+    (membership_id, role_id, property_id) [unique, note: 'NULLS NOT DISTINCT']
+    (membership_id, property_id)
+  }
+}
+
+Table membership_invitations [note: 'Hashed single-use tenant invitation; ENABLE and FORCE RLS'] {
+  id uuid [pk]
+  organization_id uuid [not null, ref: > organizations.id]
+  email_canonical text
+  phone_canonical text
+  token_hash bytea [not null, unique]
+  requested_roles jsonb [not null]
+  status text [not null]
+  expires_at timestamptz [not null]
+  accepted_at timestamptz
+  created_by_user_id uuid [not null, ref: > users.id]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  version int [not null]
+}
+
+Table sessions [note: 'Global server-revocable session table; RLS-exempt per ADR-0011'] {
+  id uuid [pk]
+  user_id uuid [not null, ref: > users.id]
+  family_id uuid [not null]
+  refresh_token_hash bytea [not null, unique]
+  audience text [not null]
+  status text [not null]
+  mfa_level text [not null]
+  rotation_counter int [not null]
+  last_seen_at timestamptz [not null]
+  idle_expires_at timestamptz [not null]
+  absolute_expires_at timestamptz [not null]
+  revoked_at timestamptz
+  revoked_reason text
+  ip_hash text
+  user_agent_hash text
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  version int [not null]
+}
+
+Table mfa_methods [note: 'Encrypted TOTP and hashed recovery material; RLS-exempt per ADR-0011'] {
+  id uuid [pk]
+  user_id uuid [not null, ref: > users.id]
+  method_type text [not null]
+  encrypted_secret bytea [not null]
+  recovery_code_hashes jsonb [not null]
+  confirmed_at timestamptz
+  last_used_step int
+  disabled_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  version int [not null]
+
+  indexes {
+    (user_id, method_type) [unique]
+  }
+}
+
+Table verification_tokens [note: 'Hashed, purpose-bound, single-use verification challenges'] {
+  id uuid [pk]
+  user_id uuid [not null, ref: > users.id]
+  identifier_kind text [not null]
+  token_hash bytea [not null, unique]
+  expires_at timestamptz [not null]
+  consumed_at timestamptz
+  created_at timestamptz [not null]
+}
+
+Table password_reset_tokens [note: 'Hashed, purpose-bound, single-use recovery challenges'] {
+  id uuid [pk]
+  user_id uuid [not null, ref: > users.id]
+  token_hash bytea [not null, unique]
+  expires_at timestamptz [not null]
+  consumed_at timestamptz
+  created_at timestamptz [not null]
+}
+
+Table support_access_grants [note: 'Time-bounded exact support scope; ENABLE and FORCE RLS'] {
+  id uuid [pk]
+  organization_id uuid [not null, ref: > organizations.id]
+  property_id uuid
+  support_user_id uuid [not null, ref: > users.id]
+  reason text [not null]
+  status text [not null]
+  starts_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  created_by_user_id uuid [not null, ref: > users.id]
+  revoked_by_user_id uuid [ref: > users.id]
+  revoked_at timestamptz
+  revoked_reason text
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  version int [not null]
+
+  indexes {
+    (id, organization_id) [unique]
+    (organization_id, support_user_id, status, expires_at)
+  }
+}
+
+Table support_grant_permissions [note: 'Exact delegated permission subset; ENABLE and FORCE RLS'] {
+  grant_id uuid [not null]
+  permission_id uuid [not null, ref: > permissions.id]
+  organization_id uuid [not null]
+  property_id uuid
+
+  indexes {
+    (grant_id, permission_id) [pk]
+  }
+}
+
+Table audit_events [note: 'Append-only through a narrow SECURITY DEFINER function; ENABLE and FORCE RLS'] {
+  id uuid [pk]
+  organization_id uuid [ref: > organizations.id]
+  property_id uuid
+  actor_type text [not null]
+  actor_id uuid
+  action text [not null]
+  resource_type text [not null]
+  resource_id uuid
+  outcome text [not null]
+  reason_code text
+  before_state jsonb
+  after_state jsonb
+  ip_hash text
+  user_agent text
+  request_id text
+  trace_id text
+  occurred_at timestamptz [not null]
+
+  indexes {
+    (organization_id, occurred_at)
+    (organization_id, resource_type, resource_id)
+  }
+}
+
+Ref: membership_roles.(membership_id, organization_id) > memberships.(id, organization_id)
+Ref: membership_roles.(property_id, organization_id) > properties.(id, organization_id)
+Ref: support_access_grants.(property_id, organization_id) > properties.(id, organization_id)
+Ref: support_grant_permissions.(grant_id, organization_id) > support_access_grants.(id, organization_id)
+Ref: support_grant_permissions.(property_id, organization_id) > properties.(id, organization_id)
+Ref: audit_events.(property_id, organization_id) > properties.(id, organization_id)

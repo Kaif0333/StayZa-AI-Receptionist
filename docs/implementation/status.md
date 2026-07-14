@@ -7,9 +7,11 @@ Milestone 0 is implemented and accepted on
 responsible human approved the Milestone 1 implementation plan and ADR-0011 on
 14 July 2026. Milestone 1 implementation is active on the stacked branch
 `codex/milestone-01-auth-tenancy-rbac`. Task 1's accepted architecture,
-dependency, lockfile, license, audit, and SBOM gates pass locally. Merge to
-`main` remains intentionally deferred until one or two additional phases
-provide a meaningful review increment.
+dependency, lockfile, license, audit, and SBOM gates pass locally and in GitHub
+CI. Task 2's schema, database-role, forced-RLS, context-isolation, schema-diff,
+and migration lifecycle gates pass locally. Merge to `main` remains
+intentionally deferred until one or two additional phases provide a meaningful
+review increment.
 
 ## Completed
 
@@ -48,14 +50,38 @@ provide a meaningful review increment.
 - Task 1 formatting, lint, strict type checking, 40 non-integration Python
   tests, JavaScript tests, repository integrity, secret scanning, dependency
   audits, and JavaScript/Python SBOM generation pass locally.
+- GitHub Actions run `29357349339` passed every required job for Task 1 commit
+  `7081285` on the stacked Milestone 1 branch.
+- Migration `0002_auth_tenancy_rbac` adds global authentication/session
+  foundations plus organization, property, membership, RBAC, support-grant,
+  and append-only audit models with reviewed DBML.
+- Alembic uses the owner URL while API/worker runtime uses a separately
+  provisioned `stayza_app` role with `NOSUPERUSER`, `NOCREATEDB`,
+  `NOCREATEROLE`, `NOINHERIT`, and `NOBYPASSRLS`.
+- Eight tenant tables enable and force PostgreSQL RLS. Live application-role
+  tests prove missing-context, wrong-tenant, wrong-property, pool-reset, and
+  attempted `row_security=off` isolation.
+- Transaction-local user, organization, property, audience, and support-grant
+  context is implemented; admin tenant context requires an explicit support
+  grant before settings can be applied.
+- Automated migration lifecycle testing proves downgrade to `0001`, complete
+  Milestone 1 table removal, clean reapply, and stable catalog counts. Alembic
+  reports no model/schema drift after reapply.
+- Task 2 local gates pass: formatting, lint, strict typing, 47 non-integration
+  Python tests, 6 live integration tests, all JavaScript tests, 6 Chromium
+  accessibility/responsiveness checks, production builds, repository
+  validation, secret scanning, dependency audits, and 577-component JavaScript
+  plus 100-component Python SBOM generation.
+- The post-test database contains zero user, organization, or property records;
+  Milestone 0's explicitly synthetic `dev_seed.scenarios` fixture remains
+  isolated from the production-domain schema.
 
 ## Next required action
 
-Publish Task 1 and confirm CI for its exact commit. Then implement Task 2 using
-red-green-refactor: the authentication/tenancy schema, separate migration and
-runtime database roles, forced RLS policies, transaction-local context, and
-migration downgrade/reapply proof. Do not merge to `main` until the project
-owner explicitly ends the current merge deferral.
+Commit and publish Task 2, then confirm CI for its exact commit. Continue with
+Task 3 using red-green-refactor: common versioned API contracts, error envelope,
+request/trace context, strict CORS, and CSRF foundations. Do not merge to `main`
+until the project owner explicitly ends the current merge deferral.
 
 ## Blockers
 

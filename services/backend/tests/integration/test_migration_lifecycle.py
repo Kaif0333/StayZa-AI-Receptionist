@@ -1,0 +1,93 @@
+from __future__ import annotations
+
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+from sqlalchemy import text
+from stayza.config import get_settings
+from stayza.infrastructure.database import create_database_engine
+
+ROOT = Path(__file__).resolve().parents[4]
+MILESTONE_ONE_TABLES = (
+    "audit_events",
+    "membership_invitations",
+    "membership_roles",
+    "memberships",
+    "mfa_methods",
+    "organizations",
+    "password_reset_tokens",
+    "permissions",
+    "properties",
+    "role_permissions",
+    "roles",
+    "sessions",
+    "support_access_grants",
+    "support_grant_permissions",
+    "users",
+    "verification_tokens",
+)
+EXPECTED_CATALOG_COUNTS = (18, 5, 30)
+
+
+def run_alembic(*arguments: str) -> None:
+    subprocess.run(
+        [sys.executable, "-m", "alembic", *arguments],
+        cwd=ROOT,
+        check=True,
+    )
+
+
+async def schema_state() -> tuple[bool, set[str], tuple[int, int, int] | None]:
+    engine = create_database_engine(get_settings().migration_database_url)
+    try:
+        async with engine.connect() as connection:
+            platform_table_exists = (
+                await connection.execute(text("SELECT to_regclass('public.platform_metadata')"))
+            ).scalar_one() is not None
+            existing_tables = {
+                table_name
+                for table_name in MILESTONE_ONE_TABLES
+                if (
+                    await connection.execute(
+                        text("SELECT to_regclass(:qualified_name)"),
+                        {"qualified_name": f"public.{table_name}"},
+                    )
+                ).scalar_one()
+                is not None
+            }
+            if "permissions" not in existing_tables:
+                return platform_table_exists, existing_tables, None
+            counts = (
+                (await connection.execute(text("SELECT count(*) FROM permissions"))).scalar_one(),
+                (await connection.execute(text("SELECT count(*) FROM roles"))).scalar_one(),
+                (
+                    await connection.execute(text("SELECT count(*) FROM role_permissions"))
+                ).scalar_one(),
+            )
+            return platform_table_exists, existing_tables, counts
+    finally:
+        await engine.dispose()
+
+
+@pytest.mark.integration
+@pytest.mark.asyncio
+async def test_migration_downgrades_reapplies_and_keeps_catalogs_idempotent() -> None:
+    run_alembic("upgrade", "head")
+    try:
+        before = await schema_state()
+        assert before == (True, set(MILESTONE_ONE_TABLES), EXPECTED_CATALOG_COUNTS)
+
+        run_alembic("downgrade", "0001_platform_metadata")
+        downgraded = await schema_state()
+        assert downgraded == (True, set(), None)
+
+        run_alembic("upgrade", "head")
+        reapplied = await schema_state()
+        assert reapplied == before
+
+        run_alembic("upgrade", "head")
+        assert await schema_state() == before
+    finally:
+        run_alembic("upgrade", "head")

@@ -189,7 +189,24 @@ function startDependencies() {
   initializeObjectStorage();
 }
 
+function bootstrapDatabaseRole() {
+  run("docker", [
+    "compose",
+    "exec",
+    "-T",
+    "postgres",
+    "psql",
+    "-U",
+    "stayza_local",
+    "-d",
+    "stayza_local",
+    "-f",
+    "/docker-entrypoint-initdb.d/20-stayza-app-role.sql",
+  ]);
+}
+
 function migrateAndSeed() {
+  bootstrapDatabaseRole();
   run(uv, ["run", "alembic", "upgrade", "head"]);
   run(uv, ["run", "python", "services/backend/scripts/seed_local.py"]);
 }

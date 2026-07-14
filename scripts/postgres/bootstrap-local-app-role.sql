@@ -1,0 +1,15 @@
+\set ON_ERROR_STOP on
+
+SELECT format(
+  'CREATE ROLE %I LOGIN PASSWORD %L NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS',
+  'stayza_app',
+  'stayza-local-app-only'
+)
+WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'stayza_app')
+\gexec
+
+ALTER ROLE stayza_app
+  WITH LOGIN PASSWORD 'stayza-local-app-only'
+  NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;
+
+GRANT CONNECT ON DATABASE stayza_local TO stayza_app;

@@ -20,7 +20,9 @@ async def seed() -> None:
     if payload.get("synthetic") is not True:
         raise RuntimeError("Demo seed must be explicitly synthetic")
 
-    engine = create_database_engine(settings.database_url)
+    # Milestone 0's synthetic dev_seed schema is intentionally outside the
+    # production domain/RLS model and remains an owner-only local fixture.
+    engine = create_database_engine(settings.migration_database_url)
     try:
         async with engine.begin() as connection:
             await connection.execute(text("CREATE SCHEMA IF NOT EXISTS dev_seed"))

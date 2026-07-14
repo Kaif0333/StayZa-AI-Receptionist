@@ -66,6 +66,78 @@ class MilestoneOneContractTest(unittest.TestCase):
             with self.subTest(dependency=dependency):
                 self.assertIn(f"| {dependency} |", license_register)
 
+    def test_database_owner_and_runtime_role_are_separated(self) -> None:
+        environment = (ROOT / ".env.example").read_text(encoding="utf-8")
+        configuration = (ROOT / "services" / "backend" / "src" / "stayza" / "config.py").read_text(
+            encoding="utf-8"
+        )
+        alembic_environment = (ROOT / "services" / "backend" / "alembic" / "env.py").read_text(
+            encoding="utf-8"
+        )
+        platform = (ROOT / "scripts" / "platform.mjs").read_text(encoding="utf-8")
+        bootstrap_role = ROOT / "scripts" / "postgres" / "bootstrap-local-app-role.sql"
+
+        self.assertIn("MIGRATION_DATABASE_URL=postgresql+asyncpg://stayza_local:", environment)
+        self.assertIn("DATABASE_URL=postgresql+asyncpg://stayza_app:", environment)
+        self.assertIn("migration_database_url: str", configuration)
+        self.assertIn("get_settings().migration_database_url", alembic_environment)
+        self.assertTrue(bootstrap_role.is_file())
+        role_sql = bootstrap_role.read_text(encoding="utf-8")
+        for contract in (
+            "NOSUPERUSER",
+            "NOCREATEDB",
+            "NOCREATEROLE",
+            "NOINHERIT",
+            "NOBYPASSRLS",
+        ):
+            with self.subTest(contract=contract):
+                self.assertIn(contract, role_sql)
+        self.assertIn("bootstrapDatabaseRole", platform)
+
+    def test_auth_tenancy_migration_forces_rls_on_every_tenant_table(self) -> None:
+        migration_path = (
+            ROOT / "services" / "backend" / "alembic" / "versions" / "0002_auth_tenancy_rbac.py"
+        )
+        self.assertTrue(migration_path.is_file())
+        migration = migration_path.read_text(encoding="utf-8")
+
+        tenant_tables = (
+            "organizations",
+            "properties",
+            "memberships",
+            "membership_roles",
+            "membership_invitations",
+            "support_access_grants",
+            "support_grant_permissions",
+            "audit_events",
+        )
+        for table in tenant_tables:
+            with self.subTest(table=table):
+                self.assertIn(f'"{table}",', migration)
+
+        self.assertIn('_set_rls("ENABLE ROW LEVEL SECURITY", table=table)', migration)
+        self.assertIn('_set_rls("FORCE ROW LEVEL SECURITY", table=table)', migration)
+        self.assertIn("append_audit_event", migration)
+        self.assertIn('RUNTIME_ROLE = "stayza_app"', migration)
+        self.assertIn("GRANT SELECT", migration)
+        self.assertNotIn("BYPASSRLS TO", migration)
+
+    def test_schema_models_and_reviewable_dbml_exist(self) -> None:
+        required_files = (
+            "services/backend/src/stayza/infrastructure/models.py",
+            "services/backend/src/stayza/models.py",
+            "services/backend/src/stayza/auth/models.py",
+            "services/backend/src/stayza/tenancy/models.py",
+            "services/backend/src/stayza/properties/models.py",
+            "services/backend/src/stayza/support/models.py",
+            "services/backend/src/stayza/audit/models.py",
+            "services/backend/src/stayza/infrastructure/tenant_context.py",
+            "docs/implementation/evidence/milestone-01/auth-tenancy.dbml",
+        )
+        for relative_path in required_files:
+            with self.subTest(path=relative_path):
+                self.assertTrue((ROOT / relative_path).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
