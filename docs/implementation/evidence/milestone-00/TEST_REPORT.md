@@ -35,10 +35,10 @@ The following commands were run from the dedicated `codex/milestone-00-local-pla
 | `pnpm lint` | PASS | Turbo workspace lint, root ESLint, and Ruff all exited 0. |
 | `pnpm format:check` | PASS | Prettier and Ruff formatting checks exited 0. |
 | `pnpm typecheck` | PASS | Workspace TypeScript, Playwright TypeScript, and mypy across 20 Python sources exited 0. |
-| `pnpm test` | PASS | 13 UI tests, 3 brand tests, and 36 selected Python tests passed; 1 integration test was deselected by the command's marker. |
+| `pnpm test` | PASS | 13 UI tests, 3 brand tests, and 37 selected Python tests passed; 1 integration test was deselected by the command's marker. |
 | `pnpm build` | PASS | Marketing, hotel, and admin Next.js production builds completed. |
 | `pnpm security:scan` | PASS | Tracked-file secret scan found no supported patterns; npm and Python audits found no known vulnerabilities; SBOM generation completed. |
-| `pnpm test:integration` | PASS | 1 live PostgreSQL/Redis dependency test passed; 36 non-integration tests were deselected. |
+| `pnpm test:integration` | PASS | 1 live PostgreSQL/Redis dependency test passed; 37 non-integration tests were deselected. |
 | `pnpm test:e2e` | PASS | 6 Chromium journeys passed across three application shells. |
 | `uv run pytest tests/repository/test_documentation_manifest_refresh.py -q` | PASS | The focused manifest-refresh contract passed; its four tests cover exact reconciliation, non-mutating drift checks, present-brand enforcement, and wrapper forwarding. |
 | `pnpm bootstrap` | PASS | Frozen installs, Compose health, object-store initialization, migration, and synthetic seed completed; five local URLs were printed. |

@@ -1436,7 +1436,7 @@
     {
       "path": "docs/implementation/evidence/milestone-00/TEST_REPORT.md",
       "size_bytes": 6727,
-      "sha256": "e7cae1d46f6ce479988a6059fe2ba3c51524c3c18d0eba737bfa16ac04ea22f9"
+      "sha256": "fd6552c86b00671d5813dad0ecafaf2e2bc14967d037e4d19071685ad7375206"
     },
     {
       "path": "docs/implementation/evidence/milestone-00/runtime/.gitkeep",
@@ -1790,8 +1790,8 @@
     },
     {
       "path": "scripts/security/generate-sbom.sh",
-      "size_bytes": 1963,
-      "sha256": "9ebcceda358680e3832cea31ead34d776ecffe25d0f3e62460f697f06797c9f5"
+      "size_bytes": 1995,
+      "sha256": "7e48125cd72d8f0ed6946c80985a354da268fb39f0c01c2c16b7d2bcda65f8a6"
     },
     {
       "path": "scripts/security/run-cyclonedx-npm.mjs",
@@ -1980,8 +1980,8 @@
     },
     {
       "path": "tests/repository/test_repository_contract.py",
-      "size_bytes": 3577,
-      "sha256": "d9e43082bb345891ce6ce44ee3bdbd2463a7484e7a43f312b5ec6b842029537a"
+      "size_bytes": 4004,
+      "sha256": "712ffce682268c4dbb78ef057a57fda5c17bdb43f4d50bed0d75e5d8f462a4a0"
     },
     {
       "path": "tests/security/test_scan_secrets.py",

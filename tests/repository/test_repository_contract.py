@@ -63,6 +63,12 @@ class RepositoryContractTest(unittest.TestCase):
         self.assertTrue((ROOT / "pnpm-lock.yaml").is_file())
         self.assertTrue((ROOT / "uv.lock").is_file())
 
+    def test_sbom_scripts_create_the_ignored_artifact_directory(self) -> None:
+        powershell = (ROOT / "scripts/security/generate-sbom.ps1").read_text(encoding="utf-8")
+        shell = (ROOT / "scripts/security/generate-sbom.sh").read_text(encoding="utf-8")
+        self.assertIn("New-Item -ItemType Directory -Path $artifactsDirectory -Force", powershell)
+        self.assertIn('mkdir -p "$artifacts_directory"', shell)
+
     def test_dependency_build_scripts_are_explicitly_allowlisted(self) -> None:
         workspace = (ROOT / "pnpm-workspace.yaml").read_text(encoding="utf-8")
         self.assertIn("libxmljs2: true", workspace)

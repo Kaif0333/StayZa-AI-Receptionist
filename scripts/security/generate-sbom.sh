@@ -13,6 +13,7 @@ cleanup() {
 }
 trap cleanup EXIT HUP INT TERM
 
+mkdir -p "$artifacts_directory"
 mkdir -p "$staging_directory/artifacts"
 for relative_path in package.json pnpm-lock.yaml pnpm-workspace.yaml apps/*/package.json packages/*/package.json; do
   mkdir -p "$staging_directory/$(dirname "$relative_path")"
