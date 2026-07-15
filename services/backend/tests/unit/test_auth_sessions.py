@@ -217,6 +217,12 @@ def test_production_configuration_rejects_local_jwt_key_files() -> None:
             verification_token_pepper=SecretStr("production-token-pepper-with-at-least-32-bytes"),
             session_token_pepper=SecretStr("production-session-pepper-with-at-least-32-bytes"),
             rate_limit_pepper=SecretStr("production-rate-limit-pepper-with-at-least-32-bytes"),
+            mfa_recovery_pepper=SecretStr("production-mfa-recovery-pepper-with-at-least-32-bytes"),
+            mfa_challenge_pepper=SecretStr(
+                "production-mfa-challenge-pepper-with-at-least-32-bytes"
+            ),
+            mfa_active_key_id="production-mfa-key",
+            mfa_key_paths={"production-mfa-key": Path("/production/secrets/mfa-aes.key")},
             jwt_active_key_id="production-test-key",
             jwt_public_keys={"production-test-key": Path("/production/secrets/jwt-public.pem")},
             cors_allowed_origins=("https://app.stayza.example",),

@@ -5,6 +5,7 @@ import uuid
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Request, Response, status
+from fastapi.responses import JSONResponse
 
 from stayza.api.dependencies import (
     AuthNotifierDependency,
@@ -12,16 +13,29 @@ from stayza.api.dependencies import (
     DatabaseSessionDependency,
     DummyPasswordHashDependency,
     JwtServiceDependency,
+    MfaChallengesDependency,
+    MfaCipherDependency,
     PasswordManagerDependency,
     SettingsDependency,
 )
-from stayza.auth.cookies import clear_session_cookies, set_session_cookies
+from stayza.auth.cookies import (
+    clear_mfa_challenge_cookie,
+    clear_session_cookies,
+    set_mfa_challenge_cookie,
+    set_session_cookies,
+)
 from stayza.auth.csrf import create_csrf_token, set_csrf_cookies
 from stayza.auth.schemas import (
     AuthenticationCompleted,
     ForgotPasswordAccepted,
     ForgotPasswordRequest,
     LoginRequest,
+    MfaChallengeIssued,
+    MfaChallengeRequest,
+    MfaEnrollmentConfirmed,
+    MfaEnrollmentRevocationRequest,
+    MfaEnrollmentStarted,
+    MfaVerificationRequest,
     PasswordResetCompleted,
     RegistrationAccepted,
     RegistrationRequest,
@@ -36,8 +50,15 @@ from stayza.auth.service import (
     AuthenticatedSession,
     AuthService,
     ClientContext,
+    PendingMfaAuthentication,
 )
-from stayza.common.errors import AUTHENTICATION_REQUIRED, APIError
+from stayza.common.errors import (
+    AUTH_MFA_REQUIRED,
+    AUTHENTICATION_REQUIRED,
+    APIError,
+    error_response,
+)
+from stayza.common.request_context import request_id_from_scope
 
 router = APIRouter(prefix="/auth", tags=["authentication"])
 
@@ -49,6 +70,8 @@ def auth_service(
     notifier: AuthNotifierDependency,
     jwt_service: JwtServiceDependency,
     rate_limiter: AuthRateLimiterDependency,
+    mfa_cipher: MfaCipherDependency,
+    mfa_challenges: MfaChallengesDependency,
     dummy_password_hash: DummyPasswordHashDependency,
 ) -> AuthService:
     return AuthService(
@@ -58,6 +81,8 @@ def auth_service(
         notifier=notifier,
         jwt_service=jwt_service,
         rate_limiter=rate_limiter,
+        mfa_cipher=mfa_cipher,
+        mfa_challenges=mfa_challenges,
         dummy_password_hash=dummy_password_hash,
     )
 
@@ -83,7 +108,21 @@ async def current_app_principal(
     return await service.authenticate_access(access_token, audience="app")
 
 
+async def current_admin_principal(
+    request: Request,
+    settings: SettingsDependency,
+    service: AuthServiceDependency,
+) -> AuthenticatedPrincipal:
+    access_token = request.cookies.get(settings.access_cookie_name)
+    if access_token is None:
+        raise APIError(AUTHENTICATION_REQUIRED)
+    return await service.authenticate_access(access_token, audience="admin")
+
+
 CurrentPrincipalDependency = Annotated[AuthenticatedPrincipal, Depends(current_app_principal)]
+CurrentAdminPrincipalDependency = Annotated[
+    AuthenticatedPrincipal, Depends(current_admin_principal)
+]
 
 
 def set_authenticated_cookies(
@@ -101,6 +140,7 @@ def set_authenticated_cookies(
         csrf_token=csrf_token,
         csrf_binding=binding,
     )
+    clear_mfa_challenge_cookie(response, settings)
 
 
 def set_anonymous_cookies(response: Response, settings: SettingsDependency) -> None:
@@ -139,15 +179,94 @@ async def login(
     response: Response,
     settings: SettingsDependency,
     service: AuthServiceDependency,
-) -> AuthenticationCompleted:
+) -> AuthenticationCompleted | JSONResponse:
     authenticated = await service.login(
         identifier=body.identifier,
         password=body.password,
         audience=body.audience,
         client=client_context(request),
     )
+    if isinstance(authenticated, PendingMfaAuthentication):
+        denied = error_response(AUTH_MFA_REQUIRED, request_id_from_scope(request.scope))
+        if authenticated.challenge is not None:
+            set_mfa_challenge_cookie(denied, settings, authenticated.challenge.token)
+        return denied
     set_authenticated_cookies(response, settings, authenticated)
     return AuthenticationCompleted()
+
+
+@router.post(
+    "/mfa/challenge",
+    response_model=MfaChallengeIssued,
+    status_code=status.HTTP_202_ACCEPTED,
+)
+async def mfa_challenge(
+    body: MfaChallengeRequest,
+    request: Request,
+    response: Response,
+    settings: SettingsDependency,
+    service: AuthServiceDependency,
+) -> MfaChallengeIssued:
+    pending = await service.login(
+        identifier=body.identifier,
+        password=body.password,
+        audience=body.audience,
+        client=client_context(request),
+    )
+    if not isinstance(pending, PendingMfaAuthentication) or pending.challenge is None:
+        raise APIError(AUTH_MFA_REQUIRED)
+    set_mfa_challenge_cookie(response, settings, pending.challenge.token)
+    return MfaChallengeIssued(expires_in=pending.challenge.expires_in)
+
+
+@router.post("/mfa/verify", response_model=AuthenticationCompleted)
+async def mfa_verify(
+    body: MfaVerificationRequest,
+    request: Request,
+    response: Response,
+    settings: SettingsDependency,
+    service: AuthServiceDependency,
+) -> AuthenticationCompleted:
+    authenticated = await service.verify_mfa_challenge(
+        request.cookies.get(settings.mfa_challenge_cookie_name, ""),
+        body.code,
+        client_context(request),
+    )
+    set_authenticated_cookies(response, settings, authenticated)
+    return AuthenticationCompleted()
+
+
+@router.post("/mfa/enrollment", response_model=MfaEnrollmentStarted)
+async def begin_mfa_enrollment(
+    request: Request,
+    principal: CurrentPrincipalDependency,
+    service: AuthServiceDependency,
+) -> MfaEnrollmentStarted:
+    return await service.begin_mfa_enrollment(principal, client_context(request))
+
+
+@router.post("/mfa/enrollment/confirm", response_model=MfaEnrollmentConfirmed)
+async def confirm_mfa_enrollment(
+    body: MfaVerificationRequest,
+    request: Request,
+    principal: CurrentPrincipalDependency,
+    service: AuthServiceDependency,
+) -> MfaEnrollmentConfirmed:
+    return await service.confirm_mfa_enrollment(principal, body.code, client_context(request))
+
+
+@router.delete("/mfa/enrollment", status_code=status.HTTP_204_NO_CONTENT)
+async def revoke_mfa_enrollment(
+    body: MfaEnrollmentRevocationRequest,
+    request: Request,
+    response: Response,
+    settings: SettingsDependency,
+    principal: CurrentPrincipalDependency,
+    service: AuthServiceDependency,
+) -> None:
+    await service.revoke_mfa_enrollment(principal, body.code, client_context(request))
+    set_anonymous_cookies(response, settings)
+    clear_mfa_challenge_cookie(response, settings)
 
 
 @router.post("/refresh", response_model=AuthenticationCompleted)
@@ -182,6 +301,14 @@ async def logout(
 @router.get("/session", response_model=SessionView)
 async def current_session(
     principal: CurrentPrincipalDependency,
+    service: AuthServiceDependency,
+) -> SessionView:
+    return await service.session_view(principal)
+
+
+@router.get("/admin/session", response_model=SessionView)
+async def current_admin_session(
+    principal: CurrentAdminPrincipalDependency,
     service: AuthServiceDependency,
 ) -> SessionView:
     return await service.session_view(principal)

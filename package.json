@@ -11,6 +11,7 @@
     "bootstrap": "node scripts/platform.mjs bootstrap",
     "doctor": "node scripts/platform.mjs doctor",
     "auth:keys": "node scripts/platform.mjs auth-keys",
+    "auth:fixtures": "node scripts/platform.mjs auth-fixtures",
     "stop": "node scripts/platform.mjs stop",
     "reset": "node scripts/platform.mjs reset",
     "lint": "turbo run lint && eslint scripts/**/*.mjs playwright.config.ts tests/e2e && uv run ruff check .",

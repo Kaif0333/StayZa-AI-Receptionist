@@ -9,7 +9,7 @@ from typing import cast
 from sqlalchemy import or_, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from stayza.auth.models import PasswordResetToken, Session, User, VerificationToken
+from stayza.auth.models import MfaMethod, PasswordResetToken, Session, User, VerificationToken
 from stayza.auth.notifier import IdentifierKind
 from stayza.infrastructure.tenant_context import Audience, TenantContext, apply_tenant_context
 from stayza.tenancy.models import Membership, MembershipRole, Organization, Role
@@ -42,6 +42,7 @@ class NewSession:
     family_id: uuid.UUID
     refresh_token_hash: bytes
     audience: str
+    mfa_level: str
     rotation_counter: int
     now: datetime
     idle_expires_at: datetime
@@ -156,6 +157,53 @@ class AuthRepository:
             statement = statement.with_for_update()
         return (await self._session.execute(statement)).scalar_one_or_none()
 
+    async def is_internal_identity(self, user_id: uuid.UUID) -> bool:
+        return bool(
+            await self._session.scalar(
+                text("SELECT public.is_internal_identity(:user_id)"),
+                {"user_id": user_id},
+            )
+        )
+
+    async def mfa_method(
+        self,
+        user_id: uuid.UUID,
+        *,
+        for_update: bool = False,
+    ) -> MfaMethod | None:
+        statement = select(MfaMethod).where(
+            MfaMethod.user_id == user_id,
+            MfaMethod.method_type == "totp",
+        )
+        if for_update:
+            statement = statement.with_for_update()
+        return (await self._session.execute(statement)).scalar_one_or_none()
+
+    async def replace_mfa_enrollment(
+        self,
+        *,
+        user_id: uuid.UUID,
+        encrypted_secret: bytes,
+    ) -> MfaMethod:
+        method = await self.mfa_method(user_id, for_update=True)
+        if method is None:
+            method = MfaMethod(
+                id=uuid.uuid4(),
+                user_id=user_id,
+                method_type="totp",
+                encrypted_secret=encrypted_secret,
+                recovery_code_hashes=[],
+            )
+            self._session.add(method)
+        else:
+            method.encrypted_secret = encrypted_secret
+            method.recovery_code_hashes = []
+            method.confirmed_at = None
+            method.last_used_step = None
+            method.disabled_at = None
+        await self._session.flush()
+        return method
+
     async def add_session(self, pending: NewSession) -> Session:
         session = Session(
             id=pending.session_id,
@@ -164,7 +212,7 @@ class AuthRepository:
             refresh_token_hash=pending.refresh_token_hash,
             audience=pending.audience,
             status="active",
-            mfa_level="none",
+            mfa_level=pending.mfa_level,
             rotation_counter=pending.rotation_counter,
             last_seen_at=pending.now,
             idle_expires_at=pending.idle_expires_at,

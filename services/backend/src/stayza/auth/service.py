@@ -15,7 +15,19 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from stayza.auth.identifiers import IdentifierError, canonicalize_email, canonicalize_phone
 from stayza.auth.jwt import AccessTokenClaims, Audience, JwtService, JwtValidationError
-from stayza.auth.models import Session, User
+from stayza.auth.mfa import (
+    IssuedMfaChallenge,
+    MfaChallengeUnavailable,
+    MfaCipher,
+    MfaSecretError,
+    RedisMfaChallengeStore,
+    consume_recovery_code,
+    generate_recovery_codes,
+    generate_totp_secret,
+    hash_recovery_code,
+    verify_totp_code,
+)
+from stayza.auth.models import MfaMethod, Session, User
 from stayza.auth.notifier import (
     AuthNotifier,
     IdentifierKind,
@@ -40,6 +52,8 @@ from stayza.auth.repository import (
 )
 from stayza.auth.schemas import (
     ForgotPasswordAccepted,
+    MfaEnrollmentConfirmed,
+    MfaEnrollmentStarted,
     PasswordResetCompleted,
     RegistrationAccepted,
     RegistrationRequest,
@@ -57,6 +71,7 @@ from stayza.auth.tokens import (
 )
 from stayza.common.errors import (
     AUTH_INVALID_CREDENTIALS,
+    AUTH_MFA_REQUIRED,
     AUTH_RATE_LIMITED,
     AUTH_RECOVERY_INVALID,
     AUTH_REFRESH_REUSE_DETECTED,
@@ -64,6 +79,7 @@ from stayza.common.errors import (
     AUTH_SESSION_REVOKED,
     AUTH_VERIFICATION_INVALID,
     PROVIDER_UNAVAILABLE,
+    RESOURCE_CHANGED,
     RESOURCE_NOT_FOUND,
     VALIDATION_ERROR,
     APIError,
@@ -98,6 +114,11 @@ class AuthenticatedPrincipal:
     claims: AccessTokenClaims
 
 
+@dataclass(frozen=True, slots=True)
+class PendingMfaAuthentication:
+    challenge: IssuedMfaChallenge | None
+
+
 class AuthService:
     def __init__(
         self,
@@ -108,6 +129,8 @@ class AuthService:
         notifier: AuthNotifier,
         jwt_service: JwtService,
         rate_limiter: RedisAuthRateLimiter,
+        mfa_cipher: MfaCipher,
+        mfa_challenges: RedisMfaChallengeStore,
         dummy_password_hash: str,
     ) -> None:
         self._session = session
@@ -116,6 +139,8 @@ class AuthService:
         self._notifier = notifier
         self._jwt = jwt_service
         self._rate_limiter = rate_limiter
+        self._mfa_cipher = mfa_cipher
+        self._mfa_challenges = mfa_challenges
         self._dummy_password_hash = dummy_password_hash
         self._repository = AuthRepository(session)
 
@@ -236,7 +261,7 @@ class AuthService:
         password: str,
         audience: Audience,
         client: ClientContext,
-    ) -> AuthenticatedSession:
+    ) -> AuthenticatedSession | PendingMfaAuthentication:
         canonical = self._login_identifier(identifier)
         rate_identifier = canonical or unicodedata.normalize("NFKC", identifier).casefold().strip()
         rate_identifier = rate_identifier or "invalid-identifier"
@@ -245,6 +270,9 @@ class AuthService:
         user: User | None = None
         valid = False
         upgraded_hash: str | None = None
+        mfa_user_id: uuid.UUID | None = None
+        mfa_is_enrolled = False
+        authenticated: AuthenticatedSession | None = None
         async with self._session.begin():
             if canonical is not None:
                 user = await self._repository.user_by_identifier(canonical)
@@ -259,18 +287,28 @@ class AuthService:
             elif upgraded_hash is not None:
                 user.password_hash = upgraded_hash
 
-            if user is not None:
+            if user is not None and audience == "admin":
+                if not await self._repository.is_internal_identity(user.id):
+                    user = None
+                else:
+                    method = await self._repository.mfa_method(user.id)
+                    mfa_user_id = user.id
+                    mfa_is_enrolled = (
+                        method is not None
+                        and method.confirmed_at is not None
+                        and method.disabled_at is None
+                    )
+            elif user is not None:
                 authenticated = await self._create_session(
                     user=user,
                     audience=audience,
                     client=client,
                     now=datetime.now(UTC),
                     audit_action="auth.login.succeeded",
+                    mfa_level="none",
                 )
-            else:
-                authenticated = None
 
-        if authenticated is None:
+        if authenticated is None and mfa_user_id is None:
             await self._record_auth_failure("login", rate_identifier)
             logger.info(
                 "Authentication denied reason=invalid_credentials identifier_fingerprint=%s",
@@ -282,6 +320,206 @@ class AuthService:
             )
             raise APIError(AUTH_INVALID_CREDENTIALS)
         await self._clear_auth_failures("login", rate_identifier)
+        if authenticated is not None:
+            return authenticated
+        if mfa_user_id is None or not mfa_is_enrolled:
+            return PendingMfaAuthentication(challenge=None)
+        try:
+            challenge = await self._mfa_challenges.issue(
+                user_id=mfa_user_id,
+                audience="admin",
+                ip_address=client.ip_address,
+                user_agent=client.user_agent,
+            )
+        except MfaChallengeUnavailable as error:
+            raise APIError(PROVIDER_UNAVAILABLE) from error
+        async with self._session.begin():
+            await self._append_session_audit(
+                user_id=mfa_user_id,
+                audience="admin",
+                action="auth.mfa.challenge_issued",
+                outcome="success",
+                reason_code=None,
+                session_id=None,
+                client=client,
+            )
+        return PendingMfaAuthentication(challenge=challenge)
+
+    async def begin_mfa_enrollment(
+        self,
+        principal: AuthenticatedPrincipal,
+        client: ClientContext,
+    ) -> MfaEnrollmentStarted:
+        rate_identifier = str(principal.user.id)
+        await self._enforce_rate_limit("mfa-enroll", rate_identifier, client.ip_address)
+        secret = generate_totp_secret()
+        encrypted_secret = self._mfa_cipher.encrypt(secret, user_id=principal.user.id)
+        async with self._session.begin():
+            current = await self._repository.mfa_method(principal.user.id, for_update=True)
+            if (
+                current is not None
+                and current.confirmed_at is not None
+                and current.disabled_at is None
+            ):
+                raise APIError(RESOURCE_CHANGED)
+            await self._repository.replace_mfa_enrollment(
+                user_id=principal.user.id,
+                encrypted_secret=encrypted_secret,
+            )
+            await self._append_session_audit(
+                user_id=principal.user.id,
+                audience="app",
+                action="auth.mfa.enrollment_started",
+                outcome="success",
+                reason_code=None,
+                session_id=principal.session.id,
+                client=client,
+            )
+        return MfaEnrollmentStarted(manual_entry_key=secret)
+
+    async def confirm_mfa_enrollment(
+        self,
+        principal: AuthenticatedPrincipal,
+        code: str,
+        client: ClientContext,
+    ) -> MfaEnrollmentConfirmed:
+        rate_identifier = str(principal.user.id)
+        await self._enforce_rate_limit("mfa-enrollment-confirm", rate_identifier, client.ip_address)
+        now = datetime.now(UTC)
+        recovery_codes: list[str] | None = None
+        async with self._session.begin():
+            method = await self._repository.mfa_method(principal.user.id, for_update=True)
+            if method is not None and method.confirmed_at is None and method.disabled_at is None:
+                secret = self._decrypt_mfa_secret(method)
+                matched_step = verify_totp_code(
+                    secret,
+                    code,
+                    now=now,
+                    last_used_step=method.last_used_step,
+                )
+                if matched_step is not None:
+                    recovery_codes = generate_recovery_codes()
+                    method.recovery_code_hashes = [
+                        hash_recovery_code(
+                            recovery_code,
+                            user_id=principal.user.id,
+                            pepper=self._settings.mfa_recovery_pepper.get_secret_value(),
+                        )
+                        for recovery_code in recovery_codes
+                    ]
+                    method.last_used_step = matched_step
+                    method.confirmed_at = now
+                    await self._append_session_audit(
+                        user_id=principal.user.id,
+                        audience="app",
+                        action="auth.mfa.enrollment_confirmed",
+                        outcome="success",
+                        reason_code=None,
+                        session_id=principal.session.id,
+                        client=client,
+                    )
+        if recovery_codes is None:
+            await self._record_auth_failure("mfa-enrollment-confirm", rate_identifier)
+            raise APIError(AUTH_MFA_REQUIRED)
+        await self._clear_auth_failures("mfa-enrollment-confirm", rate_identifier)
+        return MfaEnrollmentConfirmed(recovery_codes=recovery_codes)
+
+    async def revoke_mfa_enrollment(
+        self,
+        principal: AuthenticatedPrincipal,
+        code: str | None,
+        client: ClientContext,
+    ) -> None:
+        rate_identifier = str(principal.user.id)
+        await self._enforce_rate_limit("mfa-revoke", rate_identifier, client.ip_address)
+        now = datetime.now(UTC)
+        revoked = False
+        async with self._session.begin():
+            method = await self._repository.mfa_method(principal.user.id, for_update=True)
+            if method is not None and method.disabled_at is None:
+                can_revoke = method.confirmed_at is None
+                if method.confirmed_at is not None and code is not None:
+                    can_revoke = self._consume_mfa_factor(method, code, now=now) is not None
+                if can_revoke:
+                    method.disabled_at = now
+                    method.recovery_code_hashes = []
+                    await self._repository.revoke_user_sessions(
+                        principal.user.id,
+                        now=now,
+                        reason="mfa_enrollment_revoked",
+                    )
+                    await self._append_session_audit(
+                        user_id=principal.user.id,
+                        audience="app",
+                        action="auth.mfa.enrollment_revoked",
+                        outcome="success",
+                        reason_code="user_revoked",
+                        session_id=principal.session.id,
+                        client=client,
+                    )
+                    revoked = True
+        if not revoked:
+            await self._record_auth_failure("mfa-revoke", rate_identifier)
+            raise APIError(AUTH_MFA_REQUIRED)
+        await self._clear_auth_failures("mfa-revoke", rate_identifier)
+
+    async def verify_mfa_challenge(
+        self,
+        raw_challenge: str,
+        code: str,
+        client: ClientContext,
+    ) -> AuthenticatedSession:
+        rate_identifier = raw_challenge or "missing-mfa-challenge"
+        await self._enforce_rate_limit("mfa-verify", rate_identifier, client.ip_address)
+        try:
+            challenge = await self._mfa_challenges.resolve(
+                raw_challenge,
+                ip_address=client.ip_address,
+                user_agent=client.user_agent,
+            )
+        except MfaChallengeUnavailable as error:
+            raise APIError(PROVIDER_UNAVAILABLE) from error
+        if challenge is None:
+            raise APIError(AUTH_MFA_REQUIRED)
+
+        authenticated: AuthenticatedSession | None = None
+        now = datetime.now(UTC)
+        try:
+            async with self._session.begin():
+                user = await self._repository.user_by_id(challenge.user_id, for_update=True)
+                method = await self._repository.mfa_method(challenge.user_id, for_update=True)
+                internal = await self._repository.is_internal_identity(challenge.user_id)
+                if (
+                    user is not None
+                    and user.status == "active"
+                    and internal
+                    and method is not None
+                    and method.confirmed_at is not None
+                    and method.disabled_at is None
+                ):
+                    mfa_level = self._consume_mfa_factor(method, code, now=now)
+                    if mfa_level is not None:
+                        consumed = await self._mfa_challenges.consume(raw_challenge, challenge)
+                        if not consumed:
+                            raise APIError(AUTH_MFA_REQUIRED)
+                        authenticated = await self._create_session(
+                            user=user,
+                            audience="admin",
+                            client=client,
+                            now=now,
+                            audit_action="auth.mfa.verified",
+                            mfa_level=mfa_level,
+                        )
+        except MfaChallengeUnavailable as error:
+            raise APIError(PROVIDER_UNAVAILABLE) from error
+        if authenticated is None:
+            try:
+                await self._mfa_challenges.record_failure(raw_challenge)
+            except MfaChallengeUnavailable as error:
+                raise APIError(PROVIDER_UNAVAILABLE) from error
+            await self._record_auth_failure("mfa-verify", rate_identifier)
+            raise APIError(AUTH_MFA_REQUIRED)
+        await self._clear_auth_failures("mfa-verify", rate_identifier)
         return authenticated
 
     async def refresh(self, raw_refresh_token: str, client: ClientContext) -> AuthenticatedSession:
@@ -352,6 +590,17 @@ class AuthService:
                         status="revoked",
                     )
                     error = AUTH_SESSION_REVOKED
+                elif current.audience == "admin" and not await self._admin_identity_is_active(
+                    user.id,
+                    mfa_level=current.mfa_level,
+                ):
+                    await self._repository.revoke_family(
+                        current.family_id,
+                        now=now,
+                        reason="admin_identity_inactive",
+                        status="revoked",
+                    )
+                    error = AUTH_SESSION_REVOKED
                 else:
                     await self._repository.revoke_session(
                         current,
@@ -367,6 +616,7 @@ class AuthService:
                         family_id=current.family_id,
                         rotation_counter=current.rotation_counter + 1,
                         absolute_expires_at=current.absolute_expires_at,
+                        mfa_level=cast(Literal["none", "totp", "recovery"], current.mfa_level),
                     )
         if error is not None:
             raise APIError(error)
@@ -411,6 +661,16 @@ class AuthService:
                         session,
                         now=now,
                         reason="user_inactive",
+                    )
+                    auth_error = AUTH_SESSION_REVOKED
+                elif audience == "admin" and not await self._admin_identity_is_active(
+                    user.id,
+                    mfa_level=session.mfa_level,
+                ):
+                    await self._repository.revoke_session(
+                        session,
+                        now=now,
+                        reason="admin_identity_inactive",
                     )
                     auth_error = AUTH_SESSION_REVOKED
                 else:
@@ -628,15 +888,19 @@ class AuthService:
         client: ClientContext,
         now: datetime,
         audit_action: str,
+        mfa_level: Literal["none", "totp", "recovery"],
         family_id: uuid.UUID | None = None,
         rotation_counter: int = 0,
         absolute_expires_at: datetime | None = None,
     ) -> AuthenticatedSession:
         session_id = uuid.uuid4()
         refresh_token = create_refresh_token(session_id)
-        absolute_expiry = absolute_expires_at or (
-            now + timedelta(seconds=self._settings.refresh_absolute_ttl_seconds)
+        absolute_ttl = (
+            self._settings.internal_refresh_absolute_ttl_seconds
+            if audience == "admin"
+            else self._settings.refresh_absolute_ttl_seconds
         )
+        absolute_expiry = absolute_expires_at or (now + timedelta(seconds=absolute_ttl))
         idle_expiry = min(
             now + timedelta(seconds=self._settings.refresh_idle_ttl_seconds),
             absolute_expiry,
@@ -651,6 +915,7 @@ class AuthService:
                     self._settings.session_token_pepper.get_secret_value(),
                 ),
                 audience=audience,
+                mfa_level=mfa_level,
                 rotation_counter=rotation_counter,
                 now=now,
                 idle_expires_at=idle_expiry,
@@ -682,6 +947,54 @@ class AuthService:
             ),
             refresh_token=refresh_token,
         )
+
+    async def _admin_identity_is_active(self, user_id: uuid.UUID, *, mfa_level: str) -> bool:
+        if mfa_level not in {"totp", "recovery"}:
+            return False
+        if not await self._repository.is_internal_identity(user_id):
+            return False
+        method = await self._repository.mfa_method(user_id)
+        return bool(
+            method is not None and method.confirmed_at is not None and method.disabled_at is None
+        )
+
+    def _consume_mfa_factor(
+        self,
+        method: MfaMethod,
+        code: str,
+        *,
+        now: datetime,
+    ) -> Literal["totp", "recovery"] | None:
+        secret = self._decrypt_mfa_secret(method)
+        matched_step = verify_totp_code(
+            secret,
+            code,
+            now=now,
+            last_used_step=method.last_used_step,
+        )
+        if matched_step is not None:
+            method.last_used_step = matched_step
+            return "totp"
+        remaining = consume_recovery_code(
+            code,
+            list(method.recovery_code_hashes),
+            user_id=method.user_id,
+            pepper=self._settings.mfa_recovery_pepper.get_secret_value(),
+        )
+        if remaining is None:
+            return None
+        method.recovery_code_hashes = remaining
+        return "recovery"
+
+    def _decrypt_mfa_secret(self, method: MfaMethod) -> str:
+        try:
+            return self._mfa_cipher.decrypt(bytes(method.encrypted_secret), user_id=method.user_id)
+        except MfaSecretError as error:
+            logger.error(
+                "MFA material authentication failed user_fingerprint=%s",
+                self._client_fingerprint("mfa-material-user", str(method.user_id)),
+            )
+            raise APIError(AUTH_MFA_REQUIRED) from error
 
     async def _enforce_rate_limit(self, operation: str, identifier: str, ip_address: str) -> None:
         try:

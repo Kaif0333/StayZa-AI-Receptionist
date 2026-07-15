@@ -11,6 +11,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[4]
 FIXTURE = ROOT / "packages/test-data/demo-property.v1.json"
 SEED_SCRIPT = ROOT / "services/backend/scripts/seed_local.py"
+AUTH_FIXTURE_SCRIPT = ROOT / "services/backend/scripts/create_local_auth_fixtures.py"
 
 
 @pytest.mark.unit
@@ -48,3 +49,19 @@ def test_seed_command_refuses_non_local_environment() -> None:
     )
     assert result.returncode != 0
     assert "Local demo seed is permitted only when APP_ENV=local" in result.stderr
+
+
+@pytest.mark.unit
+def test_internal_auth_fixture_refuses_non_local_environment() -> None:
+    environment = os.environ.copy()
+    environment["APP_ENV"] = "production"
+    result = subprocess.run(
+        [sys.executable, str(AUTH_FIXTURE_SCRIPT)],
+        cwd=ROOT,
+        env=environment,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode != 0
+    assert "Local authentication fixtures are permitted only when APP_ENV=local" in result.stderr

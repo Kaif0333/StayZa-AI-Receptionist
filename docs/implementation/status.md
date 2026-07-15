@@ -15,7 +15,9 @@ gates pass locally and in GitHub CI. Task 4's password, identifier,
 registration, owner-bootstrap, and verification gates pass locally and in
 GitHub CI. Task 5's login, EdDSA access-token, rotating session, logout,
 recovery, Redis abuse-control, and security-audit gates pass locally and in
-GitHub CI. Merge to `main` remains
+GitHub CI. Task 6's encrypted TOTP, one-time recovery, restricted challenge,
+mandatory internal-account MFA, and app/admin audience-separation gates pass
+locally; GitHub CI validation is pending the Task 6 push. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -169,13 +171,44 @@ review increment.
 - GitHub Actions run `29394123222` passed repository integrity, quality/build,
   security/SBOM, and integration/browser acceptance for exact Task 5 commit
   `293e0b84ced53c8da39ecc2b55552098edda2baf`.
+- TOTP material is AES-256-GCM encrypted with user- and key-ID-bound associated
+  data. Local/test keys are generated only under ignored `.runtime/auth/`;
+  staging/production require dedicated versioned key paths and separate MFA
+  recovery/challenge peppers.
+- Enrollment remains inactive until a bounded TOTP verification succeeds.
+  Accepted time steps are persisted to reject replay, recovery codes are
+  high-entropy keyed hashes, and each recovery verification atomically removes
+  exactly one stored hash.
+- Valid internal-account passwords produce only an opaque, HttpOnly,
+  IP/user-agent-bound pre-authentication challenge whose keyed Redis lookup has
+  a five-minute TTL and five-attempt ceiling. The raw challenge is never stored
+  server-side or returned in a response body.
+- Admin sessions require a current database-confirmed internal role plus active
+  MFA on every request and refresh, preserve the completed MFA level, expire
+  absolutely within 12 hours, and cannot be used on app-audience endpoints (or
+  vice versa).
+- Migration `0003_internal_identity_boundary` adds a narrow boolean
+  `SECURITY DEFINER` function for pre-tenant internal-identity checks. Public
+  execution is revoked, only the non-bypass runtime role may execute it, and
+  downgrade/reapply tests verify the boundary and grants.
+- Local bootstrap creates an idempotent synthetic internal administrator and
+  stores its random password, TOTP key, and recovery codes only in ignored
+  `.runtime/auth/local-admin-fixture.json`; production execution is refused.
+- Task 6 local gates pass under the pinned toolchain: formatting, lint, strict
+  typing across 65 Python files, 91 non-integration tests, 20 live
+  PostgreSQL/Redis integration tests, all JavaScript tests, 6 Chromium checks,
+  8 voice-simulator tests, all three production builds, repository/manifest and
+  schema-drift validation, tracked-secret scanning, zero known JavaScript or
+  Python dependency vulnerabilities, and 577-component JavaScript plus
+  100-component Python SBOM generation.
 
 ## Next required action
 
-Continue with Task 6 using red-green-refactor: encrypted TOTP enrollment,
-one-time recovery codes, restricted pre-auth challenges, mandatory MFA for
-support/admin identities, and strict app/admin audience separation. Do not merge
-to `main` until the project owner explicitly ends the current merge deferral.
+Commit and push the verified Task 6 increment, confirm the stacked draft PR CI,
+then continue with Task 7 using red-green-refactor for organizations,
+properties, memberships, invitations, explicit permissions, and tenant-scoped
+authorization. Do not merge to `main` until the project owner explicitly ends
+the current merge deferral.
 
 ## Blockers
 

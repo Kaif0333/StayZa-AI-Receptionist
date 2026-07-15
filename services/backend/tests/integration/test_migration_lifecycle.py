@@ -71,6 +71,50 @@ async def schema_state() -> tuple[bool, set[str], tuple[int, int, int] | None]:
         await engine.dispose()
 
 
+async def internal_identity_boundary_state() -> tuple[bool, bool, bool, bool]:
+    engine = create_database_engine(get_settings().migration_database_url)
+    try:
+        async with engine.connect() as connection:
+            function_exists = (
+                await connection.scalar(
+                    text("SELECT to_regprocedure('public.is_internal_identity(uuid)')")
+                )
+                is not None
+            )
+            if not function_exists:
+                return False, False, False, False
+            security_definer = bool(
+                await connection.scalar(
+                    text(
+                        "SELECT prosecdef FROM pg_proc "
+                        "WHERE oid = 'public.is_internal_identity(uuid)'::regprocedure"
+                    )
+                )
+            )
+            runtime_can_execute = bool(
+                await connection.scalar(
+                    text(
+                        "SELECT has_function_privilege("
+                        "'stayza_app', 'public.is_internal_identity(uuid)', 'EXECUTE')"
+                    )
+                )
+            )
+            public_can_execute = bool(
+                await connection.scalar(
+                    text(
+                        "SELECT EXISTS (SELECT 1 FROM pg_proc, "
+                        "LATERAL aclexplode(pg_proc.proacl) AS acl "
+                        "WHERE pg_proc.oid = "
+                        "'public.is_internal_identity(uuid)'::regprocedure "
+                        "AND acl.grantee = 0 AND acl.privilege_type = 'EXECUTE')"
+                    )
+                )
+            )
+            return function_exists, security_definer, runtime_can_execute, public_can_execute
+    finally:
+        await engine.dispose()
+
+
 @pytest.mark.integration
 @pytest.mark.asyncio
 async def test_migration_downgrades_reapplies_and_keeps_catalogs_idempotent() -> None:
@@ -78,14 +122,17 @@ async def test_migration_downgrades_reapplies_and_keeps_catalogs_idempotent() ->
     try:
         before = await schema_state()
         assert before == (True, set(MILESTONE_ONE_TABLES), EXPECTED_CATALOG_COUNTS)
+        assert await internal_identity_boundary_state() == (True, True, True, False)
 
         run_alembic("downgrade", "0001_platform_metadata")
         downgraded = await schema_state()
         assert downgraded == (True, set(), None)
+        assert await internal_identity_boundary_state() == (False, False, False, False)
 
         run_alembic("upgrade", "head")
         reapplied = await schema_state()
         assert reapplied == before
+        assert await internal_identity_boundary_state() == (True, True, True, False)
 
         run_alembic("upgrade", "head")
         assert await schema_state() == before

@@ -14,6 +14,7 @@ const EXPECTED = Object.freeze({
 });
 
 const PLATFORM_COMMANDS = Object.freeze([
+  "auth-fixtures",
   "auth-keys",
   "bootstrap",
   "dev",
@@ -210,6 +211,15 @@ function migrateAndSeed() {
   bootstrapDatabaseRole();
   run(uv, ["run", "alembic", "upgrade", "head"]);
   run(uv, ["run", "python", "services/backend/scripts/seed_local.py"]);
+  createLocalAuthFixtures();
+}
+
+function createLocalAuthFixtures() {
+  run(uv, [
+    "run",
+    "python",
+    "services/backend/scripts/create_local_auth_fixtures.py",
+  ]);
 }
 
 function ensureLocalAuthKeys() {
@@ -396,6 +406,9 @@ const [command, ...args] = process.argv.slice(2);
 
 try {
   switch (command) {
+    case "auth-fixtures":
+      createLocalAuthFixtures();
+      break;
     case "auth-keys":
       ensureLocalAuthKeys();
       break;

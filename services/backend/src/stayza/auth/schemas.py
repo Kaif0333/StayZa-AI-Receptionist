@@ -53,11 +53,46 @@ class LoginRequest(BaseModel):
 
     identifier: str = Field(min_length=3, max_length=254)
     password: str = Field(min_length=1, max_length=1024)
-    audience: Literal["app"] = "app"
+    audience: Literal["app", "admin"] = "app"
 
 
 class AuthenticationCompleted(BaseModel):
     status: str = "authenticated"
+
+
+class MfaChallengeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    identifier: str = Field(min_length=3, max_length=254)
+    password: str = Field(min_length=1, max_length=1024)
+    audience: Literal["admin"] = "admin"
+
+
+class MfaChallengeIssued(BaseModel):
+    status: str = "challenge_issued"
+    expires_in: int
+
+
+class MfaVerificationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    code: str = Field(min_length=6, max_length=64)
+
+
+class MfaEnrollmentStarted(BaseModel):
+    status: str = "pending_confirmation"
+    manual_entry_key: str
+
+
+class MfaEnrollmentConfirmed(BaseModel):
+    status: str = "confirmed"
+    recovery_codes: list[str]
+
+
+class MfaEnrollmentRevocationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    code: str | None = Field(default=None, min_length=6, max_length=64)
 
 
 class SessionView(BaseModel):

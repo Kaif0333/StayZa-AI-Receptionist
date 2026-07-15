@@ -30,10 +30,24 @@
 - `POST /auth/logout`
 - `POST /auth/refresh`
 - `POST /auth/verify`
-- `POST /auth/password/forgot`
-- `POST /auth/password/reset`
+- `POST /auth/forgot-password`
+- `POST /auth/reset-password`
 - `POST /auth/mfa/challenge`
 - `POST /auth/mfa/verify`
+- `POST /auth/mfa/enrollment`
+- `POST /auth/mfa/enrollment/confirm`
+- `DELETE /auth/mfa/enrollment`
+- `GET /auth/session`
+- `GET /auth/admin/session`
+- `GET /auth/sessions`
+- `DELETE /auth/sessions/{session_id}`
+
+Admin-audience password verification issues only a short-lived, server-stored
+pre-authentication challenge. A full `admin` session is issued only after a
+confirmed TOTP or single-use recovery code succeeds. App and admin access-token
+audiences are not interchangeable. TOTP enrollment returns a manual-entry key
+once in the response body; secrets and recovery codes must never be placed in
+route/query URLs, logs, audit payloads, or persistent browser storage.
 
 ### Organizations and properties
 

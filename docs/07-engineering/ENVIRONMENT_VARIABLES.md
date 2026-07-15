@@ -17,6 +17,7 @@ Must come from an approved secret manager in staging/production:
 - Database credentials
 - Redis credentials
 - Session/JWT keys
+- MFA AES encryption keys, recovery-code peppers, and pre-auth challenge peppers
 - Encryption keys
 - Provider API keys
 - Telephony credentials
@@ -31,5 +32,10 @@ Must come from an approved secret manager in staging/production:
 - No real secret in Markdown, prompts, source control, fixtures, images, logs, or screenshots.
 - Local development uses clearly marked local-only values.
 - Production secrets rotate and are versioned.
+- JWT and MFA encryption key configurations retain explicit key IDs so old
+  material can be read during an approved rotation while new material uses only
+  the active key.
+- Local/test authentication keys and synthetic internal credentials exist only
+  under ignored `.runtime/auth/`; bootstrap never prints their contents.
 - Codex/Claude uses simulators when secrets are unavailable.
 - Deployment retrieves production secrets directly from the secret manager.

@@ -13,6 +13,7 @@ import stayza.models  # noqa: F401 - register the complete runtime mapper graph
 from stayza.api.router import router as api_router
 from stayza.auth.csrf import CSRFMiddleware
 from stayza.auth.jwt import jwt_service_from_settings
+from stayza.auth.mfa import MfaCipher, RedisMfaChallengeStore, generate_mfa_key_file
 from stayza.auth.notifier import AuthNotifier, LocalSimulatorAuthNotifier
 from stayza.auth.passwords import PasswordManager
 from stayza.auth.rate_limit import RedisAuthRateLimiter
@@ -79,6 +80,21 @@ def create_app(
         failure_window_seconds=active.auth_failure_window_seconds,
         max_backoff_seconds=active.auth_max_backoff_seconds,
     )
+    active_mfa_path = active.mfa_key_paths.get(active.mfa_active_key_id)
+    if active_mfa_path is None:
+        raise ValueError("The active MFA encryption key path is not configured")
+    if active.app_env in {"local", "test"}:
+        generate_mfa_key_file(active_mfa_path)
+    mfa_cipher = MfaCipher.from_key_paths(
+        key_paths=active.mfa_key_paths,
+        active_key_id=active.mfa_active_key_id,
+    )
+    mfa_challenges = RedisMfaChallengeStore(
+        redis_client,
+        pepper=active.mfa_challenge_pepper.get_secret_value(),
+        ttl_seconds=active.mfa_challenge_ttl_seconds,
+        max_attempts=active.mfa_max_attempts,
+    )
 
     @asynccontextmanager
     async def lifespan(_application: FastAPI) -> AsyncIterator[None]:
@@ -110,6 +126,8 @@ def create_app(
     app.state.dummy_password_hash = password_manager.hash(secrets.token_urlsafe(32))
     app.state.jwt_service = jwt_service
     app.state.auth_rate_limiter = rate_limiter
+    app.state.mfa_cipher = mfa_cipher
+    app.state.mfa_challenges = mfa_challenges
     app.state.auth_notifier = active_notifier
     app.state.database_probe = database_probe
     app.state.redis_probe = redis_probe

@@ -67,6 +67,7 @@ AUTH_RATE_LIMITED = ErrorSpec(
 AUTH_RECOVERY_INVALID = ErrorSpec(
     "AUTH_RECOVERY_INVALID", 400, "This password reset link is invalid or expired."
 )
+AUTH_MFA_REQUIRED = ErrorSpec("AUTH_MFA_REQUIRED", 401, "Complete verification to continue.", True)
 CSRF_INVALID = ErrorSpec("CSRF_INVALID", 403, "Refresh the page and try again.")
 FORBIDDEN = ErrorSpec("FORBIDDEN", 403, "You do not have permission for this action.")
 RESOURCE_NOT_FOUND = ErrorSpec("RESOURCE_NOT_FOUND", 404, "The requested item was not found.")

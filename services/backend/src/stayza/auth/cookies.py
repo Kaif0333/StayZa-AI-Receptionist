@@ -45,3 +45,25 @@ def clear_session_cookies(response: Response, settings: Settings) -> None:
             httponly=True,
             samesite="lax",
         )
+
+
+def set_mfa_challenge_cookie(response: Response, settings: Settings, token: str) -> None:
+    response.set_cookie(
+        settings.mfa_challenge_cookie_name,
+        token,
+        max_age=settings.mfa_challenge_ttl_seconds,
+        path="/",
+        secure=settings.secure_cookies,
+        httponly=True,
+        samesite="lax",
+    )
+
+
+def clear_mfa_challenge_cookie(response: Response, settings: Settings) -> None:
+    response.delete_cookie(
+        settings.mfa_challenge_cookie_name,
+        path="/",
+        secure=settings.secure_cookies,
+        httponly=True,
+        samesite="lax",
+    )

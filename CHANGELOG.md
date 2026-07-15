@@ -14,6 +14,13 @@
   canonical email/phone identifiers, enumeration-safe registration, atomic
   owner/organization bootstrap, hashed single-use verification, and fail-closed
   notification configuration.
+- Added fixed-algorithm EdDSA access tokens, rotating opaque refresh sessions,
+  central logout/revocation, enumeration-safe password recovery, Redis-backed
+  abuse controls, and replay-family audit handling.
+- Added AES-GCM encrypted TOTP enrollment, bounded one-time TOTP steps, hashed
+  single-use recovery codes, restricted Redis pre-auth challenges, mandatory
+  internal-account MFA, 12-hour admin sessions, and strict app/admin audience
+  separation.
 - Kept the work on `codex/milestone-01-auth-tenancy-rbac`; Milestone 1 is active,
   not accepted, and remains intentionally unmerged from `main`.
 

@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from stayza.auth.csrf import browser_source_is_allowed
 from stayza.auth.jwt import JwtService
+from stayza.auth.mfa import MfaCipher, RedisMfaChallengeStore
 from stayza.auth.notifier import AuthNotifier
 from stayza.auth.passwords import PasswordManager
 from stayza.auth.rate_limit import RedisAuthRateLimiter
@@ -56,6 +57,14 @@ def active_auth_rate_limiter(request: Request) -> RedisAuthRateLimiter:
     return cast(RedisAuthRateLimiter, request.app.state.auth_rate_limiter)
 
 
+def active_mfa_cipher(request: Request) -> MfaCipher:
+    return cast(MfaCipher, request.app.state.mfa_cipher)
+
+
+def active_mfa_challenges(request: Request) -> RedisMfaChallengeStore:
+    return cast(RedisMfaChallengeStore, request.app.state.mfa_challenges)
+
+
 def active_dummy_password_hash(request: Request) -> str:
     return cast(str, request.app.state.dummy_password_hash)
 
@@ -75,4 +84,6 @@ PasswordManagerDependency = Annotated[PasswordManager, Depends(active_password_m
 AuthNotifierDependency = Annotated[AuthNotifier, Depends(active_auth_notifier)]
 JwtServiceDependency = Annotated[JwtService, Depends(active_jwt_service)]
 AuthRateLimiterDependency = Annotated[RedisAuthRateLimiter, Depends(active_auth_rate_limiter)]
+MfaCipherDependency = Annotated[MfaCipher, Depends(active_mfa_cipher)]
+MfaChallengesDependency = Annotated[RedisMfaChallengeStore, Depends(active_mfa_challenges)]
 DummyPasswordHashDependency = Annotated[str, Depends(active_dummy_password_hash)]
