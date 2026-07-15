@@ -11,7 +11,9 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 COMMANDS = (
+    "auth-acceptance",
     "auth-keys",
+    "auth-seed",
     "bootstrap",
     "dev",
     "stop",
@@ -25,16 +27,20 @@ COMMANDS = (
     "test-voice",
     "migrate",
     "migration",
+    "migration-check",
     "seed",
     "build",
     "security-scan",
+    "security",
     "openapi-generate",
     "openapi-check",
     "load-test",
 )
 
 PACKAGE_SCRIPTS = {
+    "auth-acceptance": "auth:acceptance",
     "auth-keys": "auth:keys",
+    "auth-seed": "auth:seed",
     "bootstrap": "bootstrap",
     "dev": "dev",
     "stop": "stop",
@@ -48,9 +54,11 @@ PACKAGE_SCRIPTS = {
     "test-voice": "test:voice",
     "migrate": "migrate",
     "migration": "migration",
+    "migration-check": "migration:check",
     "seed": "seed",
     "build": "build",
     "security-scan": "security:scan",
+    "security": "security",
     "openapi-generate": "openapi:generate",
     "openapi-check": "openapi:check",
     "load-test": "load:test",
@@ -170,6 +178,81 @@ class CommandContractTest(unittest.TestCase):
                 )
                 self.assertEqual(result.returncode, 2)
                 self.assertIn(expected_message, result.stderr)
+
+    def test_migration_check_refuses_an_unsafe_target_before_docker(self) -> None:
+        environment = command_environment()
+        environment.update(
+            {
+                "APP_ENV": "test",
+                "DOCKER_HOST": "tcp://127.0.0.1:1",
+                "MIGRATION_DATABASE_URL": (
+                    "postgresql+asyncpg://stayza_local:secret@database.example:5432/stayza_local"
+                ),
+            }
+        )
+        result = subprocess.run(
+            [node_executable(environment), "scripts/platform.mjs", "migration-check"],
+            cwd=ROOT,
+            env=environment,
+            capture_output=True,
+            check=False,
+            text=True,
+            timeout=30,
+        )
+
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Destructive migration checks require", result.stderr)
+        self.assertNotIn("database.example", result.stderr)
+        self.assertNotIn("secret", result.stderr)
+
+    def test_auth_commands_refuse_unsafe_targets_before_docker(self) -> None:
+        executable = node_executable(command_environment())
+        safe_targets = {
+            "APP_ENV": "local",
+            "DATABASE_URL": (
+                "postgresql+asyncpg://stayza_app:password@localhost:5432/stayza_local"
+            ),
+            "MIGRATION_DATABASE_URL": (
+                "postgresql+asyncpg://stayza_local:password@localhost:5432/stayza_local"
+            ),
+            "REDIS_URL": "redis://:password@localhost:6379/0",
+        }
+        unsafe_targets = (
+            (
+                "MIGRATION_DATABASE_URL",
+                "postgresql+asyncpg://stayza_local:do-not-print@localhost:5433/stayza_local",
+            ),
+            (
+                "DATABASE_URL",
+                "postgresql+asyncpg://stayza_app:do-not-print@localhost:5433/stayza_local",
+            ),
+            ("REDIS_URL", "redis://:do-not-print@localhost:6380/0"),
+        )
+        for command in ("auth-seed", "auth-acceptance"):
+            for environment_name, unsafe_url in unsafe_targets:
+                with self.subTest(command=command, target=environment_name):
+                    environment = command_environment()
+                    environment.update(safe_targets)
+                    environment.update(
+                        {
+                            "DOCKER_HOST": "tcp://127.0.0.1:1",
+                            environment_name: unsafe_url,
+                        }
+                    )
+                    result = subprocess.run(
+                        [executable, "scripts/platform.mjs", command],
+                        cwd=ROOT,
+                        env=environment,
+                        capture_output=True,
+                        check=False,
+                        text=True,
+                        timeout=30,
+                    )
+
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("Local authentication tooling requires", result.stderr)
+                    self.assertNotIn(unsafe_url, result.stderr)
+                    self.assertNotIn("do-not-print", result.stderr)
 
 
 if __name__ == "__main__":

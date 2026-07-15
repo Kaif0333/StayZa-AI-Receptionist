@@ -118,19 +118,23 @@ jobs:
           uv sync --frozen --all-groups
       - name: Start and seed local dependencies
         run: pnpm bootstrap
+      - name: Verify migration downgrade and reapply
+        run: pnpm migration:check
       - name: Run dependency integration tests
         run: pnpm test:integration
       - name: Install Chromium
         run: pnpm exec playwright install --with-deps chromium
       - name: Run browser acceptance tests
         run: pnpm test:e2e
+      - name: Run bounded authentication acceptance
+        run: pnpm auth:acceptance
       - name: Upload browser failure evidence
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: milestone-00-browser-failure-evidence
+          name: milestone-01-browser-failure-evidence
           path: |
-            docs/implementation/evidence/milestone-00/runtime/
+            docs/implementation/evidence/milestone-01/runtime/
             playwright-report/
             test-results/
           if-no-files-found: ignore
@@ -168,7 +172,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: milestone-00-cyclonedx-sboms
+          name: milestone-01-cyclonedx-sboms
           path: artifacts/sbom-*.json
           if-no-files-found: warn
           retention-days: 30

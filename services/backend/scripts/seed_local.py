@@ -7,7 +7,7 @@ import pathlib
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import text
 from stayza.config import get_settings
-from stayza.infrastructure.database import create_database_engine
+from stayza.infrastructure.database import assert_local_migration_target, create_database_engine
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 FIXTURE = ROOT / "packages/test-data/demo-property.v1.json"
@@ -25,10 +25,14 @@ class SeedEnvironment(BaseSettings):
     app_env: str = "local"
 
 
-async def seed() -> None:
+async def seed() -> str:
     if SeedEnvironment().app_env != "local":
         raise RuntimeError("Local demo seed is permitted only when APP_ENV=local")
     settings = get_settings()
+    assert_local_migration_target(
+        app_env=settings.app_env,
+        database_url=settings.migration_database_url,
+    )
     payload = json.loads(FIXTURE.read_text(encoding="utf-8"))
     if payload.get("synthetic") is not True:
         raise RuntimeError("Demo seed must be explicitly synthetic")
@@ -61,7 +65,9 @@ async def seed() -> None:
             )
     finally:
         await engine.dispose()
+    return str(payload["scenario_key"])
 
 
 if __name__ == "__main__":
-    asyncio.run(seed())
+    scenario_key = asyncio.run(seed())
+    print(f"Synthetic local demo scenario is ready: {scenario_key}.")

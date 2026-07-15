@@ -5,7 +5,7 @@
   "last_verified": "2026-07-15",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 522,
+  "file_count_excluding_manifest": 530,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -160,8 +160,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size_bytes": 5771,
-      "sha256": "8ed3ff10351b8a55c613a92c2a5158bd0f937ac77c177bc5adefe6699d1d2851"
+      "size_bytes": 5944,
+      "sha256": "ce3df2ef96fa010240152bf82b8bda0a90b16795affc2ca14aaf95cd96dcce89"
     },
     {
       "path": ".gitignore",
@@ -240,8 +240,8 @@
     },
     {
       "path": "Makefile",
-      "size_bytes": 1126,
-      "sha256": "e712256cfb03ddb20b61f6bd4912212004e9f44b87905ee11aaec0b6e7a55c81"
+      "size_bytes": 1347,
+      "sha256": "01481fbf6aa8669f1bc44547ceb62c1ce6f29cd88b45715d49720ac30fd064fb"
     },
     {
       "path": "PRD.md",
@@ -1730,8 +1730,8 @@
     },
     {
       "path": "package.json",
-      "size_bytes": 2289,
-      "sha256": "a2d2a443e78ebc7e6f15c66598abebd0a6abb2b4aa794d031d47d5cabd47058c"
+      "size_bytes": 2540,
+      "sha256": "27e464651a81dd84cc13ded6fcdb15594028b337580da7c2616bd1558c91bb1d"
     },
     {
       "path": "packages/api-client/README.md",
@@ -2030,8 +2030,8 @@
     },
     {
       "path": "scripts/platform.mjs",
-      "size_bytes": 11001,
-      "sha256": "22178d6be03c22399d52e0d49d44f3cdb19bd10c5a2bc8c2904ce4d7974a07d1"
+      "size_bytes": 12923,
+      "sha256": "50b514b435b559e0598578740eb601e1432a83d7bc3a34671f6329319f7447a3"
     },
     {
       "path": "scripts/postgres/bootstrap-local-app-role.sql",
@@ -2119,9 +2119,24 @@
       "sha256": "62659658468c342d8efa1ca147104a3e912d1c02b8795c895811be205c35fe31"
     },
     {
+      "path": "services/backend/scripts/assert_local_auth_tooling_targets.py",
+      "size_bytes": 529,
+      "sha256": "efe7041df48a18662771cd192fb66e526555ed4d43c75e3c1f8e1412e869a33d"
+    },
+    {
+      "path": "services/backend/scripts/assert_local_migration_target.py",
+      "size_bytes": 415,
+      "sha256": "500a06fcf8884f47a1095d4fd1a0233c2f04820aeae9e7896f4cc4c2181751f3"
+    },
+    {
+      "path": "services/backend/scripts/clear_local_auth_state.py",
+      "size_bytes": 1283,
+      "sha256": "a9bd89a50af1feda17bfdbcd87294865fc44925d8c3e564101a3a1e61aa035f5"
+    },
+    {
       "path": "services/backend/scripts/create_local_auth_fixtures.py",
-      "size_bytes": 9414,
-      "sha256": "03eb8a52165144b44f16b620f077be278c42057646127cc1f5bf4b8e74afc689"
+      "size_bytes": 24316,
+      "sha256": "06ba971280feb33f2a3315689b5d77aa01d95e2d78c0f2c05c58d436289131d3"
     },
     {
       "path": "services/backend/scripts/generate_local_auth_keys.py",
@@ -2130,8 +2145,8 @@
     },
     {
       "path": "services/backend/scripts/seed_local.py",
-      "size_bytes": 2349,
-      "sha256": "9ff9d465d1350fba68760cc9b2fa93f37edf39004c4d7cdf3623433e5dc8a2f2"
+      "size_bytes": 2633,
+      "sha256": "3bbba20e8326cf084d74111a94600b06a2a753231556e16237c9a4ddfc20ede5"
     },
     {
       "path": "services/backend/src/stayza/__init__.py",
@@ -2330,8 +2345,8 @@
     },
     {
       "path": "services/backend/src/stayza/infrastructure/database.py",
-      "size_bytes": 948,
-      "sha256": "1fba85dee2b3ad0d28eb4fcbd10105bec109433e434c4cfdadab1e93b1c0073a"
+      "size_bytes": 4209,
+      "sha256": "8ccc209c5dffc73b4ac2eef94b12be74aa8c426ed73749bcade15764b17992e8"
     },
     {
       "path": "services/backend/src/stayza/infrastructure/models.py",
@@ -2485,8 +2500,8 @@
     },
     {
       "path": "services/backend/tests/integration/test_auth_mfa_integration.py",
-      "size_bytes": 19783,
-      "sha256": "03878cf8046cdcefc3cae840aea16d59c3ac2e0796710923e95c3fa4dee1cca9"
+      "size_bytes": 19816,
+      "sha256": "f6d3d5c808bc4221f14eca1b9df2d83efe67b1e7a219d1652886b0551914baa7"
     },
     {
       "path": "services/backend/tests/integration/test_auth_registration_integration.py",
@@ -2495,8 +2510,8 @@
     },
     {
       "path": "services/backend/tests/integration/test_auth_sessions_integration.py",
-      "size_bytes": 13773,
-      "sha256": "2c72be57a30376dbaa7b3b0b6b374cc0d175bfa5a0efc0a0ca7eb2a38e583613"
+      "size_bytes": 14484,
+      "sha256": "74ba64a7324d9570288ddc260818ca5aa69263edf6cf74093cdd470b5cf9ba3d"
     },
     {
       "path": "services/backend/tests/integration/test_health_dependencies.py",
@@ -2504,9 +2519,14 @@
       "sha256": "1f23ed8fc273db97c8499a1c3ecbc2b0ade9fcf4a5c9e21ba3bdf62bc4db6dde"
     },
     {
+      "path": "services/backend/tests/integration/test_local_auth_fixtures_integration.py",
+      "size_bytes": 7921,
+      "sha256": "67ed605eac6d956d7eb3a2fc057f8d16d5376f8631e83242827cc00462054cc2"
+    },
+    {
       "path": "services/backend/tests/integration/test_migration_lifecycle.py",
-      "size_bytes": 7121,
-      "sha256": "b62cbd5b749e49c5177e7f102e331570b0f8859b943aaba7f4ced5f8e99ea061"
+      "size_bytes": 8242,
+      "sha256": "f2dd1a07a12e187e2cd1bbe2ed1004206be6093f64fd71bf8ef2dee1203b002f"
     },
     {
       "path": "services/backend/tests/integration/test_support_audit_integration.py",
@@ -2554,9 +2574,14 @@
       "sha256": "e0cce146a60ddfe8863c85b54604da535f2a700df905a74f54774e68e94f6bc7"
     },
     {
+      "path": "services/backend/tests/unit/test_database_safety.py",
+      "size_bytes": 6200,
+      "sha256": "8cbb74719a326c8858809ba62589e5bf6a04ab716c4569525fa55c11734f3572"
+    },
+    {
       "path": "services/backend/tests/unit/test_demo_seed.py",
-      "size_bytes": 2097,
-      "sha256": "224eb7216016ea68a580b950b5c8ed23b1c96cf6b9c712d0fb86649148f84845"
+      "size_bytes": 3413,
+      "sha256": "357de99dc585cf580f37624a630fab529acd23dabd8dac44a779c443698764be"
     },
     {
       "path": "services/backend/tests/unit/test_health_api.py",
@@ -2614,6 +2639,11 @@
       "sha256": "c9ca921ef055fc7e263f7d6b6fb05dacfe29d35eba7a8ae4d57e66a2cd5afb8c"
     },
     {
+      "path": "tests/e2e/auth-tenancy-live.spec.ts",
+      "size_bytes": 4350,
+      "sha256": "8094cb439b24e320e4439f2071787ed819ea2899bff69e526c12a29752cac793"
+    },
+    {
       "path": "tests/e2e/auth-tenancy.spec.ts",
       "size_bytes": 12975,
       "sha256": "71f59971d4c46391de57910aba86b02e3d4a6305a80cb60865da98a529b24d9e"
@@ -2622,6 +2652,11 @@
       "path": "tests/e2e/theme-shells.spec.ts",
       "size_bytes": 4525,
       "sha256": "95063da69d35b9c5af927dfdcd8af1bd1d68492e05075a5b04d877ae374274b9"
+    },
+    {
+      "path": "tests/load/auth_boundaries.py",
+      "size_bytes": 7467,
+      "sha256": "ccb1b97c802c8648be48d7fc81a3c55cef9c9066d41cedfb76e7c32d2ab9d7d4"
     },
     {
       "path": "tests/load/health_smoke.py",
@@ -2635,8 +2670,8 @@
     },
     {
       "path": "tests/repository/test_command_contract.py",
-      "size_bytes": 5660,
-      "sha256": "37eb90d543a9086a3f53372f9b4ffa38e840db4a2f465c36be30ea202c307663"
+      "size_bytes": 9010,
+      "sha256": "91b79a98327a68591b7b08d0ce6e14cf4744b9de5c0d0391af3fd6574d6adf66"
     },
     {
       "path": "tests/repository/test_compose_contract.py",
@@ -2652,6 +2687,11 @@
       "path": "tests/repository/test_milestone_one_contract.py",
       "size_bytes": 15614,
       "sha256": "bd3126b4872efb3e8aecb84bbae233ad6e42a91c5e99a7f124a5bcc6ca877c8b"
+    },
+    {
+      "path": "tests/repository/test_milestone_one_delivery_contract.py",
+      "size_bytes": 4209,
+      "sha256": "e0e17c9f194592a7920501c9754be8c124f4d674dd545ca5000a3ffbb076606c"
     },
     {
       "path": "tests/repository/test_repository_contract.py",

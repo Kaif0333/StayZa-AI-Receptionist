@@ -14,13 +14,16 @@ const EXPECTED = Object.freeze({
 });
 
 const PLATFORM_COMMANDS = Object.freeze([
+  "auth-acceptance",
   "auth-fixtures",
   "auth-keys",
+  "auth-seed",
   "bootstrap",
   "dev",
   "doctor",
   "load-test",
   "migration",
+  "migration-check",
   "reset",
   "security-scan",
   "stop",
@@ -222,6 +225,17 @@ function createLocalAuthFixtures() {
   ]);
 }
 
+function seedLocalAuthentication() {
+  run(uv, [
+    "run",
+    "python",
+    "services/backend/scripts/assert_local_auth_tooling_targets.py",
+  ]);
+  ensureLocalAuthKeys();
+  startDependencies();
+  migrateAndSeed();
+}
+
 function ensureLocalAuthKeys() {
   run(uv, [
     "run",
@@ -318,6 +332,70 @@ function integrationTest() {
   }
 }
 
+function migrationCheck() {
+  run(uv, [
+    "run",
+    "python",
+    "services/backend/scripts/assert_local_migration_target.py",
+  ]);
+  ensureLocalAuthKeys();
+  startDependencies();
+  bootstrapDatabaseRole();
+  run(uv, ["run", "alembic", "upgrade", "head"]);
+  run(uv, [
+    "run",
+    "pytest",
+    "services/backend/tests/integration/test_migration_lifecycle.py",
+  ]);
+}
+
+function authAcceptance() {
+  seedLocalAuthentication();
+  run(uv, [
+    "run",
+    "python",
+    "services/backend/scripts/clear_local_auth_state.py",
+  ]);
+  const api = spawn(
+    uv,
+    [
+      "run",
+      "uvicorn",
+      "stayza.main:app",
+      "--app-dir",
+      "services/backend/src",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8000",
+    ],
+    {
+      cwd: ROOT,
+      detached: process.platform !== "win32",
+      env: environment,
+      shell: false,
+      stdio: "inherit",
+    },
+  );
+  try {
+    const readinessProbe = [
+      "import sys, time, httpx",
+      "for attempt in range(60):",
+      "    try:",
+      "        if httpx.get('http://127.0.0.1:8000/health/live', timeout=1).status_code == 200:",
+      "            sys.exit(0)",
+      "    except httpx.HTTPError:",
+      "        pass",
+      "    time.sleep(0.25)",
+      "sys.exit(1)",
+    ].join("\n");
+    run(uv, ["run", "python", "-c", readinessProbe]);
+    run(uv, ["run", "python", "tests/load/auth_boundaries.py"]);
+  } finally {
+    stopProcessTree(api.pid);
+  }
+}
+
 function stopProcessTree(processId) {
   if (processId === undefined) {
     return;
@@ -406,11 +484,17 @@ const [command, ...args] = process.argv.slice(2);
 
 try {
   switch (command) {
+    case "auth-acceptance":
+      authAcceptance();
+      break;
     case "auth-fixtures":
       createLocalAuthFixtures();
       break;
     case "auth-keys":
       ensureLocalAuthKeys();
+      break;
+    case "auth-seed":
+      seedLocalAuthentication();
       break;
     case "bootstrap":
       bootstrap();
@@ -426,6 +510,9 @@ try {
       break;
     case "migration":
       createMigration(args);
+      break;
+    case "migration-check":
+      migrationCheck();
       break;
     case "reset":
       reset(args);

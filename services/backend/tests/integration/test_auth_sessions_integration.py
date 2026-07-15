@@ -291,6 +291,12 @@ async def test_concurrent_refresh_allows_one_rotation_then_revokes_family_on_reu
                 mutate(clients[0], "/api/v1/auth/refresh", cookies["stayza_csrf"]),
                 mutate(clients[1], "/api/v1/auth/refresh", cookies["stayza_csrf"]),
             )
+            responses = (first, second)
+            winner_index = next(
+                index for index, response in enumerate(responses) if response.status_code == 200
+            )
+            winner_session = await clients[winner_index].get("/api/v1/auth/session")
+            reuse_events = await audit_events("auth.refresh.reuse_detected")
         finally:
             for concurrent_client in clients:
                 await concurrent_client.aclose()
@@ -300,6 +306,16 @@ async def test_concurrent_refresh_allows_one_rotation_then_revokes_family_on_reu
     assert sorted((first.status_code, second.status_code)) == [200, 401]
     denied = first if first.status_code == 401 else second
     assert denied.json()["error"]["code"] == "AUTH_REFRESH_REUSE_DETECTED"
+    assert winner_session.status_code == 401
+    assert winner_session.json()["error"]["code"] == "AUTH_SESSION_REVOKED"
+    assert reuse_events == [
+        {
+            "action": "auth.refresh.reuse_detected",
+            "outcome": "failure",
+            "reason_code": "refresh_reuse_detected",
+            "after_state": {"severity": "high"},
+        }
+    ]
 
 
 @pytest.mark.integration

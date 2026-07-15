@@ -30,7 +30,7 @@ ADMIN_EMAIL = "synthetic-admin@internal.stayza.example.com"
 ADMIN_PASSWORD = "A synthetic internal admin passphrase 2026"
 ROOT = Path(__file__).resolve().parents[4]
 LOCAL_AUTH_FIXTURE_SCRIPT = ROOT / "services/backend/scripts/create_local_auth_fixtures.py"
-LOCAL_AUTH_FIXTURE_FILE = ROOT / ".runtime/auth/local-admin-fixture.json"
+LOCAL_AUTH_FIXTURE_FILE = ROOT / ".runtime/auth/local-auth-fixtures.json"
 
 
 async def reset_auth_rows() -> None:
@@ -506,10 +506,11 @@ async def test_local_internal_fixture_is_idempotent_secret_safe_and_login_ready(
         outputs.append(result.stdout + result.stderr)
 
     payload = json.loads(LOCAL_AUTH_FIXTURE_FILE.read_text(encoding="utf-8"))
-    email = str(payload["email"])
-    password = str(payload["password"])
-    secret = str(payload["totp_manual_entry_key"])
-    recovery_codes = cast(list[str], payload["recovery_codes"])
+    admin = payload["accounts"]["admin"]
+    email = str(admin["email"])
+    password = str(admin["password"])
+    secret = str(admin["totp_manual_entry_key"])
+    recovery_codes = cast(list[str], admin["recovery_codes"])
     combined_output = "".join(outputs)
     assert email not in combined_output
     assert password not in combined_output

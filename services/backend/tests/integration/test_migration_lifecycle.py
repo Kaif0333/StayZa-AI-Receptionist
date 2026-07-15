@@ -7,7 +7,10 @@ from pathlib import Path
 import pytest
 from sqlalchemy import text
 from stayza.config import get_settings
-from stayza.infrastructure.database import create_database_engine
+from stayza.infrastructure.database import (
+    assert_local_migration_target,
+    create_database_engine,
+)
 
 ROOT = Path(__file__).resolve().parents[4]
 MILESTONE_ONE_TABLES = (
@@ -32,11 +35,42 @@ EXPECTED_CATALOG_COUNTS = (18, 5, 31)
 
 
 def run_alembic(*arguments: str) -> None:
+    if arguments and arguments[0] == "downgrade":
+        settings = get_settings()
+        assert_local_migration_target(
+            app_env=settings.app_env,
+            database_url=settings.migration_database_url,
+        )
     subprocess.run(
         [sys.executable, "-m", "alembic", *arguments],
         cwd=ROOT,
         check=True,
     )
+
+
+@pytest.mark.unit
+def test_migration_downgrade_refuses_an_unsafe_target_before_alembic(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("APP_ENV", "test")
+    monkeypatch.setenv(
+        "MIGRATION_DATABASE_URL",
+        "postgresql+asyncpg://stayza_local:secret@database.example:5432/stayza_local",
+    )
+    get_settings.cache_clear()
+    alembic_invoked = False
+
+    def unexpected_alembic_call(*_args: object, **_kwargs: object) -> None:
+        nonlocal alembic_invoked
+        alembic_invoked = True
+
+    monkeypatch.setattr(subprocess, "run", unexpected_alembic_call)
+    try:
+        with pytest.raises(RuntimeError, match="Destructive migration checks require"):
+            run_alembic("downgrade", "0001_platform_metadata")
+        assert alembic_invoked is False
+    finally:
+        get_settings.cache_clear()
 
 
 async def schema_state() -> tuple[bool, set[str], tuple[int, int, int] | None]:
