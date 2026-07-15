@@ -14,8 +14,8 @@ versioned API, safe error, request-context, CORS, CSRF, and production-header
 gates pass locally and in GitHub CI. Task 4's password, identifier,
 registration, owner-bootstrap, and verification gates pass locally and in
 GitHub CI. Task 5's login, EdDSA access-token, rotating session, logout,
-recovery, Redis abuse-control, and security-audit gates pass locally; GitHub CI
-for the unpublished Task 5 commit is pending. Merge to `main` remains
+recovery, Redis abuse-control, and security-audit gates pass locally and in
+GitHub CI. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -166,11 +166,13 @@ review increment.
   voice-simulator tests, all three production builds, repository diff/secret
   inspection, zero known JavaScript/Python dependency vulnerabilities, and
   577-component JavaScript plus 100-component Python SBOM generation.
+- GitHub Actions run `29394123222` passed repository integrity, quality/build,
+  security/SBOM, and integration/browser acceptance for exact Task 5 commit
+  `293e0b84ced53c8da39ecc2b55552098edda2baf`.
 
 ## Next required action
 
-Publish the coherent Task 5 commit, require the exact GitHub Actions run to pass,
-then continue with Task 6 using red-green-refactor: encrypted TOTP enrollment,
+Continue with Task 6 using red-green-refactor: encrypted TOTP enrollment,
 one-time recovery codes, restricted pre-auth challenges, mandatory MFA for
 support/admin identities, and strict app/admin audience separation. Do not merge
 to `main` until the project owner explicitly ends the current merge deferral.

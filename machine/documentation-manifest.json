@@ -1465,13 +1465,13 @@
     },
     {
       "path": "docs/implementation/plans/README.md",
-      "size_bytes": 1593,
-      "sha256": "91b502c7aec58360db43d90d7fb056fb55b5240dceb9c573fe6a60162f31e2ee"
+      "size_bytes": 1590,
+      "sha256": "40b6e892fc508798563e3c61e714d29700a121cb1ff765ebecda0b3a1e3e2f70"
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 12612,
-      "sha256": "d8bf5a1b006b64371c98aa483a5eaa96c8c558a45f745e327f96368b55c4a729"
+      "size_bytes": 12687,
+      "sha256": "0128caa554824af07b0269d812461392433893fda3b9a93195ddfc205e7bebcd"
     },
     {
       "path": "docs/runbooks/README.md",
