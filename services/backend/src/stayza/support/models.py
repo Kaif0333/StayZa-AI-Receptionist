@@ -31,6 +31,11 @@ class SupportAccessGrant(UUIDPrimaryKeyMixin, TimestampMixin, VersionMixin, Base
             ondelete="RESTRICT",
         ),
         UniqueConstraint("id", "organization_id", name="uq_support_access_grants_id_org"),
+        UniqueConstraint(
+            "organization_id",
+            "idempotency_key_hash",
+            name="uq_support_grants_org_idempotency",
+        ),
         Index(
             "ix_support_grants_org_support_expiry",
             "organization_id",
@@ -61,6 +66,8 @@ class SupportAccessGrant(UUIDPrimaryKeyMixin, TimestampMixin, VersionMixin, Base
     )
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     revoked_reason: Mapped[str | None] = mapped_column(Text)
+    idempotency_key_hash: Mapped[bytes] = mapped_column(nullable=False)
+    request_fingerprint: Mapped[bytes] = mapped_column(nullable=False)
 
 
 class SupportGrantPermission(Base):

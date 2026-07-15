@@ -24,6 +24,8 @@ All errors use the standard error envelope and a safe support reference.
 | `VALIDATION_ERROR` | 422 | No | Correct the highlighted fields. |
 | `RESOURCE_CHANGED` | 409 | Yes | This information changed. Refresh and try again. |
 | `VERSION_CONFLICT` | 409 | Yes | This information changed. Refresh and try again. |
+| `SUPPORT_GRANT_REQUIRED` | 403 | No | An active support grant is required for this action. |
+| `SUPPORT_GRANT_EXPIRED` | 403 | No | This support grant has expired. Request a new grant. |
 | `ROOM_NO_LONGER_AVAILABLE` | 409 | No | That room is no longer available for the selected dates. |
 | `HOLD_EXPIRED` | 409 | No | The room hold has expired. Check availability again. |
 | `INVALID_STATE_TRANSITION` | 409 | No | This action is not allowed in the current status. |

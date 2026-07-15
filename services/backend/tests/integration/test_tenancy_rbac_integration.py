@@ -299,6 +299,12 @@ async def test_property_scoped_manager_invitation_authority_and_suspension() -> 
         assert logged_in.status_code == 200
         manager_csrf = manager.cookies["stayza_csrf"]
 
+        manager_audit = await manager.get(f"/api/v1/organizations/{organization_id}/audit-events")
+        assert manager_audit.status_code == 200
+        visible_audit_properties = {item["property_id"] for item in manager_audit.json()["items"]}
+        assert str(property_a_id) in visible_audit_properties
+        assert str(property_b_id) not in visible_audit_properties
+
         owner_agent_b_invite = await mutate(
             owner,
             f"/api/v1/organizations/{organization_id}/invitations",

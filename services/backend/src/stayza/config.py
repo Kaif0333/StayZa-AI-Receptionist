@@ -91,6 +91,7 @@ class Settings(BaseSettings):
     refresh_idle_ttl_seconds: int = Field(default=86400, ge=900, le=604800)
     refresh_absolute_ttl_seconds: int = Field(default=604800, ge=3600, le=2592000)
     internal_refresh_absolute_ttl_seconds: int = Field(default=43200, ge=3600, le=86400)
+    support_grant_max_ttl_seconds: int = Field(default=86400, ge=900, le=604800)
     password_reset_token_ttl_seconds: int = Field(default=3600, ge=300, le=86400)
     auth_rate_limit_requests: int = Field(default=10, ge=2, le=100)
     auth_rate_limit_window_seconds: int = Field(default=60, ge=10, le=3600)

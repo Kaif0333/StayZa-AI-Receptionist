@@ -272,12 +272,12 @@ async def test_audit_events_are_function_appended_and_immutable_to_runtime() -> 
                 )
     finally:
         async with owner_engine.begin() as connection:
+            # Audit rows reject UPDATE/DELETE even for the migration owner. Test-only
+            # teardown uses privileged TRUNCATE, which does not fire row triggers.
+            await connection.execute(text("TRUNCATE TABLE audit_events"))
             await connection.execute(
-                text("DELETE FROM audit_events WHERE organization_id = :id"),
+                text("DELETE FROM organizations WHERE id = :id"),
                 {"id": organization_id},
-            )
-            await connection.execute(
-                text("DELETE FROM organizations WHERE id = :id"), {"id": organization_id}
             )
             await connection.execute(text("DELETE FROM users WHERE id = :id"), {"id": user_id})
         await app_engine.dispose()

@@ -20,7 +20,10 @@ mandatory internal-account MFA, and app/admin audience-separation gates pass
 locally and in GitHub CI. Task 7's organization/property APIs, membership and
 invitation flows, database-backed permission resolution, property-scoped RBAC,
 optimistic concurrency, and tenant-isolation gates pass locally and in exact-head
-GitHub CI. Merge to `main` remains
+GitHub CI. Task 8's time-bounded support grants, per-request authorization,
+immediate revocation, exact delegated scope, immutable audit storage, recursive
+redaction, and tenant-safe audit listing pass all local gates; exact-head GitHub
+CI will be recorded after publication. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -247,12 +250,39 @@ review increment.
 - GitHub Actions run `29402295653` passed repository integrity, quality/build,
   security/SBOM, and integration/browser acceptance for exact Task 7 product
   commit `9f91b6bc4ed214ca95064e09850f4ee98debada5`.
+- Migration `0005_support_audit_boundary` adds idempotent support-grant writes,
+  narrow fixed-search-path identity/scope resolvers, and an append-only trigger
+  that rejects direct audit-event updates and deletes. Public function execution
+  remains revoked and the runtime role stays subject to forced RLS.
+- Support access is disabled without an active explicit grant. Grants bind one
+  internal support identity to an exact organization and optional property,
+  default to the approved read-only permission set, reject self-grant and
+  nondelegable authority, and permit only an explicitly requested and confirmed
+  restricted `property.edit` write. Authorization re-reads durable grant state
+  on every request, so future, expired, revoked, wrong-user, wrong-tenant, and
+  wrong-property access fails immediately.
+- Grant create/use/deny/revoke actions append recursively redacted audit events.
+  Tenant audit listing is bounded and cursor-stable, requires `audit.view`, and
+  applies explicit organization/property predicates so property managers see
+  only their assigned property evidence.
+- Task 8 red tests first failed on the missing support policy and audit-redaction
+  modules. The completed focused suite passes 10 tests, including simultaneous
+  same-key grant creation; the full local gates pass 104 non-integration tests,
+  30 live PostgreSQL/Redis integration tests, strict
+  typing across 91 Python source/test files, all JavaScript tests, 6 Chromium
+  checks, 8 voice-simulator tests, all three production builds, migration
+  downgrade/reapply and zero schema drift, tracked-secret scanning, zero known
+  JavaScript/Python dependency vulnerabilities, and 577-component JavaScript
+  plus 100-component Python SBOM generation. The local security run used Node
+  24.13.1 and pnpm 11.13.0; GitHub CI will verify the repository-pinned Node
+  24.18.0 toolchain.
 
 ## Next required action
 
-Continue with Task 8 using red-green-refactor for time-bounded support grants
-and tenant-visible append-only audit. Do not merge to `main` until the project
-owner explicitly ends the current merge deferral.
+Publish the scoped Task 8 commit, record exact-head GitHub CI evidence, and then
+continue with Task 9's OpenAPI, typed-client, and machine-contract work. Do not
+merge to `main` until the project owner explicitly ends the current merge
+deferral.
 
 ## Blockers
 

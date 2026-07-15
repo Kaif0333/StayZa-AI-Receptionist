@@ -35,6 +35,12 @@ errors:
   - code: PERMISSION_DENIED
     http: 403
     retryable: false
+  - code: SUPPORT_GRANT_REQUIRED
+    http: 403
+    retryable: false
+  - code: SUPPORT_GRANT_EXPIRED
+    http: 403
+    retryable: false
   - code: RESOURCE_NOT_FOUND
     http: 404
     retryable: false

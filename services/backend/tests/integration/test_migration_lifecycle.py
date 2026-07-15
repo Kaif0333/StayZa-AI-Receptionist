@@ -115,6 +115,52 @@ async def internal_identity_boundary_state() -> tuple[bool, bool, bool, bool]:
         await engine.dispose()
 
 
+async def support_audit_boundary_state() -> tuple[bool, bool, bool, bool]:
+    engine = create_database_engine(get_settings().migration_database_url)
+    try:
+        async with engine.connect() as connection:
+            function_exists = (
+                await connection.scalar(
+                    text(
+                        "SELECT to_regprocedure('public.support_grant_candidate_scope(uuid,uuid)')"
+                    )
+                )
+                is not None
+            )
+            trigger_exists = bool(
+                await connection.scalar(
+                    text(
+                        "SELECT EXISTS (SELECT 1 FROM pg_trigger "
+                        "WHERE tgname = 'audit_events_append_only' AND NOT tgisinternal)"
+                    )
+                )
+            )
+            if not function_exists:
+                return False, trigger_exists, False, False
+            runtime_can_execute = bool(
+                await connection.scalar(
+                    text(
+                        "SELECT has_function_privilege('stayza_app', "
+                        "'public.support_grant_candidate_scope(uuid,uuid)', 'EXECUTE')"
+                    )
+                )
+            )
+            public_can_execute = bool(
+                await connection.scalar(
+                    text(
+                        "SELECT EXISTS (SELECT 1 FROM pg_proc, "
+                        "LATERAL aclexplode(pg_proc.proacl) AS acl "
+                        "WHERE pg_proc.oid = "
+                        "'public.support_grant_candidate_scope(uuid,uuid)'::regprocedure "
+                        "AND acl.grantee = 0 AND acl.privilege_type = 'EXECUTE')"
+                    )
+                )
+            )
+            return function_exists, trigger_exists, runtime_can_execute, public_can_execute
+    finally:
+        await engine.dispose()
+
+
 @pytest.mark.integration
 @pytest.mark.asyncio
 async def test_migration_downgrades_reapplies_and_keeps_catalogs_idempotent() -> None:
@@ -123,16 +169,19 @@ async def test_migration_downgrades_reapplies_and_keeps_catalogs_idempotent() ->
         before = await schema_state()
         assert before == (True, set(MILESTONE_ONE_TABLES), EXPECTED_CATALOG_COUNTS)
         assert await internal_identity_boundary_state() == (True, True, True, False)
+        assert await support_audit_boundary_state() == (True, True, True, False)
 
         run_alembic("downgrade", "0001_platform_metadata")
         downgraded = await schema_state()
         assert downgraded == (True, set(), None)
         assert await internal_identity_boundary_state() == (False, False, False, False)
+        assert await support_audit_boundary_state() == (False, False, False, False)
 
         run_alembic("upgrade", "head")
         reapplied = await schema_state()
         assert reapplied == before
         assert await internal_identity_boundary_state() == (True, True, True, False)
+        assert await support_audit_boundary_state() == (True, True, True, False)
 
         run_alembic("upgrade", "head")
         assert await schema_state() == before

@@ -26,6 +26,10 @@
   versions, secure idempotent staff invitations, membership suspension/role
   assignment policy, non-disclosing tenant boundaries, and redacted
   authorization audit events.
+- Added idempotent, time-bounded support grants with exact tenant/property and
+  permission scope, read-only defaults, explicitly confirmed restricted writes,
+  per-request revocation/expiry enforcement, and tenant-visible append-only
+  audit events with recursive secret/PII redaction.
 - Kept the work on `codex/milestone-01-auth-tenancy-rbac`; Milestone 1 is active,
   not accepted, and remains intentionally unmerged from `main`.
 

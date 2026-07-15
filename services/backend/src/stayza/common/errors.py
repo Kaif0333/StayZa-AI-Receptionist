@@ -86,6 +86,12 @@ RESOURCE_CHANGED = ErrorSpec(
 VERSION_CONFLICT = ErrorSpec(
     "VERSION_CONFLICT", 409, "This information changed. Refresh and try again.", True
 )
+SUPPORT_GRANT_REQUIRED = ErrorSpec(
+    "SUPPORT_GRANT_REQUIRED", 403, "An active support grant is required for this action."
+)
+SUPPORT_GRANT_EXPIRED = ErrorSpec(
+    "SUPPORT_GRANT_EXPIRED", 403, "This support grant has expired. Request a new grant."
+)
 IDEMPOTENCY_CONFLICT = ErrorSpec(
     "IDEMPOTENCY_CONFLICT", 409, "This request key was already used for another action."
 )

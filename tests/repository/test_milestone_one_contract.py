@@ -252,6 +252,30 @@ class MilestoneOneContractTest(unittest.TestCase):
         self.assertIn("authorization_uses_permission_strings: true", catalog)
         self.assertIn("client_tenant_ids_are_not_authority: true", catalog)
 
+    def test_support_grant_and_audit_boundary_modules_exist(self) -> None:
+        required_files = (
+            "services/backend/alembic/versions/0005_support_audit_boundary.py",
+            "services/backend/src/stayza/support/policy.py",
+            "services/backend/src/stayza/support/repository.py",
+            "services/backend/src/stayza/support/router.py",
+            "services/backend/src/stayza/support/schemas.py",
+            "services/backend/src/stayza/support/service.py",
+            "services/backend/src/stayza/audit/redaction.py",
+            "services/backend/src/stayza/audit/repository.py",
+            "services/backend/src/stayza/audit/router.py",
+            "services/backend/src/stayza/audit/schemas.py",
+            "services/backend/src/stayza/audit/service.py",
+            "services/backend/tests/integration/test_support_audit_integration.py",
+        )
+        for relative_path in required_files:
+            with self.subTest(path=relative_path):
+                self.assertTrue((ROOT / relative_path).is_file())
+
+        machine_catalog = (ROOT / "machine" / "api-error-catalog.yaml").read_text(encoding="utf-8")
+        for code in ("SUPPORT_GRANT_REQUIRED", "SUPPORT_GRANT_EXPIRED"):
+            with self.subTest(code=code):
+                self.assertIn(f"code: {code}", machine_catalog)
+
 
 if __name__ == "__main__":
     unittest.main()

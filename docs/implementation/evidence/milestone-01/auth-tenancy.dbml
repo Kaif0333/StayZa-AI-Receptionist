@@ -1,6 +1,6 @@
 // StayZa Milestone 1 authentication, tenancy, RBAC, support, and audit schema.
 // Generated/reviewed with migrations 0002_auth_tenancy_rbac through
-// 0004_tenancy_runtime_boundary.
+// 0005_support_audit_boundary.
 // Forced-RLS tables are marked in their table notes.
 
 Table users [note: 'Global identity table; intentionally RLS-exempt per ADR-0011'] {
@@ -211,10 +211,13 @@ Table support_access_grants [note: 'Time-bounded exact support scope; ENABLE and
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
   version int [not null]
+  idempotency_key_hash bytea [not null]
+  request_fingerprint bytea [not null]
 
   indexes {
     (id, organization_id) [unique]
     (organization_id, support_user_id, status, expires_at)
+    (organization_id, idempotency_key_hash) [unique]
   }
 }
 
@@ -229,7 +232,7 @@ Table support_grant_permissions [note: 'Exact delegated permission subset; ENABL
   }
 }
 
-Table audit_events [note: 'Append-only through a narrow SECURITY DEFINER function; ENABLE and FORCE RLS'] {
+Table audit_events [note: 'Append-only through a narrow SECURITY DEFINER insert function plus an UPDATE/DELETE rejection trigger; ENABLE and FORCE RLS'] {
   id uuid [pk]
   organization_id uuid [ref: > organizations.id]
   property_id uuid

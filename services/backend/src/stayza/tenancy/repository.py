@@ -9,6 +9,7 @@ from typing import cast
 from sqlalchemy import delete, or_, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from stayza.audit.redaction import redact_audit_state
 from stayza.infrastructure.tenant_context import TenantContext, apply_tenant_context
 from stayza.tenancy.models import (
     Membership,
@@ -414,12 +415,20 @@ class TenancyRepository:
                 "outcome": outcome,
                 "reason_code": reason_code,
                 "before_state": (
-                    json.dumps(before_state, separators=(",", ":"), default=str)
+                    json.dumps(
+                        redact_audit_state(before_state),
+                        separators=(",", ":"),
+                        sort_keys=True,
+                    )
                     if before_state is not None
                     else None
                 ),
                 "after_state": (
-                    json.dumps(after_state, separators=(",", ":"), default=str)
+                    json.dumps(
+                        redact_audit_state(after_state),
+                        separators=(",", ":"),
+                        sort_keys=True,
+                    )
                     if after_state is not None
                     else None
                 ),

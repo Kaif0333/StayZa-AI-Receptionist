@@ -167,6 +167,22 @@ assign only their authorized properties. Unassigned or cross-tenant resources
 return the same non-disclosing `404`; a visible resource lacking a requested
 mutation permission returns `403`.
 
+### Support access and audit
+
+- `GET /organizations/{organization_id}/support-grants`
+- `POST /organizations/{organization_id}/support-grants`
+- `DELETE /support-grants/{grant_id}`
+- `GET /organizations/{organization_id}/audit-events`
+
+Support grants require an idempotency key, exact organization/property scope, a
+reason, start and expiry, and a specific internal support identity. The default
+permission set is read-only. The restricted `property.edit` support permission
+requires explicit selection and confirmation; platform, grant-management, team,
+and session permissions are never delegable. Grant authority is re-read from
+PostgreSQL on every support request, so future, expired, revoked, wrong-user, and
+scope-mismatched grants fail immediately. Tenant audit results are bounded,
+stably ordered, property-scoped, append-only, and recursively redacted.
+
 ### Messaging and automation
 
 - `GET /properties/{id}/automations`
