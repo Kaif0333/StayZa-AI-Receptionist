@@ -11,6 +11,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 COMMANDS = (
+    "auth-keys",
     "bootstrap",
     "dev",
     "stop",
@@ -31,6 +32,7 @@ COMMANDS = (
 )
 
 PACKAGE_SCRIPTS = {
+    "auth-keys": "auth:keys",
     "bootstrap": "bootstrap",
     "dev": "dev",
     "stop": "stop",

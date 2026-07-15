@@ -13,7 +13,9 @@ and migration lifecycle gates pass locally and in GitHub CI. Task 3's
 versioned API, safe error, request-context, CORS, CSRF, and production-header
 gates pass locally and in GitHub CI. Task 4's password, identifier,
 registration, owner-bootstrap, and verification gates pass locally and in
-GitHub CI. Merge to `main` remains
+GitHub CI. Task 5's login, EdDSA access-token, rotating session, logout,
+recovery, Redis abuse-control, and security-audit gates pass locally; GitHub CI
+for the unpublished Task 5 commit is pending. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -134,13 +136,44 @@ review increment.
 - GitHub Actions run `29363949326` passed repository integrity, quality/build,
   security/SBOM, and integration/browser acceptance for exact Task 4 commit
   `f2b06f6`.
+- Access tokens now use fixed-algorithm Ed25519/EdDSA signatures with explicit
+  key IDs, issuer/audience/required-claim/time validation, a ten-minute maximum
+  lifetime, and only identity/session claims. Roles and permissions remain
+  server-side.
+- Browser authentication uses host-only, `HttpOnly`, `SameSite=Lax` access and
+  refresh cookies plus rotating session-bound CSRF cookies. Staging/production
+  use `Secure` `__Host-` cookie names and dedicated, externally supplied
+  peppers and JWT key paths; local key material is generated only under the
+  ignored `.runtime/auth/` directory and is never printed.
+- Opaque refresh tokens are purpose-bound and keyed-hashed at rest. Every
+  refresh rotates to a new row while retaining the family; reuse or a concurrent
+  replay compromises all active family sessions and appends a redacted
+  high-severity audit event.
+- Login checks the durable session on every authenticated request, supports
+  central logout and user-owned session listing/revocation, rejects disabled or
+  expired sessions, and never embeds authorization state in the browser token.
+- Password recovery returns enumeration-safe responses, stores only keyed token
+  hashes, enforces expiry and single use, revalidates the password against user
+  context, revokes all active sessions, and does not log the user in
+  automatically.
+- Redis Lua-backed limits combine pseudonymous identifier and IP dimensions,
+  bounded request windows, progressive failed-login backoff, and fail-closed
+  enforcement. A post-commit Redis cleanup outage cannot convert a successful
+  login into an orphaned-session error.
+- Task 5 local gates pass under Node 24.18.0, pnpm 11.13.0, Python 3.13.14, and
+  uv 0.11.28: formatting, lint, strict typing across 62 Python files, 86
+  non-integration tests, 17 live integration tests, 6 Chromium checks, 8
+  voice-simulator tests, all three production builds, repository diff/secret
+  inspection, zero known JavaScript/Python dependency vulnerabilities, and
+  577-component JavaScript plus 100-component Python SBOM generation.
 
 ## Next required action
 
-Continue with Task 5 using red-green-refactor: fixed-algorithm EdDSA access
-tokens, login, server-side sessions, rotating refresh tokens, logout, recovery,
-and Redis abuse controls. Do not merge to `main` until the project owner
-explicitly ends the current merge deferral.
+Publish the coherent Task 5 commit, require the exact GitHub Actions run to pass,
+then continue with Task 6 using red-green-refactor: encrypted TOTP enrollment,
+one-time recovery codes, restricted pre-auth challenges, mandatory MFA for
+support/admin identities, and strict app/admin audience separation. Do not merge
+to `main` until the project owner explicitly ends the current merge deferral.
 
 ## Blockers
 

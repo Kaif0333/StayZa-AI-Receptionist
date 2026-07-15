@@ -8,8 +8,10 @@ from fastapi import Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from stayza.auth.csrf import browser_source_is_allowed
+from stayza.auth.jwt import JwtService
 from stayza.auth.notifier import AuthNotifier
 from stayza.auth.passwords import PasswordManager
+from stayza.auth.rate_limit import RedisAuthRateLimiter
 from stayza.common.errors import CSRF_INVALID, APIError
 from stayza.common.request_context import request_id_from_scope, trace_id_from_scope
 from stayza.config import Settings
@@ -46,6 +48,18 @@ def active_auth_notifier(request: Request) -> AuthNotifier:
     return cast(AuthNotifier, request.app.state.auth_notifier)
 
 
+def active_jwt_service(request: Request) -> JwtService:
+    return cast(JwtService, request.app.state.jwt_service)
+
+
+def active_auth_rate_limiter(request: Request) -> RedisAuthRateLimiter:
+    return cast(RedisAuthRateLimiter, request.app.state.auth_rate_limiter)
+
+
+def active_dummy_password_hash(request: Request) -> str:
+    return cast(str, request.app.state.dummy_password_hash)
+
+
 def require_allowed_browser_source(
     request: Request,
     settings: Annotated[Settings, Depends(active_settings)],
@@ -59,3 +73,6 @@ BrowserSourceDependency = Annotated[None, Depends(require_allowed_browser_source
 DatabaseSessionDependency = Annotated[AsyncSession, Depends(database_session)]
 PasswordManagerDependency = Annotated[PasswordManager, Depends(active_password_manager)]
 AuthNotifierDependency = Annotated[AuthNotifier, Depends(active_auth_notifier)]
+JwtServiceDependency = Annotated[JwtService, Depends(active_jwt_service)]
+AuthRateLimiterDependency = Annotated[RedisAuthRateLimiter, Depends(active_auth_rate_limiter)]
+DummyPasswordHashDependency = Annotated[str, Depends(active_dummy_password_hash)]

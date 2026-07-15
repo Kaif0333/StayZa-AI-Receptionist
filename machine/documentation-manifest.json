@@ -2,10 +2,10 @@
   "pack": "StayZa Complete Development Documentation Pack",
   "version": "3.1",
   "generated": "2026-07-14",
-  "last_verified": "2026-07-14",
+  "last_verified": "2026-07-15",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 429,
+  "file_count_excluding_manifest": 436,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -150,8 +150,8 @@
     },
     {
       "path": ".env.example",
-      "size_bytes": 1380,
-      "sha256": "36b9442316fc039c16771a058debcaf31f30d1d0a8733e3ba730947868b38ebd"
+      "size_bytes": 2016,
+      "sha256": "a94b22d8ed9da80420706dcd8ceef186efa96ee961b5781686af380bdd0c6b09"
     },
     {
       "path": ".gitattributes",
@@ -165,8 +165,8 @@
     },
     {
       "path": ".gitignore",
-      "size_bytes": 765,
-      "sha256": "892ba470b8af43331035f0c21d5cad0aff109e53b7242ec193a9a859079c7b6b"
+      "size_bytes": 775,
+      "sha256": "0146cbda2a5ec99441bf6bb1429080d323b7ece3ca7f26c1dc51b1b2dab7a9fa"
     },
     {
       "path": ".node-version",
@@ -240,8 +240,8 @@
     },
     {
       "path": "Makefile",
-      "size_bytes": 952,
-      "sha256": "d22d8e652fa1a36fe152e74d8453e54f71e8c62849ebd54891732337e6ff462f"
+      "size_bytes": 999,
+      "sha256": "d0cbfac838dfcacf7323e0ffcf1784a204e16d66f40251604e250a050c469768"
     },
     {
       "path": "PRD.md",
@@ -685,8 +685,8 @@
     },
     {
       "path": "docs/03-architecture/API_ERROR_CATALOG.md",
-      "size_bytes": 2069,
-      "sha256": "c3033665e0c7911facc2a3ad4cf1862e9be0164157009f8b2dd8c0b4932394c0"
+      "size_bytes": 2500,
+      "sha256": "a210e2ae916ea3026cbe8a74c96fac686c8bf1500b2e8da7fda48ee99e809ebe"
     },
     {
       "path": "docs/03-architecture/API_SPEC.md",
@@ -1465,13 +1465,13 @@
     },
     {
       "path": "docs/implementation/plans/README.md",
-      "size_bytes": 1528,
-      "sha256": "7d4027410d74d426ee4bfd986dbe1018bef2c49bec176c88c1ad878d0b1e8cf7"
+      "size_bytes": 1593,
+      "sha256": "91b502c7aec58360db43d90d7fb056fb55b5240dceb9c573fe6a60162f31e2ee"
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 10231,
-      "sha256": "485aa186d8288dd2ab234abb8372099df6d9dac558aea16181becf71d8a072e9"
+      "size_bytes": 12612,
+      "sha256": "d8bf5a1b006b64371c98aa483a5eaa96c8c558a45f745e327f96368b55c4a729"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -1515,8 +1515,8 @@
     },
     {
       "path": "machine/api-error-catalog.yaml",
-      "size_bytes": 1440,
-      "sha256": "95160124db0db99232ab9c1876e4554c358101b286249daf256cbb466738340a"
+      "size_bytes": 1774,
+      "sha256": "a821dcfb6b698c42807f6614ede7e7f759474c1f303bcd2a02b20d13becdd88c"
     },
     {
       "path": "machine/design-tokens.json",
@@ -1570,8 +1570,8 @@
     },
     {
       "path": "package.json",
-      "size_bytes": 1926,
-      "sha256": "0cac21d5e1bcd01fc030e99484cf124114e75a8c0a3bdfa75704eecccea9e1ce"
+      "size_bytes": 1982,
+      "sha256": "321c1edab4b3bb90f661041bb8831ce4d7ba6da6ac424f0fd028ba2e40a1adf0"
     },
     {
       "path": "packages/brand/derived/README.md",
@@ -1780,8 +1780,8 @@
     },
     {
       "path": "scripts/platform.mjs",
-      "size_bytes": 10443,
-      "sha256": "e8e10ad9b061fdb8baa84704e3a549928f1155b03f0ad9fe61c81e6658ef6d2a"
+      "size_bytes": 10736,
+      "sha256": "10600d6b6fa0d92ae1516824fb557bf7b6f812b1c449f99ba2fde4c94cf74763"
     },
     {
       "path": "scripts/postgres/bootstrap-local-app-role.sql",
@@ -1854,6 +1854,11 @@
       "sha256": "51d439c9912142a612be89b25fca532b6d389d1360d4cb572127e5fdc3487832"
     },
     {
+      "path": "services/backend/scripts/generate_local_auth_keys.py",
+      "size_bytes": 724,
+      "sha256": "463b08c39c6ab5b687b8392047dc894fe4f3612bcf7828ead60abf49f8e04e5b"
+    },
+    {
       "path": "services/backend/scripts/seed_local.py",
       "size_bytes": 2349,
       "sha256": "9ff9d465d1350fba68760cc9b2fa93f37edf39004c4d7cdf3623433e5dc8a2f2"
@@ -1870,8 +1875,8 @@
     },
     {
       "path": "services/backend/src/stayza/api/dependencies.py",
-      "size_bytes": 2135,
-      "sha256": "ed94dd0ad9fd307401760bafbfc08caca2022485fa86ece95af04583da7175fb"
+      "size_bytes": 2866,
+      "sha256": "720345b31e457a86ec4a2565d1966d4f119220beda40c3f5a57464d4e27146fd"
     },
     {
       "path": "services/backend/src/stayza/api/router.py",
@@ -1894,6 +1899,11 @@
       "sha256": "7716f410772b7784621f412cfaca8b1894c68fda9e19351d9ade989bf7d664d8"
     },
     {
+      "path": "services/backend/src/stayza/auth/cookies.py",
+      "size_bytes": 1257,
+      "sha256": "653fad5a4771de840393c34fca9de6c3909174aefad15fd4d8e9bbf8d0c700be"
+    },
+    {
       "path": "services/backend/src/stayza/auth/csrf.py",
       "size_bytes": 5004,
       "sha256": "20038d8fdf4edf52f0941e567143b6ef9286c2bdb7123ba1e74e2f3d71d2df66"
@@ -1904,14 +1914,19 @@
       "sha256": "640b8eee4fbf898128692be5b651db2d20b3b8fcd73fc8532dc46b2adbed204d"
     },
     {
+      "path": "services/backend/src/stayza/auth/jwt.py",
+      "size_bytes": 9097,
+      "sha256": "df303daa05dad4b4f05810895720d4c9501562faa295f8642feb9e4eddc6c35b"
+    },
+    {
       "path": "services/backend/src/stayza/auth/models.py",
       "size_bytes": 6278,
       "sha256": "92a5f47e4b6f01e66bf48cce1ba9c35c20ae03390b5fd5acf5593cca5d398436"
     },
     {
       "path": "services/backend/src/stayza/auth/notifier.py",
-      "size_bytes": 1284,
-      "sha256": "0b23fcf93b1f09fbba3c465363c11dd23896fb5b98dad36493f3edbc84d9f53b"
+      "size_bytes": 1835,
+      "sha256": "052541bffbd9352908da74fc0a1fff59dd3bc27ed53d2746715f55dc4cbaed61"
     },
     {
       "path": "services/backend/src/stayza/auth/passwords.py",
@@ -1919,29 +1934,39 @@
       "sha256": "ad8e2d1b5930350df65f03061332435a8085e9a7a2eb8d3d7e746fa2db57ee39"
     },
     {
+      "path": "services/backend/src/stayza/auth/rate_limit.py",
+      "size_bytes": 4431,
+      "sha256": "5a4cd079cf7ccd9c64d6f0c1158394c6d8484442f1535d958325a1d409e3ebaa"
+    },
+    {
       "path": "services/backend/src/stayza/auth/repository.py",
-      "size_bytes": 7702,
-      "sha256": "36a83d847cb71039eca8c32e08b4cb89a428548d425437698e497f15088e988d"
+      "size_bytes": 14518,
+      "sha256": "2ecfe7e1b577981b02e3f88be6c7ac3e69374058d06bb3ce967eb9da1614520e"
     },
     {
       "path": "services/backend/src/stayza/auth/router.py",
-      "size_bytes": 1440,
-      "sha256": "45f045b3b4b5576c14f78b13e69a73d94d36f1c6b9ab2f2d8886d1d9028be908"
+      "size_bytes": 7080,
+      "sha256": "bdeabae800a7bb7a0b2cbbc4538283afa3bfdae2152cb37c98301ebf6dba7d83"
     },
     {
       "path": "services/backend/src/stayza/auth/schemas.py",
-      "size_bytes": 1473,
-      "sha256": "86de4b2751d7ddddb0aba4f95aae776f68344b388501220651fba477c336978c"
+      "size_bytes": 2781,
+      "sha256": "0cdfdf915664cae2e0443620b8dea9de11b2bc1da1baac0150313fd0465e4f77"
     },
     {
       "path": "services/backend/src/stayza/auth/service.py",
-      "size_bytes": 8197,
-      "sha256": "90caa41369ce3f09e5bb9c4f35732e4065e0e3d7472e8e39592ea42c6aae1087"
+      "size_bytes": 32432,
+      "sha256": "cf21856e83a0a16c515140c5496642ade2699d9a1960e58040f6f6d5ed9465cf"
+    },
+    {
+      "path": "services/backend/src/stayza/auth/sessions.py",
+      "size_bytes": 801,
+      "sha256": "808cc8b94eb32b3884d46d8a9c76f401b8b65e6d8fc6de499ad674d4fc3917b2"
     },
     {
       "path": "services/backend/src/stayza/auth/tokens.py",
-      "size_bytes": 1064,
-      "sha256": "85f38fe209be4ceb6a30ce511150244af581a9488e9805c2607add90eeb1b40e"
+      "size_bytes": 1576,
+      "sha256": "994b07962ee6515515876643d161fdb025ddefebd3e458d446351f7543924897"
     },
     {
       "path": "services/backend/src/stayza/bookings/AGENTS.override.md",
@@ -1955,8 +1980,8 @@
     },
     {
       "path": "services/backend/src/stayza/common/errors.py",
-      "size_bytes": 7143,
-      "sha256": "1326cb26c1a51f772c90c681e7acedbfde4fd17d59b6340f0f0d9a2d4d8e9f26"
+      "size_bytes": 7856,
+      "sha256": "f98c7f96b1b0f74a177fcf910a36f166aaa856c62f6b50c91e20e97f15f55406"
     },
     {
       "path": "services/backend/src/stayza/common/request_context.py",
@@ -1970,8 +1995,8 @@
     },
     {
       "path": "services/backend/src/stayza/config.py",
-      "size_bytes": 4840,
-      "sha256": "86b31d338cdcb6f985edc868286bbf2e97a3d7fed2e70de27b3a24da02754b33"
+      "size_bytes": 7936,
+      "sha256": "18527ec9e492f90326d3a0ab5f0fdd0de9b9813219b8ad8e28fbda986ada3801"
     },
     {
       "path": "services/backend/src/stayza/health/__init__.py",
@@ -2020,8 +2045,8 @@
     },
     {
       "path": "services/backend/src/stayza/main.py",
-      "size_bytes": 4074,
-      "sha256": "3f0669efaeeba2405a59b19fd080323ff670c0f1417ff3de1e1b573a9822b3c8"
+      "size_bytes": 4879,
+      "sha256": "fff99e487b2d97c906042ae90821c67dadfdc24a8b551d31d2adcbe99ed7371f"
     },
     {
       "path": "services/backend/src/stayza/models.py",
@@ -2089,6 +2114,11 @@
       "sha256": "dde53a48eb935845232b0dc58b995a14cb980df46c0a76683a5ffbf66a24d708"
     },
     {
+      "path": "services/backend/tests/integration/test_auth_sessions_integration.py",
+      "size_bytes": 13773,
+      "sha256": "2c72be57a30376dbaa7b3b0b6b374cc0d175bfa5a0efc0a0ca7eb2a38e583613"
+    },
+    {
       "path": "services/backend/tests/integration/test_health_dependencies.py",
       "size_bytes": 551,
       "sha256": "1f23ed8fc273db97c8499a1c3ecbc2b0ade9fcf4a5c9e21ba3bdf62bc4db6dde"
@@ -2105,13 +2135,18 @@
     },
     {
       "path": "services/backend/tests/unit/test_api_foundation.py",
-      "size_bytes": 15428,
-      "sha256": "80ba2e34924f149846e97e1d01f1cf4fe6afec252afeec4e23bb5a6fbf7448fa"
+      "size_bytes": 16020,
+      "sha256": "edfb60300aaeb1fd7eac26f91a240e0e0896cd110da0e1fc1ccad64dd83cc410"
     },
     {
       "path": "services/backend/tests/unit/test_auth_registration.py",
-      "size_bytes": 5892,
-      "sha256": "b9809dfe09820c42142eb67636af1f36f87f4772d1bcdffa69edea8c144c6fa2"
+      "size_bytes": 6317,
+      "sha256": "a76f069d099a72f4e050d5f21c985508a752f29a77d938c88b07eab01ff9c981"
+    },
+    {
+      "path": "services/backend/tests/unit/test_auth_sessions.py",
+      "size_bytes": 8347,
+      "sha256": "0d37d1dd63050853adce13564d3fcbedf9b8a883f177a2d9efb57f4cda509b66"
     },
     {
       "path": "services/backend/tests/unit/test_demo_seed.py",
@@ -2170,8 +2205,8 @@
     },
     {
       "path": "tests/repository/test_command_contract.py",
-      "size_bytes": 5486,
-      "sha256": "6c9151b69341cb40c15617e4fa4ef934d6272833a3771db09f473e6d49218cf7"
+      "size_bytes": 5533,
+      "sha256": "25de12e0a99c126432c3ac5e950d0651858d7f5f29e849ec9be00ef45032cb77"
     },
     {
       "path": "tests/repository/test_compose_contract.py",
@@ -2185,8 +2220,8 @@
     },
     {
       "path": "tests/repository/test_milestone_one_contract.py",
-      "size_bytes": 8441,
-      "sha256": "cdae24b9c9b5f37c469ec526378d6b6384ba2b295f05ed34334737a56d1d2363"
+      "size_bytes": 9157,
+      "sha256": "ba15e3a640a582d9da4985c5ed8ccaeb634438103feef52c148e4091b252454d"
     },
     {
       "path": "tests/repository/test_repository_contract.py",

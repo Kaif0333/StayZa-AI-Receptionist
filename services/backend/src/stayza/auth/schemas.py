@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import unicodedata
+import uuid
+from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -43,3 +46,52 @@ class VerificationRequest(BaseModel):
 
 class VerificationCompleted(BaseModel):
     status: str = "verified"
+
+
+class LoginRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    identifier: str = Field(min_length=3, max_length=254)
+    password: str = Field(min_length=1, max_length=1024)
+    audience: Literal["app"] = "app"
+
+
+class AuthenticationCompleted(BaseModel):
+    status: str = "authenticated"
+
+
+class SessionView(BaseModel):
+    id: uuid.UUID
+    audience: Literal["app", "admin"]
+    mfa_level: Literal["none", "totp", "recovery"]
+    current: bool
+    created_at: datetime
+    last_seen_at: datetime
+    idle_expires_at: datetime
+    absolute_expires_at: datetime
+
+
+class SessionList(BaseModel):
+    sessions: list[SessionView]
+
+
+class ForgotPasswordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    identifier: str = Field(min_length=3, max_length=254)
+
+
+class ForgotPasswordAccepted(BaseModel):
+    status: str = "accepted"
+    message: str = "If the account can be recovered, password reset instructions will be sent."
+
+
+class ResetPasswordRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    token: str = Field(min_length=64, max_length=128)
+    password: str = Field(min_length=1, max_length=1024)
+
+
+class PasswordResetCompleted(BaseModel):
+    status: str = "password_reset"

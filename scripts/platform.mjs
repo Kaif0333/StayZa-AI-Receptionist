@@ -14,6 +14,7 @@ const EXPECTED = Object.freeze({
 });
 
 const PLATFORM_COMMANDS = Object.freeze([
+  "auth-keys",
   "bootstrap",
   "dev",
   "doctor",
@@ -211,6 +212,14 @@ function migrateAndSeed() {
   run(uv, ["run", "python", "services/backend/scripts/seed_local.py"]);
 }
 
+function ensureLocalAuthKeys() {
+  run(uv, [
+    "run",
+    "python",
+    "services/backend/scripts/generate_local_auth_keys.py",
+  ]);
+}
+
 function bootstrap() {
   verifyDoctor(false);
   if (!existsSync(join(ROOT, ".env"))) {
@@ -219,6 +228,7 @@ function bootstrap() {
   }
   runPnpm(["install", "--frozen-lockfile"]);
   run(uv, ["sync", "--frozen", "--all-groups"]);
+  ensureLocalAuthKeys();
   startDependencies();
   migrateAndSeed();
   console.log("StayZa local dependencies and synthetic data are ready.");
@@ -231,6 +241,7 @@ function bootstrap() {
 }
 
 function dev() {
+  ensureLocalAuthKeys();
   startDependencies();
   runPnpm([
     "exec",
@@ -254,6 +265,7 @@ function reset(args) {
 }
 
 function integrationTest() {
+  ensureLocalAuthKeys();
   startDependencies();
   migrateAndSeed();
   const api = spawn(
@@ -384,6 +396,9 @@ const [command, ...args] = process.argv.slice(2);
 
 try {
   switch (command) {
+    case "auth-keys":
+      ensureLocalAuthKeys();
+      break;
     case "bootstrap":
       bootstrap();
       break;

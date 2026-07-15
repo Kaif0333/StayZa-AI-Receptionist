@@ -183,6 +183,20 @@ class MilestoneOneContractTest(unittest.TestCase):
             with self.subTest(path=relative_path):
                 self.assertTrue((ROOT / relative_path).is_file())
 
+    def test_session_and_recovery_modules_exist(self) -> None:
+        required_files = (
+            "services/backend/src/stayza/auth/cookies.py",
+            "services/backend/src/stayza/auth/jwt.py",
+            "services/backend/src/stayza/auth/rate_limit.py",
+            "services/backend/src/stayza/auth/sessions.py",
+            "services/backend/scripts/generate_local_auth_keys.py",
+            "services/backend/tests/unit/test_auth_sessions.py",
+            "services/backend/tests/integration/test_auth_sessions_integration.py",
+        )
+        for relative_path in required_files:
+            with self.subTest(path=relative_path):
+                self.assertTrue((ROOT / relative_path).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

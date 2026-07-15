@@ -6,6 +6,11 @@ All errors use the standard error envelope and a safe support reference.
 |---|---:|---:|---|
 | `AUTHENTICATION_REQUIRED` | 401 | No | Sign in to continue. |
 | `AUTH_INVALID_CREDENTIALS` | 401 | No | Email/phone or password is incorrect. |
+| `AUTH_SESSION_EXPIRED` | 401 | No | Your session has expired. Sign in again. |
+| `AUTH_SESSION_REVOKED` | 401 | No | This session is no longer active. Sign in again. |
+| `AUTH_REFRESH_REUSE_DETECTED` | 401 | No | This session is no longer active. Sign in again. |
+| `AUTH_RATE_LIMITED` | 429 | Yes | Too many attempts. Try again shortly. |
+| `AUTH_RECOVERY_INVALID` | 400 | No | This password reset link is invalid or expired. |
 | `AUTH_MFA_REQUIRED` | 401 | Yes | Complete verification to continue. |
 | `AUTH_VERIFICATION_INVALID` | 400 | No | This verification link is invalid or expired. |
 | `CSRF_INVALID` | 403 | No | Refresh the page and try again. |

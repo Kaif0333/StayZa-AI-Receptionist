@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import re
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 import httpx
 import pytest
 from fastapi import FastAPI
 from pydantic import BaseModel, SecretStr, ValidationError
 from stayza.auth.csrf import create_csrf_token, validate_csrf_token
+from stayza.auth.jwt import generate_ed25519_key_files
 from stayza.auth.notifier import CapturingAuthNotifier
 from stayza.config import Settings
 from stayza.main import create_app
@@ -346,12 +348,20 @@ def test_csrf_token_is_bound_signed_and_expiring() -> None:
 
 @pytest.mark.unit
 @pytest.mark.asyncio
-async def test_production_responses_enable_hsts() -> None:
+async def test_production_responses_enable_hsts(tmp_path: Path) -> None:
+    private_key = tmp_path / "production-private.pem"
+    public_key = tmp_path / "production-public.pem"
+    generate_ed25519_key_files(private_key, public_key)
     settings = Settings(
         app_env="production",
         csrf_signing_key="production-test-key-with-at-least-32-bytes",
         password_pepper=SecretStr("production-password-pepper-with-at-least-32-bytes"),
         verification_token_pepper=SecretStr("production-token-pepper-with-at-least-32-bytes"),
+        session_token_pepper=SecretStr("production-session-pepper-with-at-least-32-bytes"),
+        rate_limit_pepper=SecretStr("production-rate-limit-pepper-with-at-least-32-bytes"),
+        jwt_active_key_id="production-test-key",
+        jwt_private_key_path=private_key,
+        jwt_public_keys={"production-test-key": public_key},
         cors_allowed_origins=("https://app.stayza.example",),
     )
     transport = httpx.ASGITransport(

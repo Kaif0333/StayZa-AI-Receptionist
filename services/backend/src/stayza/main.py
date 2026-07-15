@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import secrets
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -11,8 +12,10 @@ from starlette.types import ASGIApp
 import stayza.models  # noqa: F401 - register the complete runtime mapper graph
 from stayza.api.router import router as api_router
 from stayza.auth.csrf import CSRFMiddleware
+from stayza.auth.jwt import jwt_service_from_settings
 from stayza.auth.notifier import AuthNotifier, LocalSimulatorAuthNotifier
 from stayza.auth.passwords import PasswordManager
+from stayza.auth.rate_limit import RedisAuthRateLimiter
 from stayza.common.errors import SafeExceptionBoundaryMiddleware, install_exception_handlers
 from stayza.common.request_context import RequestContextMiddleware
 from stayza.common.security_headers import SecurityHeadersMiddleware
@@ -66,6 +69,16 @@ def create_app(
     database_engine = create_database_engine(active.database_url)
     database_session_factory = async_sessionmaker(database_engine, expire_on_commit=False)
     redis_client = create_redis_client(active.redis_url)
+    jwt_service = jwt_service_from_settings(active)
+    password_manager = PasswordManager(active.password_pepper.get_secret_value())
+    rate_limiter = RedisAuthRateLimiter(
+        redis_client,
+        pepper=active.rate_limit_pepper.get_secret_value(),
+        request_limit=active.auth_rate_limit_requests,
+        window_seconds=active.auth_rate_limit_window_seconds,
+        failure_window_seconds=active.auth_failure_window_seconds,
+        max_backoff_seconds=active.auth_max_backoff_seconds,
+    )
 
     @asynccontextmanager
     async def lifespan(_application: FastAPI) -> AsyncIterator[None]:
@@ -93,10 +106,14 @@ def create_app(
     app.state.settings = active
     app.state.database_engine = database_engine
     app.state.database_session_factory = database_session_factory
-    app.state.password_manager = PasswordManager(active.password_pepper.get_secret_value())
+    app.state.password_manager = password_manager
+    app.state.dummy_password_hash = password_manager.hash(secrets.token_urlsafe(32))
+    app.state.jwt_service = jwt_service
+    app.state.auth_rate_limiter = rate_limiter
     app.state.auth_notifier = active_notifier
     app.state.database_probe = database_probe
     app.state.redis_probe = redis_probe
+    app.state.redis_client = redis_client
     app.state.health = HealthService(database_probe, redis_probe)
     app.include_router(api_router)
     app.include_router(health_router)

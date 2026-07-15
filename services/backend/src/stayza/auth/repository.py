@@ -6,12 +6,12 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import cast
 
-from sqlalchemy import select, text, update
+from sqlalchemy import or_, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from stayza.auth.models import User, VerificationToken
+from stayza.auth.models import PasswordResetToken, Session, User, VerificationToken
 from stayza.auth.notifier import IdentifierKind
-from stayza.infrastructure.tenant_context import TenantContext, apply_tenant_context
+from stayza.infrastructure.tenant_context import Audience, TenantContext, apply_tenant_context
 from stayza.tenancy.models import Membership, MembershipRole, Organization, Role
 
 
@@ -33,6 +33,29 @@ class RegistrationBootstrap:
     phone_canonical: str | None
     password_hash: str
     tokens: tuple[NewVerificationToken, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class NewSession:
+    session_id: uuid.UUID
+    user_id: uuid.UUID
+    family_id: uuid.UUID
+    refresh_token_hash: bytes
+    audience: str
+    rotation_counter: int
+    now: datetime
+    idle_expires_at: datetime
+    absolute_expires_at: datetime
+    ip_hash: str | None
+    user_agent_hash: str | None
+
+
+@dataclass(frozen=True, slots=True)
+class NewPasswordResetToken:
+    token_id: uuid.UUID
+    user_id: uuid.UUID
+    token_hash: bytes
+    expires_at: datetime
 
 
 class AuthRepository:
@@ -112,6 +135,196 @@ class AuthRepository:
             after_state={
                 "status": "pending_verification",
                 "identifier_kinds": [token.identifier_kind for token in bootstrap.tokens],
+            },
+        )
+
+    async def user_by_identifier(self, identifier: str) -> User | None:
+        return (
+            await self._session.execute(
+                select(User).where(
+                    or_(
+                        User.email_canonical == identifier,
+                        User.phone_canonical == identifier,
+                    )
+                )
+            )
+        ).scalar_one_or_none()
+
+    async def user_by_id(self, user_id: uuid.UUID, *, for_update: bool = False) -> User | None:
+        statement = select(User).where(User.id == user_id)
+        if for_update:
+            statement = statement.with_for_update()
+        return (await self._session.execute(statement)).scalar_one_or_none()
+
+    async def add_session(self, pending: NewSession) -> Session:
+        session = Session(
+            id=pending.session_id,
+            user_id=pending.user_id,
+            family_id=pending.family_id,
+            refresh_token_hash=pending.refresh_token_hash,
+            audience=pending.audience,
+            status="active",
+            mfa_level="none",
+            rotation_counter=pending.rotation_counter,
+            last_seen_at=pending.now,
+            idle_expires_at=pending.idle_expires_at,
+            absolute_expires_at=pending.absolute_expires_at,
+            ip_hash=pending.ip_hash,
+            user_agent_hash=pending.user_agent_hash,
+        )
+        self._session.add(session)
+        await self._session.flush()
+        return session
+
+    async def session_by_id(
+        self,
+        session_id: uuid.UUID,
+        *,
+        for_update: bool = False,
+    ) -> Session | None:
+        statement = select(Session).where(Session.id == session_id)
+        if for_update:
+            statement = statement.with_for_update()
+        return (await self._session.execute(statement)).scalar_one_or_none()
+
+    async def list_user_sessions(self, user_id: uuid.UUID) -> tuple[Session, ...]:
+        sessions = (
+            await self._session.execute(
+                select(Session)
+                .where(Session.user_id == user_id, Session.status == "active")
+                .order_by(Session.last_seen_at.desc(), Session.id)
+            )
+        ).scalars()
+        return tuple(sessions)
+
+    async def revoke_session(
+        self,
+        session: Session,
+        *,
+        now: datetime,
+        reason: str,
+        status: str = "revoked",
+    ) -> None:
+        session.status = status
+        session.revoked_at = now
+        session.revoked_reason = reason
+        await self._session.flush()
+
+    async def revoke_family(
+        self,
+        family_id: uuid.UUID,
+        *,
+        now: datetime,
+        reason: str,
+        status: str = "compromised",
+    ) -> None:
+        await self._session.execute(
+            update(Session)
+            .where(Session.family_id == family_id, Session.status == "active")
+            .values(status=status, revoked_at=now, revoked_reason=reason)
+        )
+
+    async def revoke_user_sessions(
+        self,
+        user_id: uuid.UUID,
+        *,
+        now: datetime,
+        reason: str,
+    ) -> None:
+        await self._session.execute(
+            update(Session)
+            .where(Session.user_id == user_id, Session.status == "active")
+            .values(status="revoked", revoked_at=now, revoked_reason=reason)
+        )
+
+    async def create_password_reset_token(
+        self,
+        pending: NewPasswordResetToken,
+        *,
+        now: datetime,
+    ) -> None:
+        await self._session.execute(
+            update(PasswordResetToken)
+            .where(
+                PasswordResetToken.user_id == pending.user_id,
+                PasswordResetToken.consumed_at.is_(None),
+            )
+            .values(consumed_at=now)
+        )
+        self._session.add(
+            PasswordResetToken(
+                id=pending.token_id,
+                user_id=pending.user_id,
+                token_hash=pending.token_hash,
+                expires_at=pending.expires_at,
+            )
+        )
+        await self._session.flush()
+
+    async def password_reset_token_for_update(
+        self,
+        *,
+        token_hash: bytes,
+        user_id: uuid.UUID,
+    ) -> PasswordResetToken | None:
+        return (
+            await self._session.execute(
+                select(PasswordResetToken)
+                .where(
+                    PasswordResetToken.token_hash == token_hash,
+                    PasswordResetToken.user_id == user_id,
+                )
+                .with_for_update()
+            )
+        ).scalar_one_or_none()
+
+    async def consume_recovery_tokens(self, user_id: uuid.UUID, *, now: datetime) -> None:
+        await self._session.execute(
+            update(PasswordResetToken)
+            .where(
+                PasswordResetToken.user_id == user_id,
+                PasswordResetToken.consumed_at.is_(None),
+            )
+            .values(consumed_at=now)
+        )
+
+    async def append_global_auth_event(
+        self,
+        *,
+        user_id: uuid.UUID,
+        audience: Audience,
+        action: str,
+        outcome: str,
+        reason_code: str | None,
+        session_id: uuid.UUID | None,
+        ip_hash: str | None,
+        user_agent_hash: str | None,
+        severity: str | None = None,
+    ) -> None:
+        await apply_tenant_context(
+            self._session,
+            TenantContext(user_id=user_id, audience=audience),
+        )
+        await self._session.execute(
+            text(
+                "SELECT public.append_audit_event("
+                "NULL, NULL, 'user', :actor_id, :action, 'session', :resource_id, "
+                ":outcome, :reason_code, NULL, CAST(:after_state AS jsonb), "
+                ":ip_hash, :user_agent_hash, NULL, NULL)"
+            ),
+            {
+                "actor_id": user_id,
+                "action": action,
+                "resource_id": session_id,
+                "outcome": outcome,
+                "reason_code": reason_code,
+                "ip_hash": ip_hash,
+                "user_agent_hash": user_agent_hash,
+                "after_state": (
+                    json.dumps({"severity": severity}, separators=(",", ":"))
+                    if severity is not None
+                    else None
+                ),
             },
         )
 

@@ -10,6 +10,7 @@
     "dev": "node scripts/platform.mjs dev",
     "bootstrap": "node scripts/platform.mjs bootstrap",
     "doctor": "node scripts/platform.mjs doctor",
+    "auth:keys": "node scripts/platform.mjs auth-keys",
     "stop": "node scripts/platform.mjs stop",
     "reset": "node scripts/platform.mjs reset",
     "lint": "turbo run lint && eslint scripts/**/*.mjs playwright.config.ts tests/e2e && uv run ruff check .",

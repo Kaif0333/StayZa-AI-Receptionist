@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import unicodedata
 import uuid
+from pathlib import Path
 
 import pytest
 from pwdlib import PasswordHash
@@ -139,6 +140,11 @@ def test_production_app_fails_closed_without_an_approved_notifier() -> None:
         csrf_signing_key="production-test-key-with-at-least-32-bytes",
         password_pepper=SecretStr("production-password-pepper-with-at-least-32-bytes"),
         verification_token_pepper=SecretStr("production-token-pepper-with-at-least-32-bytes"),
+        session_token_pepper=SecretStr("production-session-pepper-with-at-least-32-bytes"),
+        rate_limit_pepper=SecretStr("production-rate-limit-pepper-with-at-least-32-bytes"),
+        jwt_active_key_id="production-test-key",
+        jwt_private_key_path=Path("/production/secrets/jwt-private.pem"),
+        jwt_public_keys={"production-test-key": Path("/production/secrets/jwt-public.pem")},
         cors_allowed_origins=("https://app.stayza.example",),
     )
 

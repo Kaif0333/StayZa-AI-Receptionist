@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Literal, Self
 from urllib.parse import urlsplit
 
@@ -14,6 +15,15 @@ LOCAL_PASSWORD_PEPPER = (  # Deliberately public local-only fixture.
 LOCAL_VERIFICATION_TOKEN_PEPPER = (  # Deliberately public local-only fixture.
     "stayza-local-verification-token-pepper-only-change-outside-local"  # noqa: S105
 )
+LOCAL_SESSION_TOKEN_PEPPER = (  # Deliberately public local-only fixture.
+    "stayza-local-session-token-pepper-only-change-outside-local"  # noqa: S105
+)
+LOCAL_RATE_LIMIT_PEPPER = (  # Deliberately public local-only fixture.
+    "stayza-local-rate-limit-pepper-only-change-outside-local"  # noqa: S105
+)
+LOCAL_JWT_KEY_ID = "stayza-local-2026-07"
+LOCAL_JWT_PRIVATE_KEY_PATH = Path(".runtime/auth/ed25519-private.pem")
+LOCAL_JWT_PUBLIC_KEY_PATH = Path(".runtime/auth/ed25519-public.pem")
 LOCAL_CORS_ORIGINS = (
     "http://localhost:3000",
     "http://localhost:3001",
@@ -52,6 +62,23 @@ class Settings(BaseSettings):
     password_pepper: SecretStr = SecretStr(LOCAL_PASSWORD_PEPPER)
     verification_token_pepper: SecretStr = SecretStr(LOCAL_VERIFICATION_TOKEN_PEPPER)
     verification_token_ttl_seconds: int = Field(default=86400, ge=300, le=604800)
+    session_token_pepper: SecretStr = SecretStr(LOCAL_SESSION_TOKEN_PEPPER)
+    rate_limit_pepper: SecretStr = SecretStr(LOCAL_RATE_LIMIT_PEPPER)
+    jwt_issuer: str = "https://api.stayza.ai"
+    jwt_active_key_id: str = LOCAL_JWT_KEY_ID
+    jwt_private_key_path: Path = LOCAL_JWT_PRIVATE_KEY_PATH
+    jwt_public_keys: dict[str, Path] = Field(
+        default_factory=lambda: {LOCAL_JWT_KEY_ID: LOCAL_JWT_PUBLIC_KEY_PATH}
+    )
+    jwt_leeway_seconds: int = Field(default=5, ge=0, le=30)
+    access_token_ttl_seconds: int = Field(default=600, ge=300, le=900)
+    refresh_idle_ttl_seconds: int = Field(default=86400, ge=900, le=604800)
+    refresh_absolute_ttl_seconds: int = Field(default=604800, ge=3600, le=2592000)
+    password_reset_token_ttl_seconds: int = Field(default=3600, ge=300, le=86400)
+    auth_rate_limit_requests: int = Field(default=10, ge=2, le=100)
+    auth_rate_limit_window_seconds: int = Field(default=60, ge=10, le=3600)
+    auth_failure_window_seconds: int = Field(default=900, ge=60, le=86400)
+    auth_max_backoff_seconds: int = Field(default=32, ge=1, le=300)
     migration_database_url: str = (
         "postgresql+asyncpg://stayza_local:stayza-local-postgres-only@localhost:5432/stayza_local"
     )
@@ -78,7 +105,12 @@ class Settings(BaseSettings):
             raise ValueError("CSRF signing key must contain at least 32 bytes")
         return signing_key
 
-    @field_validator("password_pepper", "verification_token_pepper")
+    @field_validator(
+        "password_pepper",
+        "verification_token_pepper",
+        "session_token_pepper",
+        "rate_limit_pepper",
+    )
     @classmethod
     def validate_pepper(cls, pepper: SecretStr) -> SecretStr:
         if len(pepper.get_secret_value().encode("utf-8")) < 32:
@@ -96,8 +128,23 @@ class Settings(BaseSettings):
                 raise ValueError(
                     "Non-local environments require a dedicated verification token pepper"
                 )
+            if self.session_token_pepper.get_secret_value() == LOCAL_SESSION_TOKEN_PEPPER:
+                raise ValueError("Non-local environments require a dedicated session token pepper")
+            if self.rate_limit_pepper.get_secret_value() == LOCAL_RATE_LIMIT_PEPPER:
+                raise ValueError("Non-local environments require a dedicated rate-limit pepper")
+            if self.jwt_active_key_id == LOCAL_JWT_KEY_ID:
+                raise ValueError("Non-local environments require a dedicated JWT signing key")
+            if self.jwt_active_key_id not in self.jwt_public_keys:
+                raise ValueError("The active JWT key ID must have a configured public key")
+            if (
+                self.jwt_private_key_path == LOCAL_JWT_PRIVATE_KEY_PATH
+                or self.jwt_public_keys[self.jwt_active_key_id] == LOCAL_JWT_PUBLIC_KEY_PATH
+            ):
+                raise ValueError("Non-local environments cannot use local JWT key files")
             if any(not origin.startswith("https://") for origin in self.cors_allowed_origins):
                 raise ValueError("Non-local CORS origins must use HTTPS")
+        if self.refresh_idle_ttl_seconds > self.refresh_absolute_ttl_seconds:
+            raise ValueError("Refresh idle expiry cannot exceed absolute expiry")
         return self
 
     @property
@@ -111,6 +158,14 @@ class Settings(BaseSettings):
     @property
     def csrf_binding_cookie_name(self) -> str:
         return "__Host-stayza_csrf_binding" if self.secure_cookies else "stayza_csrf_binding"
+
+    @property
+    def access_cookie_name(self) -> str:
+        return "__Host-stayza_access" if self.secure_cookies else "stayza_access"
+
+    @property
+    def refresh_cookie_name(self) -> str:
+        return "__Host-stayza_refresh" if self.secure_cookies else "stayza_refresh"
 
 
 @lru_cache

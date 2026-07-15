@@ -5,6 +5,21 @@ errors:
   - code: AUTH_INVALID_CREDENTIALS
     http: 401
     retryable: false
+  - code: AUTH_SESSION_EXPIRED
+    http: 401
+    retryable: false
+  - code: AUTH_SESSION_REVOKED
+    http: 401
+    retryable: false
+  - code: AUTH_REFRESH_REUSE_DETECTED
+    http: 401
+    retryable: false
+  - code: AUTH_RATE_LIMITED
+    http: 429
+    retryable: true
+  - code: AUTH_RECOVERY_INVALID
+    http: 400
+    retryable: false
   - code: AUTH_MFA_REQUIRED
     http: 401
     retryable: true

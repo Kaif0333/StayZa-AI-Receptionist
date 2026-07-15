@@ -44,10 +44,28 @@ class ErrorSpec:
 
 
 AUTHENTICATION_REQUIRED = ErrorSpec("AUTHENTICATION_REQUIRED", 401, "Sign in to continue.")
+AUTH_INVALID_CREDENTIALS = ErrorSpec(
+    "AUTH_INVALID_CREDENTIALS", 401, "Email/phone or password is incorrect."
+)
 AUTH_VERIFICATION_INVALID = ErrorSpec(
     "AUTH_VERIFICATION_INVALID",
     400,
     "This verification link is invalid or expired.",
+)
+AUTH_SESSION_EXPIRED = ErrorSpec(
+    "AUTH_SESSION_EXPIRED", 401, "Your session has expired. Sign in again."
+)
+AUTH_SESSION_REVOKED = ErrorSpec(
+    "AUTH_SESSION_REVOKED", 401, "This session is no longer active. Sign in again."
+)
+AUTH_REFRESH_REUSE_DETECTED = ErrorSpec(
+    "AUTH_REFRESH_REUSE_DETECTED", 401, "This session is no longer active. Sign in again."
+)
+AUTH_RATE_LIMITED = ErrorSpec(
+    "AUTH_RATE_LIMITED", 429, "Too many attempts. Try again shortly.", True
+)
+AUTH_RECOVERY_INVALID = ErrorSpec(
+    "AUTH_RECOVERY_INVALID", 400, "This password reset link is invalid or expired."
 )
 CSRF_INVALID = ErrorSpec("CSRF_INVALID", 403, "Refresh the page and try again.")
 FORBIDDEN = ErrorSpec("FORBIDDEN", 403, "You do not have permission for this action.")
