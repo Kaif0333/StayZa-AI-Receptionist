@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import pathlib
 import tomllib
 import unittest
@@ -275,6 +276,27 @@ class MilestoneOneContractTest(unittest.TestCase):
         for code in ("SUPPORT_GRANT_REQUIRED", "SUPPORT_GRANT_EXPIRED"):
             with self.subTest(code=code):
                 self.assertIn(f"code: {code}", machine_catalog)
+
+    def test_openapi_and_typed_client_contract_files_exist(self) -> None:
+        required_files = (
+            "docs/api/openapi.json",
+            "packages/api-client/package.json",
+            "packages/api-client/src/client.ts",
+            "packages/api-client/src/contracts.generated.ts",
+            "packages/api-client/src/index.ts",
+            "packages/api-client/tests/client.test.ts",
+            "scripts/export_openapi.py",
+            "scripts/generate_api_client.py",
+            "services/backend/src/stayza/api/openapi_contract.py",
+            "services/backend/tests/unit/test_openapi_contract.py",
+        )
+        for relative_path in required_files:
+            with self.subTest(path=relative_path):
+                self.assertTrue((ROOT / relative_path).is_file())
+
+        package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        self.assertIn("openapi:generate", package["scripts"])
+        self.assertIn("openapi:check", package["scripts"])
 
 
 if __name__ == "__main__":

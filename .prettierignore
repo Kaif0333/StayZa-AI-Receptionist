@@ -8,6 +8,8 @@ machine/documentation-manifest.json
 machine/roadmap.json
 machine/state-machines.json
 packages/test-data/*.json
+packages/api-client/src/contracts.generated.ts
+docs/api/openapi.json
 
 # Runtime and tool outputs.
 artifacts/

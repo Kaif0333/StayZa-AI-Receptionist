@@ -103,5 +103,47 @@
     "milestone": "Milestone 15",
     "area": "voice eval",
     "verification": "Human benchmark report"
+  },
+  {
+    "id": "REQ-016",
+    "requirement": "Secure authentication and revocable sessions",
+    "milestone": "Milestone 1",
+    "area": "services/backend/auth",
+    "verification": "Unit, Redis/PostgreSQL integration, replay, recovery, and expiry tests"
+  },
+  {
+    "id": "REQ-017",
+    "requirement": "MFA and application/admin audience separation",
+    "milestone": "Milestone 1",
+    "area": "services/backend/auth/mfa",
+    "verification": "Encrypted MFA, recovery-code, audience, and internal-session tests"
+  },
+  {
+    "id": "REQ-018",
+    "requirement": "Permission-based tenant RBAC",
+    "milestone": "Milestone 1",
+    "area": "services/backend/tenancy",
+    "verification": "Permission catalog, property scope, escalation, and cross-tenant tests"
+  },
+  {
+    "id": "REQ-019",
+    "requirement": "Time-bounded support access",
+    "milestone": "Milestone 1",
+    "area": "services/backend/support",
+    "verification": "No/future/expired/revoked/wrong-scope and concurrent idempotency tests"
+  },
+  {
+    "id": "REQ-020",
+    "requirement": "Append-only redacted audit evidence",
+    "milestone": "Milestone 1",
+    "area": "services/backend/audit",
+    "verification": "Redaction, tenant visibility, direct SQL mutation, and migration tests"
+  },
+  {
+    "id": "REQ-021",
+    "requirement": "Deterministic OpenAPI and typed cookie client",
+    "milestone": "Milestone 1",
+    "area": "docs/api and packages/api-client",
+    "verification": "Regeneration, schema/catalog drift, credentials, CSRF, ID, abort, and storage tests"
   }
 ]

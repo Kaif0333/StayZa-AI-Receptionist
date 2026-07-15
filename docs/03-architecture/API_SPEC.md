@@ -219,4 +219,24 @@ stably ordered, property-scoped, append-only, and recursively redacted.
 - Use optimistic concurrency/version checks for staff edits.
 - Make webhook endpoints independent of browser cookies.
 
+## 30.4 Published Milestone 1 contract
+
+`docs/api/openapi.json` is deterministically generated from the FastAPI/Pydantic
+runtime schema. Every `/api/v1` operation carries StayZa extensions for its
+authentication mode, tenant scope, permission strings, idempotency requirement,
+and implemented safe error codes. Cookie security schemes document transport;
+they do not expose or move tokens into JavaScript.
+
+`packages/api-client` generates operation request/response types from that
+artifact and permission/error types from the validated machine catalogs. Its
+small handwritten fetch runtime always uses cookie credentials, keeps CSRF only
+in memory, refreshes CSRF once after a validation rejection, propagates aborts,
+and exposes request/trace IDs and typed safe errors. It has no bearer-token or
+browser-storage path, and organization/property IDs in paths are never treated
+as backend authority.
+
+Run `pnpm openapi:generate` after an approved additive API change and
+`pnpm openapi:check` in review/CI. A stale artifact or generated client fails the
+check.
+
 ---

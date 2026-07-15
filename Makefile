@@ -1,4 +1,4 @@
-.PHONY: auth-keys bootstrap dev doctor stop reset lint typecheck test test-unit test-integration test-e2e test-voice migrate migration seed build security-scan load-test
+.PHONY: auth-keys bootstrap dev doctor stop reset lint typecheck test test-unit test-integration test-e2e test-voice migrate migration seed build security-scan openapi-generate openapi-check load-test
 
 auth-keys:
 	corepack pnpm auth:keys
@@ -54,6 +54,12 @@ build:
 
 security-scan:
 	corepack pnpm security:scan
+
+openapi-generate:
+	corepack pnpm openapi:generate
+
+openapi-check:
+	corepack pnpm openapi:check
 
 load-test:
 	corepack pnpm load:test

@@ -69,6 +69,7 @@ Milestone 1 authentication/tenancy scope only. All entries were last reviewed
 | pytest 9.1.1 | Python unit and integration tests | [pytest](https://github.com/pytest-dev/pytest) | MIT. Development and redistribution permitted with notice. | Executes synthetic tests; integration tests access local dependency credentials. | M0 local/CI / 2026-07-14 |
 | pytest-asyncio 1.4.0 | Async pytest support | [pytest-asyncio](https://github.com/pytest-dev/pytest-asyncio) | Apache-2.0. Retain license and NOTICE material and identify distributed modifications. | Test scheduling only. | M0 local/CI / 2026-07-14 |
 | pytest-cov 7.1.0 | Python coverage measurement | [pytest-cov](https://github.com/pytest-dev/pytest-cov) | MIT. Development and redistribution permitted with notice. | Reads executed source and writes local coverage artifacts. | M0 local/CI / 2026-07-14 |
+| PyYAML 6.0.3 | Deterministic parsing of reviewed machine API/permission catalogs during generation and contract tests | [PyYAML](https://github.com/yaml/pyyaml) | MIT. Development and redistribution permitted with copyright and permission notice. | Reads repository-owned YAML only; no credentials, production data, or network transmission. | M1 implementation / 2026-07-15 |
 | ruff 0.15.21 | Python lint and format gate | [Ruff](https://github.com/astral-sh/ruff) | MIT. Development and redistribution permitted with notice. | Reads source files only. | M0 local/CI / 2026-07-14 |
 
 ## Pinned local infrastructure images

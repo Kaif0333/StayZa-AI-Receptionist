@@ -1,97 +1,178 @@
+schema_version: 2
+source: docs/03-architecture/API_ERROR_CATALOG.md
 errors:
   - code: AUTHENTICATION_REQUIRED
     http: 401
     retryable: false
+    message: Sign in to continue.
+    implementation_status: implemented
   - code: AUTH_INVALID_CREDENTIALS
     http: 401
     retryable: false
-  - code: AUTH_SESSION_EXPIRED
-    http: 401
+    message: Email/phone or password is incorrect.
+    implementation_status: implemented
+  - code: AUTH_VERIFICATION_REQUIRED
+    http: 403
     retryable: false
-  - code: AUTH_SESSION_REVOKED
-    http: 401
-    retryable: false
-  - code: AUTH_REFRESH_REUSE_DETECTED
-    http: 401
-    retryable: false
-  - code: AUTH_RATE_LIMITED
-    http: 429
-    retryable: true
-  - code: AUTH_RECOVERY_INVALID
-    http: 400
-    retryable: false
-  - code: AUTH_MFA_REQUIRED
-    http: 401
-    retryable: true
+    message: Verify your email or phone before signing in.
+    implementation_status: reserved
   - code: AUTH_VERIFICATION_INVALID
     http: 400
     retryable: false
+    message: This verification link is invalid or expired.
+    implementation_status: implemented
+  - code: AUTH_MFA_REQUIRED
+    http: 401
+    retryable: true
+    message: Complete verification to continue.
+    implementation_status: implemented
+  - code: AUTH_MFA_INVALID
+    http: 401
+    retryable: false
+    message: The verification code is invalid or expired.
+    implementation_status: reserved
+  - code: AUTH_SESSION_EXPIRED
+    http: 401
+    retryable: false
+    message: Your session has expired. Sign in again.
+    implementation_status: implemented
+  - code: AUTH_SESSION_REVOKED
+    http: 401
+    retryable: false
+    message: This session is no longer active. Sign in again.
+    implementation_status: implemented
+  - code: AUTH_REFRESH_REUSE_DETECTED
+    http: 401
+    retryable: false
+    message: This session is no longer active. Sign in again.
+    implementation_status: implemented
+  - code: AUTH_RATE_LIMITED
+    http: 429
+    retryable: true
+    message: Too many attempts. Try again shortly.
+    implementation_status: implemented
+  - code: AUTH_RECOVERY_INVALID
+    http: 400
+    retryable: false
+    message: This password reset link is invalid or expired.
+    implementation_status: implemented
   - code: CSRF_INVALID
     http: 403
     retryable: false
+    message: Refresh the page and try again.
+    implementation_status: implemented
+  - code: CSRF_VALIDATION_FAILED
+    http: 403
+    retryable: false
+    message: Refresh the page and try again.
+    implementation_status: reserved
   - code: FORBIDDEN
     http: 403
     retryable: false
+    message: You do not have permission for this action.
+    implementation_status: implemented
   - code: PERMISSION_DENIED
     http: 403
     retryable: false
+    message: You do not have permission for this action.
+    implementation_status: implemented
   - code: SUPPORT_GRANT_REQUIRED
     http: 403
     retryable: false
+    message: An active support grant is required for this action.
+    implementation_status: implemented
   - code: SUPPORT_GRANT_EXPIRED
     http: 403
     retryable: false
+    message: This support grant has expired. Request a new grant.
+    implementation_status: implemented
   - code: RESOURCE_NOT_FOUND
     http: 404
     retryable: false
+    message: The requested item was not found.
+    implementation_status: implemented
   - code: TENANT_SCOPE_VIOLATION
     http: 404
     retryable: false
+    message: The requested item was not found.
+    implementation_status: reserved
   - code: TENANT_CONTEXT_REQUIRED
     http: 400
     retryable: false
+    message: Choose an organization or property and try again.
+    implementation_status: implemented
   - code: METHOD_NOT_ALLOWED
     http: 405
     retryable: false
+    message: This request method is not allowed.
+    implementation_status: implemented
   - code: REQUEST_REJECTED
     http: 400
     retryable: false
+    message: The request could not be accepted.
+    implementation_status: implemented
   - code: VALIDATION_ERROR
     http: 422
     retryable: false
+    message: Correct the highlighted fields.
+    implementation_status: implemented
   - code: RESOURCE_CHANGED
     http: 409
     retryable: true
+    message: This information changed. Refresh and try again.
+    implementation_status: implemented
   - code: VERSION_CONFLICT
     http: 409
     retryable: true
+    message: This information changed. Refresh and try again.
+    implementation_status: implemented
   - code: ROOM_NO_LONGER_AVAILABLE
     http: 409
     retryable: false
+    message: That room is no longer available for the selected dates.
+    implementation_status: reserved
   - code: HOLD_EXPIRED
     http: 409
     retryable: false
+    message: The room hold has expired. Check availability again.
+    implementation_status: reserved
   - code: INVALID_STATE_TRANSITION
     http: 409
     retryable: false
+    message: This action is not allowed in the current status.
+    implementation_status: reserved
   - code: IDEMPOTENCY_CONFLICT
     http: 409
     retryable: false
+    message: This request key was already used for another action.
+    implementation_status: implemented
   - code: PAYMENT_SIGNATURE_INVALID
     http: 400
     retryable: false
+    message: The payment update could not be verified.
+    implementation_status: reserved
   - code: PAYMENT_AMOUNT_MISMATCH
     http: 409
     retryable: false
+    message: The received payment does not match the expected amount.
+    implementation_status: reserved
   - code: PROVIDER_TEMPORARILY_UNAVAILABLE
     http: 503
     retryable: true
+    message: The service is temporarily unavailable.
+    implementation_status: implemented
   - code: RATE_LIMITED
     http: 429
     retryable: true
+    message: Too many requests. Try again shortly.
+    implementation_status: implemented
   - code: DOCUMENT_ACCESS_DENIED
     http: 403
     retryable: false
+    message: You do not have permission to view this document.
+    implementation_status: reserved
   - code: INTERNAL_ERROR
     http: 500
     retryable: false
+    message: Something went wrong. Use the support reference if you contact us.
+    implementation_status: implemented

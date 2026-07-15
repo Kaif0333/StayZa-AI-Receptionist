@@ -31,3 +31,9 @@ Version changes must preserve idempotency behavior and replay safety.
 ## OpenAPI
 
 The generated OpenAPI document is versioned and checked for breaking changes in CI.
+
+The canonical artifact is `docs/api/openapi.json`. Generation is deterministic,
+and CI rejects both artifact drift and stale generated client contracts. The
+Milestone 1 artifact is the compatibility baseline; a later breaking-change
+detector must compare against an accepted baseline rather than silently replacing
+it.

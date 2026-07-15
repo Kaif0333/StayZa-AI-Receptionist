@@ -10,13 +10,17 @@ When a machine-readable file is incomplete or conflicts with the Master Bible, a
 
 The JSON and YAML files are syntactically valid. The following files currently encode subsets of their narrative specifications and must not yet be treated as complete code-generation contracts:
 
-- `api-error-catalog.yaml` omits documented error codes and user-safe messages.
 - `notification-matrix.yaml` omits documented events, recipients, and delivery rules.
 - `feature-flags.yaml` omits required wildcard flag families and some named flags.
 - `state-machines.json` lists primary states but does not encode all approved transitions, guards, allocation behavior, or handoff rules.
 - `design-tokens.json` contains core colors and theme surfaces but not the full semantic token system, responsive behavior, motion, typography, or accessibility requirements.
 
 A milestone may expand one of these files only by tracing every structured value to the governing specification, adding schema validation and contract tests, and updating all derived documentation together.
+
+Milestone 1 reconciled `api-error-catalog.yaml` with the human catalog and
+runtime error registry. Each entry now includes its safe message and an explicit
+`implemented` or `reserved` status; reserved future codes are not claimed as
+reachable runtime behavior.
 
 ## Inventory manifest
 

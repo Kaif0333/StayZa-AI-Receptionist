@@ -1,4 +1,8 @@
-schema_version: 1
+schema_version: 2
+catalog_status:
+  milestone: Milestone 1
+  authority: reviewed-and-runtime-validated catalog input
+  compatibility: permission removal or widening requires compatibility and security review
 permissions:
   organization.view:
     description: View organization settings

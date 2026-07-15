@@ -5,7 +5,7 @@
   "last_verified": "2026-07-15",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 469,
+  "file_count_excluding_manifest": 481,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -160,8 +160,8 @@
     },
     {
       "path": ".github/workflows/ci.yml",
-      "size_bytes": 5742,
-      "sha256": "4573e9cf4debcf784a0d11090b73f63d1a1a06adc3038dd1b83632278af5762d"
+      "size_bytes": 5771,
+      "sha256": "8ed3ff10351b8a55c613a92c2a5158bd0f937ac77c177bc5adefe6699d1d2851"
     },
     {
       "path": ".gitignore",
@@ -175,8 +175,8 @@
     },
     {
       "path": ".prettierignore",
-      "size_bytes": 438,
-      "sha256": "c6e564981df604d5934e6f0fb5b0ceff0bdf26a82c2f8869d008853b31c0f655"
+      "size_bytes": 507,
+      "sha256": "23c4cf9276fbc66250076a238e0475ef4c675e70adc4678f01e3efadcc4adef2"
     },
     {
       "path": ".python-version",
@@ -205,8 +205,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 5760,
-      "sha256": "d1401900f29f236650481bc5011574f5ab2ac9571c812d2daba4a3432a5b74a7"
+      "size_bytes": 6276,
+      "sha256": "0cba7576bdfe90b5eda7b1840591eb18291ce225207da863d2c1962a0cca8fc3"
     },
     {
       "path": "CLAUDE.md",
@@ -240,8 +240,8 @@
     },
     {
       "path": "Makefile",
-      "size_bytes": 999,
-      "sha256": "d0cbfac838dfcacf7323e0ffcf1784a204e16d66f40251604e250a050c469768"
+      "size_bytes": 1126,
+      "sha256": "e712256cfb03ddb20b61f6bd4912212004e9f44b87905ee11aaec0b6e7a55c81"
     },
     {
       "path": "PRD.md",
@@ -685,18 +685,18 @@
     },
     {
       "path": "docs/03-architecture/API_ERROR_CATALOG.md",
-      "size_bytes": 2949,
-      "sha256": "e183dab214e1d809696922b4c29283bb5f4fa0454196402403f2c156ffd738aa"
+      "size_bytes": 3454,
+      "sha256": "ef033a00d345323e4ec06019c8f8bdf3ea3af234e56a88430a0516b9bae9af8c"
     },
     {
       "path": "docs/03-architecture/API_SPEC.md",
-      "size_bytes": 7526,
-      "sha256": "f3ca3bdbe0027549bf66441fc8c0e5f644f512edb3ecded590328841a8112383"
+      "size_bytes": 8586,
+      "sha256": "0f0f8020a16d4a3d806a722c112f7322645e7a57a12d44be228e5be2fa17a297"
     },
     {
       "path": "docs/03-architecture/API_VERSIONING_AND_COMPATIBILITY.md",
-      "size_bytes": 1017,
-      "sha256": "e2bcf2ba3b3ca1a1eca7e885423b0aa21417c472ac8e3d7e5702254c8f9b421d"
+      "size_bytes": 1337,
+      "sha256": "1c8486c782da1339079e6e421e33078b8813d4aa6ca854c56bd976eb298ac7ee"
     },
     {
       "path": "docs/03-architecture/DATABASE_INDEXING_AND_QUERY_POLICY.md",
@@ -925,8 +925,8 @@
     },
     {
       "path": "docs/07-engineering/API_CONTRACT_TESTING.md",
-      "size_bytes": 415,
-      "sha256": "f297fea12c0db79463490eb02028a4d3a50115b38bbcc5c978682ff65f5bda47"
+      "size_bytes": 836,
+      "sha256": "b13c9605a5a18aa963861dcbd5c6793c3e4c539fddf567ee5370ca3fe1ce32ca"
     },
     {
       "path": "docs/07-engineering/BACKUP_AND_DR_RUNBOOK.md",
@@ -1055,8 +1055,8 @@
     },
     {
       "path": "docs/07-engineering/THIRD_PARTY_LICENSE_REGISTER.md",
-      "size_bytes": 17838,
-      "sha256": "86dc4c68a8823ee5a1e11a49a16085f89926c8ed91aa02e66fa0122bf52bbf8b"
+      "size_bytes": 18216,
+      "sha256": "c68eec330b34cda1d6e68fba07c73bc8bcc1dc07761126f34a3b9a20432f277c"
     },
     {
       "path": "docs/08-roadmap/CUSTOMER_ONBOARDING_AND_SUCCESS_PLAYBOOK.md",
@@ -1394,6 +1394,11 @@
       "sha256": "dbfe25adbf40a7951290cb0b0e1967066399828a6adf97e60ef9717cf098eb46"
     },
     {
+      "path": "docs/api/openapi.json",
+      "size_bytes": 201492,
+      "sha256": "c78f31170e314da18c6627166393f687c60429cf3bf55c63fe0515a1d1728a4c"
+    },
+    {
       "path": "docs/decisions/ADR-0001-modular-monolith.md",
       "size_bytes": 238,
       "sha256": "a9d535a01d33439abbcc5750d6d4f8e74e19f1fc7b605e5c11ce07e8640feec6"
@@ -1470,8 +1475,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 20390,
-      "sha256": "6c1cada2b01bf52ab2bbc7147e3bf67f1e9456a1291445d454d10f43d9eda595"
+      "size_bytes": 22940,
+      "sha256": "3ebf4ec07502118921de3583c5816f81f11b404eb5191a9ef87ec9c931b03771"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -1510,13 +1515,13 @@
     },
     {
       "path": "machine/README.md",
-      "size_bytes": 1713,
-      "sha256": "e7a1e6713ac1845110460f7308f9a06c3fece0a826073f794eb4ddf5ad900e06"
+      "size_bytes": 1895,
+      "sha256": "12c99a55c4f99c0345b50ebb18224467ffd12f9b68a8c762d10753aae346f850"
     },
     {
       "path": "machine/api-error-catalog.yaml",
-      "size_bytes": 2102,
-      "sha256": "34d676ab56e23e35aa6429fe6c95d1a4c00dec63fcded8853a767ee8034ae869"
+      "size_bytes": 5703,
+      "sha256": "f58679294cdd378f7473f3f00273bffa992358c27809445a2ede8486541d5a7c"
     },
     {
       "path": "machine/design-tokens.json",
@@ -1545,8 +1550,8 @@
     },
     {
       "path": "machine/requirements-traceability.json",
-      "size_bytes": 2739,
-      "sha256": "5a19cb7fb74c8306e72e232687e898befe46dac690794d2f69b9bf6fd5a9542a"
+      "size_bytes": 4284,
+      "sha256": "cecb97c5a889ea829e19fc3e49662b75b540427986510c4f51c54bb86d9b5678"
     },
     {
       "path": "machine/roadmap.json",
@@ -1555,8 +1560,8 @@
     },
     {
       "path": "machine/roles-permissions.yaml",
-      "size_bytes": 4192,
-      "sha256": "a1f658c8c6874638665af0da169cb502dcfc98dc70bc57f8926e902e9c7c2f97"
+      "size_bytes": 4382,
+      "sha256": "1168fb3a39cb5a1701cf2717eb47cecbe5b821f8c2e0bdc407936d413a10aa81"
     },
     {
       "path": "machine/state-machines.json",
@@ -1570,8 +1575,43 @@
     },
     {
       "path": "package.json",
-      "size_bytes": 2046,
-      "sha256": "7229c100dbfe80c4358e36206be2df7b7dbc46d019435cc6045738d8757835da"
+      "size_bytes": 2289,
+      "sha256": "a2d2a443e78ebc7e6f15c66598abebd0a6abb2b4aa794d031d47d5cabd47058c"
+    },
+    {
+      "path": "packages/api-client/README.md",
+      "size_bytes": 906,
+      "sha256": "8299ad5d40a0aeab59923d7f1dfd5249001e872c309d67bf3a1908e4ceac85ce"
+    },
+    {
+      "path": "packages/api-client/package.json",
+      "size_bytes": 418,
+      "sha256": "69ea17b0eb1f59ceebe37024c39edae4fa6f81493ca59af4156c6e1b32c0980e"
+    },
+    {
+      "path": "packages/api-client/src/client.ts",
+      "size_bytes": 9488,
+      "sha256": "ce65e521b7620b358ad7eb7ab8117c06f21e8e64fe27c9653f6e39e88359b19d"
+    },
+    {
+      "path": "packages/api-client/src/contracts.generated.ts",
+      "size_bytes": 34412,
+      "sha256": "3f8f1b6a2e97a15926dfa826bf06266dbea640152386303922c3aff40e1b1a55"
+    },
+    {
+      "path": "packages/api-client/src/index.ts",
+      "size_bytes": 65,
+      "sha256": "049cbedab339658f75d50aba12f42830e1a66ffde2a570ef54a133b3dc5c6859"
+    },
+    {
+      "path": "packages/api-client/tests/client.test.ts",
+      "size_bytes": 5546,
+      "sha256": "f900d4ed32bdc925f73c4bdbf44ea34109bb43289da65db7441eba62be729ad8"
+    },
+    {
+      "path": "packages/api-client/tsconfig.json",
+      "size_bytes": 317,
+      "sha256": "5e1346f1880bbb3dd0f538be7dece5bfa01d4fd56d7cdc06a8b005a247be3372"
     },
     {
       "path": "packages/brand/derived/README.md",
@@ -1755,8 +1795,8 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "size_bytes": 234975,
-      "sha256": "8337a2e33243ca2625f6b454b3b1f7f23aca1470a6a70a4c84fee4242b98ec0b"
+      "size_bytes": 235315,
+      "sha256": "7b12216046a2e77ea84c7bb139268fcdebfa34fddec0f594e99d9707beaf664e"
     },
     {
       "path": "pnpm-workspace.yaml",
@@ -1765,8 +1805,8 @@
     },
     {
       "path": "pyproject.toml",
-      "size_bytes": 1412,
-      "sha256": "8d17cc84ec68e86cc5d94aac38abc396c5f907fdcae64c7e5a722c8372d31e6e"
+      "size_bytes": 1431,
+      "sha256": "d6d5d87e31e678afacbdf44c82682a58a47b316dfc0ceb6a9134570f1c8c8ab8"
     },
     {
       "path": "scripts/bootstrap-uv.ps1",
@@ -1777,6 +1817,16 @@
       "path": "scripts/bootstrap-uv.sh",
       "size_bytes": 1001,
       "sha256": "33ea9458f70ec9daee6e752b3d4c16d958634e7246d5bb3b3dc2ce1cb80f3a41"
+    },
+    {
+      "path": "scripts/export_openapi.py",
+      "size_bytes": 1222,
+      "sha256": "35225a0457529800dcb2b1a9cce06c06cb933c5a105346e641d6d0c0f78636d4"
+    },
+    {
+      "path": "scripts/generate_api_client.py",
+      "size_bytes": 10226,
+      "sha256": "764a5b45cc9a06efd585d30fc9ea9510b01e8a3158a0c6fe8334082bee9e710e"
     },
     {
       "path": "scripts/platform.mjs",
@@ -1897,6 +1947,11 @@
       "path": "services/backend/src/stayza/api/dependencies.py",
       "size_bytes": 3351,
       "sha256": "22a942959521999c7b7935f734474e3c8f483f67a1112ea3078246f5dc469259"
+    },
+    {
+      "path": "services/backend/src/stayza/api/openapi_contract.py",
+      "size_bytes": 12426,
+      "sha256": "520e2446880506573877e459a56a55c4e4cefa359a5a6c98140300a0c9246dd6"
     },
     {
       "path": "services/backend/src/stayza/api/router.py",
@@ -2030,8 +2085,8 @@
     },
     {
       "path": "services/backend/src/stayza/common/errors.py",
-      "size_bytes": 8689,
-      "sha256": "f6baab537eeed9e3daad7843ed798166359b01fafc6d1334d2b74e7086f58697"
+      "size_bytes": 9357,
+      "sha256": "ec89e8ba580f264797b7a427200c91de9294cfb727900e8cfd57e4cc1a5a3ac4"
     },
     {
       "path": "services/backend/src/stayza/common/request_context.py",
@@ -2095,8 +2150,8 @@
     },
     {
       "path": "services/backend/src/stayza/main.py",
-      "size_bytes": 5698,
-      "sha256": "09a2ae8a79887adeb32e0fcf9a7cc717521c3462cb8ee026973876ce677ed235"
+      "size_bytes": 5960,
+      "sha256": "e88910ea8e8656aaff0b3b4a2010e70b84bd7aad388981a32ffc4efac103b9b0"
     },
     {
       "path": "services/backend/src/stayza/models.py",
@@ -2314,6 +2369,11 @@
       "sha256": "65cc2d86128d9eb177e023fc69c60152083b83cffa3c4d8febbc35df91e92804"
     },
     {
+      "path": "services/backend/tests/unit/test_openapi_contract.py",
+      "size_bytes": 4720,
+      "sha256": "748ceb68a1a7c8c59f40e61b3f038373fc1c7cbc960dc99b0166feb42343fee5"
+    },
+    {
       "path": "services/backend/tests/unit/test_provider_health_api.py",
       "size_bytes": 835,
       "sha256": "7a96705a462074e1d43dc31b39ac1279949c841389f78d724f0d1c5f2821cb32"
@@ -2370,8 +2430,8 @@
     },
     {
       "path": "tests/repository/test_command_contract.py",
-      "size_bytes": 5533,
-      "sha256": "25de12e0a99c126432c3ac5e950d0651858d7f5f29e849ec9be00ef45032cb77"
+      "size_bytes": 5660,
+      "sha256": "37eb90d543a9086a3f53372f9b4ffa38e840db4a2f465c36be30ea202c307663"
     },
     {
       "path": "tests/repository/test_compose_contract.py",
@@ -2385,8 +2445,8 @@
     },
     {
       "path": "tests/repository/test_milestone_one_contract.py",
-      "size_bytes": 12943,
-      "sha256": "f95a4f209c517bd780ff2bf6e112cac06774c2dc5ebfb8cfe372817c12aa7eb3"
+      "size_bytes": 13955,
+      "sha256": "931ce543a5e1c7ed2d95818086df535c3317a96d12083366bf1f4c951207d271"
     },
     {
       "path": "tests/repository/test_repository_contract.py",
@@ -2410,8 +2470,8 @@
     },
     {
       "path": "uv.lock",
-      "size_bytes": 172925,
-      "sha256": "c0243202202ff3041345b00a18d5d1c2353d6c092b513422b574520907018efc"
+      "size_bytes": 172998,
+      "sha256": "5a0b139bf1cb6ec20bf66b3366ce62db2ed1749d284955a29b5d968d16824ecb"
     }
   ]
 }

@@ -3,6 +3,7 @@ from __future__ import annotations
 import secrets
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from typing import Any
 
 from fastapi import FastAPI
 from sqlalchemy.ext.asyncio import async_sessionmaker
@@ -10,6 +11,7 @@ from starlette.middleware.cors import CORSMiddleware
 from starlette.types import ASGIApp
 
 import stayza.models  # noqa: F401 - register the complete runtime mapper graph
+from stayza.api.openapi_contract import build_openapi_schema
 from stayza.api.router import router as api_router
 from stayza.auth.csrf import CSRFMiddleware
 from stayza.auth.jwt import jwt_service_from_settings
@@ -29,6 +31,11 @@ from stayza.infrastructure.redis import RedisProbe, create_redis_client
 
 class StayZaFastAPI(FastAPI):
     stayza_settings: Settings
+
+    def openapi(self) -> dict[str, Any]:
+        if self.openapi_schema is None:
+            self.openapi_schema = build_openapi_schema(self)
+        return self.openapi_schema
 
     def build_middleware_stack(self) -> ASGIApp:
         stack = super().build_middleware_stack()

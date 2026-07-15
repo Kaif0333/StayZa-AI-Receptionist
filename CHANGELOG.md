@@ -30,6 +30,13 @@
   permission scope, read-only defaults, explicitly confirmed restricted writes,
   per-request revocation/expiry enforcement, and tenant-visible append-only
   audit events with recursive secret/PII redaction.
+- Added a deterministic OpenAPI artifact with explicit authentication, tenancy,
+  permission, idempotency, and error metadata for every versioned operation;
+  generated TypeScript contracts from the OpenAPI and machine catalogs; and a
+  typed cookie/CSRF client with request tracing, safe errors, abort propagation,
+  and no browser token storage. Reconciled implemented and reserved error codes,
+  permission metadata, and requirement traceability, and made stale contract
+  generation a repository and CI failure.
 - Kept the work on `codex/milestone-01-auth-tenancy-rbac`; Milestone 1 is active,
   not accepted, and remains intentionally unmerged from `main`.
 

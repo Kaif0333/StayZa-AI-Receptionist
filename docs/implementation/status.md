@@ -23,7 +23,10 @@ optimistic concurrency, and tenant-isolation gates pass locally and in exact-hea
 GitHub CI. Task 8's time-bounded support grants, per-request authorization,
 immediate revocation, exact delegated scope, immutable audit storage, recursive
 redaction, and tenant-safe audit listing pass all local gates and exact-head
-GitHub CI. Merge to `main` remains
+GitHub CI. Task 9's deterministic OpenAPI artifact, reconciled machine
+contracts, generated TypeScript contracts, and cookie/CSRF-aware typed client
+pass all local gates; exact-head GitHub CI is pending publication. Merge to
+`main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -279,10 +282,42 @@ review increment.
 - GitHub Actions run `29405708600` passed repository integrity, quality/build,
   security/SBOM, and integration/browser acceptance for exact Task 8 product
   commit `e6a719efceb4434f76bdcbf78421bdf8e1cfcdc1`.
+- Task 9 publishes a deterministic `docs/api/openapi.json` contract containing
+  34 paths, 40 operations (35 under `/api/v1`), and 50 schemas. Every versioned
+  operation records its authentication mode, tenant scope, required
+  permissions, idempotency behavior, and implemented errors. The artifact was
+  generated and checked twice without a byte difference; its SHA-256 is
+  `c78f31170e314da18c6627166393f687c60429cf3bf55c63fe0515a1d1728a4c`.
+- `packages/api-client` derives request, response, operation, permission, and
+  error types from the OpenAPI and machine catalogs. Its small handwritten
+  runtime always uses credentialed cookies, obtains an in-memory CSRF token,
+  retries once only for an explicit CSRF rejection, propagates request and
+  trace identifiers, exposes typed safe errors, forwards abort signals, and
+  never stores or sends bearer tokens. Client-supplied tenant identifiers
+  remain routing inputs only; backend membership, permission, scope, and RLS
+  checks remain authoritative.
+- The error catalog now distinguishes 25 implemented runtime errors from 10
+  reserved approved codes and keeps their safe messages aligned with the
+  backend registry. The permission catalog matches the runtime enum exactly,
+  and the traceability matrix covers authentication/session, MFA/audience,
+  RBAC, support access, audit evidence, and the OpenAPI/client boundary.
+- Task 9 red tests first failed on the missing OpenAPI contract and client
+  entrypoint. The focused completed suites pass 4 backend contract tests and 5
+  client behavior tests. Full local gates pass 109 non-integration tests, 30
+  live PostgreSQL/Redis integration tests, strict typing across 93 Python
+  source/test files, every JavaScript workspace test, 6 Chromium checks, 8
+  voice-simulator tests, every production build, repository and stale-contract
+  validation, tracked-secret scanning, zero known JavaScript/Python dependency
+  vulnerabilities, and 577-component JavaScript plus 100-component Python
+  SBOM generation. The local run used Node 24.13.1 and pnpm 11.13.0; exact-head
+  GitHub CI must independently verify the repository-pinned Node 24.18.0
+  toolchain before Task 9 is considered published.
 
 ## Next required action
 
-Continue with Task 9's OpenAPI, typed-client, and machine-contract work using
+Publish Task 9 and require every GitHub Actions job to pass for both the exact
+product commit and the final evidence commit. Then continue with Task 10's
+accessible authentication and protected-application foundation using
 red-green-refactor. Do not merge to `main` until the project owner explicitly
 ends the current merge deferral.
 

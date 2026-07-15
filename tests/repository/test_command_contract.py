@@ -28,6 +28,8 @@ COMMANDS = (
     "seed",
     "build",
     "security-scan",
+    "openapi-generate",
+    "openapi-check",
     "load-test",
 )
 
@@ -49,6 +51,8 @@ PACKAGE_SCRIPTS = {
     "seed": "seed",
     "build": "build",
     "security-scan": "security:scan",
+    "openapi-generate": "openapi:generate",
+    "openapi-check": "openapi:check",
     "load-test": "load:test",
 }
 
