@@ -22,8 +22,8 @@ invitation flows, database-backed permission resolution, property-scoped RBAC,
 optimistic concurrency, and tenant-isolation gates pass locally and in exact-head
 GitHub CI. Task 8's time-bounded support grants, per-request authorization,
 immediate revocation, exact delegated scope, immutable audit storage, recursive
-redaction, and tenant-safe audit listing pass all local gates; exact-head GitHub
-CI will be recorded after publication. Merge to `main` remains
+redaction, and tenant-safe audit listing pass all local gates and exact-head
+GitHub CI. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -274,15 +274,17 @@ review increment.
   downgrade/reapply and zero schema drift, tracked-secret scanning, zero known
   JavaScript/Python dependency vulnerabilities, and 577-component JavaScript
   plus 100-component Python SBOM generation. The local security run used Node
-  24.13.1 and pnpm 11.13.0; GitHub CI will verify the repository-pinned Node
-  24.18.0 toolchain.
+  24.13.1 and pnpm 11.13.0; GitHub CI independently verified the
+  repository-pinned Node 24.18.0 toolchain.
+- GitHub Actions run `29405708600` passed repository integrity, quality/build,
+  security/SBOM, and integration/browser acceptance for exact Task 8 product
+  commit `e6a719efceb4434f76bdcbf78421bdf8e1cfcdc1`.
 
 ## Next required action
 
-Publish the scoped Task 8 commit, record exact-head GitHub CI evidence, and then
-continue with Task 9's OpenAPI, typed-client, and machine-contract work. Do not
-merge to `main` until the project owner explicitly ends the current merge
-deferral.
+Continue with Task 9's OpenAPI, typed-client, and machine-contract work using
+red-green-refactor. Do not merge to `main` until the project owner explicitly
+ends the current merge deferral.
 
 ## Blockers
 
