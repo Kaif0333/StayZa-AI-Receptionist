@@ -17,7 +17,7 @@ GitHub CI. Task 5's login, EdDSA access-token, rotating session, logout,
 recovery, Redis abuse-control, and security-audit gates pass locally and in
 GitHub CI. Task 6's encrypted TOTP, one-time recovery, restricted challenge,
 mandatory internal-account MFA, and app/admin audience-separation gates pass
-locally; GitHub CI validation is pending the Task 6 push. Merge to `main` remains
+locally and in GitHub CI. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -201,6 +201,9 @@ review increment.
   schema-drift validation, tracked-secret scanning, zero known JavaScript or
   Python dependency vulnerabilities, and 577-component JavaScript plus
   100-component Python SBOM generation.
+- GitHub Actions run `29397721730` passed repository integrity, quality/build,
+  security/SBOM, and integration/browser acceptance for exact Task 6 product
+  commit `46b0c3f63e98fce72e8685c3de42acc28579c9f6`.
 
 ## Next required action
 
