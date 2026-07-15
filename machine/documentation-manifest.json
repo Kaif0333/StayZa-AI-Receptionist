@@ -1950,8 +1950,8 @@
     },
     {
       "path": "services/backend/src/stayza/api/openapi_contract.py",
-      "size_bytes": 12426,
-      "sha256": "520e2446880506573877e459a56a55c4e4cefa359a5a6c98140300a0c9246dd6"
+      "size_bytes": 12470,
+      "sha256": "caa73d6b2d630ae0aeda0a246547ff76bfc1a7aafb9cb1d99a0f6d7f6a2b7692"
     },
     {
       "path": "services/backend/src/stayza/api/router.py",
