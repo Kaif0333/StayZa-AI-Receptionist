@@ -161,7 +161,7 @@
     {
       "path": ".github/workflows/ci.yml",
       "size_bytes": 5742,
-      "sha256": "5e95d54b96a9d1111816b8ac8a908083b3579a94d9cb306980df55f08f54da00"
+      "sha256": "4573e9cf4debcf784a0d11090b73f63d1a1a06adc3038dd1b83632278af5762d"
     },
     {
       "path": ".gitignore",
@@ -2226,7 +2226,7 @@
     {
       "path": "tests/repository/test_repository_contract.py",
       "size_bytes": 4004,
-      "sha256": "712ffce682268c4dbb78ef057a57fda5c17bdb43f4d50bed0d75e5d8f462a4a0"
+      "sha256": "1dc01de48744a5452bfa29984a81b9890b6f378adc9b13e6cf3d655f468f6c0d"
     },
     {
       "path": "tests/security/test_scan_secrets.py",

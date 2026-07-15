@@ -16,7 +16,7 @@ class RepositoryContractTest(unittest.TestCase):
             "actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd",
             "actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444",
             "astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78",
-            "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
         ):
             with self.subTest(action=action):
                 self.assertIn(action, workflow)
