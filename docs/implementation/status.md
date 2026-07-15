@@ -27,10 +27,10 @@ GitHub CI. Task 9's deterministic OpenAPI artifact, reconciled machine
 contracts, generated TypeScript contracts, and cookie/CSRF-aware typed client
 pass all local gates and exact-head GitHub CI. Task 10's shared accessible form
 foundation, public account journeys, protected hotel context, session controls,
-permission states, and separate admin MFA surface pass all local gates. Merge
-to `main` remains
-intentionally deferred until one or two additional phases provide a meaningful
-review increment.
+permission states, and separate admin MFA surface pass all local gates and the
+exact-product-commit GitHub CI run. Merge to `main` remains intentionally
+deferred until one or two additional phases provide a meaningful review
+increment.
 
 ## Completed
 
@@ -360,13 +360,15 @@ review increment.
   permission recovery, generic recovery privacy, 320px reflow, reduced motion,
   three themes, and serious/critical axe violations. Detailed evidence is in
   `docs/implementation/evidence/milestone-01/TASK_10_TEST_REPORT.md`.
+- GitHub Actions run `29419324482` passed repository integrity, quality/build,
+  security/SBOM, and integration/browser acceptance for exact Task 10 product
+  commit `17f75e27bf1c11bbcef948f4dc9fe5b79498f950`.
 
 ## Next required action
 
-Publish Task 10, verify exact-head GitHub CI, then continue with Task 11's
-deterministic local authentication fixtures, command contracts, and expanded
-failure/security testing. Do not merge to `main` until the project owner
-explicitly ends the current merge deferral.
+Continue with Task 11's deterministic local authentication fixtures, command
+contracts, and expanded failure/security testing. Do not merge to `main` until
+the project owner explicitly ends the current merge deferral.
 
 ## Blockers
 

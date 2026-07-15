@@ -9,8 +9,9 @@ Scope: accessible authentication and protected-application foundation
 ## Result
 
 Task 10 passes its local red-green, component, browser, integration, production
-build, repository-integrity, and security gates. This report does not accept
-Milestone 1 and does not authorize a merge to `main`.
+build, repository-integrity, security, and exact-product-commit GitHub CI
+gates. This report does not accept Milestone 1 and does not authorize a merge
+to `main`.
 
 ## Implemented surfaces
 
@@ -90,6 +91,21 @@ on two public API error-code constants, not a privacy or credential leak. The
 false-positive remediation commit passed all four GitHub CI jobs in run
 `29415345499`; the mailbox and incident state were not modified.
 
+## Publication evidence
+
+Task 10 product commit
+`17f75e27bf1c11bbcef948f4dc9fe5b79498f950` passed all four required GitHub
+Actions jobs in exact-commit run `29419324482`:
+
+- repository integrity;
+- quality and build;
+- security and SBOM; and
+- integration and browser acceptance.
+
+The branch remains a stacked draft pull request against
+`codex/milestone-00-local-platform`; neither this evidence nor the successful
+run authorizes a merge.
+
 ## Limitations and next gate
 
 - Task 10 browser API responses are deterministic route simulations because
@@ -97,5 +113,7 @@ false-positive remediation commit passed all four GitHub CI jobs in run
   The same backend boundaries independently pass 30 live integration tests.
 - Manual assistive-technology review and responsible-human Milestone 1
   acceptance remain required in Task 12.
-- Exact-head GitHub CI for the Task 10 publication commit must pass before Task
-  10 is recorded as published.
+- GitGuardian's third-party pull-request check still reports the historical
+  false-positive match. Resolving that external incident state requires an
+  explicit human decision; internal repository and dependency security gates
+  are green.
