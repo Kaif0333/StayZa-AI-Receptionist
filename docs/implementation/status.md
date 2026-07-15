@@ -19,8 +19,8 @@ GitHub CI. Task 6's encrypted TOTP, one-time recovery, restricted challenge,
 mandatory internal-account MFA, and app/admin audience-separation gates pass
 locally and in GitHub CI. Task 7's organization/property APIs, membership and
 invitation flows, database-backed permission resolution, property-scoped RBAC,
-optimistic concurrency, and tenant-isolation gates pass locally; exact-head
-GitHub CI is pending publication. Merge to `main` remains
+optimistic concurrency, and tenant-isolation gates pass locally and in exact-head
+GitHub CI. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -244,13 +244,15 @@ review increment.
   tracked-secret scanning, zero known JavaScript/Python dependency
   vulnerabilities, and 577-component JavaScript plus 100-component Python
   SBOM generation.
+- GitHub Actions run `29402295653` passed repository integrity, quality/build,
+  security/SBOM, and integration/browser acceptance for exact Task 7 product
+  commit `9f91b6bc4ed214ca95064e09850f4ee98debada5`.
 
 ## Next required action
 
-Commit and push the verified Task 7 increment, confirm exact-head CI on the
-stacked draft PR, then continue with Task 8 using red-green-refactor for
-time-bounded support grants and tenant-visible append-only audit. Do not merge
-to `main` until the project owner explicitly ends the current merge deferral.
+Continue with Task 8 using red-green-refactor for time-bounded support grants
+and tenant-visible append-only audit. Do not merge to `main` until the project
+owner explicitly ends the current merge deferral.
 
 ## Blockers
 
