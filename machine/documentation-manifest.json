@@ -5,7 +5,7 @@
   "last_verified": "2026-07-15",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 481,
+  "file_count_excluding_manifest": 522,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -150,8 +150,8 @@
     },
     {
       "path": ".env.example",
-      "size_bytes": 2419,
-      "sha256": "907bbc728b54d1640f0c309bdc6901084d37c9091ad47c09ba2167d5789be29c"
+      "size_bytes": 2625,
+      "sha256": "a32335deb652dd70728665a03f27ddd081d0c5c176c9599ee139294ddde355d3"
     },
     {
       "path": ".gitattributes",
@@ -350,13 +350,28 @@
     },
     {
       "path": "apps/admin-web/package.json",
-      "size_bytes": 765,
-      "sha256": "9423ea9bab0a53e570329f86fb8451595622aa965a93a062131221548e6c90e9"
+      "size_bytes": 806,
+      "sha256": "9cbc3f65321c86da639d7650994cd871d47868dc02e5780abe7d93eea6d3484f"
     },
     {
       "path": "apps/admin-web/postcss.config.mjs",
       "size_bytes": 94,
       "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde"
+    },
+    {
+      "path": "apps/admin-web/src/app/(auth)/login/page.tsx",
+      "size_bytes": 417,
+      "sha256": "3267f0327908eadabe483d61eab05a81d1f55b0b8d171fac6bc4c80de56163ea"
+    },
+    {
+      "path": "apps/admin-web/src/app/(auth)/mfa/page.tsx",
+      "size_bytes": 522,
+      "sha256": "f22ddb2f5bd5ecfa6e55942c0acf1c7e77a375212a72b5948e88241351b0c262"
+    },
+    {
+      "path": "apps/admin-web/src/app/(protected)/status/page.tsx",
+      "size_bytes": 142,
+      "sha256": "af5c86d3b3a58286d9e4a2bd3d84d5b4fde10d5ea602cf95d88c08a17e8cd500"
     },
     {
       "path": "apps/admin-web/src/app/globals.css",
@@ -365,8 +380,8 @@
     },
     {
       "path": "apps/admin-web/src/app/layout.tsx",
-      "size_bytes": 615,
-      "sha256": "9b9e546fa81510bc0b21cb7b7cf864dea6b6ccccd28ef1ff90de935b17bb626b"
+      "size_bytes": 666,
+      "sha256": "dbbf7c6043c23027e67f0e190e957e01f3b0d053ad51ec275889b7846959a3b1"
     },
     {
       "path": "apps/admin-web/src/app/page.tsx",
@@ -377,6 +392,36 @@
       "path": "apps/admin-web/src/app/theme-preview/page.tsx",
       "size_bytes": 118,
       "sha256": "1e193269c4cb1517390550ae02764e0a6f63a03f6792056ae7fb3ae9566e6da2"
+    },
+    {
+      "path": "apps/admin-web/src/features/auth/admin-auth-surface.tsx",
+      "size_bytes": 845,
+      "sha256": "4ff24cc604793e4e0d540ac1ef23f5ad0a9d41f8a31f6c45aee0a25029cecc87"
+    },
+    {
+      "path": "apps/admin-web/src/features/auth/admin-login-form.tsx",
+      "size_bytes": 2007,
+      "sha256": "74cde28721b008bf18d48d0c322fb533ef984269022d72a44d88aa22a74d7cea"
+    },
+    {
+      "path": "apps/admin-web/src/features/auth/admin-mfa-form.tsx",
+      "size_bytes": 2005,
+      "sha256": "d1bafdbbcc419c0191d32381d560c232cfc581c84b4f4ca28ba46fba5aa2801e"
+    },
+    {
+      "path": "apps/admin-web/src/features/auth/api.ts",
+      "size_bytes": 811,
+      "sha256": "33f1d3b69a9074881b7406b1293b9a425978df6fe222b7647daf1ad8ac61e182"
+    },
+    {
+      "path": "apps/admin-web/src/features/status/admin-status.tsx",
+      "size_bytes": 3678,
+      "sha256": "765a2924b061b74ceede9959eb36374492e733bf336aabc2c99c9b8ce2dea5b6"
+    },
+    {
+      "path": "apps/admin-web/src/proxy.ts",
+      "size_bytes": 414,
+      "sha256": "f3d695dcbd04dbfe938a377ac89a5da66d8b630b44b0629aae4be1b82e0332c2"
     },
     {
       "path": "apps/admin-web/tsconfig.json",
@@ -400,13 +445,43 @@
     },
     {
       "path": "apps/hotel-web/package.json",
-      "size_bytes": 765,
-      "sha256": "9e3c09e647d58c94700a69036e4d050229a3a00daced5ec7440063b3de4d4bac"
+      "size_bytes": 806,
+      "sha256": "3a717f4e1c4fd360f183529031ae846a5921628a05299d4035a98c1ff6070e97"
     },
     {
       "path": "apps/hotel-web/postcss.config.mjs",
       "size_bytes": 94,
       "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde"
+    },
+    {
+      "path": "apps/hotel-web/src/app/(protected)/account/page.tsx",
+      "size_bytes": 2183,
+      "sha256": "908f620912ba84d68458d9e404ee742eaa3c38b8f647ed043cdcdd55244268be"
+    },
+    {
+      "path": "apps/hotel-web/src/app/(protected)/layout.tsx",
+      "size_bytes": 266,
+      "sha256": "22ec6a891f2541820b7b995ab7a7fbfdc30ba3d2064927044dfe634a311d9728"
+    },
+    {
+      "path": "apps/hotel-web/src/app/(protected)/overview/page.tsx",
+      "size_bytes": 1877,
+      "sha256": "efd50c4b75739661e59391e8b38a74247b5994bfbe74f38eeedf14073aa70c4b"
+    },
+    {
+      "path": "apps/hotel-web/src/app/(protected)/properties/page.tsx",
+      "size_bytes": 1733,
+      "sha256": "b10157ebcd497f1b1961e51f6543230dbe4e2bbaa293a48cf54b502fbeabc449"
+    },
+    {
+      "path": "apps/hotel-web/src/app/(protected)/sessions/page.tsx",
+      "size_bytes": 4192,
+      "sha256": "296d119298cb7f9dc41823f9324464d65c36949fedb1ee24ada8faeb11605d8a"
+    },
+    {
+      "path": "apps/hotel-web/src/app/(protected)/team/page.tsx",
+      "size_bytes": 4605,
+      "sha256": "66c65f3acba7203511c72b30e284f394e60900b3431785fb69b9b7373c53f767"
     },
     {
       "path": "apps/hotel-web/src/app/globals.css",
@@ -415,8 +490,8 @@
     },
     {
       "path": "apps/hotel-web/src/app/layout.tsx",
-      "size_bytes": 608,
-      "sha256": "98955cb8c66fb03e8d4deeec0b2a3bd46b4ebec1497e7af735fc157c505e0228"
+      "size_bytes": 660,
+      "sha256": "75062c461d3d73da056f95fd513c67a1db566ac33fec09b95a2f0e9967e746bf"
     },
     {
       "path": "apps/hotel-web/src/app/page.tsx",
@@ -427,6 +502,21 @@
       "path": "apps/hotel-web/src/app/theme-preview/page.tsx",
       "size_bytes": 118,
       "sha256": "1e193269c4cb1517390550ae02764e0a6f63a03f6792056ae7fb3ae9566e6da2"
+    },
+    {
+      "path": "apps/hotel-web/src/features/workspace/api.ts",
+      "size_bytes": 851,
+      "sha256": "93eccfa09e832d2aa126370b3cbe1cdf1fbf46a12bad7da97eda735d1f69b3ed"
+    },
+    {
+      "path": "apps/hotel-web/src/features/workspace/workspace-provider.tsx",
+      "size_bytes": 9395,
+      "sha256": "973fe186f55b9cb12d820dbb304d7accc6977d95f9abfdba25943b63b49f8a4f"
+    },
+    {
+      "path": "apps/hotel-web/src/proxy.ts",
+      "size_bytes": 527,
+      "sha256": "84a4163cb16f4efa14caa1b021e4faa7e7efbf3419bac07018cabdb62f95e2ff"
     },
     {
       "path": "apps/hotel-web/tsconfig.json",
@@ -450,13 +540,38 @@
     },
     {
       "path": "apps/marketing-web/package.json",
-      "size_bytes": 769,
-      "sha256": "3512a821bfcad9a98dc753bc141ac7914d8ff66ac131950fcd743794d75e08ba"
+      "size_bytes": 810,
+      "sha256": "43180560d6dfcda1ba342cdfeec2c505c7fa54354765c77eb53de1dbb90836ff"
     },
     {
       "path": "apps/marketing-web/postcss.config.mjs",
       "size_bytes": 94,
       "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde"
+    },
+    {
+      "path": "apps/marketing-web/src/app/(auth)/forgot-password/page.tsx",
+      "size_bytes": 534,
+      "sha256": "670d8a5aff7a4ccc26e86a7f93aae31c14189141e49f0bad2277c8d7280511de"
+    },
+    {
+      "path": "apps/marketing-web/src/app/(auth)/login/page.tsx",
+      "size_bytes": 701,
+      "sha256": "ed0ae8ef081f4b136651faa90dd5d3328ebe7011aa9139a06799fc4d28324e45"
+    },
+    {
+      "path": "apps/marketing-web/src/app/(auth)/register/page.tsx",
+      "size_bytes": 599,
+      "sha256": "0909f3319e762fa844657a4679848622c96851e83e53bd84e1dcaac000f2b220"
+    },
+    {
+      "path": "apps/marketing-web/src/app/(auth)/reset-password/page.tsx",
+      "size_bytes": 657,
+      "sha256": "1a0522f02d2ca8b82ccff023e8d977a4053c5121faa211fd5865f3ef77035196"
+    },
+    {
+      "path": "apps/marketing-web/src/app/(auth)/verify/page.tsx",
+      "size_bytes": 495,
+      "sha256": "093d4fcf68bb0f2d932984a700be321dc74a0170d08fdef348db18fb927a3973"
     },
     {
       "path": "apps/marketing-web/src/app/globals.css",
@@ -465,8 +580,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/layout.tsx",
-      "size_bytes": 659,
-      "sha256": "0c6fe0b1e8f7aa179a41731b2b8229a1658d3cba653ae744508ff89755aeefa1"
+      "size_bytes": 702,
+      "sha256": "39dd645c56a70d8c3f1c1f8f1c0458860de66849c69e5a046102a7a84c4892d2"
     },
     {
       "path": "apps/marketing-web/src/app/page.tsx",
@@ -477,6 +592,41 @@
       "path": "apps/marketing-web/src/app/theme-preview/page.tsx",
       "size_bytes": 118,
       "sha256": "1e193269c4cb1517390550ae02764e0a6f63a03f6792056ae7fb3ae9566e6da2"
+    },
+    {
+      "path": "apps/marketing-web/src/features/auth/api.ts",
+      "size_bytes": 1466,
+      "sha256": "da5d65f88215c0f4125758374f4c3c6d11d6425e2af5e38dbb7fcf0c5cf3eec5"
+    },
+    {
+      "path": "apps/marketing-web/src/features/auth/auth-surface.tsx",
+      "size_bytes": 904,
+      "sha256": "154fa4bafebd01b79202a055759286bb0e81975ab67ecd6c9d783d20edfb5bef"
+    },
+    {
+      "path": "apps/marketing-web/src/features/auth/forgot-password-form.tsx",
+      "size_bytes": 2006,
+      "sha256": "cf6e082540b3213ec2f1aa721a6b52d708227ed32c0c9edb50414a3e3b233e2f"
+    },
+    {
+      "path": "apps/marketing-web/src/features/auth/login-form.tsx",
+      "size_bytes": 3893,
+      "sha256": "38f34f182be7a737a39fbecfe9c15bf93c9f5ff33075f026078d1128f4cb3102"
+    },
+    {
+      "path": "apps/marketing-web/src/features/auth/register-form.tsx",
+      "size_bytes": 3717,
+      "sha256": "8698ea2b457925ca93d82fc415da6bcca7826ceb66fa806fbe1d9cfc5b43e85b"
+    },
+    {
+      "path": "apps/marketing-web/src/features/auth/reset-password-form.tsx",
+      "size_bytes": 3150,
+      "sha256": "d083b9f0554d742bbc1c83ceac5d01929efaed767bd875c83344a7f00559335b"
+    },
+    {
+      "path": "apps/marketing-web/src/features/auth/verify-account.tsx",
+      "size_bytes": 1628,
+      "sha256": "a5ca06b36f448f5473d703a7d92c0b9496ec6ace01c5d834226cb279907d2d5b"
     },
     {
       "path": "apps/marketing-web/tsconfig.json",
@@ -1454,6 +1604,11 @@
       "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
     },
     {
+      "path": "docs/implementation/evidence/milestone-01/TASK_10_TEST_REPORT.md",
+      "size_bytes": 4971,
+      "sha256": "6ee7c16f0cd28ee1a4b1f1856074837018c3f8833e20d9b8422ee630c58473e6"
+    },
+    {
       "path": "docs/implementation/evidence/milestone-01/auth-tenancy.dbml",
       "size_bytes": 8292,
       "sha256": "4866c052c1f0583e8d5a3284b12e5a07c46c3bb57d4b9a5e2718ee2bebc7f669"
@@ -1470,13 +1625,13 @@
     },
     {
       "path": "docs/implementation/plans/README.md",
-      "size_bytes": 1590,
-      "sha256": "40b6e892fc508798563e3c61e714d29700a121cb1ff765ebecda0b3a1e3e2f70"
+      "size_bytes": 1606,
+      "sha256": "bbdec2e0c5a750c6ea37199f3fdf732cf5b7478245dd7c149c29389414e4f597"
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 23226,
-      "sha256": "9a673e1b1cb6174f126ac8250e479cce7d929495fb984928e0efb697948bd60a"
+      "size_bytes": 26482,
+      "sha256": "4587680290c273c74ef28248a6f80159575a2145573d002fdb05459d201476d2"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -1695,8 +1850,8 @@
     },
     {
       "path": "packages/i18n/messages/en.json",
-      "size_bytes": 932,
-      "sha256": "5695fa6fc1c1a39b1935bf1d44868b03159504a37e5f0fb20bec1bde67c00e61"
+      "size_bytes": 9203,
+      "sha256": "c6cdb408e582d9343b5bd1d05a807193e40f6bd88f6c7f391bde6b1b158a3b5e"
     },
     {
       "path": "packages/i18n/package.json",
@@ -1725,8 +1880,8 @@
     },
     {
       "path": "packages/ui/package.json",
-      "size_bytes": 1169,
-      "sha256": "ca9b794915bc6e9853f10707b8787bf8f90b49097d7ad21802bfbdd42c259bbe"
+      "size_bytes": 1231,
+      "sha256": "c6b749b4ed027086a9829a76fbd80ec839ad5e3cf46a428e9a286c6931b63d4d"
     },
     {
       "path": "packages/ui/scripts/generate-tokens.mjs",
@@ -1734,9 +1889,34 @@
       "sha256": "dd3e8d6d2621b6fa54d75d9c47a7ea107aee13daca40c93538fad5b75057f610"
     },
     {
+      "path": "packages/ui/src/auth/auth-layout.tsx",
+      "size_bytes": 2252,
+      "sha256": "b0b89493526a0c410820d512915ebc775ce654f691a01498fd0ea94ade9062cf"
+    },
+    {
+      "path": "packages/ui/src/forms/form-feedback.tsx",
+      "size_bytes": 2328,
+      "sha256": "4523af247395f42b2ea91f14fcd000a6940193e3f7c76a6d7d516f5eaf2ea4ce"
+    },
+    {
+      "path": "packages/ui/src/forms/password-field.tsx",
+      "size_bytes": 2259,
+      "sha256": "7118586dc22cb9d4ca6910b906467b5375afc17ef050125f3dcbd46170f75d3e"
+    },
+    {
+      "path": "packages/ui/src/forms/text-field.tsx",
+      "size_bytes": 1456,
+      "sha256": "11bbc9c63b82b5b8141135bd01907ec6e96d1c4b5985ab16b7afbef35079a7e8"
+    },
+    {
+      "path": "packages/ui/src/hooks/use-hydrated.ts",
+      "size_bytes": 292,
+      "sha256": "72a533bb50bc78cbfd84c2bca18c77027d8167239a5bbcc21a151cc68c9335c0"
+    },
+    {
       "path": "packages/ui/src/index.ts",
-      "size_bytes": 391,
-      "sha256": "f1508ebb639895efb477dca2879842e6ec1e7bbf6860ed7fb6d2eefd4188c9d2"
+      "size_bytes": 1115,
+      "sha256": "f94734c6af3cb8f54b71abf933fe7192e02fb345c1ef6aa1b94518e446047528"
     },
     {
       "path": "packages/ui/src/shell/app-shell.tsx",
@@ -1744,9 +1924,24 @@
       "sha256": "c75c6a31e384404b2a209baa6bade819b1593e9f1aad71afbdc12e1b3261aeda"
     },
     {
+      "path": "packages/ui/src/shell/protected-shell.tsx",
+      "size_bytes": 3535,
+      "sha256": "073649256c046703062512bb78481e9352458700ba54ef92ba3d6c721a62b320"
+    },
+    {
+      "path": "packages/ui/src/states/foundation-state.tsx",
+      "size_bytes": 1307,
+      "sha256": "a2af726437f3bec357f106c5e620e6de295ee9ef1eff8b17acfccb0ea80971b8"
+    },
+    {
+      "path": "packages/ui/src/styles/foundation.css",
+      "size_bytes": 15989,
+      "sha256": "0f6afc169caf39e664b96901a2230b1ff501a48ce92c7e344cd00930e21370d0"
+    },
+    {
       "path": "packages/ui/src/styles/shell.css",
-      "size_bytes": 5117,
-      "sha256": "2dff008811b1dfdfea65d2c386f8d64c70c5b9175225cbb5a784ffc090d6c237"
+      "size_bytes": 5058,
+      "sha256": "f73d971026bccc0555b88efc313fd3a2abb72333d6a67156dd5c63d025d48d49"
     },
     {
       "path": "packages/ui/src/styles/tokens.css",
@@ -1774,6 +1969,11 @@
       "sha256": "5241eb36186def36f2e0ba2e3e743f01d334c0c711dcdb6d2a7ce80f48df118a"
     },
     {
+      "path": "packages/ui/tests/auth-foundation.test.tsx",
+      "size_bytes": 3053,
+      "sha256": "9d64e1df70a8b91f2b7dc51e090f70f409451434936887435c9100c23faeca74"
+    },
+    {
       "path": "packages/ui/tests/design-tokens.test.ts",
       "size_bytes": 2225,
       "sha256": "01a3311feb948058efd398badd474c7cf60f4d62683362940b4a243f41d949f7"
@@ -1795,8 +1995,8 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "size_bytes": 235315,
-      "sha256": "7b12216046a2e77ea84c7bb139268fcdebfa34fddec0f594e99d9707beaf664e"
+      "size_bytes": 235636,
+      "sha256": "1d90b7c6cf974506632f461aca1f7f66962845f3ba42c2025e86ecacaae1fa8d"
     },
     {
       "path": "pnpm-workspace.yaml",
@@ -2414,6 +2614,11 @@
       "sha256": "c9ca921ef055fc7e263f7d6b6fb05dacfe29d35eba7a8ae4d57e66a2cd5afb8c"
     },
     {
+      "path": "tests/e2e/auth-tenancy.spec.ts",
+      "size_bytes": 12975,
+      "sha256": "71f59971d4c46391de57910aba86b02e3d4a6305a80cb60865da98a529b24d9e"
+    },
+    {
       "path": "tests/e2e/theme-shells.spec.ts",
       "size_bytes": 4525,
       "sha256": "95063da69d35b9c5af927dfdcd8af1bd1d68492e05075a5b04d877ae374274b9"
@@ -2445,8 +2650,8 @@
     },
     {
       "path": "tests/repository/test_milestone_one_contract.py",
-      "size_bytes": 13955,
-      "sha256": "931ce543a5e1c7ed2d95818086df535c3317a96d12083366bf1f4c951207d271"
+      "size_bytes": 15614,
+      "sha256": "bd3126b4872efb3e8aecb84bbae233ad6e42a91c5e99a7f124a5bcc6ca877c8b"
     },
     {
       "path": "tests/repository/test_repository_contract.py",

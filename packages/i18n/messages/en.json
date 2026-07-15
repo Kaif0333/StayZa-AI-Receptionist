@@ -20,5 +20,181 @@
     "eyebrow": "StayZa operations preview",
     "title": "Platform controls with stronger boundaries.",
     "description": "This Milestone 0 shell contains no customer data, support access, or production provider controls."
+  },
+  "auth": {
+    "productName": "StayZa",
+    "eyebrow": "Secure account access",
+    "supportTitle": "Your hotel workspace starts with a protected account.",
+    "supportDescription": "StayZa keeps sign-in, hotel context, and permissions separate from booking decisions and guest data.",
+    "reassurance": [
+      "Protected cookie-based sessions",
+      "Permission-aware hotel access",
+      "Clear recovery and human support paths"
+    ],
+    "requiredHint": "Fields marked with an asterisk are required.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "genericError": "We could not complete that request. Try again or contact support with the reference shown.",
+    "errorTitle": "Check the following",
+    "identifierLabel": "Email address or phone number",
+    "identifierHint": "Use the verified email address or phone number linked to your StayZa account.",
+    "passwordLabel": "Password",
+    "passwordHint": "Use at least 15 characters.",
+    "verificationCodeLabel": "Verification code",
+    "verificationCodeHint": "Enter the code from your authenticator app.",
+    "supportReference": "Support reference",
+    "signIn": {
+      "title": "Sign in to your hotel workspace",
+      "description": "Use your verified StayZa account. You may be asked for a verification code.",
+      "submit": "Sign in",
+      "pending": "Signing in…",
+      "forgot": "Forgot password?",
+      "registerPrompt": "New to StayZa?",
+      "registerLink": "Create a hotel account",
+      "mfaTitle": "Complete verification",
+      "mfaDescription": "Your password was accepted. Enter your verification code to continue.",
+      "verify": "Verify and continue",
+      "verifying": "Verifying…",
+      "expired": "Your session ended. Sign in again to continue safely."
+    },
+    "register": {
+      "title": "Create your StayZa hotel account",
+      "description": "Set up the organization owner account. You will verify your contact before using the workspace.",
+      "organizationLabel": "Hotel or organization name",
+      "organizationHint": "Use the name your staff will recognize.",
+      "emailLabel": "Work email address",
+      "phoneLabel": "Mobile number",
+      "contactHint": "Provide at least one contact method. Verification is required before sign-in.",
+      "submit": "Create account",
+      "pending": "Creating account…",
+      "success": "If the details can be accepted, verification instructions will be sent to the contact you provided.",
+      "signInPrompt": "Already have an account?",
+      "signInLink": "Sign in"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "description": "Enter the verified email address or phone number on your account.",
+      "submit": "Send reset instructions",
+      "pending": "Sending instructions…",
+      "success": "If an account matches those details, password reset instructions will be sent shortly.",
+      "back": "Back to sign in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "description": "Use the password reset link from your latest StayZa message.",
+      "confirmLabel": "Confirm new password",
+      "submit": "Update password",
+      "pending": "Updating password…",
+      "success": "Your password has been updated. You can now sign in.",
+      "missingToken": "This password reset link is incomplete or expired. Request a new link.",
+      "requestNew": "Request a new reset link"
+    },
+    "verify": {
+      "title": "Verify your account",
+      "description": "StayZa is checking the verification link from your message.",
+      "pending": "Verifying your account…",
+      "success": "Your account is verified. You can now sign in.",
+      "missingToken": "This verification link is incomplete or expired.",
+      "signIn": "Continue to sign in"
+    }
+  },
+  "hotelFoundation": {
+    "productName": "StayZa Hotel",
+    "skip": "Skip to workspace content",
+    "navigation": {
+      "overview": "Overview",
+      "account": "Account",
+      "sessions": "Sessions",
+      "properties": "Properties",
+      "team": "Team"
+    },
+    "context": {
+      "organization": "Organization",
+      "property": "Property",
+      "allProperties": "All properties",
+      "loading": "Loading hotel access…"
+    },
+    "overview": {
+      "title": "Hotel access foundation",
+      "description": "Your verified organizations, properties, session, and permissions are loaded from StayZa’s protected API.",
+      "organizationTitle": "Organization context",
+      "organizationDescription": "Choose only from organizations linked to the signed-in account.",
+      "propertyTitle": "Property context",
+      "propertyDescription": "Property selection changes the workspace view; the API remains the authority.",
+      "sessionTitle": "Protected session",
+      "sessionDescription": "Session state is held in secure cookies and rechecked by the API.",
+      "emptyTitle": "No hotel access yet",
+      "emptyDescription": "Ask an organization owner to invite you, or contact StayZa support if this is unexpected."
+    },
+    "account": {
+      "title": "Account security",
+      "description": "Review the current protected session and sign out from this device.",
+      "signOut": "Sign out",
+      "signingOut": "Signing out…"
+    },
+    "sessions": {
+      "title": "Active sessions",
+      "description": "Review devices signed in to this account and revoke sessions you no longer use.",
+      "current": "Current session",
+      "other": "Other session",
+      "revoke": "Revoke session",
+      "revoking": "Revoking…",
+      "emptyTitle": "No sessions found",
+      "emptyDescription": "Refresh the page. If the problem continues, sign in again."
+    },
+    "properties": {
+      "title": "Properties",
+      "description": "Properties available to your selected organization are listed here.",
+      "emptyTitle": "No properties yet",
+      "emptyDescription": "An organization owner can add the first property during setup."
+    },
+    "team": {
+      "title": "Team access",
+      "description": "Review membership foundations for the selected organization.",
+      "permissionTitle": "Team access is restricted",
+      "permissionDescription": "Your current role cannot view team membership. Ask an organization owner or property manager for help.",
+      "emptyTitle": "No team members found",
+      "emptyDescription": "Invite staff after the organization and property setup is complete."
+    },
+    "states": {
+      "loadingTitle": "Loading your workspace",
+      "loadingDescription": "StayZa is checking your session and permitted hotel context.",
+      "errorTitle": "We could not load the workspace",
+      "errorDescription": "Check your connection and try again. If the problem continues, contact support.",
+      "retry": "Try again"
+    }
+  },
+  "adminAuth": {
+    "productName": "StayZa Admin",
+    "eyebrow": "Restricted platform access",
+    "supportTitle": "Platform operations use a separate security boundary.",
+    "supportDescription": "Admin sessions require multi-factor verification and do not grant automatic access to hotel data.",
+    "reassurance": [
+      "Separate admin session audience",
+      "Multi-factor verification required",
+      "Hotel access requires an active support grant"
+    ],
+    "login": {
+      "title": "Sign in to StayZa Admin",
+      "description": "Use your authorized platform account. A verification code is always required.",
+      "submit": "Continue to verification",
+      "pending": "Checking account…"
+    },
+    "mfa": {
+      "title": "Enter your verification code",
+      "description": "Complete multi-factor verification to open the restricted admin workspace.",
+      "submit": "Verify admin access",
+      "pending": "Verifying…",
+      "missingChallenge": "Start again from the admin sign-in page before entering a verification code."
+    },
+    "status": {
+      "title": "Admin security status",
+      "description": "This foundation confirms the separate admin session. No hotel data is shown without an active, scoped support grant.",
+      "session": "Admin session active",
+      "mfa": "Multi-factor level",
+      "boundary": "Tenant boundary",
+      "boundaryValue": "No implicit hotel access",
+      "signOut": "Sign out"
+    }
   }
 }

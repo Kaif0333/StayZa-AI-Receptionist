@@ -158,10 +158,7 @@ a {
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
-  transition:
-    background-color 160ms ease,
-    color 160ms ease,
-    box-shadow 160ms ease;
+  transition: box-shadow 160ms ease;
 }
 
 .stayza-theme-option:hover {

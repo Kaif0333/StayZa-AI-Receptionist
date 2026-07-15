@@ -10,6 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@stayza/api-client": "workspace:*",
     "@stayza/brand": "workspace:*",
     "@stayza/i18n": "workspace:*",
     "@stayza/ui": "workspace:*",

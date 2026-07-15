@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./styles/foundation.css": "./src/styles/foundation.css",
     "./styles/shell.css": "./src/styles/shell.css",
     "./styles/tokens.css": "./src/styles/tokens.css"
   },

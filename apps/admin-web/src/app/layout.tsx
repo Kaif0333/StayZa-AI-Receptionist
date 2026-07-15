@@ -6,10 +6,12 @@ import { ThemeProvider } from "@stayza/ui";
 import "./globals.css";
 import "@stayza/ui/styles/tokens.css";
 import "@stayza/ui/styles/shell.css";
+import "@stayza/ui/styles/foundation.css";
 
 export const metadata: Metadata = {
   title: "StayZa Admin",
-  description: "A strongly bounded operations shell for the StayZa platform.",
+  description:
+    "Restricted, multi-factor protected operations access for StayZa.",
 };
 
 export default function RootLayout({

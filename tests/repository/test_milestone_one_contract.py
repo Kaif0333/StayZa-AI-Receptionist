@@ -298,6 +298,36 @@ class MilestoneOneContractTest(unittest.TestCase):
         self.assertIn("openapi:generate", package["scripts"])
         self.assertIn("openapi:check", package["scripts"])
 
+    def test_accessible_authentication_surface_files_exist(self) -> None:
+        required_files = (
+            "packages/ui/src/auth/auth-layout.tsx",
+            "packages/ui/src/forms/form-feedback.tsx",
+            "packages/ui/src/forms/password-field.tsx",
+            "packages/ui/src/forms/text-field.tsx",
+            "packages/ui/src/shell/protected-shell.tsx",
+            "packages/ui/src/states/foundation-state.tsx",
+            "packages/ui/tests/auth-foundation.test.tsx",
+            "apps/marketing-web/src/app/(auth)/login/page.tsx",
+            "apps/marketing-web/src/app/(auth)/register/page.tsx",
+            "apps/marketing-web/src/app/(auth)/forgot-password/page.tsx",
+            "apps/marketing-web/src/app/(auth)/reset-password/page.tsx",
+            "apps/marketing-web/src/app/(auth)/verify/page.tsx",
+            "apps/hotel-web/src/app/(protected)/overview/page.tsx",
+            "apps/hotel-web/src/app/(protected)/account/page.tsx",
+            "apps/hotel-web/src/app/(protected)/sessions/page.tsx",
+            "apps/hotel-web/src/app/(protected)/properties/page.tsx",
+            "apps/hotel-web/src/app/(protected)/team/page.tsx",
+            "apps/hotel-web/src/proxy.ts",
+            "apps/admin-web/src/app/(auth)/login/page.tsx",
+            "apps/admin-web/src/app/(auth)/mfa/page.tsx",
+            "apps/admin-web/src/app/(protected)/status/page.tsx",
+            "apps/admin-web/src/proxy.ts",
+            "tests/e2e/auth-tenancy.spec.ts",
+        )
+        for relative_path in required_files:
+            with self.subTest(path=relative_path):
+                self.assertTrue((ROOT / relative_path).is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

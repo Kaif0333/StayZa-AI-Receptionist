@@ -25,7 +25,10 @@ immediate revocation, exact delegated scope, immutable audit storage, recursive
 redaction, and tenant-safe audit listing pass all local gates and exact-head
 GitHub CI. Task 9's deterministic OpenAPI artifact, reconciled machine
 contracts, generated TypeScript contracts, and cookie/CSRF-aware typed client
-pass all local gates and exact-head GitHub CI. Merge to `main` remains
+pass all local gates and exact-head GitHub CI. Task 10's shared accessible form
+foundation, public account journeys, protected hotel context, session controls,
+permission states, and separate admin MFA surface pass all local gates. Merge
+to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -317,12 +320,53 @@ review increment.
   repository-pinned Node 24.18.0 toolchain and stale OpenAPI/client checks.
 - GitHub Actions run `29409362449` passed the same four required jobs for exact
   Task 9 evidence commit `65b73b640c5c612dc83a5354dbc55035ef937af2`.
+- A GitGuardian `Authentication Tuple` alert on Task 9 commit `e78012b` was
+  investigated against the exact source and email. It matched only the public
+  API error-code strings `AUTH_RATE_LIMITED` and
+  `PROVIDER_TEMPORARILY_UNAVAILABLE`; no credential, token, personal data, or
+  secret was present, so rotation and history rewriting were neither required
+  nor appropriate. The internal constant was renamed to avoid the false
+  positive, the manifest was refreshed, and GitHub Actions run `29415345499`
+  passed all four required jobs for exact remediation commit `3b41571`.
+- Task 10 adds persistent labels, instructions, linked field errors, focused
+  error summaries, password visibility controls, pending/double-submit guards,
+  loading/empty/error/permission states, semantic-token layouts, reduced-motion
+  handling, and official StayZa app-icon usage across all three themes.
+- Marketing now provides `/login`, `/register`, `/forgot-password`,
+  `/reset-password`, and `/verify`. The browser client keeps CSRF material only
+  in memory, uses cookie credentials, sends the explicit app audience, keeps
+  recovery responses enumeration-safe, validates safe return destinations, and
+  never renders or stores raw recovery, MFA, access, or refresh tokens.
+- Hotel protected routes revalidate the app session through FastAPI, derive
+  organization/property choices only from permitted API responses, redirect
+  expired/revoked sessions through a recoverable sign-in path, and provide
+  account, session revocation, property, and permission-aware team foundations.
+  Next.js proxy files add browser-facing no-index behavior only; FastAPI and
+  PostgreSQL remain the authorization and isolation authorities.
+- Admin uses a separate password-to-MFA-challenge journey, verifies only the
+  opaque HttpOnly challenge, calls only the admin-session endpoint, and shows no
+  hotel data or implicit tenant access. All secret-bearing forms are POST
+  fallbacks and remain disabled until hydration, preventing a pre-hydration
+  native GET from placing credentials or one-time codes in a URL.
+- Task 10 red tests first failed on five missing shared UI behaviors and 22
+  missing surface files. The completed local gates pass 18 shared UI tests, all
+  JavaScript workspace tests, 110 non-integration Python/repository/security
+  tests, 30 live PostgreSQL/Redis integration tests, 13 Chromium journeys, all
+  three production builds, formatting, lint, strict TypeScript/Python typing,
+  OpenAPI and manifest drift checks, tracked-secret scanning, zero known
+  JavaScript/Python dependency vulnerabilities, and 577-component JavaScript
+  plus 100-component Python SBOM generation. Browser coverage includes CSRF,
+  duplicate submission, app/admin audience separation, MFA, session expiry,
+  permission recovery, generic recovery privacy, 320px reflow, reduced motion,
+  three themes, and serious/critical axe violations. Detailed evidence is in
+  `docs/implementation/evidence/milestone-01/TASK_10_TEST_REPORT.md`.
 
 ## Next required action
 
-Continue with Task 10's accessible authentication and protected-application
-foundation using red-green-refactor. Do not merge to `main` until the project
-owner explicitly ends the current merge deferral.
+Publish Task 10, verify exact-head GitHub CI, then continue with Task 11's
+deterministic local authentication fixtures, command contracts, and expanded
+failure/security testing. Do not merge to `main` until the project owner
+explicitly ends the current merge deferral.
 
 ## Blockers
 
