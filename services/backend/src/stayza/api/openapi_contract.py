@@ -49,34 +49,34 @@ def _contract(
 _CSRF = ("CSRF_INVALID",)
 _SESSION = ("AUTHENTICATION_REQUIRED", "AUTH_SESSION_EXPIRED", "AUTH_SESSION_REVOKED")
 _TENANT = (*_SESSION, "RESOURCE_NOT_FOUND", "PERMISSION_DENIED")
-_AUTH_PROVIDER = ("AUTH_RATE_LIMITED", "PROVIDER_TEMPORARILY_UNAVAILABLE")
+_AUTH_FLOW_ERRORS = ("AUTH_RATE_LIMITED", "PROVIDER_TEMPORARILY_UNAVAILABLE")
 
 OPERATION_CONTRACTS: dict[tuple[str, str], OperationContract] = {
     ("GET", "/api/v1"): _contract("public"),
     ("GET", "/api/v1/security/csrf"): _contract("public", errors=_CSRF),
-    ("POST", "/api/v1/auth/register"): _contract("public", errors=(*_CSRF, *_AUTH_PROVIDER)),
+    ("POST", "/api/v1/auth/register"): _contract("public", errors=(*_CSRF, *_AUTH_FLOW_ERRORS)),
     ("POST", "/api/v1/auth/verify"): _contract(
         "public", errors=(*_CSRF, "AUTH_VERIFICATION_INVALID")
     ),
     ("POST", "/api/v1/auth/login"): _contract(
         "public",
-        errors=(*_CSRF, "AUTH_INVALID_CREDENTIALS", "AUTH_MFA_REQUIRED", *_AUTH_PROVIDER),
+        errors=(*_CSRF, "AUTH_INVALID_CREDENTIALS", "AUTH_MFA_REQUIRED", *_AUTH_FLOW_ERRORS),
     ),
     ("POST", "/api/v1/auth/mfa/challenge"): _contract(
         "public",
-        errors=(*_CSRF, "AUTH_INVALID_CREDENTIALS", "AUTH_MFA_REQUIRED", *_AUTH_PROVIDER),
+        errors=(*_CSRF, "AUTH_INVALID_CREDENTIALS", "AUTH_MFA_REQUIRED", *_AUTH_FLOW_ERRORS),
     ),
     ("POST", "/api/v1/auth/mfa/verify"): _contract(
-        "mfa-challenge-cookie", errors=(*_CSRF, "AUTH_MFA_REQUIRED", *_AUTH_PROVIDER)
+        "mfa-challenge-cookie", errors=(*_CSRF, "AUTH_MFA_REQUIRED", *_AUTH_FLOW_ERRORS)
     ),
     ("POST", "/api/v1/auth/mfa/enrollment"): _contract(
         "session-cookie", errors=(*_CSRF, *_SESSION, "AUTH_MFA_REQUIRED")
     ),
     ("POST", "/api/v1/auth/mfa/enrollment/confirm"): _contract(
-        "session-cookie", errors=(*_CSRF, *_SESSION, "AUTH_MFA_REQUIRED", *_AUTH_PROVIDER)
+        "session-cookie", errors=(*_CSRF, *_SESSION, "AUTH_MFA_REQUIRED", *_AUTH_FLOW_ERRORS)
     ),
     ("DELETE", "/api/v1/auth/mfa/enrollment"): _contract(
-        "session-cookie", errors=(*_CSRF, *_SESSION, "AUTH_MFA_REQUIRED", *_AUTH_PROVIDER)
+        "session-cookie", errors=(*_CSRF, *_SESSION, "AUTH_MFA_REQUIRED", *_AUTH_FLOW_ERRORS)
     ),
     ("POST", "/api/v1/auth/refresh"): _contract(
         "refresh-cookie",
@@ -85,7 +85,7 @@ OPERATION_CONTRACTS: dict[tuple[str, str], OperationContract] = {
             "AUTH_SESSION_EXPIRED",
             "AUTH_SESSION_REVOKED",
             "AUTH_REFRESH_REUSE_DETECTED",
-            *_AUTH_PROVIDER,
+            *_AUTH_FLOW_ERRORS,
         ),
     ),
     ("POST", "/api/v1/auth/logout"): _contract(
@@ -97,9 +97,11 @@ OPERATION_CONTRACTS: dict[tuple[str, str], OperationContract] = {
     ("DELETE", "/api/v1/auth/sessions/{session_id}"): _contract(
         "session-cookie", errors=(*_CSRF, *_SESSION, "RESOURCE_NOT_FOUND")
     ),
-    ("POST", "/api/v1/auth/forgot-password"): _contract("public", errors=(*_CSRF, *_AUTH_PROVIDER)),
+    ("POST", "/api/v1/auth/forgot-password"): _contract(
+        "public", errors=(*_CSRF, *_AUTH_FLOW_ERRORS)
+    ),
     ("POST", "/api/v1/auth/reset-password"): _contract(
-        "public", errors=(*_CSRF, "AUTH_RECOVERY_INVALID", *_AUTH_PROVIDER)
+        "public", errors=(*_CSRF, "AUTH_RECOVERY_INVALID", *_AUTH_FLOW_ERRORS)
     ),
     ("GET", "/api/v1/organizations"): _contract("session-cookie", errors=_SESSION),
     ("GET", "/api/v1/organizations/{organization_id}"): _contract(
