@@ -125,6 +125,23 @@ CurrentAdminPrincipalDependency = Annotated[
 ]
 
 
+async def optional_current_app_principal(
+    request: Request,
+    settings: SettingsDependency,
+    service: AuthServiceDependency,
+) -> AuthenticatedPrincipal | None:
+    access_token = request.cookies.get(settings.access_cookie_name)
+    if access_token is None:
+        return None
+    return await service.authenticate_access(access_token, audience="app")
+
+
+OptionalCurrentPrincipalDependency = Annotated[
+    AuthenticatedPrincipal | None,
+    Depends(optional_current_app_principal),
+]
+
+
 def set_authenticated_cookies(
     response: Response,
     settings: SettingsDependency,

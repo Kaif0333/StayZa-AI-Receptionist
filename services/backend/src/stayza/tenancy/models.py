@@ -163,15 +163,38 @@ class MembershipInvitation(UUIDPrimaryKeyMixin, TimestampMixin, VersionMixin, Ba
             name="identifier_required",
         ),
         CheckConstraint(
+            "num_nonnulls(email_canonical, phone_canonical) = 1",
+            name="exactly_one_identifier",
+        ),
+        CheckConstraint(
             "status IN ('pending', 'accepted', 'expired', 'revoked')",
             name="status_valid",
         ),
         UniqueConstraint("token_hash", name="uq_membership_invitations_token_hash"),
+        UniqueConstraint(
+            "organization_id",
+            "idempotency_key_hash",
+            name="uq_membership_invitations_org_idempotency",
+        ),
         Index(
             "ix_membership_invitations_org_status",
             "organization_id",
             "status",
             "expires_at",
+        ),
+        Index(
+            "uq_membership_invitations_pending_email",
+            "organization_id",
+            "email_canonical",
+            unique=True,
+            postgresql_where=text("status = 'pending' AND email_canonical IS NOT NULL"),
+        ),
+        Index(
+            "uq_membership_invitations_pending_phone",
+            "organization_id",
+            "phone_canonical",
+            unique=True,
+            postgresql_where=text("status = 'pending' AND phone_canonical IS NOT NULL"),
         ),
     )
 
@@ -183,6 +206,8 @@ class MembershipInvitation(UUIDPrimaryKeyMixin, TimestampMixin, VersionMixin, Ba
     email_canonical: Mapped[str | None] = mapped_column(Text)
     phone_canonical: Mapped[str | None] = mapped_column(Text)
     token_hash: Mapped[bytes] = mapped_column(LargeBinary, nullable=False)
+    idempotency_key_hash: Mapped[bytes | None] = mapped_column(LargeBinary)
+    request_fingerprint: Mapped[bytes | None] = mapped_column(LargeBinary)
     requested_roles: Mapped[list[dict[str, object]]] = mapped_column(
         JSONB, nullable=False, server_default=text("'[]'::jsonb")
     )

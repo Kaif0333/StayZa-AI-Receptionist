@@ -1,5 +1,6 @@
 // StayZa Milestone 1 authentication, tenancy, RBAC, support, and audit schema.
-// Generated/reviewed with migration 0002_auth_tenancy_rbac.
+// Generated/reviewed with migrations 0002_auth_tenancy_rbac through
+// 0004_tenancy_runtime_boundary.
 // Forced-RLS tables are marked in their table notes.
 
 Table users [note: 'Global identity table; intentionally RLS-exempt per ADR-0011'] {
@@ -118,6 +119,8 @@ Table membership_invitations [note: 'Hashed single-use tenant invitation; ENABLE
   email_canonical text
   phone_canonical text
   token_hash bytea [not null, unique]
+  idempotency_key_hash bytea
+  request_fingerprint bytea
   requested_roles jsonb [not null]
   status text [not null]
   expires_at timestamptz [not null]
@@ -126,6 +129,12 @@ Table membership_invitations [note: 'Hashed single-use tenant invitation; ENABLE
   created_at timestamptz [not null]
   updated_at timestamptz [not null]
   version int [not null]
+
+  indexes {
+    (organization_id, idempotency_key_hash) [unique]
+    (organization_id, email_canonical) [unique, note: 'Pending invitations only']
+    (organization_id, phone_canonical) [unique, note: 'Pending invitations only']
+  }
 }
 
 Table sessions [note: 'Global server-revocable session table; RLS-exempt per ADR-0011'] {

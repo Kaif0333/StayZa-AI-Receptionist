@@ -157,6 +157,28 @@ class AuthRepository:
             statement = statement.with_for_update()
         return (await self._session.execute(statement)).scalar_one_or_none()
 
+    async def create_invited_user(
+        self,
+        *,
+        user_id: uuid.UUID,
+        email_canonical: str | None,
+        phone_canonical: str | None,
+        password_hash: str,
+        now: datetime,
+    ) -> User:
+        user = User(
+            id=user_id,
+            email_canonical=email_canonical,
+            phone_canonical=phone_canonical,
+            password_hash=password_hash,
+            status="active",
+            email_verified_at=now if email_canonical is not None else None,
+            phone_verified_at=now if phone_canonical is not None else None,
+        )
+        self._session.add(user)
+        await self._session.flush()
+        return user
+
     async def is_internal_identity(self, user_id: uuid.UUID) -> bool:
         return bool(
             await self._session.scalar(

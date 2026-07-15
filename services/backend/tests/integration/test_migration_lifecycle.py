@@ -28,7 +28,7 @@ MILESTONE_ONE_TABLES = (
     "users",
     "verification_tokens",
 )
-EXPECTED_CATALOG_COUNTS = (18, 5, 30)
+EXPECTED_CATALOG_COUNTS = (18, 5, 31)
 
 
 def run_alembic(*arguments: str) -> None:

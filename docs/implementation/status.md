@@ -17,7 +17,10 @@ GitHub CI. Task 5's login, EdDSA access-token, rotating session, logout,
 recovery, Redis abuse-control, and security-audit gates pass locally and in
 GitHub CI. Task 6's encrypted TOTP, one-time recovery, restricted challenge,
 mandatory internal-account MFA, and app/admin audience-separation gates pass
-locally and in GitHub CI. Merge to `main` remains
+locally and in GitHub CI. Task 7's organization/property APIs, membership and
+invitation flows, database-backed permission resolution, property-scoped RBAC,
+optimistic concurrency, and tenant-isolation gates pass locally; exact-head
+GitHub CI is pending publication. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -204,14 +207,50 @@ review increment.
 - GitHub Actions run `29397721730` passed repository integrity, quality/build,
   security/SBOM, and integration/browser acceptance for exact Task 6 product
   commit `46b0c3f63e98fce72e8685c3de42acc28579c9f6`.
+- Migration `0004_tenancy_runtime_boundary` adds narrowly granted,
+  fixed-search-path membership/property/invitation resolvers that expose only
+  the minimum IDs or recipient identity needed to establish a trusted tenant
+  context. Public execution is revoked and the non-bypass runtime role remains
+  subject to forced RLS for all tenant records.
+- The machine permission catalog now records the full initial permission set,
+  five stable roles, tenant/platform separation, allowed scopes, and assignment
+  policy. Database defaults match the catalog exactly; runtime authorization
+  resolves permission strings from active membership assignments and never
+  treats role names as authority.
+- Versioned organization, property, membership, role-assignment, and invitation
+  routes now apply explicit repository scope predicates in addition to RLS.
+  Cross-tenant and unassigned-property access is non-disclosing `404`, while a
+  visible resource lacking a requested mutation permission is an audited `403`.
+- Property edits and organization/membership mutations enforce optimistic
+  versions. Organization owners can manage their tenant; property managers are
+  limited to assigned properties and can invite only front-desk agents within
+  those properties; front-desk agents receive view-only property foundation
+  access. Owner, support, and administrator role escalation is rejected.
+- Membership invitations canonicalize one recipient identifier, store only
+  purpose-bound keyed token and idempotency hashes, prevent duplicate pending
+  recipients, return no raw token, expire, and are single-use. New staff
+  establish a NIST-aligned Argon2id password; existing identities must
+  authenticate before accepting a matching invitation.
+- Task 7 live tests cover owner CRUD, manager/agent property scope, suspended
+  membership denial, randomized cross-tenant IDs, visible permission denial,
+  stale versions, invitation retry/expiry/single-use, escalation attempts,
+  relationship/bulk isolation, direct repository scope, exact database catalog
+  mappings, and redacted denial/mutation audits.
+- Task 7 local gates pass under Node 24.18.0, pnpm 11.13.0, Python 3.13.14, and
+  uv 0.11.28: formatting, lint, strict typing across 78 Python source/test
+  files, 97 non-integration tests, 26 live PostgreSQL/Redis integration tests,
+  all JavaScript tests, 6 Chromium checks, 8 voice-simulator tests, all three
+  production builds, zero schema drift, migration downgrade/reapply,
+  tracked-secret scanning, zero known JavaScript/Python dependency
+  vulnerabilities, and 577-component JavaScript plus 100-component Python
+  SBOM generation.
 
 ## Next required action
 
-Commit and push the verified Task 6 increment, confirm the stacked draft PR CI,
-then continue with Task 7 using red-green-refactor for organizations,
-properties, memberships, invitations, explicit permissions, and tenant-scoped
-authorization. Do not merge to `main` until the project owner explicitly ends
-the current merge deferral.
+Commit and push the verified Task 7 increment, confirm exact-head CI on the
+stacked draft PR, then continue with Task 8 using red-green-refactor for
+time-bounded support grants and tenant-visible append-only audit. Do not merge
+to `main` until the project owner explicitly ends the current merge deferral.
 
 ## Blockers
 

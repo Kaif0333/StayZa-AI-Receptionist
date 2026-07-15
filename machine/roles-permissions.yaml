@@ -1,14 +1,135 @@
+schema_version: 1
+permissions:
+  organization.view:
+    description: View organization settings
+    risk_level: read
+  organization.edit:
+    description: Edit organization settings
+    risk_level: sensitive
+  property.view:
+    description: View assigned property settings
+    risk_level: read
+  property.create:
+    description: Create a property
+    risk_level: sensitive
+  property.edit:
+    description: Edit assigned property settings
+    risk_level: write
+  team.view:
+    description: View organization members within authorized scope
+    risk_level: read
+  team.invite:
+    description: Invite organization members within authorized scope
+    risk_level: sensitive
+  team.assign_roles:
+    description: Assign approved membership roles within authorized scope
+    risk_level: sensitive
+  team.suspend:
+    description: Suspend or revoke organization memberships
+    risk_level: sensitive
+  session.view_own:
+    description: View own sessions
+    risk_level: read
+  session.revoke_own:
+    description: Revoke own sessions
+    risk_level: write
+  session.manage_organization:
+    description: Manage organization sessions
+    risk_level: sensitive
+  audit.view:
+    description: View tenant audit events within authorized scope
+    risk_level: read
+  support.grant_access:
+    description: Grant time-bounded support access
+    risk_level: sensitive
+  support.revoke_access:
+    description: Revoke support access
+    risk_level: sensitive
+  platform.user_admin:
+    description: Administer internal StayZa identities
+    risk_level: sensitive
+  platform.security_audit:
+    description: Review platform security events
+    risk_level: sensitive
+  platform.support_access:
+    description: Use an approved support grant
+    risk_level: sensitive
 roles:
   ORG_OWNER:
-    description: Organization owner with property and billing control
+    description: Organization owner with tenant control and no platform authority
+    is_internal: false
+    allowed_scopes:
+      - organization
+    default_permissions:
+      - organization.view
+      - organization.edit
+      - property.view
+      - property.create
+      - property.edit
+      - team.view
+      - team.invite
+      - team.assign_roles
+      - team.suspend
+      - session.view_own
+      - session.revoke_own
+      - session.manage_organization
+      - audit.view
+      - support.grant_access
+      - support.revoke_access
   PROPERTY_MANAGER:
-    description: Operational manager with configurable sensitive permissions
+    description: Operational manager constrained to assigned properties
+    is_internal: false
+    allowed_scopes:
+      - property
+    default_permissions:
+      - organization.view
+      - property.view
+      - property.edit
+      - team.view
+      - team.invite
+      - team.assign_roles
+      - session.view_own
+      - session.revoke_own
+      - audit.view
   FRONT_DESK_AGENT:
-    description: Booking, room, guest, call, and handoff operations
+    description: Front-desk user constrained to assigned properties
+    is_internal: false
+    allowed_scopes:
+      - property
+    default_permissions:
+      - property.view
+      - session.view_own
+      - session.revoke_own
   STAYZA_SUPPORT:
-    description: Time-limited audited support access
+    description: Internal support identity with no implicit tenant access
+    is_internal: true
+    allowed_scopes:
+      - platform
+    default_permissions:
+      - platform.support_access
   STAYZA_ADMIN:
-    description: Internal platform administration
+    description: Internal platform administrator with no implicit tenant access
+    is_internal: true
+    allowed_scopes:
+      - platform
+    default_permissions:
+      - platform.user_admin
+      - platform.security_audit
+      - platform.support_access
+assignment_policy:
+  ORG_OWNER:
+    may_assign:
+      - PROPERTY_MANAGER
+      - FRONT_DESK_AGENT
+    scope: owned-properties
+  PROPERTY_MANAGER:
+    may_assign:
+      - FRONT_DESK_AGENT
+    scope: managed-properties
+  prohibited_self_service_roles:
+    - ORG_OWNER
+    - STAYZA_SUPPORT
+    - STAYZA_ADMIN
 critical_permissions:
   - bookings.create
   - bookings.modify
@@ -22,6 +143,8 @@ critical_permissions:
   - billing.manage
   - ai.pause
 rules:
+  authorization_uses_permission_strings: true
   backend_enforcement_required: true
+  client_tenant_ids_are_not_authority: true
   support_access_time_limited: true
   sensitive_actions_require_audit: true

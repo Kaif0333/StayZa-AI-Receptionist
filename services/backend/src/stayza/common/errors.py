@@ -70,12 +70,24 @@ AUTH_RECOVERY_INVALID = ErrorSpec(
 AUTH_MFA_REQUIRED = ErrorSpec("AUTH_MFA_REQUIRED", 401, "Complete verification to continue.", True)
 CSRF_INVALID = ErrorSpec("CSRF_INVALID", 403, "Refresh the page and try again.")
 FORBIDDEN = ErrorSpec("FORBIDDEN", 403, "You do not have permission for this action.")
+PERMISSION_DENIED = ErrorSpec(
+    "PERMISSION_DENIED", 403, "You do not have permission for this action."
+)
 RESOURCE_NOT_FOUND = ErrorSpec("RESOURCE_NOT_FOUND", 404, "The requested item was not found.")
+TENANT_CONTEXT_REQUIRED = ErrorSpec(
+    "TENANT_CONTEXT_REQUIRED", 400, "Choose an organization or property and try again."
+)
 METHOD_NOT_ALLOWED = ErrorSpec("METHOD_NOT_ALLOWED", 405, "This request method is not allowed.")
 VALIDATION_ERROR = ErrorSpec("VALIDATION_ERROR", 422, "Correct the highlighted fields.")
 REQUEST_REJECTED = ErrorSpec("REQUEST_REJECTED", 400, "The request could not be accepted.")
 RESOURCE_CHANGED = ErrorSpec(
     "RESOURCE_CHANGED", 409, "This information changed. Refresh and try again.", True
+)
+VERSION_CONFLICT = ErrorSpec(
+    "VERSION_CONFLICT", 409, "This information changed. Refresh and try again.", True
+)
+IDEMPOTENCY_CONFLICT = ErrorSpec(
+    "IDEMPOTENCY_CONFLICT", 409, "This request key was already used for another action."
 )
 RATE_LIMITED = ErrorSpec("RATE_LIMITED", 429, "Too many requests. Try again shortly.", True)
 PROVIDER_UNAVAILABLE = ErrorSpec(

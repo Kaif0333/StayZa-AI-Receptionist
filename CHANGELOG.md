@@ -21,6 +21,11 @@
   single-use recovery codes, restricted Redis pre-auth challenges, mandatory
   internal-account MFA, 12-hour admin sessions, and strict app/admin audience
   separation.
+- Added organization/property foundation APIs, database-backed explicit
+  permission resolution, property-scoped manager/agent access, optimistic
+  versions, secure idempotent staff invitations, membership suspension/role
+  assignment policy, non-disclosing tenant boundaries, and redacted
+  authorization audit events.
 - Kept the work on `codex/milestone-01-auth-tenancy-rbac`; Milestone 1 is active,
   not accepted, and remains intentionally unmerged from `main`.
 

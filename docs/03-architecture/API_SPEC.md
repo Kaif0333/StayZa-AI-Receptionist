@@ -52,9 +52,10 @@ route/query URLs, logs, audit payloads, or persistent browser storage.
 ### Organizations and properties
 
 - `GET /organizations`
-- `POST /organizations`
-- `GET /properties`
-- `POST /properties`
+- `GET /organizations/{organization_id}`
+- `PATCH /organizations/{organization_id}`
+- `GET /organizations/{organization_id}/properties`
+- `POST /organizations/{organization_id}/properties`
 - `GET /properties/{id}`
 - `PATCH /properties/{id}`
 
@@ -152,10 +153,19 @@ Recording access returns an audited, short-lived URL when recording is enabled a
 
 ### Team
 
-- `GET /properties/{id}/members`
-- `POST /properties/{id}/members/invite`
+- `GET /organizations/{organization_id}/memberships`
+- `POST /organizations/{organization_id}/invitations`
+- `POST /invitations/accept`
 - `PATCH /memberships/{id}`
+- `PUT /memberships/{id}/roles`
 - `DELETE /memberships/{id}`
+
+Organization and property mutations require optimistic version preconditions.
+Invitation creation requires an idempotency key, stores only keyed token/key
+hashes, and returns no raw invitation token. Property-scoped managers can see and
+assign only their authorized properties. Unassigned or cross-tenant resources
+return the same non-disclosing `404`; a visible resource lacking a requested
+mutation permission returns `403`.
 
 ### Messaging and automation
 

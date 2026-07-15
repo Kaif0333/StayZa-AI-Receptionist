@@ -32,11 +32,17 @@ errors:
   - code: FORBIDDEN
     http: 403
     retryable: false
+  - code: PERMISSION_DENIED
+    http: 403
+    retryable: false
   - code: RESOURCE_NOT_FOUND
     http: 404
     retryable: false
   - code: TENANT_SCOPE_VIOLATION
     http: 404
+    retryable: false
+  - code: TENANT_CONTEXT_REQUIRED
+    http: 400
     retryable: false
   - code: METHOD_NOT_ALLOWED
     http: 405
@@ -48,6 +54,9 @@ errors:
     http: 422
     retryable: false
   - code: RESOURCE_CHANGED
+    http: 409
+    retryable: true
+  - code: VERSION_CONFLICT
     http: 409
     retryable: true
   - code: ROOM_NO_LONGER_AVAILABLE

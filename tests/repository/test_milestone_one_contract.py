@@ -197,6 +197,61 @@ class MilestoneOneContractTest(unittest.TestCase):
             with self.subTest(path=relative_path):
                 self.assertTrue((ROOT / relative_path).is_file())
 
+    def test_tenancy_property_and_permission_modules_match_machine_catalog(self) -> None:
+        required_files = (
+            "services/backend/alembic/versions/0004_tenancy_runtime_boundary.py",
+            "services/backend/src/stayza/tenancy/permissions.py",
+            "services/backend/src/stayza/tenancy/repository.py",
+            "services/backend/src/stayza/tenancy/router.py",
+            "services/backend/src/stayza/tenancy/schemas.py",
+            "services/backend/src/stayza/tenancy/service.py",
+            "services/backend/src/stayza/properties/repository.py",
+            "services/backend/src/stayza/properties/router.py",
+            "services/backend/src/stayza/properties/schemas.py",
+            "services/backend/src/stayza/properties/service.py",
+            "services/backend/tests/unit/test_tenancy_permissions.py",
+            "services/backend/tests/integration/test_tenancy_permission_catalog.py",
+            "services/backend/tests/integration/test_tenancy_rbac_integration.py",
+        )
+        for relative_path in required_files:
+            with self.subTest(path=relative_path):
+                self.assertTrue((ROOT / relative_path).is_file())
+
+        catalog = (ROOT / "machine" / "roles-permissions.yaml").read_text(encoding="utf-8")
+        for permission in (
+            "organization.view",
+            "organization.edit",
+            "property.view",
+            "property.create",
+            "property.edit",
+            "team.view",
+            "team.invite",
+            "team.assign_roles",
+            "team.suspend",
+            "session.view_own",
+            "session.revoke_own",
+            "session.manage_organization",
+            "audit.view",
+            "support.grant_access",
+            "support.revoke_access",
+            "platform.user_admin",
+            "platform.security_audit",
+            "platform.support_access",
+        ):
+            with self.subTest(permission=permission):
+                self.assertIn(f"  {permission}:", catalog)
+        for role in (
+            "ORG_OWNER",
+            "PROPERTY_MANAGER",
+            "FRONT_DESK_AGENT",
+            "STAYZA_SUPPORT",
+            "STAYZA_ADMIN",
+        ):
+            with self.subTest(role=role):
+                self.assertIn(f"  {role}:", catalog)
+        self.assertIn("authorization_uses_permission_strings: true", catalog)
+        self.assertIn("client_tenant_ids_are_not_authority: true", catalog)
+
 
 if __name__ == "__main__":
     unittest.main()

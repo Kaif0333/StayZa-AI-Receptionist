@@ -23,6 +23,15 @@ class PasswordResetDelivery:
     expires_at: datetime
 
 
+@dataclass(frozen=True, slots=True, repr=False)
+class MembershipInvitationDelivery:
+    identifier_kind: IdentifierKind
+    destination: str
+    organization_name: str
+    token: str
+    expires_at: datetime
+
+
 class NotificationDeliveryError(RuntimeError):
     def __init__(self) -> None:
         super().__init__("Verification delivery failed")
@@ -35,6 +44,8 @@ class AuthNotifier(Protocol):
 
     async def send_password_reset(self, delivery: PasswordResetDelivery) -> None: ...
 
+    async def send_membership_invitation(self, delivery: MembershipInvitationDelivery) -> None: ...
+
 
 class CapturingAuthNotifier:
     """Deterministic test notifier; it never represents real message delivery."""
@@ -44,6 +55,7 @@ class CapturingAuthNotifier:
     def __init__(self, *, fail_delivery: bool = False) -> None:
         self.deliveries: list[VerificationDelivery] = []
         self.password_reset_deliveries: list[PasswordResetDelivery] = []
+        self.invitation_deliveries: list[MembershipInvitationDelivery] = []
         self._fail_delivery = fail_delivery
 
     async def send_verification(self, delivery: VerificationDelivery) -> None:
@@ -55,6 +67,11 @@ class CapturingAuthNotifier:
         if self._fail_delivery:
             raise NotificationDeliveryError
         self.password_reset_deliveries.append(delivery)
+
+    async def send_membership_invitation(self, delivery: MembershipInvitationDelivery) -> None:
+        if self._fail_delivery:
+            raise NotificationDeliveryError
+        self.invitation_deliveries.append(delivery)
 
 
 class LocalSimulatorAuthNotifier(CapturingAuthNotifier):

@@ -15,12 +15,15 @@ All errors use the standard error envelope and a safe support reference.
 | `AUTH_VERIFICATION_INVALID` | 400 | No | This verification link is invalid or expired. |
 | `CSRF_INVALID` | 403 | No | Refresh the page and try again. |
 | `FORBIDDEN` | 403 | No | You do not have permission for this action. |
+| `PERMISSION_DENIED` | 403 | No | You do not have permission for this action. |
 | `RESOURCE_NOT_FOUND` | 404 | No | The requested item was not found. |
 | `TENANT_SCOPE_VIOLATION` | 404 | No | The requested item was not found. |
+| `TENANT_CONTEXT_REQUIRED` | 400 | No | Choose an organization or property and try again. |
 | `METHOD_NOT_ALLOWED` | 405 | No | This request method is not allowed. |
 | `REQUEST_REJECTED` | 400 | No | The request could not be accepted. |
 | `VALIDATION_ERROR` | 422 | No | Correct the highlighted fields. |
 | `RESOURCE_CHANGED` | 409 | Yes | This information changed. Refresh and try again. |
+| `VERSION_CONFLICT` | 409 | Yes | This information changed. Refresh and try again. |
 | `ROOM_NO_LONGER_AVAILABLE` | 409 | No | That room is no longer available for the selected dates. |
 | `HOLD_EXPIRED` | 409 | No | The room hold has expired. Check availability again. |
 | `INVALID_STATE_TRANSITION` | 409 | No | This action is not allowed in the current status. |
