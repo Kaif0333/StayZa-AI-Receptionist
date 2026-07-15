@@ -25,8 +25,7 @@ immediate revocation, exact delegated scope, immutable audit storage, recursive
 redaction, and tenant-safe audit listing pass all local gates and exact-head
 GitHub CI. Task 9's deterministic OpenAPI artifact, reconciled machine
 contracts, generated TypeScript contracts, and cookie/CSRF-aware typed client
-pass all local gates and exact-product-head GitHub CI; final evidence-head CI is
-pending. Merge to `main` remains
+pass all local gates and exact-head GitHub CI. Merge to `main` remains
 intentionally deferred until one or two additional phases provide a meaningful
 review increment.
 
@@ -310,19 +309,20 @@ review increment.
   validation, tracked-secret scanning, zero known JavaScript/Python dependency
   vulnerabilities, and 577-component JavaScript plus 100-component Python
   SBOM generation. The local run used Node 24.13.1 and pnpm 11.13.0; exact-head
-  GitHub CI must independently verify the repository-pinned Node 24.18.0
-  toolchain before Task 9 is considered published.
+  GitHub CI independently verified the repository-pinned Node 24.18.0
+  toolchain in the exact-head runs below.
 - GitHub Actions run `29409148930` passed repository integrity, quality/build,
   security/SBOM, and integration/browser acceptance for exact Task 9 product
   commit `e78012b682faf27452db3284129a08f17baca3a1`, including the
   repository-pinned Node 24.18.0 toolchain and stale OpenAPI/client checks.
+- GitHub Actions run `29409362449` passed the same four required jobs for exact
+  Task 9 evidence commit `65b73b640c5c612dc83a5354dbc55035ef937af2`.
 
 ## Next required action
 
-Publish Task 9's evidence commit and require every GitHub Actions job to pass
-for that final head. Then continue with Task 10's accessible authentication and
-protected-application foundation using red-green-refactor. Do not merge to
-`main` until the project owner explicitly ends the current merge deferral.
+Continue with Task 10's accessible authentication and protected-application
+foundation using red-green-refactor. Do not merge to `main` until the project
+owner explicitly ends the current merge deferral.
 
 ## Blockers
 
