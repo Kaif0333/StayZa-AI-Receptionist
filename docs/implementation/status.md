@@ -17,12 +17,24 @@ approval. Product implementation has not started.
 - Runtime, dependency, container, local-service, test, evidence, rollback, and
   task-level file contracts pinned in the plan.
 
+## Parallel internal operations automation
+
+- Founder approval was received on 16 July 2026 to prepare a privacy-respecting automated work-tracking system for internal company operations.
+- The Airtable Team Hub now has Automated Contributions and Automation Health data structures and a dashboard.
+- A review branch contains GitHub Actions tracking, deterministic event processing, tests, Google Workspace Admin audit/Calendar collectors, Google Chat founder digests, privacy boundaries, and activation instructions.
+- This workstream is internal operations tooling only. It does not begin product implementation, change booking/payment/inventory logic, or satisfy the Milestone 0 product gate.
+- Live tracking remains disabled until least-privilege secrets and Google Workspace administrator approvals are configured.
+
 ## Next required action
 
 The responsible human reviews
 `docs/implementation/plans/MILESTONE_00_REPOSITORY_SOURCE_OF_TRUTH_AND_LOCAL_PLATFORM_IMPLEMENTATION_PLAN.md`.
 Implementation may begin only after explicit approval, and must then follow the
 plan task by task without widening into Milestone 1.
+
+For the separate internal automation workstream, review
+`docs/implementation/plans/STAYZA_AUTOMATED_WORK_TRACKING_IMPLEMENTATION.md`,
+configure the documented secrets and Workspace approvals, then merge the automation pull request.
 
 ## Blockers
 
@@ -32,3 +44,4 @@ plan task by task without widening into Milestone 1.
 - The local workstation currently has Docker and Corepack, but its Node.js and
   Python patch versions do not match the plan pins; pnpm, uv, and Make are not
   currently installed. Task 1 and Task 9 explicitly handle these prerequisites.
+- Automated work tracking additionally requires an Airtable Personal Access Token and, for organization-wide Google activity, a company-controlled Google Workspace domain with appropriate Admin SDK access.
