@@ -52,5 +52,9 @@ venv/
 artifacts/
 docs/implementation/evidence/milestone-00/runtime/*
 !docs/implementation/evidence/milestone-00/runtime/.gitkeep
+docs/implementation/evidence/milestone-01/runtime/*
+!docs/implementation/evidence/milestone-01/runtime/.gitkeep
+docs/implementation/evidence/milestone-01/screenshots/*
+!docs/implementation/evidence/milestone-01/screenshots/.gitkeep
 tmp/
 temp/

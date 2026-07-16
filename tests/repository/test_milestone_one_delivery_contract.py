@@ -87,6 +87,52 @@ class MilestoneOneDeliveryContractTest(unittest.TestCase):
         self.assertIn("milestone-01-browser-failure-evidence", workflow)
         self.assertIn("milestone-01-cyclonedx-sboms", workflow)
 
+    def test_task_twelve_evidence_is_complete_and_human_gated(self) -> None:
+        evidence_root = ROOT / "docs" / "implementation" / "evidence" / "milestone-01"
+        required_files = (
+            "TEST_REPORT.md",
+            "ACCEPTANCE_REPORT.md",
+            "api-examples.md",
+            "security-matrix.md",
+            "rollback-report.md",
+            "runtime/.gitkeep",
+            "screenshots/.gitkeep",
+        )
+        for relative_path in required_files:
+            with self.subTest(path=relative_path):
+                self.assertTrue((evidence_root / relative_path).is_file())
+
+        ignored = (ROOT / ".gitignore").read_text(encoding="utf-8")
+        for directory in ("runtime", "screenshots"):
+            with self.subTest(ignored_directory=directory):
+                prefix = f"docs/implementation/evidence/milestone-01/{directory}"
+                self.assertIn(f"{prefix}/*", ignored)
+                self.assertIn(f"!{prefix}/.gitkeep", ignored)
+
+        acceptance = (evidence_root / "ACCEPTANCE_REPORT.md").read_text(encoding="utf-8")
+        self.assertIn(
+            "**Overall state:** Awaiting responsible-human review and explicit "
+            "Milestone 1 acceptance.",
+            acceptance,
+        )
+        self.assertIn("- **Reviewer:** Awaiting responsible human / project owner", acceptance)
+        self.assertIn("- **Decision:** Pending", acceptance)
+        self.assertIn("- **Approval date:** Not recorded", acceptance)
+        self.assertIn("- **Merge authorization:** Not granted", acceptance)
+
+        api_examples = (evidence_root / "api-examples.md").read_text(encoding="utf-8")
+        self.assertIn("illustrative and redacted", api_examples)
+        self.assertIn("must not be executed as credentials", api_examples)
+
+        status = (ROOT / "docs" / "implementation" / "status.md").read_text(encoding="utf-8")
+        plans = (ROOT / "docs" / "implementation" / "plans" / "README.md").read_text(
+            encoding="utf-8"
+        )
+        for document in (status, plans):
+            self.assertIn("Milestone 1 acceptance is pending", document)
+            self.assertIn("Milestone 2 must not begin", document)
+            self.assertIn("Merge to `main` remains deferred", document)
+
 
 if __name__ == "__main__":
     unittest.main()

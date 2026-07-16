@@ -28,9 +28,13 @@ contracts, generated TypeScript contracts, and cookie/CSRF-aware typed client
 pass all local gates and exact-head GitHub CI. Task 10's shared accessible form
 foundation, public account journeys, protected hotel context, session controls,
 permission states, and separate admin MFA surface pass all local gates and the
-exact-product-commit GitHub CI run. Merge to `main` remains intentionally
-deferred until one or two additional phases provide a meaningful review
-increment.
+exact-product-commit GitHub CI run. Task 11's deterministic local authentication
+fixtures, fail-closed local-target guards, migration rehearsal, real browser
+journeys, bounded authentication acceptance, and expanded CI/security gates
+pass locally and in exact-product-commit GitHub CI. Task 12's evidence package
+is prepared for responsible-human review. Milestone 1 acceptance is pending.
+Milestone 2 must not begin before explicit acceptance. Merge to `main` remains
+deferred until the project owner separately authorizes it.
 
 ## Completed
 
@@ -363,12 +367,53 @@ increment.
 - GitHub Actions run `29419324482` passed repository integrity, quality/build,
   security/SBOM, and integration/browser acceptance for exact Task 10 product
   commit `17f75e27bf1c11bbcef948f4dc9fe5b79498f950`.
+- Task 11 adds one deterministic synthetic scenario containing verified owner,
+  manager, front-desk agent, support, and administrator accounts; primary and
+  unrelated organizations/properties; and active, future, expired, and revoked
+  support grants. Random local credentials remain only in the ignored,
+  permission-restricted `.runtime/auth/local-auth-fixtures.json` file and are
+  never printed.
+- Public `auth:seed`, `auth:acceptance`, `migration:check`, and `security`
+  commands now share cross-platform orchestration. Authentication tooling and
+  destructive migration rehearsal require the exact loopback PostgreSQL and
+  password-protected Redis local targets before Docker or a data sink is
+  reached; unsafe targets fail closed without echoing URLs or credentials.
+- Task 11's exact-tree local verification passes frozen installs, repository
+  validation, formatting, lint, strict typing across 95 Python files, all
+  JavaScript workspace tests, 148 selected non-integration Python/repository
+  tests, 33 PostgreSQL/Redis integration tests, 15 Chromium journeys, 14/14
+  build tasks, two migration lifecycle tests, deterministic OpenAPI checking,
+  tracked-secret and dependency scans, and 577-component JavaScript plus
+  100-component Python SBOM generation.
+- Bounded authentication acceptance passed twice. Six concurrent uses of one
+  refresh token produced exactly one success and five replay denials, then the
+  winning rotated family was unusable. The same run proved bounded login
+  throttling, administrator MFA/audience separation, and denial of implicit
+  tenant API access.
+- A destructive local reset rebuilt empty PostgreSQL, Redis, and MinIO volumes,
+  applied migrations `0001` through `0005`, and generated the synthetic
+  scenario. Two subsequent seed runs were idempotent. Deterministic teardown
+  removed Compose services and left the StayZa ports clear.
+- Independent final security diff review covered all 21/21 Task 11 changed
+  paths across five surfaces with zero deferred coverage and zero canonical
+  findings. Both finalizer passes verified all eight sealed artifact hashes and
+  the unchanged snapshot
+  `codex-security-snapshot/v1:sha256:325fee332c6980b570d0516260c1f3c3e6c9846db1fb3c64aacb2190c349facb`.
+- GitHub Actions run `29437375079` passed repository integrity, quality/build,
+  security/SBOM, and integration/browser acceptance for exact Task 11 product
+  commit `284a404d59b78077bfc33d126c8d04577fed1834`; GitGuardian also passed.
+- Task 12 records the Milestone 1 test, acceptance, API example, security, and
+  rollback reports. Automated accessibility evidence is green; manual
+  keyboard, 200% zoom, and screen-reader review remains a responsible-human
+  acceptance item and is not claimed as complete.
 
 ## Next required action
 
-Continue with Task 11's deterministic local authentication fixtures, command
-contracts, and expanded failure/security testing. Do not merge to `main` until
-the project owner explicitly ends the current merge deferral.
+The responsible human must review the Milestone 1 evidence, perform or record
+the outstanding manual accessibility checks, and explicitly accept or reject
+Milestone 1. Milestone 1 acceptance is pending. Milestone 2 must not begin
+before explicit acceptance. Merge to `main` remains deferred until the project
+owner explicitly ends the current merge deferral.
 
 ## Blockers
 

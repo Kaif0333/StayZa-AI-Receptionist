@@ -2,10 +2,10 @@
   "pack": "StayZa Complete Development Documentation Pack",
   "version": "3.1",
   "generated": "2026-07-14",
-  "last_verified": "2026-07-15",
+  "last_verified": "2026-07-16",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 530,
+  "file_count_excluding_manifest": 537,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -165,8 +165,8 @@
     },
     {
       "path": ".gitignore",
-      "size_bytes": 775,
-      "sha256": "0146cbda2a5ec99441bf6bb1429080d323b7ece3ca7f26c1dc51b1b2dab7a9fa"
+      "size_bytes": 1007,
+      "sha256": "a781b510c3ee492f3552ec2bf2644ddb5cc3b1f1e86a901a772a9fc886af4e28"
     },
     {
       "path": ".node-version",
@@ -1604,14 +1604,49 @@
       "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
     },
     {
+      "path": "docs/implementation/evidence/milestone-01/ACCEPTANCE_REPORT.md",
+      "size_bytes": 6758,
+      "sha256": "7f3d96651f9defe8c716f3031dc86fed71d1da87031c067bc1298e68611219de"
+    },
+    {
       "path": "docs/implementation/evidence/milestone-01/TASK_10_TEST_REPORT.md",
       "size_bytes": 5573,
       "sha256": "10a6917a409f486008fb8eda6fc1ffb379f68a4a5a9cbf2ff65624ce18ebd177"
     },
     {
+      "path": "docs/implementation/evidence/milestone-01/TEST_REPORT.md",
+      "size_bytes": 11888,
+      "sha256": "70ad3c49891ca1e5658e1c3ac61e1882a0bef5e600b61533d244b065a67f3143"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-01/api-examples.md",
+      "size_bytes": 6513,
+      "sha256": "2f6b9b0d9bcc07b7011a3fea2c39119fba59d0dc033561e96c246dd87a8f381b"
+    },
+    {
       "path": "docs/implementation/evidence/milestone-01/auth-tenancy.dbml",
       "size_bytes": 8292,
       "sha256": "4866c052c1f0583e8d5a3284b12e5a07c46c3bb57d4b9a5e2718ee2bebc7f669"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-01/rollback-report.md",
+      "size_bytes": 5244,
+      "sha256": "988407247b213425fc55d836c5f666887bb05fad0bcb4bd81608b1c9e9f88377"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-01/runtime/.gitkeep",
+      "size_bytes": 82,
+      "sha256": "589ceec21ac3b61da7b35ed0ad4a3bb0c482ad76f9a9782b3629d9a73472af0e"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-01/screenshots/.gitkeep",
+      "size_bytes": 91,
+      "sha256": "91806bc132ff2544512ed8dc153d05c79f427dd6e48efab71f1153c86927c363"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-01/security-matrix.md",
+      "size_bytes": 8246,
+      "sha256": "c82e6c66ffe48c5500a449e578bbdeb94939e201f032c8d7a01278e2d4d170d3"
     },
     {
       "path": "docs/implementation/plans/MILESTONE_00_REPOSITORY_SOURCE_OF_TRUTH_AND_LOCAL_PLATFORM_IMPLEMENTATION_PLAN.md",
@@ -1625,13 +1660,13 @@
     },
     {
       "path": "docs/implementation/plans/README.md",
-      "size_bytes": 1606,
-      "sha256": "bbdec2e0c5a750c6ea37199f3fdf732cf5b7478245dd7c149c29389414e4f597"
+      "size_bytes": 1475,
+      "sha256": "c8c016868e0c87d941fea9fc95515e1cbf97c3b933f0ec3783a957e18ad8703b"
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 26684,
-      "sha256": "9a88ee28e5d30445bd98248ba1d58ba75a4ef1882c4a9063437c95626e8d8d9f"
+      "size_bytes": 29955,
+      "sha256": "3ed14d472845e12f2d4578fa971ba1d264cd531a1911e4dfa5d2fcbf803d4a6c"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -2690,8 +2725,8 @@
     },
     {
       "path": "tests/repository/test_milestone_one_delivery_contract.py",
-      "size_bytes": 4209,
-      "sha256": "e0e17c9f194592a7920501c9754be8c124f4d674dd545ca5000a3ffbb076606c"
+      "size_bytes": 6467,
+      "sha256": "15a094e98285ad2061f24c81022c5d118f0b0a8176e7fdfd36d6de1dc3b82279"
     },
     {
       "path": "tests/repository/test_repository_contract.py",
