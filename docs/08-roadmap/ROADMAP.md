@@ -1,480 +1,123 @@
 # StayZa Development Roadmap
 
-> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
+> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.
 > **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
-> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
-> **Purpose:** Define the ordered delivery from repository foundation through pilot, rollout, and future modules.
+> **As of:** 16 July 2026
+> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.
+> **Purpose:** Define the dependency-gated path from the accepted repository foundation to a safe paid pilot, evidence-controlled scale, and future-module selection.
 
 ---
 
-# 40. DETAILED DEVELOPMENT ROADMAP
-
-## Milestone 0 — Repository, source of truth, and local platform
-
-Deliverables:
-
-- Monorepo
-- AGENTS.md
-- Docs
-- Docker Compose
-- Local Postgres
-- Local Redis
-- Local object storage
-- CI
-- Health endpoints
-- Brand asset import
-- Theme tokens
-
-Acceptance:
-
-- One command starts local stack.
-- CI passes.
-- Three theme shells render.
-- API and DB health visible.
-
-## Milestone 1 — Authentication, tenancy, and RBAC
-
-Build:
-
-- Registration
-- Login
-- Refresh
-- Password reset
-- Organization
-- Property
-- Membership
-- Roles
-- Permissions
-- Audit
-- Support access foundation
-
-Tests:
-
-- Cross-tenant denial
-- Permission denial
-- Session expiration
-- Owner access
-- Support grant expiration
-
-## Milestone 2 — Public website and lead/pilot flow
-
-Build:
-
-- Marketing pages
-- Demo form
-- Pricing
-- Pilot
-- Security
-- FAQ
-- Login/get started
-- n8n lead workflow
-- Analytics consent
-- SEO
-- Performance
-
-Acceptance:
-
-- Mobile performance budget.
-- No fake claims.
-- Brand assets.
-- Theme modes.
-- Demo lead reaches CRM/internal task.
-
-## Milestone 3 — Hotel onboarding
-
-Build all onboarding steps, autosave, bulk room generator, CSV import, validation, submission, review, test checklist.
-
-Acceptance:
-
-- Owner can create 10 rooms and immediately see 10 room cards.
-- Required policies validated.
-- Progress persists.
-- StayZa admin can request changes.
-
-## Milestone 4 — Rooms, rates, policies, and availability
-
-Build:
-
-- Room types
-- Rooms
-- Conditions
-- Rate plans
-- Taxes
-- Policies
-- Knowledge base
-- Availability search
-- Price quote
-- Room map
-
-Tests:
-
-- Capacity
-- policy blockers
-- rate dates
-- taxes
-- unavailable room
-- room condition
-- tenant isolation
-
-## Milestone 5 — Holds and reservations
-
-Build:
-
-- Enquiry
-- Quote
-- Hold
-- Expiry
-- Confirmation state machine
-- Manual booking
-- Check-in/out
-- Move room
-- No-show
-- Cancellation request
-- Audit
-- Outbox
-
-Tests:
-
-- Last-room concurrency
-- Expiry
-- duplicate command
-- state transition denial
-- overlap constraint
-
-## Milestone 6 — Payments
-
-Build:
-
-- Gateway adapter
-- Test mode
-- Payment link
-- Webhook
-- Signature
-- Idempotency
-- Confirmation
-- Invoice
-- Reconciliation
-- Refund request
-
-Acceptance:
-
-- No booking confirmation from screenshot.
-- Duplicate webhooks safe.
-- Wrong amount rejected.
-- Room state updates after verified payment.
-
-## Milestone 7 — Hotel dashboard
-
-Build:
-
-- Owner overview
-- Front Desk
-- Room grid
-- Calendar
-- List
-- Timeline
-- Bookings
-- Guests
-- Payments
-- Alerts
-- Side panels
-- Mobile navigation
-- Light/Sunset/Dark
-- SSE updates
-
-Acceptance:
-
-- Non-technical usability test.
-- Mobile urgent actions.
-- Real-time update.
-- Accessible.
-
-## Milestone 8 — Voice foundation
-
-Build:
-
-- Pipecat service
-- Transport interface
-- STT adapter
-- TTS adapter
-- LLM adapter
-- Session state
-- VAD
-- Barge-in
-- Flow nodes
-- Internal tool auth
-- Synthetic browser/audio test harness
-- Call records
-
-Acceptance:
-
-- Synthetic call completes availability flow.
-- Tool calls are typed.
-- Unknown policy triggers handoff.
-- Provider can be swapped by config.
-
-## Milestone 9 — Language flows and evaluation
-
-Build:
-
-- English
-- Hindi/Hinglish
-- Telugu
-- Marathi
-- Malayalam
-- Pronunciation dictionaries
-- Benchmark datasets
-- Native voice review system
-- Automated flow evaluation
-- Latency metrics
-
-Enable only languages that pass.
-
-## Milestone 10 — Telephony and human transfer
-
-Build:
-
-- Exotel/SIP adapter
-- Incoming call
-- Streaming
-- Status webhook
-- Transfer
-- Recording setting
-- Failure fallback
-- Concurrency
-- Cost metering
-
-Acceptance:
-
-- Real phone call.
-- Transfer succeeds.
-- Transfer failure falls back.
-- Call never invents booking.
-
-## Milestone 11 — WhatsApp and guest booking
-
-Build:
-
-- Template management
-- Booking card
-- Pre-filled page
-- Payment handoff
-- Confirmation
-- Reminders
-- Delivery status
-- Opt-out
-- Localization
-
-Acceptance:
-
-- Call to WhatsApp to verified booking.
-- Low-end mobile usability.
-- Duplicate messages prevented.
-
-## Milestone 12 — n8n automation
-
-Deploy:
-
-- Main/worker
-- Queue mode
-- Workflow library
-- Settings UI
-- Event signature
-- Execution result
-- Failure alerts
-- Backups
-
-Acceptance:
-
-- Hotel-specific timing.
-- Workflow disabled respects setting.
-- Booking tables inaccessible to n8n.
-- Retry safe.
-
-## Milestone 13 — Insights, billing, and usage
-
-Build:
-
-- Call metrics
-- Booking metrics
-- Usage
-- Plan
-- Balance
-- Threshold
-- Top-up
-- Billing page
-- Daily summary
-- Cost dashboard
-
-Acceptance:
-
-- Usage traceable to provider events.
-- Active call not cut off.
-- Pricing is configuration-driven.
-
-## Milestone 14 — Security and production hardening
-
-- Threat model
-- Security scan
-- Tenant tests
-- File scanning
-- Secret manager
-- Rate limiting
-- Backup/restore
-- Incident runbook
-- Load testing
-- 20 concurrent calls
-- Accessibility audit
-- Privacy review
-- Data retention
-
-## Milestone 15 — Pilot
-
-- 1–3 paid design-partner hotels
-- Supervised mode
-- Staff training
-- Daily review
-- Failure review
-- 500–1,000 minutes
-- Cost analysis
-- Conversion analysis
-- Pricing review
-- Voice provider review
-
-## Milestone 16 — 5, 10, and 20 hotel rollout
-
-At 5:
-
-- Upgrade voice/infrastructure.
-- Provider fallback.
-- Formal support schedule.
-
-At 10:
-
-- Multi-instance.
-- Stronger DB/DR.
-- Case studies.
-
-At 20:
-
-- Cost routing.
-- SLO tracking.
-- Status page.
-- Stronger customer success.
-- Plan next module.
-
----
-
----
-
-# 41. PILOT, GO-LIVE, AND CUSTOMER SUCCESS
-
-## 41.1 Pilot criteria
-
-Choose properties with:
-
-- Clear owner contact
-- Accurate room/rate data
-- Staff willingness
-- Moderate call volume
-- Stable phone/WhatsApp
-- No highly complex PMS dependency
-
-## 41.2 Supervised mode
-
-Initially:
-
-- AI answers.
-- Staff receives summaries.
-- High-risk actions require approval.
-- Failures reviewed daily.
-- Normal verified bookings may automate after passing.
-
-## 41.3 Success metrics
-
-- Answer rate
-- Critical field accuracy
-- Booking completion
-- WhatsApp completion
-- Handoff success
-- Voice rating
-- Latency
-- Hotel satisfaction
-- Guest complaints
-- Cost per minute
-- Cost per booking
-- Revenue/conversion indicators
-
-## 41.4 Stop conditions
-
-Pause property/language/provider when:
-
-- Wrong confirmed booking
-- Repeated policy hallucination
-- Payment mismatch
-- Unacceptable latency
-- Voice complaints
-- Transfer failure
-- Security concern
-- Provider outage without fallback
-
-## 41.5 Training
-
-Staff training covers:
-
-- Dashboard
-- Room states
-- Booking
-- Handoff
-- Payment
-- AI limits
-- Manual fallback
-- Support
-- Emergency pause
-
----
-
----
-
-# 42. POST-MVP AND LONG-TERM PLATFORM ROADMAP
-
-## 42.1 Front Desk extensions
-
-- Digital pre-check-in
-- Group booking
-- Corporate booking
-- Returning guest preferences
-- Extension automation
-- Advanced late arrival
-- PMS
-- OTA
-- Revenue management recommendations
-
-## 42.2 In-Hotel Management AI
-
-Separate module:
-
-- Guest requests
-- Housekeeping
-- Maintenance
-- F&B
-- Staff tasks
-- SLA tracking
-
-## 42.3 Shared platform
-
-All agents share:
-
-- Organization
-- Property
-- Room
-- Guest
-- Reservation
-- Staff
-- Event system
-- Permissions
-- Notifications
-
-Agents communicate through structured events and APIs, not free-form agent conversations.
-
----
+## Current delivery boundary
+
+- Milestone 0 | Accepted
+- Milestone 1 | Implemented — awaiting human acceptance
+- Milestone 2 | Blocked
+
+Milestone 2 product implementation remains blocked until the responsible human
+accepts Milestone 1 through `HUM-M1-ACCESSIBILITY` after reviewing keyboard,
+200% zoom, and screen-reader evidence. This documentation rewrite does not
+accept Milestone 1 or start Milestone 2 product work.
+
+Optional work may run in parallel only where the dependency graph permits it,
+but an acceptance gate cannot be bypassed. A later milestone number is not
+permission to start work when a required dependency, external decision, or
+blocking evidence is unresolved, expired, rejected, or stale.
+
+## Stages
+
+| Stage | Purpose |
+|---|---|
+| Stage A | Close and preserve the repository, source-of-truth, authentication, tenancy, and RBAC foundation. |
+| Stage B | Validate founding-hotel demand and build deterministic property, inventory, quotation, hold, and reservation truth without recurring provider spend. |
+| Stage C | Complete an integrated synthetic digital journey for hotel operations, guest payment, messaging, voice evaluation, usage, cost, and platform-billing foundations. |
+| Stage D | Enter customer-funded staging and validate real provider slices only after commercial, legal, inventory-authority, and funding gates pass. |
+| Stage E | Complete independent production assurance, one supervised paid pilot, commercial validation, and capped expansion to five, ten, and twenty hotels. |
+| Stage F | Select one future module at a time through evidence, funding, security review, and a paid supervised pilot. |
+
+## M0–M22 dependency roadmap
+
+| ID | Stage | Status | Required dependencies | External and human gates | Environment / provider mode | Spend class | Outcome |
+|---|---|---|---|---|---|---|---|
+| M00 | A | Accepted | None | None | Local platform and repository evidence | Historical accepted baseline | Repository, source of truth, local services, CI, brand, and theme foundation preserved unchanged. |
+| M01 | A | Awaiting human acceptance | M00 | `HUM-M1-ACCESSIBILITY` | Local/CI/preview; deterministic auth and tenancy services | Historical implementation baseline | Authentication, tenancy, RBAC, audit, and support-access foundation implemented but not accepted. |
+| M02 | B | Planned — product implementation blocked | M01 | `HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI` | Pre-revenue public; internal/manual lead path and synthetic demo | `zero_recurring` | Founding-hotel discovery evidence, lean public experience, secure business-lead boundary, and unchanged hypothesis pricing. |
+| M03 | B | Planned | M02 | None | Local/CI/preview; deterministic simulators | `zero_recurring` | Property and commercial configuration with fail-closed controlled imports and no provider activation. |
+| M04 | B | Planned | M03 | None | Local/CI; deterministic data | `zero_recurring` | Inventory authority, availability, quotation, tax, rate, policy, timezone, and stale-data truth. |
+| M05 | B | Planned | M04 | None | Local/CI; PostgreSQL, Redis, Celery, and Celery Beat local services | `zero_recurring` | Holds, reservations, concurrency protection, idempotent commands, outbox, workers, and repair paths. |
+| M06 | C | Planned | M05 | None | Preview; synthetic data | `zero_recurring` | Guided readiness and a thin accessible hotel/admin workspace selected through usability evidence. |
+| M07 | C | Planned | M05 | None | Preview; property-payment simulator | `zero_recurring` | Safe guest-payment contract plus mobile booking, recovery, and staff-help paths. |
+| M08 | C | Planned | M07 | None | Preview; messaging simulators | `zero_recurring` | WhatsApp, email, and SMS continuation with consent, delivery, retry, handoff, and fallback controls. |
+| M09 | C | Planned | M04, M05, M08 | None | Synthetic/recorded audio; simulator and approved free/credit feasibility only | `zero_recurring` | Pipecat voice boundaries, datasets, evaluation harness, safe tools, and failure simulation without provider selection. |
+| M10 | C | Planned | M07, M08, M09 | None | Synthetic/instrumented; platform-billing simulator | `zero_recurring` | Immutable usage/cost attribution, quotas, offers, contribution, and platform billing separate from guest payments. |
+| M11 | D | Planned | M05, M06, M07, M08, M09, M10 | `COM-D-FUNDS`, `LEGAL-D-ACTIVATION`, two additional qualified design-partner candidates, signed inventory-authority arrangement | Customer-funded staging; approved test data only | `customer_funded` | Production-like staging, backups/PITR, private storage, observability, rollback, restore, incident, and cost controls. |
+| M12 | D | Planned | M07, M08, M09, M10, M11 | Applicable `PROVIDER-D-ELIGIBILITY` slice decisions | Customer-funded staging; one independently accepted real provider vertical slice | `customer_funded` | Telephony/transfer, streaming STT, exact-ID LLM, streaming TTS, WhatsApp, and property-payment slices accepted independently. |
+| M13 | D | Planned | M12 | Native-review and responsible-human launch-profile acceptance | Funded selected telephony route; 8 kHz telephone evaluation | `customer_funded` | Independently accepted `en-IN`, `hi-IN`, or Hinglish telephone-quality release profiles; other languages stay disabled. |
+| M14 | D | Planned | M06, M10, M13 | None | Customer-funded staging; accepted provider data | `customer_funded` | Insights, billing UI, usage balance, provider health, internal operations, audit, flags, and cost review. |
+| M15 | D | Planned | M05, M08, M11 | `LEGAL-M15-N8N-LICENSE` | Minimal justified n8n topology; signed sanitized events | `customer_funded` | Non-authoritative communication/internal automation only, with hardening, backup, disable, and manual fallback. |
+| M16 | E | Planned | M11, M12, M13, M14, M15 | Independent assurance review; go-live is still prohibited | Production-like assurance environment and controlled tests | `customer_funded` | Integrated security, reliability, accessibility, legal, recovery, load, supply-chain, and operational evidence. |
+| M17 | E | Planned | M16 | `HUM-M16-SECURITY-ACCEPTANCE`, `HUM-M16-GO-LIVE` | Paid supervised pilot; one hotel | `revenue_funded` | One paid property for 14 days and up to the currently documented 150 included live AI minutes. |
+| M18 | E | Planned | M17 | Commercial continuation decision | Paid supervised validation cohort; two-to-three same-wedge hotels | `revenue_funded` | 500–1,000 funded live minutes, at least two renewals/continuations, staff satisfaction, support, quality, and contribution evidence. |
+| M19 | E | Planned | M18 | Five-hotel responsible-human expansion decision | Revenue scale capped at five active hotels | `revenue_funded` | Two consecutive green weeks, no unresolved critical issue, support/fallback readiness, utilization below 60%, and positive projected contribution. |
+| M20 | E | Planned | M19 | Ten-hotel responsible-human expansion decision | Revenue scale capped at ten active hotels | `revenue_funded` | Measured multi-instance, database/recovery, SLO, incident, customer-success, and capacity improvements. |
+| M21 | E | Planned | M20 | Twenty-hotel responsible-human expansion decision | Revenue scale capped at twenty active hotels | `revenue_funded` | Autoscaling, connection pooling, stronger DR, restore/load evidence, safe cost routing, and stable operations. |
+| M22 | F | Planned | M21 | Future-module portfolio decision | Simulator first, then funded provider/infrastructure and paid pilot | `revenue_funded` | Select one future module through discovery, scope, architecture/security review, vertical slice, funded pilot, and evidence-controlled scale. |
+
+The Stage D entry boundary is fail closed. It requires `COM-D-FUNDS`,
+`LEGAL-D-ACTIVATION`, two additional qualified design-partner candidates, a
+signed inventory-authority arrangement, and current provider-slice eligibility
+before any applicable real-provider activation. Eligible funding must cover
+setup plus 125% of the P90 30-day incremental-cost forecast. Customer-funded
+staging uses approved test data only; real guest or hotel-operational data
+begins only in the paid supervised pilot after every applicable gate passes.
+
+## Dependency graph
+
+```text
+M00 accepted
+  -> M01 implemented -> HUM-M1-ACCESSIBILITY and explicit M01 acceptance
+       -> M02 discovery/public experience -> COM-M2-ICP + COM-M2-LOI
+            -> M03 property configuration
+                 -> M04 availability/quotation truth
+                      -> M05 holds/reservations/outbox/workers
+                           -> M06 hotel workspace
+                           -> M07 guest payment/mobile booking
+                                -> M08 messaging continuation
+
+M04 + M05 + M08 -> M09 synthetic voice/evaluation
+M07 + M08 + M09 -> M10 usage/cost/platform billing
+
+M05 + M06 + M07 + M08 + M09 + M10
+  + COM-D-FUNDS + LEGAL-D-ACTIVATION
+  + two additional qualified design-partner candidates
+  + signed inventory-authority arrangement
+    -> M11 staging/reliability
+
+M07 + M08 + M09 + M10 + M11 + provider-slice eligibility -> M12
+M12 -> M13
+M06 + M10 + M13 -> M14
+M05 + M08 + M11 + LEGAL-M15-N8N-LICENSE -> M15
+M11 + M12 + M13 + M14 + M15 -> M16
+M16 + HUM-M16-SECURITY-ACCEPTANCE + HUM-M16-GO-LIVE -> M17
+M17 -> M18 -> M19 -> M20 -> M21 -> M22
+```
+
+## Promotion and stop rules
+
+- Local, CI, preview, and pre-revenue public work uses synthetic or approved
+  business-contact data only and defaults to `zero_recurring` spend.
+- Free or credit-backed provider access may produce non-binding feasibility
+  evidence only. It does not establish production eligibility, quality,
+  privacy, quota, support, payment-method, or continuity.
+- No provider, production language, public pricing change, retention/recording/
+  identity-policy change, production secret, or production deployment is
+  approved by this roadmap.
+- Missing, rejected, expired, or stale blocking evidence keeps the affected
+  feature, provider slice, automation, language, property, or rollout disabled.
+- A wrong confirmed booking, allocation overlap, unverified payment
+  confirmation, tenant/security incident, silent transfer loss, stale
+  inventory, exceeded spend/quota, or unsafe quality regression triggers the
+  applicable property, language, provider, or global pause path.
+- Rollback preserves booking and payment truth and returns the affected path to
+  staff approval, callback, WhatsApp, simulator, the prior accepted route, or a
+  full pause.

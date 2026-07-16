@@ -5,7 +5,7 @@
   "last_verified": "2026-07-16",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 550,
+  "file_count_excluding_manifest": 551,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -1250,8 +1250,8 @@
     },
     {
       "path": "docs/08-roadmap/ROADMAP.md",
-      "size_bytes": 7639,
-      "sha256": "8b37d6f898fef28686084e3688358705f981e7aa567f8426f11f2e9da6af1f9f"
+      "size_bytes": 11026,
+      "sha256": "37995d3227ee5521de1309935107774a1f0188e80b7d063dde140c6d9f811041"
     },
     {
       "path": "docs/08-roadmap/SCALING_TRIGGER_MATRIX.md",
@@ -1269,49 +1269,49 @@
       "sha256": "c33bc7ede0bad9a3f312f83d2e6dae134a108b8db1c6bc489f4b0848432cb8b2"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_02_PUBLIC_WEBSITE_AND_LEAD_PILOT_FLOW.md",
-      "size_bytes": 1040,
-      "sha256": "c2593f50bec4f9b7373d0c568f17608bd82489013a63f96b52d700da9375def0"
+      "path": "docs/08-roadmap/milestones/MILESTONE_02_FOUNDING_HOTEL_DISCOVERY_AND_LEAN_PUBLIC_EXPERIENCE.md",
+      "size_bytes": 9684,
+      "sha256": "80773cc4b263f334e94454e26b7ddc58eb5e808800fc75e07f031506e4596fa4"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_03_HOTEL_ONBOARDING.md",
-      "size_bytes": 1032,
-      "sha256": "ae9716a2a37c52ed6e5bfd87045abdc56d9203654e59274e6aafc77a439e4db6"
+      "path": "docs/08-roadmap/milestones/MILESTONE_03_PROPERTY_AND_COMMERCIAL_CONFIGURATION.md",
+      "size_bytes": 7853,
+      "sha256": "007428e199ce0fad102948a464070cf39df3660a10f0329d9c89e2e6a3308e9c"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_04_ROOMS_RATES_POLICIES_AND_AVAILABILITY.md",
-      "size_bytes": 1033,
-      "sha256": "d87ed90093e90d1ed0d08cc0d0cc5a93b63e6ff843487dc961c9c878e00bc71b"
+      "path": "docs/08-roadmap/milestones/MILESTONE_04_AVAILABILITY_AND_QUOTATION_TRUTH.md",
+      "size_bytes": 6284,
+      "sha256": "d33a99c588742f5a8c12502f68341416437c8b96e5b143ef4f9afe60bcf62b03"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_05_HOLDS_AND_RESERVATIONS.md",
-      "size_bytes": 1036,
-      "sha256": "d2dd7805eb840cdf58e9e8b10d8e1329e64110a6199ea4fc2888eff4b9fe31f6"
+      "path": "docs/08-roadmap/milestones/MILESTONE_05_HOLDS_RESERVATIONS_OUTBOX_AND_WORKERS.md",
+      "size_bytes": 7025,
+      "sha256": "3f6973a282707c3162b4a1662d52a00654b6de53e5cd6a80419b07d4ab5b7221"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_06_GUEST_PAYMENTS_AND_PLATFORM_BILLING.md",
-      "size_bytes": 1101,
-      "sha256": "b3353672e67d874387c10944ba4df5567585c2d14d20d09d72ee6ec15529c364"
+      "path": "docs/08-roadmap/milestones/MILESTONE_06_GUIDED_ONBOARDING_AND_ESSENTIAL_HOTEL_WORKSPACE.md",
+      "size_bytes": 7002,
+      "sha256": "ed536269af98336512959e289450f98caf781b1c8b9078cabc4f28549d7c5b17"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_07_HOTEL_DASHBOARD.md",
-      "size_bytes": 1014,
-      "sha256": "4ef8726ae4eafe80dd096436e530e612faa2c527c3f954a531b0b624dc60cd26"
+      "path": "docs/08-roadmap/milestones/MILESTONE_07_GUEST_PAYMENT_AND_MOBILE_BOOKING.md",
+      "size_bytes": 7498,
+      "sha256": "a815fa3b553beb4850a52f2d1db2c42950e702f83b889a9072022a800b38c26b"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_08_VOICE_FOUNDATION.md",
-      "size_bytes": 1038,
-      "sha256": "a208e44626ecce38f910de230e7f3aa5496b47d6f359485bc1104bb959026322"
+      "path": "docs/08-roadmap/milestones/MILESTONE_08_MESSAGING_AND_WHATSAPP_CONTINUATION.md",
+      "size_bytes": 7240,
+      "sha256": "256eb5236d204e6717b3ae19f0eaadb209d938eba73e534d1e3dd09597609573"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_09_LANGUAGE_FLOWS_AND_EVALUATION.md",
-      "size_bytes": 984,
-      "sha256": "a3e9932d53b046059490b865d245042511c9efb5bf6d9ad1989d2cddc80f531e"
+      "path": "docs/08-roadmap/milestones/MILESTONE_09_SYNTHETIC_VOICE_FOUNDATION_AND_EVALUATION_SYSTEM.md",
+      "size_bytes": 9190,
+      "sha256": "f40349b3b2a9a67060145c6fdee6425a9f8035b2b34962e442b36706b1e15a98"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_10_TELEPHONY_AND_HUMAN_TRANSFER.md",
-      "size_bytes": 1055,
-      "sha256": "33f1bc3e1fc5189a67d1f81344a91ca24274b5bdb1d05e628563258fea7997d0"
+      "path": "docs/08-roadmap/milestones/MILESTONE_10_USAGE_COST_PLANS_AND_PLATFORM_BILLING_FOUNDATION.md",
+      "size_bytes": 8785,
+      "sha256": "ae52f521811330536442b0caea43e7925ec7a8d3a996aa0280ffb2fae8a02d60"
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_11_WHATSAPP_AND_GUEST_BOOKING.md",
@@ -2797,6 +2797,11 @@
       "path": "tests/repository/test_roadmap_governance_contract.py",
       "size_bytes": 11166,
       "sha256": "18655d87f0c15d53132db8e7d9116e71f693d090b98fbcf264d310eb2866f0a8"
+    },
+    {
+      "path": "tests/repository/test_roadmap_milestone_contract.py",
+      "size_bytes": 15018,
+      "sha256": "95bbdeda111650408f939186183a6697f3665e1caba734f33c2e00d760d8f517"
     },
     {
       "path": "tests/security/test_scan_secrets.py",
