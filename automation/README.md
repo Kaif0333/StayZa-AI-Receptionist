@@ -16,7 +16,7 @@ The GitHub Actions workflow records approved activity from `Kaif0333/StayZa-AI-R
 - issues created, updated, and closed
 - evidence links, branch names, files changed, additions, and deletions when GitHub exposes them
 
-The actor is mapped to the Airtable **Team Members** table through the exact `GitHub Username` field. Only members whose `Activity Tracking Enabled` checkbox is selected are mapped as recorded contributors. Unknown users are stored as `Needs Mapping` instead of being silently attributed to another person.
+The actor is mapped to Airtable **Team Members** through the exact `GitHub Username` field. Only members whose `Activity Tracking Enabled` checkbox is selected are mapped as recorded contributors. Unknown users are stored as `Needs Mapping` instead of being silently attributed to another person.
 
 ### Google Workspace
 
@@ -37,7 +37,7 @@ The collector stores activity metadata and evidence links. It does not copy docu
 - Automation Health table ID: `tblHNEZRwbToGQAN5`
 - Team Hub interface ID: `pbdbjgmdhwxt94kaX`
 
-Do not store tokens, OAuth credentials, webhook secrets, private keys, or service-account JSON in Airtable or in this repository.
+Do not store tokens, OAuth credentials, webhook secrets, private keys, or service-account JSON in Airtable or in the repository.
 
 ## Activate the GitHub tracker
 
@@ -47,20 +47,16 @@ In GitHub, open:
 
 `Settings -> Secrets and variables -> Actions -> New repository secret`
 
-Create these repository secrets:
+Create:
 
 | Secret | Value |
 |---|---|
 | `AIRTABLE_TOKEN` | Airtable Personal Access Token |
-| `AIRTABLE_BASE_ID` | `appwJkB7cROLqT6ZM` |
-| `AIRTABLE_CONTRIBUTIONS_TABLE_ID` | `tblo9093J3DcvkB4k` |
-| `AIRTABLE_TEAM_TABLE_ID` | `tblQv7egLD4OwmL1n` |
-| `AIRTABLE_AUTOMATION_HEALTH_TABLE_ID` | `tblHNEZRwbToGQAN5` |
 | `GOOGLE_CHAT_WEBHOOK_URL` | Optional approved Google Chat incoming webhook |
 
-`GITHUB_TOKEN` is supplied automatically by GitHub Actions and must not be manually copied into the repository.
+The Airtable base and table IDs are already configured in the private workflow. `GITHUB_TOKEN` is supplied automatically by GitHub Actions and must not be manually copied into the repository.
 
-After merging the workflow, use **Actions -> StayZa Contribution Tracker -> Run workflow** to verify configuration. A manual run validates secrets but intentionally does not create a contribution record.
+Use **Actions -> StayZa Contribution Tracker -> Run workflow** to verify the token. A manual run validates configuration but intentionally does not create a contribution record.
 
 ## Add developers
 
@@ -74,7 +70,7 @@ For every developer in Airtable Team Members:
 
 ## Activate Google Workspace tracking
 
-The recommended complete setup requires a Google Workspace domain controlled by StayZa. A personal Gmail account cannot provide organization-wide Drive audit logs for all employees.
+The complete setup requires a Google Workspace domain controlled by StayZa. A personal Gmail account cannot provide organization-wide Drive audit logs for all employees.
 
 1. Create or connect the StayZa Google Workspace domain.
 2. Create official employee accounts.
@@ -92,16 +88,16 @@ The recommended complete setup requires a Google Workspace domain controlled by 
 | `AIRTABLE_CONTRIBUTIONS_TABLE_ID` | `tblo9093J3DcvkB4k` |
 | `AIRTABLE_TEAM_TABLE_ID` | `tblQv7egLD4OwmL1n` |
 | `AIRTABLE_AUTOMATION_HEALTH_TABLE_ID` | `tblHNEZRwbToGQAN5` |
-| `STAYZA_ALLOWED_DOMAIN` | The official Workspace domain, for example `stayza.in` |
+| `STAYZA_ALLOWED_DOMAIN` | Official Workspace domain, for example `stayza.in` |
 | `STAYZA_CALENDAR_IDS` | Comma-separated approved company calendar IDs |
 | `GOOGLE_CHAT_WEBHOOK_URL` | Optional approved Chat webhook |
 
 9. Run `testStayZaConfiguration()`.
-10. Run `syncDriveAuditActivities()` and approve the requested admin audit scope.
+10. Run `syncDriveAuditActivities()` and approve the admin audit scope.
 11. Run `syncCalendarMeetings()` and approve the Calendar scope.
 12. Run `installStayZaTriggers()` once to create hourly Drive/Calendar syncs and the daily founder digest.
 
-The executing account must be a Google Workspace administrator with permission to read Drive audit activity. Use a dedicated company-owned automation account rather than a founder's personal account where possible.
+The executing account must be a Google Workspace administrator with permission to read Drive audit activity. Prefer a dedicated company-owned automation account rather than a founder's personal account.
 
 ## Privacy and governance
 
@@ -132,9 +128,9 @@ A large number of commits does not prove strong work. Founder reports must prese
 - Duplicate source event IDs are skipped.
 - Unmapped GitHub or Google identities are marked `Needs Mapping`.
 - Integration failures are written to **Automation Health**.
-- Missing GitHub secrets cause safe skipping rather than a failed workflow.
+- A missing `AIRTABLE_TOKEN` causes safe skipping rather than a failed workflow.
 - Google collectors update their last-sync cursor only after successful processing.
 
 ## Current activation state
 
-The Airtable database and dashboard are created. The source code is ready for review. Live automation begins only after the GitHub secrets and Google Workspace admin configuration are completed.
+The Airtable database and dashboard are active, and the automation code is merged into `main`. GitHub workflow tests passed. Live GitHub tracking begins after the single required `AIRTABLE_TOKEN` secret is added. Organization-wide Google tracking begins after Google Workspace administrator configuration.
