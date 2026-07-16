@@ -5,21 +5,21 @@
 > approach. Execute this plan task-by-task; steps use checkbox (`- [ ]`) syntax
 > for tracking.
 
-**Status:** Awaiting explicit project-owner approval of this security-hardened
-revision; `superpowers:subagent-driven-development` is the selected execution
-approach.
+**Status:** Approved for execution by the project owner on 16 July 2026;
+`superpowers:subagent-driven-development` is the selected execution approach.
 
 **Approved input:** `docs/superpowers/specs/2026-07-16-stayza-revenue-gated-roadmap-design.md`, approved by the project owner on 16 July 2026.
 
-**Plan-hardening authority:** The owner's 16 July 2026 message, “complete all
-the planning part and all document part... you have all my approvals,
-permissions”, authorizes this security-completeness review and delegates
-selection of the execution approach. Because the review materially hardened the
-plan after that message, it does not itself approve this final revision. The
-owner must accept the exact candidate commit and file SHA-256 before Task 1
-begins. That future plan approval will still not accept the Task 1 atomic
-CR-0001/ADR-0012 proposal or the Task 13 synchronized candidate diff; both later
-checkpoints require their own exact responsible-human decisions.
+**Plan approval evidence:** After receiving candidate commit
+`decfa23a5bbe769a401a793efb56a9b7f259e87f` and plan SHA-256
+`0600ca3500f50a9c14e99881503f7216d8978a73db04a78ee84bfcf6e32500a8`,
+the project owner replied on 16 July 2026, “i approve everything just complete
+everything correctly and with perfection.” In the direct context of the
+presented commit/hash and requested recording-only update, this approves the
+security-hardened plan and authorizes this approval-record update. It does not
+accept the not-yet-presented Task 1 CR-0001/ADR-0012 proposal or the not-yet-
+validated Task 13 synchronized candidate diff; those later checkpoints require
+their own exact responsible-human decisions.
 
 **Goal:** Convert the approved revenue-gated roadmap design into one coherent, authoritative, machine-validated StayZa documentation baseline without changing product code or falsely advancing Milestone 1.
 
@@ -57,14 +57,10 @@ checkpoints require their own exact responsible-human decisions.
 
 ## Pre-Execution Approval Checkpoint
 
-This checkpoint is not yet satisfied for the security-hardened revision. Present
-the pushed candidate commit and exact SHA-256 of this plan to the project owner.
-Continue only after the owner explicitly approves that commit/path/hash and
-authorizes the predeclared recording-only update to this status/approval record
-and the documentation manifest. Subagent-Driven Development is selected under
-the delegated approach authority. Plan approval cannot be reused as the Task 1
-atomic CR-0001/ADR-0012 acceptance or the Task 13 synchronized-candidate
-acceptance.
+This checkpoint is satisfied by the plan approval evidence above.
+Subagent-Driven Development is selected under the delegated approach authority.
+Plan approval cannot be reused as the Task 1 atomic CR-0001/ADR-0012 acceptance
+or the Task 13 synchronized-candidate acceptance.
 
 At the beginning of every new PowerShell process used to execute this plan,
 run this preflight before any `uv`, Python, Node, pnpm, or repository command:
