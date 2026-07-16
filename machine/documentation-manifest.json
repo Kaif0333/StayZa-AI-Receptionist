@@ -5,7 +5,7 @@
   "last_verified": "2026-07-16",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 539,
+  "file_count_excluding_manifest": 543,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -225,8 +225,8 @@
     },
     {
       "path": "DOCUMENTATION_INDEX.md",
-      "size_bytes": 3431,
-      "sha256": "3df9ed00b6241d7e832e13fa7abb786f56a04860365506c6230e7d42cc2a6033"
+      "size_bytes": 3531,
+      "sha256": "75cc2606f328af1e53f9bd93bee0db707073ec00bd7ec81684b6641339491d79"
     },
     {
       "path": "GOALS.md",
@@ -665,8 +665,8 @@
     },
     {
       "path": "docs/00-governance/DECISION_LOG.md",
-      "size_bytes": 866,
-      "sha256": "c4db278ec39101334014df8c6df30c241b22a0840abeaeb206722bdfa32df229"
+      "size_bytes": 1166,
+      "sha256": "7dda3bdf1cd1e1de45a6b5245b8473dd3a2fdffc47834c03b7b5aee6a9a34d3e"
     },
     {
       "path": "docs/00-governance/DOCUMENT_PRECEDENCE.md",
@@ -692,6 +692,16 @@
       "path": "docs/00-governance/SOURCE_OF_TRUTH.md",
       "size_bytes": 921,
       "sha256": "6cb635882cec93dd1eb8be36bc16fb6df1d23af39160be85b096582a1d4f7578"
+    },
+    {
+      "path": "docs/00-governance/change-requests/CR-0001-revenue-gated-roadmap-and-launch-sequencing.md",
+      "size_bytes": 17377,
+      "sha256": "ac1ff4f41dbed2a99063a93182720bf8af3242d4a5bc1b93bd50b89c8ac76b09"
+    },
+    {
+      "path": "docs/00-governance/change-requests/README.md",
+      "size_bytes": 454,
+      "sha256": "d1974ebec95cb98d531447d44432c5a768d43ac89b56764e673a6c8f2ee90e29"
     },
     {
       "path": "docs/01-product/FUTURE_ROADMAP.md",
@@ -1467,6 +1477,11 @@
       "path": "docs/11-adrs/ADR-0011-auth-session-and-rls-boundaries.md",
       "size_bytes": 8980,
       "sha256": "c396a477a054e8b8bbcd652fd9eb6f378cd848a632e6ef21f551cf3cbc3937eb"
+    },
+    {
+      "path": "docs/11-adrs/ADR-0012-revenue-gated-environment-and-provider-promotion.md",
+      "size_bytes": 6981,
+      "sha256": "3e859591877efaaa5f1cf153b0b6a9b4af628c4fad4019f3d0c7d4410d1b7211"
     },
     {
       "path": "docs/11-adrs/README.md",
@@ -2742,6 +2757,11 @@
       "path": "tests/repository/test_repository_contract.py",
       "size_bytes": 4004,
       "sha256": "1dc01de48744a5452bfa29984a81b9890b6f378adc9b13e6cf3d655f468f6c0d"
+    },
+    {
+      "path": "tests/repository/test_roadmap_governance_contract.py",
+      "size_bytes": 10630,
+      "sha256": "f5d42bfe68c19519bc596d2188f8d45744a61ed03f4575b9400b9370179f9629"
     },
     {
       "path": "tests/security/test_scan_secrets.py",

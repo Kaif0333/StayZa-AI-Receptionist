@@ -19,6 +19,7 @@ A lower-priority source cannot silently override a higher-priority source.
 ## Directory map
 
 - `docs/00-governance/` — authority, decisions, constraints, glossary, change control
+- `docs/00-governance/change-requests/` — proposed and accepted controlled product change records
 - `docs/01-product/` — vision, goals, requirements, scope, personas, journeys, pricing
 - `docs/02-design/` — brand, UI/UX, information architecture, accessibility, motion
 - `docs/03-architecture/` — system, domain, database, APIs, events, tenancy
