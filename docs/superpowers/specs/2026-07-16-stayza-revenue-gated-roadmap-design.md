@@ -1,10 +1,12 @@
 # StayZa Revenue-Gated Product Delivery Roadmap Design
 
 - **Date:** 16 July 2026
-- **Status:** Proposed draft awaiting explicit owner review
+- **Status:** Approved by the project owner on 16 July 2026
 - **Scope:** Milestone 2 through first 20-hotel validation and future-module selection
 - **Preserved baseline:** Accepted Milestone 0 and implemented Milestone 1
 - **Authoritative-change status:** This design is not itself a source-of-truth override. The Master Bible, ADRs, focused specifications, milestone contracts, and machine-readable catalogs change only through the implementation plan that follows written-spec approval.
+
+**Approval evidence:** The project owner explicitly replied, “I approve the written specification,” in the repository collaboration thread on 16 July 2026. This approval authorizes the detailed documentation implementation plan described in Section 14; all separate governance and production approval gates remain intact.
 
 ## 1. Decision summary
 
