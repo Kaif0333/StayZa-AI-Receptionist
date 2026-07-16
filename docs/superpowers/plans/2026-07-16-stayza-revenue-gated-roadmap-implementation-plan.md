@@ -1,10 +1,25 @@
 # StayZa Revenue-Gated Roadmap Documentation Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **Execution approach:** `superpowers:subagent-driven-development` is selected
+> under the project owner's delegated authority to choose the execution
+> approach. Execute this plan task-by-task; steps use checkbox (`- [ ]`) syntax
+> for tracking.
 
-**Status:** Awaiting explicit project-owner approval and execution-approach selection.
+**Status:** Awaiting explicit project-owner approval of this security-hardened
+revision; `superpowers:subagent-driven-development` is the selected execution
+approach.
 
 **Approved input:** `docs/superpowers/specs/2026-07-16-stayza-revenue-gated-roadmap-design.md`, approved by the project owner on 16 July 2026.
+
+**Plan-hardening authority:** The owner's 16 July 2026 message, “complete all
+the planning part and all document part... you have all my approvals,
+permissions”, authorizes this security-completeness review and delegates
+selection of the execution approach. Because the review materially hardened the
+plan after that message, it does not itself approve this final revision. The
+owner must accept the exact candidate commit and file SHA-256 before Task 1
+begins. That future plan approval will still not accept the Task 1 atomic
+CR-0001/ADR-0012 proposal or the Task 13 synchronized candidate diff; both later
+checkpoints require their own exact responsible-human decisions.
 
 **Goal:** Convert the approved revenue-gated roadmap design into one coherent, authoritative, machine-validated StayZa documentation baseline without changing product code or falsely advancing Milestone 1.
 
@@ -31,6 +46,10 @@
 - Treat each native command shown in a multi-line PowerShell block as a separate checked operation: capture its exit code, stop immediately on non-zero, and record that code in evidence. Windows PowerShell can otherwise continue after a failed native command and mask it with a later success; the displayed blocks are ordered command lists, not permission to inspect only the final exit code.
 - Keep CR-0001 and ADR-0012 `Proposed` until the explicit Task 1 approval checkpoint. Do not edit the Master Bible before that approval.
 - Treat the CR-0001/ADR-0012 acceptance and the final synchronized documentation diff as separate responsible-human approvals.
+- Treat plan-execution approval, Task 1 atomic CR-0001/ADR-0012 acceptance, and
+  Task 13 synchronized-candidate acceptance as three distinct checkpoints. None
+  may be inferred from general permission, and the latter two cannot be
+  prospectively approved.
 - Use exact pinned toolchains: Node 24.18.0, pnpm 11.13.0, Python 3.13.14, and the repository-pinned uv release.
 - Do not use `TBD`, `TODO`, `FIXME`, fake evidence, unsupported completion claims, or guessed business thresholds.
 
@@ -38,9 +57,14 @@
 
 ## Pre-Execution Approval Checkpoint
 
-This plan is reviewable but not executable until the project owner explicitly
-approves this exact plan and selects one of the execution approaches in the
-handoff. Written-design approval does not approve this implementation plan.
+This checkpoint is not yet satisfied for the security-hardened revision. Present
+the pushed candidate commit and exact SHA-256 of this plan to the project owner.
+Continue only after the owner explicitly approves that commit/path/hash and
+authorizes the predeclared recording-only update to this status/approval record
+and the documentation manifest. Subagent-Driven Development is selected under
+the delegated approach authority. Plan approval cannot be reused as the Task 1
+atomic CR-0001/ADR-0012 acceptance or the Task 13 synchronized-candidate
+acceptance.
 
 At the beginning of every new PowerShell process used to execute this plan,
 run this preflight before any `uv`, Python, Node, pnpm, or repository command:
@@ -86,7 +110,9 @@ These files define the evidence-labeled launch wedge, lean public site, human-ap
 ### Voice, provider, messaging, and automation alignment
 
 - `docs/03-architecture/{SYSTEM_ARCHITECTURE,SUBDOMAIN_AND_NETWORK_ARCHITECTURE,PROVIDER_ADAPTERS,FEATURE_FLAG_STRATEGY,INTEGRATION_CONTRACTS}.md`
+- `docs/03-architecture/WEBHOOK_CONTRACTS.md`
 - `docs/04-voice-ai/{VOICE_AI_SPEC,STT_TTS_LLM_TELEPHONY,VOICE_EVALUATION_PLAN,VOICE_COST_AND_LATENCY_BUDGET,LANGUAGE_ROLLOUT}.md`
+- `docs/04-voice-ai/{PROMPT_AND_GUARDRAIL_POLICY,PROMPT_REGISTRY,TOOL_CONTRACTS}.md`
 - `docs/05-automation-messaging/{N8N_AUTOMATION_SPEC,N8N_CREDENTIAL_AND_LICENSE_POLICY,BACKGROUND_JOBS,WHATSAPP_EMAIL_SMS,WORKFLOW_CATALOG}.md`
 - `docs/06-security/{VENDOR_AND_PROVIDER_RISK,COMPLIANCE_AND_LEGAL_GATES}.md`
 
@@ -95,7 +121,11 @@ These files define simulator-first work, independently funded provider slices, r
 ### Security, delivery, and operations alignment
 
 - `docs/06-security/{THREAT_MODEL,PRIVACY_AND_RETENTION,SECURE_SDLC,SECURITY_TEST_PLAN}.md`
+- `docs/06-security/{SECURITY_ARCHITECTURE,INCIDENT_RESPONSE,ACCESS_REVIEW_AND_KEY_ROTATION,DATA_CLASSIFICATION}.md`
+- `docs/03-architecture/MULTI_TENANCY_AND_RBAC.md`
 - `docs/07-engineering/{ENVIRONMENT_SETUP,CI_CD,DEPLOYMENT_AND_INFRASTRUCTURE,FINOPS_AND_COST_CONTROLS,DEFINITION_OF_DONE,QA_ACCEPTANCE,LOAD_AND_CHAOS_TEST_PLAN,SLO_AND_SLA_POLICY,BACKUP_AND_DR_RUNBOOK,OBSERVABILITY_RUNBOOK,RELEASE_PROCESS,PROVIDER_SIMULATORS,RISK_REGISTER,ON_CALL_AND_SUPPORT_RUNBOOK,OPERATIONS_MANUAL}.md`
+- `docs/07-engineering/DEPENDENCY_AND_VERSION_POLICY.md` — confirmed existing
+  repository path for dependency and release supply-chain policy.
 - `docs/runbooks/{local-development,production-operations}.md`
 
 These files make security, metering, observability, backup, privacy, accessibility, and rollback incremental rather than late hardening work.
@@ -185,6 +215,23 @@ class RoadmapGovernanceContractTest(unittest.TestCase):
         self.assertIn("two API/web instances", change)
         self.assertIn("n8n main/worker", change)
         self.assertIn("125% of the P90 30-day", change)
+        self.assertIn("HUM-M16-SECURITY-ACCEPTANCE", change)
+        self.assertIn("QG-M03-IMPORT-MALWARE-SAFETY", change)
+        self.assertIn("QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE", change)
+        for evidence_id in (
+            "EVID-M03-IMPORT-MALWARE-SAFETY",
+            "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+            "EVID-M09-PROMPT-TOOL-REGRESSION",
+            "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+            "EVID-M12-LLM-PROVIDER-ACTIVATION",
+            "EVID-M15-N8N-HARDENING",
+            "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+            "EVID-M16-DAST-API-SECURITY",
+            "EVID-M16-CI-TRUST-BOUNDARY",
+            "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+            "EVID-M16-RISK-ACCEPTANCE",
+        ):
+            self.assertIn(evidence_id, change)
         self.assertIn("No production deployment is authorized", adr)
 
     def test_proposed_adr_is_not_listed_as_accepted(self) -> None:
@@ -250,6 +297,41 @@ Master Bible and every affected derivative in one coherent change set.
 - Adopt M18 as two-to-three same-wedge hotels and 500–1,000 funded live minutes, with at least two renewals/second paid cycles/equivalent continuation orders and average staff satisfaction ≥4/5 with every material complaint dispositioned.
 - Adopt M19/M20/M21 caps of at most five, ten, and twenty active hotels; for M19 additionally require two consecutive green weeks, no unresolved critical issue, forecast utilization below 60% after the next property, support/fallback evidence, and positive projected cohort contribution. Require each rollout gate to freeze its sample and numeric safety, retention, contribution, onboarding, support, reliability, and capacity thresholds before expansion.
 - Require every paid activation to name its owner, INR cap, expiry date, quota-alert path, and shutoff/fallback rule before spend is enabled.
+- Preserve and make machine-blocking the existing secure-SDLC requirement that
+  controlled imports remain disabled until reviewed type/size, private
+  quarantine, malware, archive/path, formula-injection, tenant binding, audit,
+  and safe-deletion evidence passes. Adopt
+  `QG-M03-IMPORT-MALWARE-SAFETY` with comparator `all`,
+  required-evidence semantics, and
+  `EVID-M03-IMPORT-MALWARE-SAFETY`; require M16 revalidation before paid
+  production. This decision freezes no new numeric upload limit.
+- Preserve and make machine-blocking the existing release-security requirement
+  for dependency/secret/SAST/DAST/API/container/IaC checks as applicable, CI
+  trust boundaries, SBOM/provenance, artifact checksum/signature/attestation
+  verification, webhook/SSRF/replay, prompt/tool leakage, n8n, telemetry,
+  backup, incident/key-rotation, and time-bounded residual-risk evidence. Adopt
+  `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE` with comparator `all` and its named
+  M16 evidence set; unavailable required coverage blocks activation rather than
+  creating a false pass.
+- Adopt these stable blocking evidence IDs and exact ownership semantics:
+  `EVID-M03-IMPORT-MALWARE-SAFETY` belongs to M03;
+  `EVID-M07-WEBHOOK-SECURITY-SIMULATOR` to M07;
+  `EVID-M09-PROMPT-TOOL-REGRESSION` to M09;
+  `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE` and
+  `EVID-M12-LLM-PROVIDER-ACTIVATION` to their applicable M12 slices;
+  `EVID-M15-N8N-HARDENING` to M15; and
+  `EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`,
+  `EVID-M16-DAST-API-SECURITY`, `EVID-M16-CI-TRUST-BOUNDARY`,
+  `EVID-M16-UPLOAD-MALWARE-REVALIDATION`, and
+  `EVID-M16-RISK-ACCEPTANCE` to M16. Each remains `planned` until its named
+  milestone produces reviewable repository evidence; missing, rejected,
+  expired, or stale blocking evidence keeps the related feature, provider
+  slice, n8n deployment, or M17 activation disabled.
+- Adopt `HUM-M16-SECURITY-ACCEPTANCE` as a distinct M17 entry gate, separate
+  from `HUM-M16-GO-LIVE`. It requires an independent security reviewer,
+  evidence-linked residual-risk and compensating-control decisions, owner,
+  expiry/revalidation, and rollback/disable consequence. M17 remains blocked
+  unless both decisions are current and accepted.
 - Keep current public numeric pricing hypothetical and unchanged.
 - Record no data migration and no production/provider activation.
 - Define rollback as reverting CR/ADR/Bible/derived/machine files together while preserving M0/M1 history.
@@ -380,6 +462,20 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             "125% of the P90 30-day",
             "Automatic reservation confirmation is permitted only",
             "Pre-revenue public",
+            "QG-M03-IMPORT-MALWARE-SAFETY",
+            "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+            "HUM-M16-SECURITY-ACCEPTANCE",
+            "EVID-M03-IMPORT-MALWARE-SAFETY",
+            "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+            "EVID-M09-PROMPT-TOOL-REGRESSION",
+            "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+            "EVID-M12-LLM-PROVIDER-ACTIVATION",
+            "EVID-M15-N8N-HARDENING",
+            "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+            "EVID-M16-DAST-API-SECURITY",
+            "EVID-M16-CI-TRUST-BOUNDARY",
+            "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+            "EVID-M16-RISK-ACCEPTANCE",
             "Milestone 22 — Future-module portfolio gate",
         )
         for text in required:
@@ -432,10 +528,10 @@ Appendix S. Apply these exact section contracts:
 | §41 | Add four inventory-authority modes, permanent staff approval for reconciliation mode, one-hotel M17, cohort M18, numeric gate freeze, and stop/rollback rules. |
 | §42 | Add M22 portfolio selection; allow minimal PMS/OTA work to move earlier only to preserve truthful inventory. |
 | §43 | Add build-before-validation, external-inventory, unfunded-provider, payment-method, lead-data, and support-capacity risks with mitigations. |
-| §44 | Make security, privacy, metering, observability, accessibility, rollback, and evidence incremental for every milestone. |
+| §44 | Make security, privacy, metering, observability, accessibility, rollback, and evidence incremental for every milestone. Preserve the controlled-import malware boundary; define the M03 and M16 evidence-only security gates; adopt the exact M03/M07/M09/M12/M15/M16 blocking evidence IDs enumerated by CR-0001 with planned/verified/stale semantics and milestone ownership; require fail-closed CI/supply-chain and release assurance; and keep `HUM-M16-SECURITY-ACCEPTANCE` separate from go-live approval. |
 | §45 | Replace simple serial execution with dependency-gated planning, while keeping one approved implementation plan and evidence set per active milestone. |
 | Appendix F.1 (`/`, `/pricing`, `/demo`) | Remove mandatory n8n lead delivery; use a secure internal/manual lead path, preserve the login boundary, and label demos/pricing accurately. |
-| Appendix O | Add `HUM-M16-GO-LIVE`, eligible funding, inventory authority, provider-slice, staff transfer, and emergency-pause checks. |
+| Appendix O | Add distinct `HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE` decisions, eligible funding, inventory authority, provider-slice, staff transfer, import-malware, release-supply-chain, and emergency-pause checks. |
 | Appendix P | Keep 14-day first pilot separate from the cumulative M18 validation cohort; do not call the first pilot 30 days. |
 | Appendix Q | Add eligible-funding, inventory-authority, external-gate, and launch-profile records. |
 | Appendix R.2 | Add staged activation caps while preserving the 20-session synthetic-load evidence requirement. |
@@ -455,7 +551,7 @@ Do not alter reservation/payment/call state lists, official logo rules, current 
 
 - `ASSUMPTIONS_AND_CONSTRAINTS.md`: add unavailable-card constraint, eligible funding definition, simulator-only unpaid providers, candidate wedge as hypothesis, and inventory-authority requirement.
 - `DECISIONS_LOCKED.md`: add revenue-gated environment/promotion as ADR-0012; keep provider selection and public pricing undecided.
-- `OPEN_QUESTIONS_AND_EXTERNAL_GATES.md`: assign stable IDs from the approved design and list owner/evidence/revalidation requirements without marking them resolved.
+- `OPEN_QUESTIONS_AND_EXTERNAL_GATES.md`: assign stable IDs from the approved design plus `HUM-M16-SECURITY-ACCEPTANCE`, and list owner/evidence/revalidation requirements without marking them resolved.
 - Every external-decision record must include a calendar due date or an explicit milestone-entry due boundary, evidence references, expiry/revalidation date or trigger, and the concrete rollback/blocked-state consequence. Include `LEGAL-M15-N8N-LICENSE` as the machine-resolvable license decision already required by approved M15 scope; it does not replace or broaden `LEGAL-D-ACTIVATION`.
 - `CHANGE_CONTROL.md`: add the change-request directory; define `Proposed`, `Accepted`, `Implemented`, `Rejected`, and `Superseded`; require atomic CR/ADR approval when product and architecture change together; distinguish decision acceptance from completed propagation; and require final synchronized-diff acceptance before `Implemented`.
 - `DOCUMENT_PRECEDENCE.md`: state that approved design specs and proposed governance records remain non-authoritative until the accepted CR/ADR is propagated into the Bible; accepted CRs cannot silently override safety/legal/privacy rules.
@@ -735,7 +831,10 @@ Expected: current specs use one computed checksum; historical evidence remains u
 
 **Interfaces:**
 
-- Consumes: accepted M0/M1 status, the M1 human-accessibility gate, the revised Master Bible, and the CR-approved dependency model.
+- Consumes: accepted M0 plus M1 as implemented but still
+  `awaiting_human_acceptance`, the unresolved M1 human-accessibility gate, the
+  revised Master Bible, and the CR-approved dependency model. This wording must
+  not imply that M1 has been accepted.
 - Produces: the human-readable Stage A–C roadmap and executable contracts for pre-revenue discovery, transactional truth, and the integrated synthetic journey.
 
 - [ ] **Step 1: Write the failing milestone filename, heading, and dependency tests**
@@ -804,6 +903,50 @@ class RoadmapMilestoneContractTest(unittest.TestCase):
                     set(gates),
                     section_ids(content, "## External and human gates", "## Environment, provider, and spend boundary"),
                 )
+
+    def test_m03_imports_are_blocked_on_upload_security_evidence(self) -> None:
+        content = (
+            MILESTONES
+            / "MILESTONE_03_PROPERTY_AND_COMMERCIAL_CONFIGURATION.md"
+        ).read_text(encoding="utf-8")
+        for control in (
+            "allowlisted file types",
+            "per-type size limit",
+            "quarantine",
+            "malware scan",
+            "archive-bomb",
+            "path traversal",
+            "CSV/formula injection",
+            "private storage",
+            "tenant binding",
+            "redacted audit",
+            "safe deletion",
+        ):
+            self.assertIn(control, content)
+        self.assertIn("`QG-M03-IMPORT-MALWARE-SAFETY`", content)
+        self.assertIn("`EVID-M03-IMPORT-MALWARE-SAFETY`", content)
+        self.assertIn("disabled until the required evidence is verified", content)
+
+    def test_m07_and_m09_own_their_security_evidence(self) -> None:
+        expected = {
+            "MILESTONE_07_GUEST_PAYMENT_AND_MOBILE_BOOKING.md": {
+                "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+            },
+            "MILESTONE_09_SYNTHETIC_VOICE_FOUNDATION_AND_EVALUATION_SYSTEM.md": {
+                "EVID-M09-PROMPT-TOOL-REGRESSION",
+            },
+        }
+        for filename, evidence_ids in expected.items():
+            content = (MILESTONES / filename).read_text(encoding="utf-8")
+            self.assertTrue(
+                evidence_ids.issubset(
+                    section_ids(
+                        content,
+                        "## Required evidence",
+                        "## Rollback or disable path",
+                    )
+                )
+            )
 
     def test_old_m02_m10_contract_names_are_removed(self) -> None:
         old_names = (
@@ -897,10 +1040,24 @@ must carry every corresponding approved-design build and exit bullet:
 - M04: room conditions/blocks, rate/date rules, tax/policy evaluation, search, deterministic quote/versioning, inventory authority, and stale-data behavior. Exit covers capacity, policy, rate, tax, unavailable room, condition, timezone, stale inventory, and cross-tenant denial.
 - M05: enquiry, quote, hold/expiry/approval, reservation/manual confirmation, cancellation intake, no-show, check-in/out, room movement, repair commands, PostgreSQL exclusion/concurrency, idempotency, outbox, Celery/Beat. Exit covers last-room concurrency, overlap, expiry, state denial, outbox recovery, degraded operation, and tenant isolation.
 - M06: configuration progress/readiness, today/front-desk overview, one usability-selected room-status view, bookings, guests, holds, approvals, handoffs, payments, urgent mobile actions, and essential internal-admin review/change requests. Calendar/list/timeline/advanced variants and SSE require measured usability/value evidence; themes and WCAG 2.2 AA remain mandatory.
-- M07: `PropertyPaymentProvider` simulator; intent/link, signed webhook, idempotency, amount/currency/property checks, reconciliation, expiry/conflict, invoices, refund-request workflow; mobile review/policy/name/change/staff-help/pending/failure/resume/duplicate-tap/slow-network/no-WhatsApp paths. Guest revenue uses property accounts and screenshots never confirm payment.
+- M07: `PropertyPaymentProvider` simulator; intent/link, signed webhook, idempotency, amount/currency/property checks, reconciliation, expiry/conflict, invoices, refund-request workflow; mobile review/policy/name/change/staff-help/pending/failure/resume/duplicate-tap/slow-network/no-WhatsApp paths. Guest revenue uses property accounts and screenshots never confirm payment. Required evidence includes `EVID-M07-WEBHOOK-SECURITY-SIMULATOR`.
 - M08: provider interfaces/simulators, templates/localization, consent/opt-out, delivery status, retry/deduplication/retention, booking/payment continuation, confirmation, callback, handoff, and critical fallback.
-- M09: all approved Pipecat/runtime/tool/session/VAD/interruption/clarification/attempt/fallback/evidence, dataset/native-review, tariff/quota/timeout/latency/partial-failure/circuit scenarios, with no paid-provider selection.
+- M09: all approved Pipecat/runtime/tool/session/VAD/interruption/clarification/attempt/fallback/evidence, dataset/native-review, tariff/quota/timeout/latency/partial-failure/circuit scenarios, with no paid-provider selection. Required evidence includes `EVID-M09-PROMPT-TOOL-REGRESSION`.
 - M10: immutable telephony/STT/LLM/TTS/messaging/storage/retry/infrastructure usage, property/provider cost attribution, 70/85/100 alerts, active-call protection, next-session enforcement, plan/offer configuration, separate platform-billing simulator/records, canonical contribution, and provider-invoice reconciliation.
+
+M03's controlled-import contract must be fail-closed. It must define reviewed
+allowlisted file types and per-type size limits, private quarantine storage,
+malware scanning before parsing or publication, archive-bomb and path-traversal
+defenses (including archive entry normalization), CSV/formula-injection
+neutralization for imported and exported spreadsheet data, tenant/property
+binding on every object and job, redacted audit events, and safe deletion from
+quarantine, active storage, and lifecycle queues. Unscanned, scan-failed,
+unsupported, oversized, malformed, cross-tenant, or deletion-failed objects
+remain unavailable. The import feature remains disabled until
+`QG-M03-IMPORT-MALWARE-SAFETY` has comparator `all` with required-evidence
+semantics and `EVID-M03-IMPORT-MALWARE-SAFETY` is verified. The exact allowlist
+and size values are frozen in the M03 implementation plan from reviewed
+operational evidence; this roadmap plan invents no numeric upload threshold.
 
 Every contract must also include negative paths, tenant/security impact,
 quantitative gates inherited or approved for its scope, concrete evidence IDs,
@@ -950,7 +1107,10 @@ Expected: M0/M1 files remain unstaged and byte-identical; only M2–M10 contract
 
 **Interfaces:**
 
-- Consumes: accepted M5–M10 outputs, eligible funding, legal/inventory/provider evidence, and human approvals.
+- Encodes as future prerequisites: the planned M05–M10 contracts plus funding,
+  legal, inventory-authority, provider-eligibility, and human-approval evidence
+  that later execution must produce. Task 5 does not claim to consume
+  already-existing M05–M10 outputs or already-cleared external evidence.
 - Produces: customer-funded staging, one real route, telephone-quality profiles, assurance, one-to-twenty-hotel caps, and an evidence-gated future-module loop.
 
 - [ ] **Step 1: Extend the failing contract matrix to M11–M22**
@@ -965,7 +1125,7 @@ EXPECTED_M11_M22 = {
     "MILESTONE_14_INSIGHTS_BILLING_UI_AND_OPERATIONAL_ADMINISTRATION.md": ("M14", ("M06", "M10", "M13"), ()),
     "MILESTONE_15_MINIMAL_SAFE_N8N_AUTOMATION.md": ("M15", ("M05", "M08", "M11"), ("LEGAL-M15-N8N-LICENSE",)),
     "MILESTONE_16_INTEGRATED_PRODUCTION_READINESS_REVIEW.md": ("M16", ("M11", "M12", "M13", "M14", "M15"), ()),
-    "MILESTONE_17_ONE_HOTEL_PAID_SUPERVISED_PILOT.md": ("M17", ("M16",), ("HUM-M16-GO-LIVE",)),
+    "MILESTONE_17_ONE_HOTEL_PAID_SUPERVISED_PILOT.md": ("M17", ("M16",), ("HUM-M16-SECURITY-ACCEPTANCE", "HUM-M16-GO-LIVE")),
     "MILESTONE_18_TWO_TO_THREE_HOTEL_COMMERCIAL_VALIDATION.md": ("M18", ("M17",), ()),
     "MILESTONE_19_FIVE_HOTEL_READINESS_GATE.md": ("M19", ("M18",), ()),
     "MILESTONE_20_TEN_HOTEL_READINESS_GATE.md": ("M20", ("M19",), ()),
@@ -974,7 +1134,18 @@ EXPECTED_M11_M22 = {
 }
 ```
 
-Also add assertions that M17 contains `14 days` and `150`, M18 contains `500–1,000`, `at least two properties`, and `4/5`, M19/M20/M21 contain the caps `five`, `ten`, and `twenty`, and the old M11–M16 names no longer exist.
+Also add assertions that M17 contains `14 days`, `150`,
+`HUM-M16-SECURITY-ACCEPTANCE`, and `HUM-M16-GO-LIVE`; M18 contains
+`500–1,000`, `at least two properties`, and `4/5`; M19/M20/M21 contain the
+caps `five`, `ten`, and `twenty`; M12's exact required-evidence set contains
+`EVID-M12-WEBHOOK-SECURITY-REAL-SLICE` and
+`EVID-M12-LLM-PROVIDER-ACTIVATION`; M15's exact required-evidence set contains
+`EVID-M15-N8N-HARDENING`; M16 contains
+`QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`,
+`EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`,
+`EVID-M16-DAST-API-SECURITY`, `EVID-M16-CI-TRUST-BOUNDARY`,
+`EVID-M16-UPLOAD-MALWARE-REVALIDATION`, and
+`EVID-M16-RISK-ACCEPTANCE`; and the old M11–M16 names no longer exist.
 
 - [ ] **Step 2: Run the extended test and confirm M11–M22 are absent/stale**
 
@@ -1002,11 +1173,11 @@ Create M17–M22 with the standard template; do not duplicate the M16 assurance 
 | ID | Required dependencies/gates | Required boundary/outcome |
 |---|---|---|
 | M11 | M05–M10, `COM-D-FUNDS`, `LEGAL-D-ACTIVATION`, two additional qualified candidates, signed inventory-authority arrangement | Customer-funded production-like staging, immutable builds/migrations, secrets, managed PostgreSQL backup/PITR, private storage, monitoring, rollback/restore, compact compute, separate Celery worker/Beat processes where safe, voice isolation. No live guest traffic. |
-| M12 | M07–M11 and `PROVIDER-D-ELIGIBILITY` per slice | Independently accept telephony/transfer, STT, exact-ID LLM, TTS, WhatsApp, and property-payment slices; one funded primary route is enough unless evidence requires a secondary. Every activation records owner, INR cap, expiry, quota alert, and shutoff/fallback. |
+| M12 | M07–M11 and `PROVIDER-D-ELIGIBILITY` per slice | Independently accept telephony/transfer, STT, exact-ID LLM, TTS, WhatsApp, and property-payment slices; one funded primary route is enough unless evidence requires a secondary. Every activation records owner, INR cap, expiry, quota alert, and shutoff/fallback. Applicable slices require `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE`; the LLM slice also requires `EVID-M12-LLM-PROVIDER-ACTIVATION`. |
 | M13 | M12 | Real selected route over 8 kHz; independent `en-IN`, `hi-IN`, and approved Hinglish profiles; transfer gate; disabled unpassed languages. Each enabled routing profile independently meets the dataset/native-review minima; results are not pooled across profiles. |
 | M14 | M06 + M10 + M13 | Insights, usage/billing UI, internal operational administration; recurring self-service billing remains deferred until pricing/onboarding repeatability. |
-| M15 | M05 + M08 + M11 + `LEGAL-M15-N8N-LICENSE` | Minimal safe n8n, sanitized signed events, approved credentials, non-authoritative workflows, queue mode only after measured need. |
-| M16 | M11–M15 | Independent integrated production-readiness review, 20-session synthetic load, security/tenant/accessibility/legal/restore/incident/manual-operation evidence; freezes all required pilot thresholds. |
+| M15 | M05 + M08 + M11 + `LEGAL-M15-N8N-LICENSE` | Minimal safe n8n, sanitized signed events, approved credentials, non-authoritative workflows, queue mode only after measured need, and verified `EVID-M15-N8N-HARDENING` before enablement. |
+| M16 | M11–M15 | Independent integrated production-readiness review, 20-session synthetic load, security/tenant/accessibility/legal/restore/incident/manual-operation evidence; freezes all required pilot thresholds and prepares the distinct security-risk and go-live decisions required before M17. |
 
 M11 must preserve the approved cardless pilot-fee path: StayZa-owned bank
 transfer, UPI, invoice, or payment link only with verified settlement, GST,
@@ -1022,17 +1193,40 @@ independently resolvable nested instances with the exact IDs
 the parent plus all six instances, each with independent
 status/evidence/expiry/rollback.
 
-M16 must enumerate, not summarize, dependency, secret, SAST, container, and IaC
-scans plus webhook, SSRF, replay, prompt-leakage, quota-abuse, insider,
-supply-chain, n8n-tampering, telemetry, and backup-compromise tests. It also
-retains migration rehearsal, measured restore/RPO/RTO, 20-session synthetic
-voice load, accessibility, low-cost Android/slow-network, legal/provider/human
-decisions, rollback, emergency pause, manual-operation, support, and incident
-drills.
+M16 must enumerate, not summarize, dependency, secret, SAST, DAST, API,
+container, and IaC security checks as applicable; SBOM, dependency provenance,
+artifact checksum/signature/attestation and verification; CI trust-boundary and
+cache-poisoning tests; upload-malware and controlled-import revalidation;
+webhook, SSRF, replay, prompt-leakage, quota-abuse, insider, supply-chain,
+n8n-tampering, telemetry, and backup-compromise tests; and explicit
+time-bounded risk-acceptance evidence. It also retains migration rehearsal,
+measured restore/RPO/RTO, 20-session synthetic voice load, accessibility,
+low-cost Android/slow-network, legal/provider/human decisions, rollback,
+emergency pause, manual-operation, support, and incident drills.
+
+The M16 assurance matrix must carry
+`QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE` with comparator `all` and
+required-evidence semantics plus
+`EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`,
+`EVID-M16-DAST-API-SECURITY`, `EVID-M16-CI-TRUST-BOUNDARY`,
+`EVID-M16-UPLOAD-MALWARE-REVALIDATION`, and
+`EVID-M16-RISK-ACCEPTANCE`. It must also revalidate
+`QG-M03-IMPORT-MALWARE-SAFETY`; no new numeric security threshold is implied.
+Where a tool or scanner is not yet funded, licensed, or deployed, the matrix
+records that state and blocks the applicable activation rather than claiming
+coverage.
+
+M16 prepares two distinct responsible-human decisions for M17:
+`HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE`. The security decision
+must name the security owner, independent approver role, exact evidence IDs,
+accepted residual risks and compensating controls, expiry or revalidation
+trigger, blocked milestone, and rollback/disable consequence. M17 remains
+blocked unless both decisions are current and accepted; neither decision may
+stand in for the other.
 
 - [ ] **Step 5: Write M17–M22 as controlled rollout gates**
 
-- M17: one paid property, 14 days, up to the documented 150 included live AI minutes unless a separately approved offer changes it; staff tests → shadow/after-hours → supervised calls; early-call review; pause at property/language/provider/global levels; automatic normal booking only for inventory arrangements 1/2/4 after safety stays green; arrangement 3 always staff-approved.
+- M17: one paid property, 14 days, up to the documented 150 included live AI minutes unless a separately approved offer changes it; entry requires both `HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE`; staff tests → shadow/after-hours → supervised calls; early-call review; pause at property/language/provider/global levels; automatic normal booking only for inventory arrangements 1/2/4 after safety stays green; arrangement 3 always staff-approved.
 - M18: two-to-three same-wedge properties, cumulative 500–1,000 funded minutes, non-negative per-property contribution at the approved expected-usage percentile, at least two renewals/second cycles/equivalent orders, staff satisfaction average ≥4/5, complaint dispositions, and explicit go/revise/stop decision.
 - M19: authorizes at most five only after two consecutive green weeks, no unresolved critical issue, <60% forecast voice utilization after the next property, support/fallback evidence, and positive projected cohort contribution.
 - M20: authorizes at most ten; adds instances/database controls/SLO process/second route only when measured need, contract, or error-budget evidence justifies them.
@@ -1187,8 +1381,12 @@ git commit -m "docs: align product discovery and commercial gates"
 - Modify: `docs/03-architecture/PROVIDER_ADAPTERS.md`
 - Modify: `docs/03-architecture/FEATURE_FLAG_STRATEGY.md`
 - Modify: `docs/03-architecture/INTEGRATION_CONTRACTS.md`
+- Modify: `docs/03-architecture/WEBHOOK_CONTRACTS.md`
 - Modify: `docs/04-voice-ai/VOICE_AI_SPEC.md`
 - Modify: `docs/04-voice-ai/STT_TTS_LLM_TELEPHONY.md`
+- Modify: `docs/04-voice-ai/PROMPT_AND_GUARDRAIL_POLICY.md`
+- Modify: `docs/04-voice-ai/PROMPT_REGISTRY.md`
+- Modify: `docs/04-voice-ai/TOOL_CONTRACTS.md`
 - Modify: `docs/04-voice-ai/VOICE_EVALUATION_PLAN.md`
 - Modify: `docs/04-voice-ai/VOICE_COST_AND_LATENCY_BUDGET.md`
 - Modify: `docs/04-voice-ai/LANGUAGE_ROLLOUT.md`
@@ -1237,6 +1435,43 @@ def test_sarvam_is_only_an_optional_challenger(self) -> None:
     self.assertIn("Sarvam", matrix)
     self.assertIn("optional India-focused challenger", matrix)
     self.assertIn("does not select or replace", matrix)
+
+def test_webhook_contracts_fail_closed_and_have_staged_evidence(self) -> None:
+    webhooks = (ROOT / "docs/03-architecture/WEBHOOK_CONTRACTS.md").read_text(encoding="utf-8")
+    for control in (
+        "raw body",
+        "signature verification before parsing",
+        "timestamp and replay window",
+        "deduplication and idempotency",
+        "tenant, property, and provider binding",
+        "key rotation",
+        "body-size limit",
+        "redirect",
+        "DNS",
+        "private, loopback, link-local, or metadata IP",
+    ):
+        self.assertIn(control, webhooks)
+    self.assertIn("`EVID-M07-WEBHOOK-SECURITY-SIMULATOR`", webhooks)
+    self.assertIn("`EVID-M12-WEBHOOK-SECURITY-REAL-SLICE`", webhooks)
+
+def test_prompt_and_tool_activation_requires_regression_evidence(self) -> None:
+    policy = (ROOT / "docs/04-voice-ai/PROMPT_AND_GUARDRAIL_POLICY.md").read_text(encoding="utf-8")
+    registry = (ROOT / "docs/04-voice-ai/PROMPT_REGISTRY.md").read_text(encoding="utf-8")
+    tools = (ROOT / "docs/04-voice-ai/TOOL_CONTRACTS.md").read_text(encoding="utf-8")
+    for control in (
+        "indirect prompt injection",
+        "tenant-bound context",
+        "secret and PII exclusion",
+        "output minimization",
+        "provider retention and training terms",
+        "redaction",
+    ):
+        self.assertIn(control, policy)
+    for control in ("version", "rollback", "`EVID-M09-PROMPT-TOOL-REGRESSION`"):
+        self.assertIn(control, registry)
+    for control in ("allowlist", "schema", "authorization", "idempotency"):
+        self.assertIn(control, tools)
+    self.assertIn("`EVID-M12-LLM-PROVIDER-ACTIVATION`", tools)
 ```
 
 - [ ] **Step 2: Run the voice/provider tests and observe the stale sequencing**
@@ -1252,12 +1487,42 @@ Expected: FAIL on M9/M12/M13 sequencing, per-profile activation, and transfer-ga
 - `SYSTEM_ARCHITECTURE.md`: keep the modular-monolith/domain boundaries; show deterministic M4/M5 services before voice and separate synthetic, funded-staging, pilot, and scale deployments.
 - `SUBDOMAIN_AND_NETWORK_ARCHITECTURE.md`: preserve logical public/app/admin/api/hooks/voice boundaries even when early compatible web/API processes share compute. Voice becomes independently controllable before live calls.
 - `PROVIDER_ADAPTERS.md` and `INTEGRATION_CONTRACTS.md`: define one independently accepted slice per telephony/transfer, streaming STT, exact-ID text LLM, streaming TTS, WhatsApp, and property payment adapter. Each slice records dated eligibility, activation owner, INR cap, expiry date, quota alert, shutoff/fallback, terms, data region, provider/model/voice IDs, normalized errors, latency, usage, circuit state, rollback, and evidence.
+- `WEBHOOK_CONTRACTS.md`: require capture of the exact raw body and
+  signature verification before parsing; bounded body sizes; timestamp checks
+  and a defined replay window; provider-event deduplication and scoped
+  idempotency; tenant, property, merchant/account, endpoint, and provider
+  binding; redacted trace/audit records; and dual-key or equivalent tested key
+  rotation. Any outbound provider URL, callback, media fetch, or redirect must
+  use approved schemes/hosts, revalidate every redirect and DNS resolution,
+  reject credentials in URLs, and block private, loopback, link-local,
+  multicast, reserved, and cloud-metadata IP ranges including DNS-rebinding
+  outcomes. M07 simulator acceptance requires
+  `EVID-M07-WEBHOOK-SECURITY-SIMULATOR`; each relevant M12 real slice requires
+  `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE`. Invalid, stale, duplicate,
+  oversized, unbound, or unsafe-destination events never change booking or
+  payment truth.
 - `FEATURE_FLAG_STRATEGY.md`: add independently disabled language, property, provider-route, auto-confirmation, transfer, WhatsApp, payment, and global emergency flags. Default every real-provider flag off until its gate passes.
 
 - [ ] **Step 4: Align voice evaluation and language documents**
 
 - `VOICE_AI_SPEC.md` and `VOICE_RUNTIME_ARCHITECTURE.md`: M9 uses Pipecat/Pipecat Flows boundaries, deterministic simulators, typed authenticated tools, VAD/interruption/clarification/maximum-attempt/fallback behavior, and no unverified inventory/payment statements.
 - `STT_TTS_LLM_TELEPHONY.md`: preserve current approved provider preferences as candidates, not selections; add checked-date/official-source fields; add Sarvam only as an optional India-focused challenger. Paid/unavailable candidates cannot block M9 and cannot be claimed tested.
+- `PROMPT_AND_GUARDRAIL_POLICY.md`, `PROMPT_REGISTRY.md`, and
+  `TOOL_CONTRACTS.md`: model direct and indirect prompt injection from property
+  documents, knowledge, messages, provider content, and tool outputs; assemble
+  only tenant/property-bound context; exclude secrets and unnecessary PII from
+  prompts, traces, evaluations, and provider payloads; minimize and redact tool
+  output; and record provider retention, training-use, region, deletion, and
+  logging terms before activation. Tools use an explicit allowlist, typed input
+  and output schemas, authenticated service identity, server-side tenant/RBAC
+  authorization, scoped idempotency for side effects, bounded output, and no
+  arbitrary SQL/HTTP. Every prompt/tool/model/provider combination records
+  version, approval, regression dataset, rollback version, and disable flag.
+  M09 requires verified `EVID-M09-PROMPT-TOOL-REGRESSION`; an M12 LLM slice
+  also requires `EVID-M12-LLM-PROVIDER-ACTIVATION` before its flag can be
+  enabled. Regression evidence covers injection resistance, cross-tenant
+  isolation, unauthorized tool denial, output minimization, redaction, critical
+  field truth, and rollback.
 - `VOICE_DATASET_SPEC.md`, `VOICE_EVALUATION_PLAN.md`, and `CALL_QUALITY_MONITORING.md`: preserve ≥500 utterances and ≥100 complete booking conversations, ≥20 native reviewers with average ≥4.3/5, ≥99% confirmed critical-field correctness, zero incorrect confirmed bookings, and real-route 8 kHz/noise/accent/code-mixing/date/price/name/interruption/network tests. Apply the dataset and reviewer minima independently to every enabled `en-IN`, `hi-IN`, or approved Hinglish routing profile; do not pool results across profiles. Add transfer success ≥95% over ≥50 controlled attempts with zero silent loss and an approved fallback for every failure.
 - `VOICE_COST_AND_LATENCY_BUDGET.md`: preserve median audio start ≤1.2 s and p95 ≤2.5 s; separate synthetic estimate, provider benchmark, staging forecast, pilot actual, and scale budget. An active call is never cut because a quota threshold is reached.
 - `LANGUAGE_ROLLOUT.md`: model `en-IN`, `hi-IN`, and approved Hinglish/code-mixing routing profiles explicitly. Each passes independently; a failing profile stays disabled and unclaimed. Write exactly `Telugu: disabled`, `Marathi: disabled`, and `Malayalam: disabled`.
@@ -1279,7 +1544,7 @@ Expected: tests PASS; every search hit is explicitly historical, conditional, or
 - [ ] **Step 6: Commit the phased voice/provider contract**
 
 ```powershell
-git add docs/03-architecture/SYSTEM_ARCHITECTURE.md docs/03-architecture/SUBDOMAIN_AND_NETWORK_ARCHITECTURE.md docs/03-architecture/PROVIDER_ADAPTERS.md docs/03-architecture/FEATURE_FLAG_STRATEGY.md docs/03-architecture/INTEGRATION_CONTRACTS.md docs/04-voice-ai/VOICE_AI_SPEC.md docs/04-voice-ai/STT_TTS_LLM_TELEPHONY.md docs/04-voice-ai/VOICE_EVALUATION_PLAN.md docs/04-voice-ai/VOICE_COST_AND_LATENCY_BUDGET.md docs/04-voice-ai/LANGUAGE_ROLLOUT.md docs/04-voice-ai/VOICE_DATASET_SPEC.md docs/04-voice-ai/CALL_QUALITY_MONITORING.md docs/04-voice-ai/CONVERSATION_FLOWS.md docs/04-voice-ai/VOICE_RUNTIME_ARCHITECTURE.md tests/repository/test_roadmap_document_contract.py machine/documentation-manifest.json
+git add docs/03-architecture/SYSTEM_ARCHITECTURE.md docs/03-architecture/SUBDOMAIN_AND_NETWORK_ARCHITECTURE.md docs/03-architecture/PROVIDER_ADAPTERS.md docs/03-architecture/FEATURE_FLAG_STRATEGY.md docs/03-architecture/INTEGRATION_CONTRACTS.md docs/03-architecture/WEBHOOK_CONTRACTS.md docs/04-voice-ai/VOICE_AI_SPEC.md docs/04-voice-ai/STT_TTS_LLM_TELEPHONY.md docs/04-voice-ai/PROMPT_AND_GUARDRAIL_POLICY.md docs/04-voice-ai/PROMPT_REGISTRY.md docs/04-voice-ai/TOOL_CONTRACTS.md docs/04-voice-ai/VOICE_EVALUATION_PLAN.md docs/04-voice-ai/VOICE_COST_AND_LATENCY_BUDGET.md docs/04-voice-ai/LANGUAGE_ROLLOUT.md docs/04-voice-ai/VOICE_DATASET_SPEC.md docs/04-voice-ai/CALL_QUALITY_MONITORING.md docs/04-voice-ai/CONVERSATION_FLOWS.md docs/04-voice-ai/VOICE_RUNTIME_ARCHITECTURE.md tests/repository/test_roadmap_document_contract.py machine/documentation-manifest.json
 git diff --cached --check
 git commit -m "docs: phase voice provider and language activation"
 ```
@@ -1325,6 +1590,25 @@ def test_messaging_is_simulated_before_the_funded_real_slice(self) -> None:
     self.assertIn("deterministic simulators", messaging)
     self.assertIn("Milestone 12", messaging)
     self.assertIn("PROVIDER-D-ELIGIBILITY", messaging)
+
+def test_n8n_activation_requires_hardening_and_restore_evidence(self) -> None:
+    n8n = (ROOT / "docs/05-automation-messaging/N8N_AUTOMATION_SPEC.md").read_text(encoding="utf-8")
+    credentials = (ROOT / "docs/05-automation-messaging/N8N_CREDENTIAL_AND_LICENSE_POLICY.md").read_text(encoding="utf-8")
+    for control in (
+        "network and admin isolation",
+        "MFA or SSO where supported",
+        "node and plugin allowlist",
+        "community nodes",
+        "workflow version",
+        "signature or integrity",
+        "execution-data redaction and retention",
+        "egress allowlist",
+        "sanitized authenticated inputs",
+    ):
+        self.assertIn(control, n8n)
+    for control in ("encryption-key backup", "recovery", "restore drill"):
+        self.assertIn(control, credentials)
+    self.assertIn("`EVID-M15-N8N-HARDENING`", n8n)
 ```
 
 - [ ] **Step 2: Run the tests and confirm old n8n timing fails**
@@ -1343,10 +1627,35 @@ Expected: FAIL until the documents distinguish M2, M5, M8, M12, and M15 responsi
 
 - [ ] **Step 4: Align n8n license, credentials, deployment, and vendor gates**
 
-- `N8N_AUTOMATION_SPEC.md`: state that n8n is not required for M2 lead intake; introduce it in M15 only for proven communication/internal-operation workflows; start minimal single-node or another written justification; add queue mode only after measured execution volume, reliability, or isolation requires it.
-- `N8N_CREDENTIAL_AND_LICENSE_POLICY.md`: require written commercial-use approval for the exact service model; use signed sanitized events and StayZa-owned credentials; keep hotel-owned provider credentials in the encrypted adapter layer unless written licensing explicitly permits otherwise.
+- `N8N_AUTOMATION_SPEC.md`: state that n8n is not required for M2 lead intake;
+  introduce it in M15 only for proven communication/internal-operation
+  workflows; start minimal single-node or another written justification; add
+  queue mode only after measured execution volume, reliability, or isolation
+  requires it. Require network and admin isolation, least-privilege operator
+  access, MFA or SSO where supported, node/plugin allowlisting, and no arbitrary
+  community node without security/license review and an approved version.
+  Workflow promotion requires versioned export, reviewer approval, signature or
+  equivalent integrity verification, rollback version, sanitized authenticated
+  inputs, an explicit egress allowlist, and negative tests proving n8n remains
+  non-authoritative. Execution data is minimized, redacted, access-controlled,
+  and deleted under an explicit retention schedule.
+- `N8N_CREDENTIAL_AND_LICENSE_POLICY.md`: require written commercial-use
+  approval for the exact service model; use signed sanitized events and
+  StayZa-owned credentials; keep hotel-owned provider credentials in the
+  encrypted adapter layer unless written licensing explicitly permits
+  otherwise. Define n8n encryption-key custody, versioned backup, recovery and
+  rotation, restore without credential disclosure, and a measured restore
+  drill. Backups, execution records, logs, and exports must not expose secrets
+  or unredacted tenant data.
 - `VENDOR_AND_PROVIDER_RISK.md`: add per-slice eligibility expiry, payment-method feasibility, data-use/retention/region/support/exit evidence, and a disabled-by-default fallback.
 - `COMPLIANCE_AND_LEGAL_GATES.md`: keep `LEGAL-D-ACTIVATION` scoped to M11 recording/privacy/terms/invoicing-GST/refund/support/DPA readiness; add separate `LEGAL-M15-N8N-LICENSE` for the exact n8n service model. Both records require owner, due boundary, evidence, expiry/revalidation, and rollback/blocked-state consequence.
+
+M15 acceptance requires verified `EVID-M15-N8N-HARDENING` covering the exact
+deployed topology, admin boundary, authentication capability, allowlisted
+nodes/plugins, workflow integrity review, input authentication/sanitization,
+egress destinations, execution-data redaction/retention, encryption-key
+backup/recovery, restore drill, credential boundary, rollback, and
+non-authoritative behavior. Missing evidence keeps n8n disabled.
 
 - [ ] **Step 5: Validate and refresh the manifest**
 
@@ -1379,8 +1688,14 @@ git commit -m "docs: defer n8n behind safe automation gates"
 - Modify: `docs/06-security/PRIVACY_AND_RETENTION.md`
 - Modify: `docs/06-security/SECURE_SDLC.md`
 - Modify: `docs/06-security/SECURITY_TEST_PLAN.md`
+- Modify: `docs/06-security/SECURITY_ARCHITECTURE.md`
+- Modify: `docs/06-security/INCIDENT_RESPONSE.md`
+- Modify: `docs/06-security/ACCESS_REVIEW_AND_KEY_ROTATION.md`
+- Modify: `docs/06-security/DATA_CLASSIFICATION.md`
+- Modify: `docs/03-architecture/MULTI_TENANCY_AND_RBAC.md`
 - Modify: `docs/07-engineering/ENVIRONMENT_SETUP.md`
 - Modify: `docs/07-engineering/CI_CD.md`
+- Modify: `docs/07-engineering/DEPENDENCY_AND_VERSION_POLICY.md`
 - Modify: `docs/07-engineering/DEPLOYMENT_AND_INFRASTRUCTURE.md`
 - Modify: `docs/07-engineering/FINOPS_AND_COST_CONTROLS.md`
 - Modify: `docs/07-engineering/DEFINITION_OF_DONE.md`
@@ -1430,6 +1745,38 @@ def test_each_milestone_owns_proportional_controls(self) -> None:
     dod = (ROOT / "docs/07-engineering/DEFINITION_OF_DONE.md").read_text(encoding="utf-8")
     for control in ("Security", "Privacy", "Tenant isolation", "Metering", "Observability", "Accessibility", "Rollback", "Evidence"):
         self.assertIn(control, dod)
+
+def test_security_authorities_cover_tenant_incident_and_key_boundaries(self) -> None:
+    architecture = (ROOT / "docs/06-security/SECURITY_ARCHITECTURE.md").read_text(encoding="utf-8")
+    tenancy = (ROOT / "docs/03-architecture/MULTI_TENANCY_AND_RBAC.md").read_text(encoding="utf-8")
+    incident = (ROOT / "docs/06-security/INCIDENT_RESPONSE.md").read_text(encoding="utf-8")
+    keys = (ROOT / "docs/06-security/ACCESS_REVIEW_AND_KEY_ROTATION.md").read_text(encoding="utf-8")
+    for control in ("RLS", "object-storage isolation", "cross-tenant denial", "time-bounded support access", "separation of duties"):
+        self.assertIn(control, architecture + tenancy)
+    for trigger in ("webhook replay", "prompt leakage", "cost abuse", "CI or supply-chain compromise", "n8n tampering", "telemetry compromise", "backup compromise"):
+        self.assertIn(trigger, incident)
+    for control in ("rotation drill", "credential-compromise", "rollback", "evidence preservation"):
+        self.assertIn(control, keys + incident)
+
+def test_release_supply_chain_is_fail_closed_and_auditable(self) -> None:
+    ci = (ROOT / "docs/07-engineering/CI_CD.md").read_text(encoding="utf-8")
+    dependency = (ROOT / "docs/07-engineering/DEPENDENCY_AND_VERSION_POLICY.md").read_text(encoding="utf-8")
+    release = (ROOT / "docs/07-engineering/RELEASE_PROCESS.md").read_text(encoding="utf-8")
+    combined = ci + dependency + release
+    for control in (
+        "immutable commit or digest",
+        "least-privilege GITHUB_TOKEN",
+        "untrusted fork",
+        "cache poisoning",
+        "SBOM",
+        "provenance",
+        "artifact checksum",
+        "signature or attestation",
+        "vulnerability remediation",
+        "time-bounded risk exception",
+    ):
+        self.assertIn(control, combined)
+    self.assertIn("`QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`", combined)
 ```
 
 - [ ] **Step 2: Run the tests and confirm old environment assumptions fail**
@@ -1442,9 +1789,12 @@ Expected: FAIL until all seven environment stages and their control boundaries a
 
 - [ ] **Step 3: Align security and delivery lifecycle controls**
 
-- `THREAT_MODEL.md` and `SECURITY_TEST_PLAN.md`: add business-lead abuse/data leakage, provider cost abuse, unfunded live traffic, preview-secret leakage, cross-property flags, webhook and SSRF abuse, replay, prompt leakage/tool abuse, quota abuse, insider, supply-chain, n8n tampering, telemetry compromise, inventory staleness, and backup compromise. Map mitigations/evidence to the milestone where exposure begins and include the complete M16 assurance matrix.
+- `THREAT_MODEL.md` and `SECURITY_TEST_PLAN.md`: add business-lead abuse/data leakage, provider cost abuse, unfunded live traffic, preview-secret leakage, cross-property flags, webhook and SSRF abuse, replay, prompt leakage/tool abuse, quota abuse, malicious/oversized/archive-bomb/path-traversal/CSV-formula file imports, insider, supply-chain, n8n tampering, telemetry compromise, inventory staleness, and backup compromise. Map mitigations/evidence to the milestone where exposure begins and include the complete M16 assurance matrix. Preserve the existing upload type/size/malware requirement and bind it to `QG-M03-IMPORT-MALWARE-SAFETY`, `EVID-M03-IMPORT-MALWARE-SAFETY`, and M16 revalidation.
 - `PRIVACY_AND_RETENTION.md`: preserve approved retention/recording policy; classify pre-revenue leads separately; prohibit guest/operational data in public lead intake; require consent, minimization, export, deletion, backup, and retention behavior.
-- `SECURE_SDLC.md`, `CI_CD.md`, and `RELEASE_PROCESS.md`: require threat/test review, dependency/secret/SAST/container/IaC checks where applicable, immutable build/migration evidence, feature-flag rollback, environment promotion evidence, and responsible-human gates in proportion to each milestone.
+- `SECURITY_ARCHITECTURE.md`, `MULTI_TENANCY_AND_RBAC.md`, and `DATA_CLASSIFICATION.md`: map every new public, configuration, import, payment, messaging, voice, support, admin, storage, analytics, and automation surface to its data class, tenant/property scope, permission matrix, PostgreSQL RLS/storage-isolation boundary, cross-tenant denial tests, time-bounded support-access rule, separation-of-duties rule, audit evidence, and fail-closed behavior.
+- `INCIDENT_RESPONSE.md` and `ACCESS_REVIEW_AND_KEY_ROTATION.md`: add stage-specific owners, detection, containment, notification/escalation, evidence preservation, customer/legal decision points, kill switches, rollback, and recovery for webhook replay, prompt or PII leakage, provider/cost abuse, CI or software-supply-chain compromise, n8n tampering, telemetry compromise, backup compromise, and credential/key compromise. Require access-review, key/credential rotation, rollback, and restore drills before the applicable M16 acceptance.
+- `SECURE_SDLC.md`, `DEPENDENCY_AND_VERSION_POLICY.md`, `CI_CD.md`, and `RELEASE_PROCESS.md`: require threat/test review; pinned lockfiles, runtime/model IDs, container base digests, and third-party GitHub Actions by immutable commit or digest; least-privilege `GITHUB_TOKEN`; protected branches/environments and required review; isolation of untrusted-fork workflows with no production secrets; cache-key/content verification and cache-poisoning defenses; dependency provenance/license/maintenance review; SBOM generation linked to the exact release artifact; artifact checksum plus signature or attestation and verification before promotion; and SAST, secret, dependency, DAST, API-security, container, and IaC checks where applicable. Preserve the existing vulnerability remediation policy: unresolved critical/high findings block release unless the responsible human explicitly accepts a time-bounded exception with owner, expiry, compensating controls, evidence, and rollback. Do not invent numeric remediation-day targets in this documentation revision; any future numeric SLA requires its own approved source and machine gate. Do not claim a scanner, signing service, or paid control exists until verified; unavailable required coverage blocks activation.
+- The release-security set must produce `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, `EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, `EVID-M16-DAST-API-SECURITY`, `EVID-M16-CI-TRUST-BOUNDARY`, and `EVID-M16-RISK-ACCEPTANCE`, and must route the distinct `HUM-M16-SECURITY-ACCEPTANCE` decision without replacing `HUM-M16-GO-LIVE`.
 
 - [ ] **Step 4: Align environments, topology, FinOps, and simulators**
 
@@ -1459,7 +1809,7 @@ Expected: FAIL until all seven environment stages and their control boundaries a
 - `LOAD_AND_CHAOS_TEST_PLAN.md`: preserve ≥20 concurrent synthetic voice sessions for M16; add measured utilization/capacity expansion before sustained forecast exceeds 60%, provider/Redis/storage/database degradation, and budget/quota failure.
 - `SLO_AND_SLA_POLICY.md`: preserve 99.9% core transactional API and 99.5% dashboard/voice-path internal objectives without advertising them as contractual uptime.
 - `BACKUP_AND_DR_RUNBOOK.md`: preserve transactional RPO ≤15 minutes and major-failure RTO ≤4 hours; require measured restore evidence before M16.
-- `OBSERVABILITY_RUNBOOK.md`, `RISK_REGISTER.md`, `ON_CALL_AND_SUPPORT_RUNBOOK.md`, `OPERATIONS_MANUAL.md`, and `production-operations.md`: add stage-specific cost, provider, voice-quality, booking/payment/tenant, support-capacity, emergency-pause, degraded/manual-operation, incident, and rollback signals. Make production procedures conditional until their environment exists.
+- `OBSERVABILITY_RUNBOOK.md`, `RISK_REGISTER.md`, `ON_CALL_AND_SUPPORT_RUNBOOK.md`, `OPERATIONS_MANUAL.md`, and `production-operations.md`: add stage-specific cost, provider, voice-quality, booking/payment/tenant, malicious-import, CI/supply-chain, prompt/data-leakage, webhook/replay/SSRF, n8n, telemetry, backup, support-capacity, emergency-pause, degraded/manual-operation, incident, and rollback signals. Make production procedures conditional until their environment exists.
 
 - [ ] **Step 6: Validate the document set and refresh the manifest**
 
@@ -1475,7 +1825,7 @@ Expected: tests and repository validation PASS; documentation contains no claim 
 - [ ] **Step 7: Commit incremental security and operational controls**
 
 ```powershell
-git add docs/06-security/THREAT_MODEL.md docs/06-security/PRIVACY_AND_RETENTION.md docs/06-security/SECURE_SDLC.md docs/06-security/SECURITY_TEST_PLAN.md docs/07-engineering/ENVIRONMENT_SETUP.md docs/07-engineering/CI_CD.md docs/07-engineering/DEPLOYMENT_AND_INFRASTRUCTURE.md docs/07-engineering/FINOPS_AND_COST_CONTROLS.md docs/07-engineering/DEFINITION_OF_DONE.md docs/07-engineering/QA_ACCEPTANCE.md docs/07-engineering/LOAD_AND_CHAOS_TEST_PLAN.md docs/07-engineering/SLO_AND_SLA_POLICY.md docs/07-engineering/BACKUP_AND_DR_RUNBOOK.md docs/07-engineering/OBSERVABILITY_RUNBOOK.md docs/07-engineering/RELEASE_PROCESS.md docs/07-engineering/PROVIDER_SIMULATORS.md docs/07-engineering/RISK_REGISTER.md docs/07-engineering/ON_CALL_AND_SUPPORT_RUNBOOK.md docs/07-engineering/OPERATIONS_MANUAL.md docs/runbooks/local-development.md docs/runbooks/production-operations.md tests/repository/test_roadmap_document_contract.py machine/documentation-manifest.json
+git add docs/06-security/THREAT_MODEL.md docs/06-security/PRIVACY_AND_RETENTION.md docs/06-security/SECURE_SDLC.md docs/06-security/SECURITY_TEST_PLAN.md docs/06-security/SECURITY_ARCHITECTURE.md docs/06-security/INCIDENT_RESPONSE.md docs/06-security/ACCESS_REVIEW_AND_KEY_ROTATION.md docs/06-security/DATA_CLASSIFICATION.md docs/03-architecture/MULTI_TENANCY_AND_RBAC.md docs/07-engineering/ENVIRONMENT_SETUP.md docs/07-engineering/CI_CD.md docs/07-engineering/DEPENDENCY_AND_VERSION_POLICY.md docs/07-engineering/DEPLOYMENT_AND_INFRASTRUCTURE.md docs/07-engineering/FINOPS_AND_COST_CONTROLS.md docs/07-engineering/DEFINITION_OF_DONE.md docs/07-engineering/QA_ACCEPTANCE.md docs/07-engineering/LOAD_AND_CHAOS_TEST_PLAN.md docs/07-engineering/SLO_AND_SLA_POLICY.md docs/07-engineering/BACKUP_AND_DR_RUNBOOK.md docs/07-engineering/OBSERVABILITY_RUNBOOK.md docs/07-engineering/RELEASE_PROCESS.md docs/07-engineering/PROVIDER_SIMULATORS.md docs/07-engineering/RISK_REGISTER.md docs/07-engineering/ON_CALL_AND_SUPPORT_RUNBOOK.md docs/07-engineering/OPERATIONS_MANUAL.md docs/runbooks/local-development.md docs/runbooks/production-operations.md tests/repository/test_roadmap_document_contract.py machine/documentation-manifest.json
 git diff --cached --check
 git commit -m "docs: make production controls incremental"
 ```
@@ -1527,13 +1877,16 @@ def test_pilot_and_rollout_guidance_preserve_distinct_cohorts(self) -> None:
 def test_final_human_decisions_and_inventory_authority_are_blocking(self) -> None:
     decisions = (ROOT / "docs/08-roadmap/FINAL_HUMAN_DECISION_REGISTER.md").read_text(encoding="utf-8")
     go_live = (ROOT / "docs/08-roadmap/GO_LIVE_CHECKLIST.md").read_text(encoding="utf-8")
-    for gate in ("HUM-M1-ACCESSIBILITY", "COM-M2-ICP", "COM-M2-LOI", "COM-D-FUNDS", "LEGAL-D-ACTIVATION", "PROVIDER-D-ELIGIBILITY", "LEGAL-M15-N8N-LICENSE", "HUM-M16-GO-LIVE"):
+    for gate in ("HUM-M1-ACCESSIBILITY", "COM-M2-ICP", "COM-M2-LOI", "COM-D-FUNDS", "LEGAL-D-ACTIVATION", "PROVIDER-D-ELIGIBILITY", "LEGAL-M15-N8N-LICENSE", "HUM-M16-SECURITY-ACCEPTANCE", "HUM-M16-GO-LIVE"):
         self.assertIn(gate, decisions)
     for field in ("Due date or milestone boundary", "Expiry/revalidation", "Rollback consequence"):
         self.assertIn(field, decisions)
     self.assertIn("two additional qualified design-partner candidates", go_live)
     for method in ("bank transfer", "UPI", "invoice", "payment link"):
         self.assertIn(method, go_live)
+    self.assertIn("HUM-M16-SECURITY-ACCEPTANCE", go_live)
+    self.assertIn("HUM-M16-GO-LIVE", go_live)
+    self.assertIn("both decisions are current and accepted", go_live)
     for mode in ("StayZa authoritative", "Transactional integration", "Reconciliation/manual approval", "Dedicated pilot inventory"):
         self.assertIn(mode, go_live)
 ```
@@ -1548,10 +1901,10 @@ Expected: FAIL until the first pilot, validation cohort, expansion caps, and dec
 
 - [ ] **Step 3: Align assurance, go-live, and pilot documents**
 
-- `PRODUCTION_READINESS_REVIEW.md`: become the M16 independent assurance dossier; reference incremental evidence rather than postponing security/reliability work.
-- `GO_LIVE_CHECKLIST.md`: require `HUM-M16-GO-LIVE`, two additional qualified design-partner candidates, cleared eligible funding, hard cap, signed inventory authority, per-slice provider eligibility, property-owned merchant verification, WhatsApp/telephony setup, staff transfer, privacy/recording/legal decisions, pause paths, support, restore, rollback, and manual operation. If StayZa pilot fees use bank transfer, UPI, invoice, or payment link, require verified settlement, GST, reconciliation, refund/credit terms, audit evidence, and separation from hotel guest-payment credentials.
+- `PRODUCTION_READINESS_REVIEW.md`: become the M16 independent assurance dossier; reference incremental evidence rather than postponing security/reliability work. Include the exact M16 security matrix, `QG-M03-IMPORT-MALWARE-SAFETY` revalidation, `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, the named security evidence IDs, open vulnerability/risk exceptions with owners and expiries, and the proposed `HUM-M16-SECURITY-ACCEPTANCE` decision.
+- `GO_LIVE_CHECKLIST.md`: require both current, accepted `HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE`, two additional qualified design-partner candidates, cleared eligible funding, hard cap, signed inventory authority, per-slice provider eligibility, property-owned merchant verification, WhatsApp/telephony setup, staff transfer, privacy/recording/legal decisions, pause paths, support, restore, rollback, and manual operation. Neither human decision substitutes for the other. If StayZa pilot fees use bank transfer, UPI, invoice, or payment link, require verified settlement, GST, reconciliation, refund/credit terms, audit evidence, and separation from hotel guest-payment credentials.
 - `PILOT_PLAN.md`: explicitly separate M17’s one-property 14-day/up-to-150-minute supervised pilot from M18’s two-to-three-property cumulative 500–1,000-funded-minute validation cohort. Include arrangement-specific confirmation behavior and stop conditions.
-- `FINAL_HUMAN_DECISION_REGISTER.md`: list all eight decision IDs with owner, approver, status, calendar due date or milestone-entry boundary, evidence IDs, expiry/revalidation date or trigger, blocked milestones, rollback/blocked-state consequence, and final decision wording. Represent six `PROVIDER-D-ELIGIBILITY` slice instances independently; do not mark unresolved decisions complete.
+- `FINAL_HUMAN_DECISION_REGISTER.md`: list all nine decision IDs with owner, approver, status, calendar due date or milestone-entry boundary, evidence IDs, expiry/revalidation date or trigger, blocked milestones, rollback/blocked-state consequence, and final decision wording. Keep `HUM-M16-SECURITY-ACCEPTANCE` separate from `HUM-M16-GO-LIVE`; the security decision records the independent reviewer, residual risks, compensating controls, exception expiries, and security rollback/disable consequence. Represent six `PROVIDER-D-ELIGIBILITY` slice instances independently; do not mark unresolved decisions complete.
 
 - [ ] **Step 4: Align scaling, onboarding, success, and operations**
 
@@ -1977,7 +2330,7 @@ def test_human_and_machine_m02_m22_contracts_are_exactly_equal(self) -> None:
 
 Add focused artifact tests that:
 
-- require the exact eight decision IDs and exact six `PROVIDER-D-ELIGIBILITY` slice-instance IDs, with independent unresolved state/evidence/expiry/rollback;
+- require the exact nine decision IDs and exact six `PROVIDER-D-ELIGIBILITY` slice-instance IDs, with independent unresolved state/evidence/expiry/rollback;
 - verify every decision has owner, approver, due date/boundary, evidence, expiry/revalidation, blocks, and rollback consequence;
 - compare the complete accepted quality metric/comparator/threshold/unit/minimum-sample/strata map to the CR/Bible values, including all inherited voice/booking/payment/DR/SLO/usage gates and every CR-approved discovery/funding/transfer/pilot/rollout value;
 - recompute every non-null evidence SHA/path, require M00 verified, M01 implementation evidence verified plus `pending_human` accessibility/owner evidence, and M02–M22 planned evidence unverified/null-path;
@@ -2000,7 +2353,7 @@ Write version `2.0.0` with Stages A–F and exactly M00–M22. Use:
 - M00 `accepted`; reference only real verified M0 evidence.
 - M01 `awaiting_human_acceptance`; reference verified implementation evidence plus pending keyboard/200%-zoom/screen-reader/owner-acceptance evidence.
 - M02–M22 `planned`; planned evidence entries may have `path: null` and must never be labeled verified.
-- Required dependencies and external-gate sets exactly equal the M2–M22 parsed contracts; M02 references `HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI`; M11 references `COM-D-FUNDS` and `LEGAL-D-ACTIVATION` and carries the two-additional-candidate/signed-inventory evidence; M12 references the `PROVIDER-D-ELIGIBILITY` parent plus all six exact nested instances; M15 references `LEGAL-M15-N8N-LICENSE`; M17 references `HUM-M16-GO-LIVE`.
+- Required dependencies and external-gate sets exactly equal the M2–M22 parsed contracts; M02 references `HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI`; M11 references `COM-D-FUNDS` and `LEGAL-D-ACTIVATION` and carries the two-additional-candidate/signed-inventory evidence; M12 references the `PROVIDER-D-ELIGIBILITY` parent plus all six exact nested instances; M15 references `LEGAL-M15-N8N-LICENSE`; M17 references both `HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE`.
 - Stage/environment/provider/spend/funding values consistent with the human contracts. Pre-revenue work may not use `real_supervised`; planned funded work may reference a funding gate but not claim funds are cleared.
 - Scope/non-goals/security-impact/evidence/rollback/owner/reviewer fields with meaningful, contract-derived content rather than copied generic text.
 
@@ -2014,15 +2367,28 @@ Write version `2.0.0` with Stages A–F and exactly M00–M22. Use:
 - internal objectives 99.9% transactional API and 99.5% dashboard/voice answering path; RPO ≤15 minutes, RTO ≤4 hours; expand before sustained forecast utilization exceeds 60%; usage alerts 70/85/100%;
 - transfer ≥95% across ≥50 controlled attempts, zero silent loss, fallback for every failure;
 - approved M2 samples, funding rule, M17/M18 thresholds, and rollout caps.
+- `QG-M03-IMPORT-MALWARE-SAFETY` and
+  `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, both using comparator `all` and
+  required-evidence semantics rather than invented numeric thresholds. The M03
+  gate references `EVID-M03-IMPORT-MALWARE-SAFETY`; the M16 gate references
+  `EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`,
+  `EVID-M16-DAST-API-SECURITY`, `EVID-M16-CI-TRUST-BOUNDARY`,
+  `EVID-M16-UPLOAD-MALWARE-REVALIDATION`, and
+  `EVID-M16-RISK-ACCEPTANCE`.
 
 `human-decisions.json` must include the seven stable design IDs
 `HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI`, `COM-D-FUNDS`,
 `LEGAL-D-ACTIVATION`, `PROVIDER-D-ELIGIBILITY`, and `HUM-M16-GO-LIVE`, plus
-the approved-scope-derived `LEGAL-M15-N8N-LICENSE`. Every record requires owner,
+the approved-scope-derived `LEGAL-M15-N8N-LICENSE` and the preserved secure-SDLC
+sign-off gate `HUM-M16-SECURITY-ACCEPTANCE`. Every record requires owner,
 approver role, calendar due date or milestone-entry due boundary, status,
 blocking milestones, evidence, expiry/revalidation, rollback/blocked-state
-consequence, and decision scope. `PROVIDER-D-ELIGIBILITY` contains the six exact
-nested instance IDs defined in the M12 contract, each with separate
+consequence, and decision scope. `HUM-M16-SECURITY-ACCEPTANCE` blocks M17
+independently of `HUM-M16-GO-LIVE`, references the M16 security evidence set,
+records residual risks and compensating controls, and expires or revalidates on
+material security, dependency, provider, infrastructure, policy, or incident
+change. `PROVIDER-D-ELIGIBILITY` contains the six exact nested instance IDs
+defined in the M12 contract, each with separate
 status/evidence/expiry/rollback. Only evidence actually accepted may be
 resolved.
 
@@ -2033,9 +2399,30 @@ included file `verified` or `pending_human` from actual contents and create
 planned IDs for M2–M22 acceptance/gates with null paths. Every real path must
 exist and every verified label must be supported by the document and SHA.
 
+The planned security-evidence catalog and parity tests must include exactly:
+
+| Evidence ID | Owning milestone | Required gate/decision linkage |
+|---|---|---|
+| `EVID-M03-IMPORT-MALWARE-SAFETY` | M03 | `QG-M03-IMPORT-MALWARE-SAFETY` |
+| `EVID-M07-WEBHOOK-SECURITY-SIMULATOR` | M07 | M07 acceptance |
+| `EVID-M09-PROMPT-TOOL-REGRESSION` | M09 | M09 acceptance |
+| `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE` | M12 | Applicable `PROVIDER-D-ELIGIBILITY` slice |
+| `EVID-M12-LLM-PROVIDER-ACTIVATION` | M12 | `PROVIDER-D-ELIGIBILITY:exact-id-llm` |
+| `EVID-M15-N8N-HARDENING` | M15 | `LEGAL-M15-N8N-LICENSE` and M15 acceptance |
+| `EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE` | M16 | `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE` |
+| `EVID-M16-DAST-API-SECURITY` | M16 | `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE` |
+| `EVID-M16-CI-TRUST-BOUNDARY` | M16 | `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE` |
+| `EVID-M16-UPLOAD-MALWARE-REVALIDATION` | M16 | `QG-M03-IMPORT-MALWARE-SAFETY` revalidation |
+| `EVID-M16-RISK-ACCEPTANCE` | M16 | `HUM-M16-SECURITY-ACCEPTANCE` |
+
+Each entry starts `planned` with a null path and verification fields. Contract,
+roadmap, quality-gate, human-decision, evidence-index, and traceability tests
+must reject an unknown, missing, extra, mis-owned, prematurely verified, or
+incorrectly linked ID.
+
 - [ ] **Step 5: Rebuild traceability and provider facts without making selections**
 
-- `requirements-traceability.json`: map existing stable requirement IDs to M00–M22, quality gates, human decisions, and evidence; preserve every safety/booking/payment/tenant/brand/accessibility requirement. Mark implementation/evidence state separately.
+- `requirements-traceability.json`: map existing stable requirement IDs to M00–M22, quality gates, human decisions, and evidence; preserve every safety/booking/payment/tenant/brand/accessibility requirement. Map every exact security evidence ID above to its authoritative CR/Bible clause, owning milestone, gate/decision, and planned evidence state. Mark implementation/evidence state separately.
 - `REQUIREMENTS_TRACEABILITY_MATRIX.md`: mirror the machine mapping for humans and state that the JSON is structurally validated while the Bible remains authority.
 - `provider-matrix.json`: preserve provider categories/candidates; add Sarvam only as an optional India-focused challenger; include `candidate`, `not_selected`, `official_sources`, `checked_at: 2026-07-16`, eligibility/commercial/data/quota/region/support/payment-method/exit fields, activation owner, INR cap, expiry, quota alert, shutoff/fallback, and per-slice gate/evidence. Verify every dated fact from official provider material during execution; unsupported fields remain `unknown_pending_revalidation`, never guessed.
 
@@ -2415,6 +2802,15 @@ of `HUM-M1-ACCESSIBILITY`; M2 product implementation still may not start.
 - [x] Voice quality retains inherited gates and adds only CR-approved transfer/funding/discovery/pilot/rollout thresholds.
 - [x] State lists, retention, recording, official brand assets, production languages, critical state authority, and provider choices are not silently changed.
 - [x] Human and machine milestone dependencies, gate IDs, evidence IDs, statuses, and rollback paths have explicit consistency tests.
+- [x] Controlled imports remain disabled until quarantine, type/size, malware,
+  archive/path, formula-injection, tenant-binding, audit, and deletion evidence
+  is verified and revalidated for production readiness.
+- [x] Webhook, SSRF/replay, prompt/tool, n8n, tenant/RLS/support-access,
+  incident/key-rotation, CI trust-boundary, SBOM/provenance/attestation, DAST/API,
+  telemetry, backup, and software-supply-chain controls route to named documents,
+  evidence, gates, and rollback paths.
+- [x] `HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE` are distinct,
+  machine-resolvable M17 blockers; neither can silently waive the other.
 - [x] No commit is intentionally red: Tasks 2–3 commit atomically, Task 11 remains structurally green, and Task 12 wires semantic validation only after catalogs exist.
 - [x] Every commit stages named in-scope files and includes a validation command before completion claims.
 - [x] No implementation step requires production credentials, recurring pre-revenue spend, or a production deployment.
@@ -2422,7 +2818,8 @@ of `HUM-M1-ACCESSIBILITY`; M2 product implementation still may not start.
 ## Execution Handoff
 
 Execute one task at a time. At each commit boundary, inspect `git status --short`,
-exclude unrelated user changes, and do not proceed past either hard stop without
-the exact responsible-human approval described above. Product implementation
-resumes only after this plan is completed and the active milestone's own entry
-gates pass.
+exclude unrelated user changes, and do not proceed past any of the three
+approval checkpoints without the exact responsible-human decision described
+above: plan execution, atomic CR-0001/ADR-0012 acceptance, and synchronized
+candidate-diff acceptance. Product implementation resumes only after this plan
+is completed and the active milestone's own entry gates pass.
