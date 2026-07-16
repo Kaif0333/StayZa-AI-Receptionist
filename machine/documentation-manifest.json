@@ -5,7 +5,7 @@
   "last_verified": "2026-07-16",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 537,
+  "file_count_excluding_manifest": 538,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -1692,6 +1692,11 @@
       "path": "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md",
       "size_bytes": 156401,
       "sha256": "50c9391f7ae87904aca7b54167e42dbf7c2f498be37ecfde7f8dc49c52e7c566"
+    },
+    {
+      "path": "docs/superpowers/specs/2026-07-16-stayza-revenue-gated-roadmap-design.md",
+      "size_bytes": 41288,
+      "sha256": "fb3d219e702b009c192b99b5396dfed2606889fdc9fa43afa4d2ee6e29dedf81"
     },
     {
       "path": "eslint.config.mjs",
