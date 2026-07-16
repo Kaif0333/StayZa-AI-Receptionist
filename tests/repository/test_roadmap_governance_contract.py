@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 class RoadmapGovernanceContractTest(unittest.TestCase):
-    def test_approved_design_and_proposed_governance_records_exist(self) -> None:
+    def test_approved_design_and_accepted_governance_records_exist(self) -> None:
         design_path = (
             ROOT / "docs/superpowers/specs/2026-07-16-stayza-revenue-gated-roadmap-design.md"
         )
@@ -29,12 +29,11 @@ class RoadmapGovernanceContractTest(unittest.TestCase):
         index = (ROOT / "DOCUMENTATION_INDEX.md").read_text(encoding="utf-8")
         normalized_change = " ".join(change.split())
         normalized_adr = " ".join(adr.split())
-        normalized_register = " ".join(register.split())
         design_digest = hashlib.sha256(design_path.read_bytes()).hexdigest()
 
         self.assertIn("Approved by the project owner on 16 July 2026", design)
-        self.assertIn("## Status\n\nProposed", change)
-        self.assertIn("## Status\n\nProposed", adr)
+        self.assertIn("## Status\n\nAccepted", change)
+        self.assertIn("## Status\n\nAccepted", adr)
         self.assertIn(f"`sha256:{design_digest}`", change)
         for heading in (
             "## Problem",
@@ -176,8 +175,14 @@ class RoadmapGovernanceContractTest(unittest.TestCase):
             "preserving all Milestone 0 and Milestone 1 history and evidence",
         ):
             self.assertIn(marker, normalized_change)
-        self.assertTrue(
-            change.rstrip().endswith("Decision: Pending explicit atomic approval with ADR-0012")
+        self.assertIn("Project owner / responsible human", change)
+        self.assertIn("16 July 2026", change)
+        self.assertIn(
+            "i accept everything and you have all my permissions so fastly complete "
+            "this along simultaneously arrange files in structured way. complete this "
+            "fastly and correctly in a single go. so, that we can actually start "
+            "building the product ( coding ).",
+            normalized_change,
         )
 
         for marker in (
@@ -205,19 +210,27 @@ class RoadmapGovernanceContractTest(unittest.TestCase):
         ):
             self.assertIn(marker, normalized_adr)
 
-        self.assertIn("| CR-0001 | Proposed |", register)
-        self.assertIn(
-            "remain `Proposed` until an explicit responsible-human decision",
-            normalized_register,
-        )
+        self.assertIn("| CR-0001 | Accepted |", register)
         self.assertIn("`docs/00-governance/change-requests/`", index)
 
-    def test_proposed_adr_is_not_listed_as_accepted(self) -> None:
+    def test_change_request_and_adr_are_accepted_together(self) -> None:
+        change = (
+            ROOT
+            / "docs"
+            / "00-governance"
+            / "change-requests"
+            / "CR-0001-revenue-gated-roadmap-and-launch-sequencing.md"
+        ).read_text(encoding="utf-8")
+        adr = (
+            ROOT / "docs/11-adrs/ADR-0012-revenue-gated-environment-and-provider-promotion.md"
+        ).read_text(encoding="utf-8")
         log = (ROOT / "docs/00-governance/DECISION_LOG.md").read_text(encoding="utf-8")
-        self.assertIn("## Proposed decisions", log)
-        self.assertIn("| 0012 | Revenue-gated environment and provider promotion |", log)
-        accepted_section = log.split("## Proposed decisions", 1)[0]
-        self.assertNotIn("| 0012 |", accepted_section)
+        self.assertIn("## Status\n\nAccepted", change)
+        self.assertIn("## Status\n\nAccepted", adr)
+        self.assertIn(
+            "| 0012 | Revenue-gated environment and provider promotion |",
+            log.split("## Proposed decisions", 1)[0],
+        )
 
 
 if __name__ == "__main__":

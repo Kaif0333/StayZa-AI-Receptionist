@@ -2,26 +2,53 @@
 
 ## Business constraints
 
-- Minimal/no founder-funded API spending before revenue
-- Paid pilot or subscription before billable real guest traffic
-- Initial customers are independent Indian properties
-- Pricing remains configurable until pilot measurement
-- StayZa does not hold guest room revenue in the MVP
+- Founder-funded recurring external spend is ₹0 during local and synthetic
+  development by default.
+- The lack of a founder credit or debit card is an explicit provider-selection
+  constraint. A provider that requires an unavailable payment method remains
+  simulated until an eligible business payment facility exists.
+- Unpaid, unavailable, or commercially ineligible providers are simulator-only.
+  Free or credit-backed access may support synthetic feasibility work but does
+  not establish production eligibility.
+- Billable real guest traffic requires an executed paid-pilot order and eligible
+  funding. Eligible funding is cleared, spendable cash net of GST liability,
+  collection fees, expected credits or refunds, and refundable obligations.
+- Before live guest traffic, eligible funding must cover setup charges plus
+  125% of the P90 30-day incremental-cost forecast.
+- StayZa platform fees may be collected by an approved bank transfer, UPI,
+  invoice, or payment link only after verified settlement and reconciliation.
+  Hotel guest-payment merchant credentials never collect StayZa fees.
+- Pricing remains configurable and the current public numeric prices remain
+  hypotheses until separately approved after evidence.
+- StayZa does not hold guest room revenue in the MVP.
 
 ## Product constraints
 
-- Booking must be simple for guests
-- Dashboard must be usable by non-technical staff
-- WhatsApp is important but cannot be mandatory for every guest
-- Identity is normally verified at check-in
-- All paid plans include core features
-- Human staff remain responsible for exceptions and physical operations
+- The full target remains independent Indian properties with approximately
+  10–80 rooms. The 15–50-room, owner-led, single-property hotel/lodge candidate
+  launch wedge is an evidence-labeled hypothesis until `COM-M2-ICP` and
+  `COM-M2-LOI` pass.
+- Booking must be simple for guests.
+- The dashboard must be usable by non-technical staff.
+- WhatsApp is important but cannot be mandatory for every guest.
+- Identity is normally verified at check-in.
+- All paid plans include core features.
+- Human staff remain responsible for exceptions and physical operations.
+- A pilot property must have a signed and tested inventory-authority
+  arrangement. Reconciliation mode requires named staff approval before every
+  confirmation.
 
 ## Technical constraints
 
-- Multi-tenant from the beginning
-- Provider-independent interfaces
-- Critical logic outside LLM and n8n
-- Real-time voice latency must be measured end-to-end
-- Production secrets are not expected to be available to cloud agents
-- External provider and legal facts are revalidated at activation time
+- Multi-tenant from the beginning.
+- Provider-independent interfaces and deterministic simulators.
+- Critical logic outside the LLM, n8n, and provider adapters.
+- Real-time voice latency measured end-to-end and through the funded 8 kHz
+  telephone route before activation.
+- Production secrets are not expected to be available to cloud agents.
+- External provider and legal facts carry dated evidence and are revalidated at
+  activation time and on the recorded expiry or trigger.
+- Preview and pre-revenue public environments contain no production secrets,
+  guest data, or hotel-operational data.
+- No production/provider/product activation is implied by documentation
+  acceptance.

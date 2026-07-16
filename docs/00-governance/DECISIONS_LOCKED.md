@@ -20,7 +20,22 @@ The following decisions must not be revisited during ordinary implementation:
 - Branding: supplied StayZa assets are official source
 - Paid plans include all core Front Desk features
 - Production activation is customer-funded when founder funding is unavailable
+- Revenue-gated environment and provider promotion follows ADR-0012
+- Delivery follows the accepted M0–M22 dependency and external-gate model
+- Provider slices remain simulated until their own funding, eligibility,
+  security, quality, and rollback evidence passes
+- Compact first-pilot compute is permitted only with logical boundaries,
+  managed backup/PITR, private storage, monitoring, rollback, and independently
+  controllable voice operation
 - No fake claims
 - Future operational agents remain separate modules on shared platform entities/events
 
 Changes require an approved ADR or change request.
+
+The following remain deliberately undecided and are not locked by ADR-0012 or
+CR-0001:
+
+- Production provider selection or replacement
+- Public pricing changes
+- Production language activation
+- Production deployment or secret rotation

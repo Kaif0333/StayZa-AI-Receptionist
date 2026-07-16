@@ -11,9 +11,9 @@ This file records the live repository state that an engineer or agent must use b
 
 ## Canonical authority
 
-The canonical product source is `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md` with SHA-256:
+The canonical product source is `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md`.
 
-`50c9391f7ae87904aca7b54167e42dbf7c2f498be37ecfde7f8dc49c52e7c566`
+**Current approved Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
 
 Repository normalization did not modify that file. Apply the precedence in `docs/00-governance/SOURCE_OF_TRUTH.md`; do not use this baseline to override a higher-authority rule.
 

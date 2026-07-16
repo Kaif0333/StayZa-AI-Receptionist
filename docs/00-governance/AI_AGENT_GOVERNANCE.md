@@ -17,11 +17,19 @@ Every session must:
 
 ## Planning
 
-- One milestone at a time.
+- Each scoped agent and approved implementation plan owns at most one active
+  milestone. Dependency-independent workstreams may run in parallel under
+  separate approved plans with non-overlapping scopes.
 - Exact repository-specific plan before implementation.
 - No giant one-pass product generation.
 - No silent scope expansion.
 - No provider or architecture replacement without an ADR.
+- Use the dependency graph, milestone-entry gates, and external-decision
+  records; do not assume a purely serial roadmap.
+- Check every required dependency, evidence ID, expiry, and responsible-human
+  decision before entering or accepting a milestone.
+- Continue independent simulator/local work when a paid provider is unavailable,
+  but never convert missing external evidence into a pass.
 
 ## Evidence
 
@@ -45,3 +53,9 @@ Agents must not request or persist production secrets in prompts, Markdown, logs
 ## Human gates
 
 Production deployment, public claims, legal wording, language activation, payment merchant setup, pricing changes, and security acceptance require human approval.
+
+Agents must stop the affected transition at any unresolved, rejected, expired,
+or stale human/external decision. The stop is scoped: preserve safe independent
+work, report the exact gate ID and blocked state, and use the recorded rollback
+or simulator path. `HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE` are
+separate decisions; neither substitutes for the other.

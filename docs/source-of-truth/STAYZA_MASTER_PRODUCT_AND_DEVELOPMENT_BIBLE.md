@@ -1,9 +1,9 @@
 # STAYZA MASTER PRODUCT & DEVELOPMENT BIBLE
 
 > **Classification:** Strictly Confidential — StayZa Internal Product, Engineering, Business, Voice AI, Design, Security, and Launch Specification  
-> **Version:** 1.3 — Final Codex Handoff and License Review Edition  
-> **Source-of-truth date:** 14 July 2026  
-> **Last comprehensive review:** 14 July 2026  
+> **Version:** 1.4 — Revenue-Gated Roadmap and Launch Sequencing Edition
+> **Source-of-truth date:** 16 July 2026
+> **Last comprehensive review:** 16 July 2026
 > **Brand:** StayZa  
 > **Tagline:** **STAY. ARRIVE. CONNECT.**  
 > **Primary domains:** `stayza.ai`, `app.stayza.ai`, `admin.stayza.ai`  
@@ -313,6 +313,28 @@ Independent Indian hotels and similar properties with:
 - An owner or manager who can make decisions quickly.
 - A need to reduce missed calls and repetitive enquiry handling.
 
+The complete 10–80-room target market remains authoritative. The initial
+candidate launch wedge is a narrower evidence-labeled hypothesis:
+
+- Owner-led, single-property Indian hotel or lodge.
+- Approximately 15–50 rooms.
+- Substantial phone and WhatsApp enquiry volume.
+- Conventional room inventory and a named operational champion.
+- No complex, ungoverned PMS, OTA, channel-manager, or manual-ledger dependency.
+
+Milestone 2 must confirm or reject this candidate launch wedge through
+`COM-M2-ICP` and `COM-M2-LOI` before it becomes a public market claim. Required
+discovery evidence is 15–20 owner or manager interviews, 5–8 front-desk
+workflow observations, sanitized baseline operational data from at least five
+candidate properties, a current-alternative/competitor comparison, and three
+same-wedge signed letters of intent. At least two candidate properties must be
+technically pilotable without a new complex inventory integration.
+
+Candidate disqualifiers include no named operational champion, unwillingness to
+sign and test an inventory-authority arrangement, ungoverned external inventory,
+unsupported legal or recording expectations, unsafe provider/data requirements,
+or support and call-volume needs that exceed the funded pilot cap.
+
 ## 4.2 Supported property types
 
 The product data model must support:
@@ -356,6 +378,18 @@ A language must not be enabled for production until it passes StayZa’s voice-q
 ---
 
 # 5. PRODUCT SCOPE AND RELEASE BOUNDARIES
+
+The full StayZa AI Front Desk vision below remains authoritative. The
+pilot-critical delivery slice is:
+
+> enquiry → deterministic quote → temporary hold → WhatsApp/payment
+> continuation → verified booking → human recovery
+
+Milestones build that safe vertical journey in dependency order. Deferred
+breadth remains part of the Front Desk vision but is non-blocking for the first
+paid pilot unless it is required for truthful inventory, safety, legal
+compliance, or a signed customer obligation. Deferral never permits a fake
+public claim or a shortcut around booking/payment authority.
 
 ## 5.1 Front Desk MVP — included
 
@@ -659,23 +693,30 @@ StayZa support access must be:
 
 ## 7.1 Hotel acquisition journey
 
-1. Owner visits `stayza.ai`.
-2. Owner understands the product within 5–8 seconds.
-3. Owner watches or interacts with the call-to-booking demonstration.
-4. Owner reviews features, pricing, security, and pilot.
-5. Owner books a demo or starts the paid pilot.
-6. Lead is created.
-7. n8n sends follow-up and creates an internal sales task.
-8. Owner pays the pilot or first month.
-9. Organization account is created.
-10. Owner enters onboarding.
-11. StayZa validates readiness.
-12. Test calls are completed.
-13. Hotel is approved for supervised go-live.
-14. Hotel receives staff training.
-15. Live calls begin.
-16. Pilot metrics are reviewed.
-17. Hotel converts to standard plan.
+1. Owner visits `stayza.ai`, understands the product, and sees a clearly
+   labeled synthetic call-to-booking demonstration.
+2. Owner submits a consented business-lead form or books a founder-led
+   discovery conversation.
+3. StayZa records the lead through its secure backend and an internal/manual
+   task path; n8n is not required.
+4. Founder-led discovery validates the property, buyer, champion, current
+   workflow, inventory authority, language need, disqualifiers, and willingness
+   to pay.
+5. A qualified design partner signs an LOI and, for Stage D entry, an executed
+   paid-pilot order or agreement.
+6. StayZa verifies cleared eligible funding and the signed inventory-authority
+   arrangement.
+7. The organization completes guided property and commercial configuration.
+8. Provider activation, test calls, and go-live readiness occur later under
+   their own funding, legal, provider, security, quality, and human gates.
+9. StayZa performs a readiness review, staff training, and emergency-pause
+   drill.
+10. A responsible human approves the enabled property, inventory mode, language
+    profile, provider slices, and supervised activation.
+11. The one-hotel paid supervised pilot begins only after Milestone 16 and both
+    `HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE` pass.
+12. Pilot and cohort evidence determine continuation, revision, rollback, and
+    later activation caps.
 
 ## 7.2 Guest booking journey
 
@@ -1430,6 +1471,23 @@ The guest flow must:
 
 # 12. PUBLIC MARKETING WEBSITE
 
+The public marketing surface remains available without login. `Login` routes
+existing customers to the authenticated hotel application boundary; no public
+route may expose authenticated hotel operations.
+
+The pre-revenue public deployment may store only consented business-contact
+lead data through a separately scoped, secure intake. It must never receive
+guest data or hotel-operational data. Required controls include data
+minimization, encryption, access and abuse controls, retention/deletion,
+export/backup, monitoring, a hard spend cap, and a documented internal/manual
+fallback. If compliant durable lead storage cannot operate within the approved
+cap, Milestone 2 remains unaccepted.
+
+All routes must support WCAG 2.2 AA, reduced motion, low-cost Android devices,
+constrained bandwidth, and approved StayZa brand derivatives. Any missing
+official derivative must be recovered or its vector recreation visually
+approved before public use.
+
 ## 12.1 Hero
 
 The hero must communicate the product within 5–8 seconds.
@@ -1497,6 +1555,9 @@ Allow a visitor to:
 
 Use synthetic data only.
 
+Label the experience as a synthetic demonstration. It must not imply a live
+provider, live hotel inventory, production readiness, or customer deployment.
+
 ## 12.4 Website sections
 
 - Hero
@@ -1516,6 +1577,11 @@ Use synthetic data only.
 - FAQ
 - Final CTA
 - Footer
+
+The pricing route must label current numeric values as configurable hypotheses.
+This edition does not authorize changing, hiding, or removing those values.
+Demo and Founding Hotel forms use the secure StayZa backend plus an
+internal/manual task path; mandatory n8n delivery is prohibited.
 
 ## 12.5 Performance budget
 
@@ -1538,14 +1604,20 @@ Targets:
 
 ## 13.1 Onboarding goals
 
-- Self-service where possible.
-- Assisted when needed.
+- Guided property/configuration onboarding, with self-service drafts where
+  useful.
+- Founder/staff assistance for early properties.
 - Autosave.
 - Progress visibility.
 - Plain language.
 - Bulk room creation.
 - Owner review before publication.
-- Test before go-live.
+- Separate configuration completion from provider activation and go-live.
+
+Milestone 3 covers deterministic property and commercial configuration only.
+Telephony, WhatsApp, guest-payment, paid-provider, test-call, and final go-live
+activation are later milestone responsibilities and are not Milestone 3 exit
+criteria.
 
 ## 13.2 Onboarding states
 
@@ -1744,14 +1816,19 @@ StayZa safety rules cannot be disabled.
 
 ## 13.11 Step 9 — Integrations
 
-- Telephony
-- WhatsApp
-- Payment gateway
-- Email
-- SMS
-- Calendar
-- PMS when available
-- n8n-managed external tools
+Record integration requirements and intended ownership without activating paid
+providers:
+
+- Telephony requirement and staff transfer destination
+- WhatsApp requirement
+- Property-owned guest-payment requirement
+- Email/SMS requirement
+- Calendar requirement
+- PMS/OTA/channel-manager or external-ledger dependency
+- n8n candidate workflows and credential ownership
+
+Provider credentials, KYC, test calls, commercial activation, and live routing
+remain behind the applicable Milestone 11–16 gates.
 
 ## 13.12 Step 10 — Review and test
 
@@ -1762,24 +1839,30 @@ Automated checks:
 - Taxes configured.
 - Check-in/out configured.
 - Mandatory policies answered.
-- Handoff contact available.
-- Payment gateway test passed.
-- WhatsApp template test passed.
-- Telephony test passed.
-- AI test scenarios passed.
+- Inventory-authority mode selected for review.
+- Handoff contact requirement recorded.
+- Controlled import evidence passes before any import feature is enabled.
+- Tenant, permission, validation, version, and audit tests pass.
 
-## 13.13 Go-live
+Payment gateway tests, WhatsApp template tests, telephony tests, real-provider
+AI scenarios, and go-live readiness are explicitly excluded from the
+configuration milestone exit.
 
-Go-live requires:
+## 13.13 Provider activation and go-live readiness
 
-- Owner confirmation.
-- StayZa review during early-stage rollout.
-- Test calls.
-- Staff training.
-- Emergency fallback.
-- Billing active.
-- Data retention settings.
-- Monitoring enabled.
+After configuration is accepted, later milestones may activate provider slices
+independently. Go-live readiness requires:
+
+- Executed paid-pilot order and eligible cleared funding.
+- Signed inventory-authority arrangement and tested stale-data behavior.
+- Dated provider eligibility for each required slice.
+- Verified property-owned guest-payment setup.
+- Approved WhatsApp Business account/templates where used.
+- Telephony number/routing and tested staff transfer destination.
+- Approved `en-IN`, `hi-IN`, or Hinglish launch profile; every other profile is
+  disabled by default.
+- Staff training, emergency fallback, monitoring, rollback, retention settings,
+  and both Milestone 16 human decisions.
 
 ---
 
@@ -2790,7 +2873,7 @@ Failover rules:
 
 ## 22.8 Provider benchmark policy
 
-Before enabling a language, test:
+Before enabling a language or production provider route, test:
 
 - Clean and 8 kHz telephone audio
 - Traffic and reception noise
@@ -2808,15 +2891,42 @@ Before enabling a language, test:
 
 Store versioned datasets, provider configuration, results, and reviewer approval.
 
+Milestone 9 may run non-binding feasibility work only for candidates available
+through approved free or credit-backed access and only with synthetic or
+approved evaluation data. An unavailable paid candidate remains a named
+external gate; it does not block Milestone 9 and must not be represented as
+tested or selected.
+
+Funded provider-slice contract tests and the 8 kHz telephone benchmark occur in
+Milestones 12–13. Production selection requires dated eligibility, exact model
+or voice IDs, commercial/data/quota/region/support/payment-method/exit evidence,
+quality results, spend cap, rollback, and responsible-human acceptance.
+
+Sarvam may appear only as an optional India-focused challenger in the provider
+matrix. Listing or benchmarking Sarvam does not select it, replace an approved
+provider, or authorize paid activation.
+
 ## 22.9 Free-tier and funding policy
 
-Free tiers are for:
+Free or credit-backed access is limited to:
 
 - Synthetic development
 - Internal demos
-- Provider comparison
+- Non-binding feasibility and provider comparison
 
-Real hotel activation requires funded, production-appropriate providers. Pilot or subscription revenue must be collected before enabling billable live traffic when founder funding is unavailable.
+Unavailable paid candidates remain simulator-backed external gates. A free tier
+is never assumed to permit production data, durable availability, adequate
+quota, acceptable data use/retention, support, or a compatible payment method.
+
+Real hotel activation requires an executed paid-pilot order and funded,
+production-appropriate provider slices. Eligible funding is cleared, spendable
+cash net of GST liability, collection fees, expected credits or refunds, and
+refundable obligations. Before live guest traffic it must cover setup charges
+plus 125% of the P90 30-day incremental-cost forecast.
+
+Every paid activation records an owner, INR cap, expiry date, quota-alert path,
+and shutoff or fallback rule. Missing, expired, or stale eligibility returns the
+affected slice to its simulator or disabled path.
 
 ---
 
@@ -2866,9 +2976,18 @@ Output:
   "timezone":"Asia/Kolkata",
   "check_in":"14:00",
   "check_out":"11:00",
-  "enabled_languages":["en-IN","hi-IN","te-IN"]
+  "launch_profiles":[
+    {"id":"en-IN","release_enabled":false},
+    {"id":"hi-IN","release_enabled":false},
+    {"id":"hinglish-en-hi","release_enabled":false}
+  ]
 }
 ```
+
+Release flags are disabled by default. Only an independently approved
+`en-IN`, `hi-IN`, or Hinglish routing profile may be enabled. Telugu, Marathi,
+and Malayalam remain product-vision priorities but are not enabled or implied
+by tool-contract examples.
 
 ### `get_property_policy`
 
@@ -3010,9 +3129,16 @@ Transactional:
 - Zero unauthorized refunds
 - Zero direct LLM inventory mutations
 
+Human transfer:
+
+- At least 95% success over at least 50 controlled attempts.
+- Zero silent loss.
+- Every failed transfer produces an approved WhatsApp, callback, or other
+  staff-visible fallback.
+
 ## 24.3 Dataset
 
-Per language:
+For every enabled launch profile:
 
 - At least 500 utterances
 - At least 100 complete booking conversations
@@ -3022,6 +3148,12 @@ Per language:
 - Dates and prices
 - Names and locations
 - Code mixing
+
+Evaluation data and reports must explicitly identify `en-IN`, `hi-IN`, and
+approved Hinglish/code-mixing strata. Before Milestone 13 acceptance, the
+release record must state whether the dataset and native-review minima apply to
+each locale separately or to an approved combined routing profile. Results
+cannot be silently pooled to hide a failing stratum.
 
 ## 24.4 Voice rating
 
@@ -3065,7 +3197,14 @@ Targets:
 
 ## 24.7 Language activation
 
-A language remains disabled if it fails any critical release gate.
+Each launch profile is activated independently. A profile remains disabled and
+unclaimed if it fails any critical accuracy, safety, dataset, native-review,
+telephone-quality, latency, transfer, provider, or human gate. A failing
+profile does not block a different contracted `en-IN`, `hi-IN`, or Hinglish
+profile that passes every gate independently.
+
+Telugu, Marathi, and Malayalam remain disabled until their own demand, dataset,
+native-review, provider, quality, funding, and responsible-human gates pass.
 
 ---
 
@@ -3242,18 +3381,28 @@ Every workflow:
 
 ## 26.6 Deployment
 
-Initial:
+ADR-0005's safety and license boundaries remain unchanged. n8n is phased after
+measured demand, eligible funding, and `LEGAL-M15-N8N-LICENSE`; it is not a
+Milestone 2 lead-delivery dependency or a core booking-path dependency.
 
-- n8n main
-- n8n worker
-- PostgreSQL
-- Redis queue
-- HTTPS
-- Encrypted credentials
-- Restricted admin access
-- Workflow backups
-- Execution retention policy
-- Separate staging and production
+The first approved deployment is a minimal single-node or otherwise justified
+topology with:
+
+- HTTPS and restricted administration
+- Encrypted StayZa-owned credentials
+- Signed, sanitized events
+- Workflow backups and approved execution retention
+- Separate staging and production configuration
+- Monitoring, disable, and manual fallback paths
+
+Hotel-owned third-party credentials remain in StayZa's encrypted provider
+adapter layer unless the written license decision explicitly permits the exact
+credential model. n8n never controls availability, booking confirmation,
+payment verification, refunds, room overlap, permissions, or live-call
+decisions.
+
+Main/worker Redis queue mode is introduced only after measured execution volume,
+reliability, or isolation evidence requires it.
 
 ---
 
@@ -3977,10 +4126,10 @@ flowchart TB
   VOICE[Pipecat Voice Workers]
   WORKER[Celery Workers]
   BEAT[Celery Beat]
-  N8N[n8n Main + Workers]
+  N8N[Phased Minimal n8n]
   PG[(Managed PostgreSQL + PITR)]
   REDIS[(Production Redis)]
-  OBJ[(Private/Public Object Storage)]
+  OBJ[(Private Object Storage)]
   OBS[Observability]
   TEL[Telephony]
   MSG[WhatsApp/Email/SMS]
@@ -4006,52 +4155,87 @@ flowchart TB
   WORKER --> OBS
 ```
 
-## 33.3 Stage A — 1–5 paid hotels
+## 33.3 Local, CI, Preview, and Pre-revenue public
 
-Minimum production baseline:
+- **Local:** synthetic data, Compose dependencies, and deterministic provider
+  simulators; ₹0 incremental recurring provider spend by default.
+- **CI:** ephemeral synthetic services, bounded artifacts, pinned toolchains,
+  and no production credentials.
+- **Preview:** synthetic data only, no production secrets, no guest data, no
+  hotel-operational data, and prompt destruction after review.
+- **Pre-revenue public:** public marketing plus a separately scoped,
+  consented-business-lead intake. It must never receive guest or
+  hotel-operational data and must have encryption, abuse controls,
+  retention/deletion, monitoring, export/backup, a hard spend cap, and a manual
+  fallback.
 
-- At least two API/web instances where platform support permits
-- Voice workers sized to tested concurrency
-- Celery worker and scheduler
-- n8n with PostgreSQL and encrypted credentials
-- Managed PostgreSQL with automated backups and point-in-time recovery
-- Production Redis or a carefully managed persistent equivalent
-- Private object storage
-- HTTPS, WAF/rate limits, monitoring, alerts
-- Human/WhatsApp fallback
-- Separate staging and production credentials
-- Tested restore procedure
+## 33.4 Customer-funded staging
 
-Do not place the only production database on an unbacked single VPS.
+Customer-funded staging starts only after every Stage D prerequisite in Section
+40 passes. It is production-like but uses approved test data only:
 
-## 33.4 Stage B — 5–10 hotels
+- Immutable builds and controlled migrations.
+- Runtime secret injection with environment separation.
+- Managed PostgreSQL with automated backup and point-in-time recovery.
+- Redis for non-authoritative coordination.
+- Private object storage.
+- Structured logs, metrics, traces, alerts, quotas, and cost budgets.
+- Tested rollback, restore, degraded-operation, incident, and
+  credential-compromise procedures.
 
-- Multiple API and voice workers
-- Load balancer/autoscaling
-- Managed PostgreSQL performance monitoring
-- Redis high availability where justified
-- n8n queue mode
-- Separate task queues
-- Provider fallback
-- On-call process
-- At least 20 tested concurrent voice sessions
-- Cost and quota alerts
-- Dedicated staging
+## 33.5 Paid supervised pilot — one hotel
 
-## 33.5 Stage C — 10–20 hotels
+The first paid pilot may use compact compatible compute only after measured
+capacity, monitoring, rollback, backup, and manual fallback pass. One modular
+backend/API/web deployment, Celery worker, and Celery Beat may share initial
+compute where trust boundaries remain enforceable.
 
-- Autoscaling app and voice workers
-- Read models/analytics rollups
-- Stronger disaster recovery
-- Cost-aware provider routing
-- Formal support hours and incident ownership
-- Status page
-- SLO reporting
-- Capacity forecasts
-- Database connection pooling
-- Regular load and restore tests
+The logical `stayza.ai`, `app.stayza.ai`, `admin.stayza.ai`, `api.stayza.ai`,
+`hooks.stayza.ai`, and `voice.stayza.ai` boundaries remain mandatory. Cookie,
+audience, webhook, database, credential, and tenant boundaries remain
+mandatory. The voice worker must be independently controllable before real
+calls. Managed backup/PITR, private storage, monitoring, cost/usage caps,
+restore evidence, and rollback remain mandatory.
 
-## 33.6 Region selection
+Do not place the only live database on an unbacked single VPS. n8n is not a
+first-pilot prerequisite and follows Section 26.6.
+
+## 33.6 Five-hotel stage
+
+After Milestone 19 accepts expansion to at most five active hotels:
+
+- Size API and voice capacity from measured load.
+- Preserve at least 20 concurrent synthetic voice-session evidence.
+- Add provider fallback only when reliability, contract, or revenue evidence
+  requires it.
+- Maintain cost/quota alerts, support coverage, restore tests, and voice
+  utilization below the accepted forecast limit.
+
+## 33.7 Ten-hotel stage
+
+After Milestone 20 accepts expansion to at most ten active hotels, add only from
+measured need:
+
+- Multiple API and voice instances.
+- Load balancing or autoscaling.
+- Stronger database performance/recovery controls and connection pooling.
+- Formal SLO reporting, incident ownership, customer-success process, and
+  capacity forecasts.
+- n8n queue mode only when measured execution volume, reliability, or isolation
+  requires it.
+
+## 33.8 Twenty-hotel stage
+
+After Milestone 21 accepts expansion to at most twenty active hotels:
+
+- Autoscaling and connection-pooling evidence.
+- Stronger disaster recovery and regular restore/load tests.
+- Cost-aware routing that never weakens safety or quality gates.
+- Formal status communication and customer-success capacity.
+- Stable retention, contribution, onboarding, support, and reliability
+  evidence.
+
+## 33.9 Region selection
 
 Prefer India or nearby low-latency regions where all required services and data terms permit.
 
@@ -4066,7 +4250,7 @@ Measure:
 
 Do not select a region solely by price.
 
-## 33.7 Container and service requirements
+## 33.10 Container and service requirements
 
 Images/services:
 
@@ -4076,7 +4260,7 @@ Images/services:
 - voice worker
 - Celery worker
 - Celery Beat
-- n8n main/worker
+- phased n8n deployment when approved
 - migration job
 
 Use:
@@ -4202,6 +4386,18 @@ When voice fails:
 
 All prices are configurable launch hypotheses and exclude applicable GST.
 
+Eligible funding is cleared, spendable cash net of GST liability, collection
+fees, expected credits or refunds, and refundable obligations. Before live
+guest traffic, it must cover setup charges plus 125% of the P90 30-day
+incremental-cost forecast, including providers, infrastructure, messaging,
+storage, native review and test callers, required legal/commercial work, and
+incremental support.
+
+Stage D also requires one executed paid-pilot order with cleared eligible
+funding, a hard minute cap, and no uncapped founder liability. Every paid
+activation has a named owner, INR cap, expiry date, quota alert, and shutoff or
+fallback rule.
+
 ## 35.1 Public plan baseline
 
 | Plan | Monthly price | AI minutes | Rooms | Staff users | Concurrent AI calls | Analytics history |
@@ -4227,6 +4423,11 @@ Baseline:
 - Credit treatment governed by the active sales offer
 
 No free production traffic. Synthetic demos may be free.
+
+This 14-day, one-property Milestone 17 pilot is separate from the Milestone 18
+two-to-three-hotel validation cohort. Milestone 18 accumulates 500–1,000 funded
+live minutes through included minutes, paid overage, or revenue-funded
+evaluation capacity; no unfunded production usage is assumed.
 
 ## 35.3 Overage baseline
 
@@ -4590,10 +4791,19 @@ Examples:
 
 ## 39.1 Environments
 
-- Local
-- Test
-- Staging
-- Production
+- **Local:** synthetic data and deterministic simulators.
+- **CI:** ephemeral synthetic services and bounded artifacts.
+- **Preview:** synthetic data only; no production secrets, guest data, or
+  hotel-operational data; destroy promptly after review.
+- **Pre-revenue public:** public marketing and separately scoped, consented
+  business-contact lead intake only; no guest or hotel-operational data.
+- **Customer-funded staging:** production-like controls with approved test data
+  only, created after the Stage D funding/legal/inventory gate.
+- **Paid supervised pilot:** real providers and approved live data only after
+  all funding, legal, inventory-authority, provider-slice, security, quality,
+  and responsible-human gates pass.
+- **Revenue scale:** capped expansion to one, two-to-three, five, ten, and
+  twenty hotels through accepted Milestones 17–21.
 
 Never test new provider configuration directly in production.
 
@@ -4618,9 +4828,14 @@ Never test new provider configuration directly in production.
 - Apply migrations as controlled job.
 - Deploy API/web/worker.
 - Run smoke tests.
-- Promote voice provider config.
+- Promote only independently accepted provider slices and launch profiles.
 - Monitor.
 - Roll back if needed.
+
+Preview and pre-revenue public environments must never receive production
+secrets or guest/hotel-operational data. Customer-funded staging must not be
+treated as permission for real guest data. Paid pilot promotion requires both
+`HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE`.
 
 ## 39.4 Feature flags
 
@@ -4640,430 +4855,541 @@ Use flags for:
 
 # 40. DETAILED DEVELOPMENT ROADMAP
 
+This is the sole authoritative M0–M22 product and delivery sequence. Milestones
+are dependency- and gate-driven; a later milestone may proceed only when its
+named dependencies and external decisions are current. Parallel work is allowed
+only where the dependency graph permits it.
+
+## Stage A — Close and preserve the foundation
+
 ## Milestone 0 — Repository, source of truth, and local platform
 
-Deliverables:
+Status: accepted.
 
-- Monorepo
-- AGENTS.md
-- Docs
-- Docker Compose
-- Local Postgres
-- Local Redis
-- Local object storage
-- CI
-- Health endpoints
-- Brand asset import
-- Theme tokens
-
-Acceptance:
-
-- One command starts local stack.
-- CI passes.
-- Three theme shells render.
-- API and DB health visible.
+Preserve the accepted contract, implementation plan, commits, evidence, and
+acceptance record unchanged. This roadmap revision does not rewrite Milestone 0
+history.
 
 ## Milestone 1 — Authentication, tenancy, and RBAC
 
+Dependency: accepted Milestone 0.
+
+Status: implemented and awaiting responsible-human acceptance.
+
+Preserve the implementation plan, commits, code, and evidence. Before Milestone
+2 begins:
+
+- Complete keyboard, 200% zoom, and screen-reader review.
+- Record explicit responsible-human Milestone 1 acceptance under
+  `HUM-M1-ACCESSIBILITY`.
+- Resolve the stacked-branch integration baseline without rewriting accepted
+  history.
+
+Milestone 1 remains unaccepted and Milestone 2 product work remains blocked
+until this gate passes.
+
+## Stage B — Pre-revenue demand validation and transactional truth
+
+## Milestone 2 — Founding-hotel discovery and lean public experience
+
+Dependency: accepted Milestone 1 and current `HUM-M1-ACCESSIBILITY`.
+
 Build:
 
-- Registration
-- Login
-- Refresh
-- Password reset
-- Organization
-- Property
-- Membership
-- Roles
-- Permissions
-- Audit
-- Support access foundation
+- Lean public marketing routes, public login boundary, and official brand/theme
+  treatment.
+- Clearly labeled synthetic call-to-booking demonstration.
+- Demo and Founding Hotel application forms.
+- Pricing route with current numeric prices labeled hypotheses.
+- Secure StayZa-backend business-lead intake plus internal/manual task path;
+  n8n is not required.
+- Consent-aware analytics, SEO, accessibility, low-bandwidth performance, and
+  compliant lead-data controls.
+- Customer-discovery evidence and provider/commercial feasibility register.
+
+Acceptance:
+
+- `COM-M2-ICP`: 15–20 owner/manager interviews, 5–8 front-desk observations,
+  sanitized baseline data from at least five candidates, selected wedge,
+  geography, language pair, buyer, champion, disqualifiers, competitor/current
+  alternative, and baseline method.
+- `COM-M2-LOI`: three signed same-wedge LOIs, including at least two properties
+  pilotable without a new complex inventory integration.
+- No fake claims, guest data, hotel-operational data, unsupported brand
+  derivative, or unapproved pricing change.
+
+Both commercial gates block Milestone 2 acceptance. Because Milestone 3 depends
+on accepted Milestone 2, `COM-M2-LOI` also blocks Milestone 3 entry.
+
+## Milestone 3 — Property and commercial configuration
+
+Dependency: accepted Milestone 2.
+
+Build organizations/properties connected to Milestone 1 security, buildings,
+floors, room types, rooms, amenities, meal plans, taxes, policies, knowledge,
+property-local time, bulk room generation, autosave, validation, versions,
+audit, and tenant isolation.
+
+Controlled import remains disabled until
+`QG-M03-IMPORT-MALWARE-SAFETY` passes with
+`EVID-M03-IMPORT-MALWARE-SAFETY`. The comparator is `all` with
+required-evidence semantics; no new numeric upload limit is authorized.
+
+Acceptance:
+
+- Configuration, validation, audit, permission, tenant, timezone, and safe
+  import evidence passes.
+- Provider credentials, test calls, WhatsApp activation, payment activation,
+  and final go-live readiness are not exit criteria.
+
+## Milestone 4 — Availability and quotation truth
+
+Dependency: accepted Milestone 3.
+
+Build:
+
+- Room conditions and time-bound blocks.
+- Rate plans, date rules, taxes, and policy evaluation.
+- Deterministic availability search and versioned quotation.
+- Inventory-authority mode, reconciliation interval, responsible person,
+  stale-data behavior, and emergency stop per property.
 
 Tests:
 
-- Cross-tenant denial
-- Permission denial
-- Session expiration
-- Owner access
-- Support grant expiration
+- Capacity, policy, rate, tax, unavailable-room, condition, timezone,
+  stale-inventory, and cross-tenant behavior.
 
-## Milestone 2 — Public website and lead/pilot flow
+## Milestone 5 — Holds, reservations, outbox, and workers
 
-Build:
-
-- Marketing pages
-- Demo form
-- Pricing
-- Pilot
-- Security
-- FAQ
-- Login/get started
-- n8n lead workflow
-- Analytics consent
-- SEO
-- Performance
-
-Acceptance:
-
-- Mobile performance budget.
-- No fake claims.
-- Brand assets.
-- Theme modes.
-- Demo lead reaches CRM/internal task.
-
-## Milestone 3 — Hotel onboarding
-
-Build all onboarding steps, autosave, bulk room generator, CSV import, validation, submission, review, test checklist.
-
-Acceptance:
-
-- Owner can create 10 rooms and immediately see 10 room cards.
-- Required policies validated.
-- Progress persists.
-- StayZa admin can request changes.
-
-## Milestone 4 — Rooms, rates, policies, and availability
+Dependency: accepted Milestone 4.
 
 Build:
 
-- Room types
-- Rooms
-- Conditions
-- Rate plans
-- Taxes
-- Policies
-- Knowledge base
-- Availability search
-- Price quote
-- Room map
+- Enquiries, quotes, holds, expiry, approval, reservations, manual
+  confirmation, cancellation intake, no-show, check-in, checkout, room movement,
+  and audited repair commands.
+- PostgreSQL exclusion and concurrency protection.
+- Idempotent commands and transactional outbox.
+- Celery worker and scheduler entry points using the shared backend domain
+  package.
 
 Tests:
 
-- Capacity
-- policy blockers
-- rate dates
-- taxes
-- unavailable room
-- room condition
-- tenant isolation
+- Last-room concurrency, overlap prevention, expiry, idempotency,
+  state-transition denial, outbox recovery, degraded operation, and tenant
+  isolation.
 
-## Milestone 5 — Holds and reservations
+## Stage C — Integrated synthetic digital journey
 
-Build:
+## Milestone 6 — Guided onboarding and essential hotel workspace
 
-- Enquiry
-- Quote
-- Hold
-- Expiry
-- Confirmation state machine
-- Manual booking
-- Check-in/out
-- Move room
-- No-show
-- Cancellation request
-- Audit
-- Outbox
-
-Tests:
-
-- Last-room concurrency
-- Expiry
-- duplicate command
-- state transition denial
-- overlap constraint
-
-## Milestone 6 — Payments
+Dependency: accepted Milestone 5.
 
 Build:
 
-- Gateway adapter
-- Test mode
-- Payment link
-- Webhook
-- Signature
-- Idempotency
-- Confirmation
-- Invoice
-- Reconciliation
-- Refund request
+- Guided configuration progress and readiness states.
+- Today/front-desk overview.
+- One primary room-status view selected through usability evidence.
+- Bookings, guests, holds, pending approvals, handoffs, payments, and urgent
+  mobile actions.
+- Essential internal-admin review and change-request workflow.
+- SSE only where measured user value requires it.
 
 Acceptance:
 
-- No booking confirmation from screenshot.
-- Duplicate webhooks safe.
-- Wrong amount rejected.
-- Room state updates after verified payment.
+- Mobile, slow-network, accessibility, permission, degraded, and recovery
+  evidence.
+- Calendar/list/timeline variants remain deferred unless usability evidence
+  demonstrates a distinct need.
+- Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark remain mandatory.
 
-## Milestone 7 — Hotel dashboard
+## Milestone 7 — Guest payment and mobile booking
 
-Build:
-
-- Owner overview
-- Front Desk
-- Room grid
-- Calendar
-- List
-- Timeline
-- Bookings
-- Guests
-- Payments
-- Alerts
-- Side panels
-- Mobile navigation
-- Light/Sunset/Dark
-- SSE updates
-
-Acceptance:
-
-- Non-technical usability test.
-- Mobile urgent actions.
-- Real-time update.
-- Accessible.
-
-## Milestone 8 — Voice foundation
+Dependency: accepted Milestone 5.
 
 Build:
 
-- Pipecat service
-- Transport interface
-- STT adapter
-- TTS adapter
-- LLM adapter
-- Session state
-- VAD
-- Barge-in
-- Flow nodes
-- Internal tool auth
-- Synthetic browser/audio test harness
-- Call records
+- `PropertyPaymentProvider` and deterministic simulator.
+- Payment intent/link, signed webhook contract, idempotency,
+  amount/currency/property validation, reconciliation, expiry, conflict
+  handling, invoice records, and refund-request workflow.
+- Mobile-first booking review, policy acceptance, guest name, change-details,
+  staff-help, payment-pending, failure, resume, duplicate-tap, slow-network,
+  and no-WhatsApp paths.
 
 Acceptance:
 
-- Synthetic call completes availability flow.
-- Tool calls are typed.
-- Unknown policy triggers handoff.
-- Provider can be swapped by config.
+- Guest room revenue uses property-owned merchant accounts.
+- Payment screenshots never confirm payment.
+- `EVID-M07-WEBHOOK-SECURITY-SIMULATOR` passes for the simulator contract.
+- Duplicate, wrong-amount, wrong-property, replay, timeout, and reconciliation
+  paths are safe and auditable.
 
-## Milestone 9 — Language flows and evaluation
+## Milestone 8 — Messaging and WhatsApp continuation
+
+Dependency: accepted Milestone 7.
 
 Build:
 
-- English
-- Hindi/Hinglish
-- Telugu
-- Marathi
-- Malayalam
-- Pronunciation dictionaries
-- Benchmark datasets
-- Native voice review system
-- Automated flow evaluation
-- Latency metrics
+- `WhatsAppProvider`, email, and SMS interfaces with deterministic simulators.
+- Template catalog, localization, consent, opt-out, delivery status, retry,
+  duplicate prevention, and retention controls.
+- Booking card, payment continuation, confirmation, callback, human handoff,
+  and critical fallback messages.
 
-Enable only languages that pass.
+Acceptance:
 
-## Milestone 10 — Telephony and human transfer
+- Provider timeouts, duplicate messages, consent, opt-out, fallback, and
+  tenant-isolation evidence.
+- Commercial WhatsApp verification and template approval remain external
+  work; they create no recurring spend before the funding gate.
+
+## Milestone 9 — Synthetic voice foundation and evaluation system
+
+Dependencies: accepted Milestones 4, 5, and 8.
 
 Build:
 
-- Exotel/SIP adapter
-- Incoming call
-- Streaming
-- Status webhook
-- Transfer
-- Recording setting
-- Failure fallback
-- Concurrency
-- Cost metering
+- Pipecat and Pipecat Flows runtime boundaries.
+- Telephony transport, STT, TTS, and LLM interfaces.
+- Typed/authenticated internal tools, session state, VAD, interruption,
+  clarification, maximum-attempt behavior, fallback, and call evidence.
+- Versioned synthetic and recorded-audio evaluation harness.
+- `en-IN` and `hi-IN`/Hinglish datasets and native-review workflow.
+- Synthetic tariffs, quota exhaustion, timeouts, latency, partial failure, and
+  circuit-state scenarios.
 
 Acceptance:
 
-- Real phone call.
-- Transfer succeeds.
-- Transfer failure falls back.
-- Call never invents booking.
+- Simulator contract tests and `EVID-M09-PROMPT-TOOL-REGRESSION` pass.
+- Free/credit-backed results are non-binding feasibility only.
+- Unavailable paid candidates remain external gates and do not block Milestone
+  9.
+- Sarvam may be listed only as an optional challenger; no provider is selected.
 
-## Milestone 11 — WhatsApp and guest booking
+## Milestone 10 — Usage, cost, plans, and platform-billing foundation
+
+Dependencies: accepted Milestones 7, 8, and 9.
 
 Build:
 
-- Template management
-- Booking card
-- Pre-filled page
-- Payment handoff
-- Confirmation
-- Reminders
-- Delivery status
-- Opt-out
-- Localization
+- Immutable usage records for telephony, STT, LLM, TTS, messaging, storage,
+  retries, and infrastructure allocation.
+- Per-property/per-provider cost attribution.
+- Quotas and 70/85/100-percent alerts, active-call protection, and next-session
+  enforcement.
+- Plan and commercial-offer configuration.
+- `PlatformBillingProvider` simulator and records separate from guest payments.
+- Contribution calculation and provider-invoice reconciliation contracts.
 
-Acceptance:
+Basic adapter metering is introduced with each adapter; this milestone
+aggregates it and must not postpone measurement until paid use.
 
-- Call to WhatsApp to verified booking.
-- Low-end mobile usability.
-- Duplicate messages prevented.
+## Stage D — Customer-funded staging and real provider validation
 
-## Milestone 12 — n8n automation
+Stage D begins only when all of the following are true:
 
-Deploy:
+- At least one paid pilot order or agreement is executed and funds have cleared.
+- The pilot fee may initially be collected through an approved StayZa-owned bank-transfer, UPI, invoice, or payment-link process with verified settlement, GST treatment, reconciliation, refund or credit terms, and audit evidence. Hotel merchant credentials never collect StayZa fees. Automated recurring platform billing is not a prerequisite for proving cleared funds.
+- Two additional qualified design-partner candidates remain available.
+- The inventory-authority arrangement is signed.
+- Dated provider eligibility, pricing, quota, data-use, retention, regional, support, and exit information is recorded.
+- Eligible funding meets the setup-plus-125%-of-P90 rule in Section 2.1.
+- The pilot has a hard minute cap and no uncapped founder liability.
+- Legal and responsible-human review covers privacy, recording, terms, invoicing/GST, support hours, cancellation, and refund handling.
 
-- Main/worker
-- Queue mode
-- Workflow library
-- Settings UI
-- Event signature
-- Execution result
-- Failure alerts
-- Backups
+For this Bible, the Section 2.1 funding reference above is implemented by the
+eligible-funding definition and setup-plus-125%-of-P90 rule in Sections 22.9
+and 35.
 
-Acceptance:
+## Milestone 11 — Staging, deployment, reliability, and cost controls
 
-- Hotel-specific timing.
-- Workflow disabled respects setting.
-- Booking tables inaccessible to n8n.
-- Retry safe.
-
-## Milestone 13 — Insights, billing, and usage
+Dependencies: accepted Milestones 5–10, current `COM-D-FUNDS`,
+`LEGAL-D-ACTIVATION`, two additional qualified design-partner candidates, and
+a signed inventory-authority arrangement.
 
 Build:
 
-- Call metrics
-- Booking metrics
-- Usage
-- Plan
-- Balance
-- Threshold
-- Top-up
-- Billing page
-- Daily summary
-- Cost dashboard
+- Production-like customer-funded staging with approved test data only.
+- Immutable builds, controlled migrations, runtime secret injection, and
+  environment separation.
+- Managed PostgreSQL backup/PITR, non-authoritative Redis, private storage,
+  logs, metrics, traces, alerts, quotas, and cost budgets.
+- Tested rollback, restore, degraded operation, incident, credential
+  compromise, and manual fallback.
+- Compact first-pilot compute where logical boundaries remain intact, with an
+  independently controllable voice worker before real concurrency.
 
-Acceptance:
+## Milestone 12 — One real provider vertical slice
 
-- Usage traceable to provider events.
-- Active call not cut off.
-- Pricing is configuration-driven.
+Dependencies: accepted Milestones 7–11 and the applicable provider-slice gates.
 
-## Milestone 14 — Security and production hardening
+Integrate and accept independently:
 
-- Threat model
-- Security scan
-- Tenant tests
-- File scanning
-- Secret manager
-- Rate limiting
-- Backup/restore
-- Incident runbook
-- Load testing
-- 20 concurrent calls
-- Accessibility audit
-- Privacy review
-- Data retention
+- `PROVIDER-D-ELIGIBILITY:telephony-transfer`
+- `PROVIDER-D-ELIGIBILITY:streaming-stt`
+- `PROVIDER-D-ELIGIBILITY:exact-id-llm`
+- `PROVIDER-D-ELIGIBILITY:streaming-tts`
+- `PROVIDER-D-ELIGIBILITY:whatsapp`
+- `PROVIDER-D-ELIGIBILITY:property-payment`
 
-## Milestone 15 — Pilot
+Each slice has its own eligibility, credentials/KYC, commercial/data/quota/
+region/support/payment-method/exit terms, spend cap, contract tests, evidence,
+and rollback. Pilot readiness additionally requires verified property-owned
+merchant setup, WhatsApp approval, telephony number/routing, and a tested staff
+transfer destination.
 
-- 1–3 paid design-partner hotels
-- Supervised mode
-- Staff training
-- Daily review
-- Failure review
-- 500–1,000 minutes
-- Cost analysis
-- Conversion analysis
-- Pricing review
-- Voice provider review
+Required security evidence includes
+`EVID-M12-WEBHOOK-SECURITY-REAL-SLICE` for applicable webhook slices and
+`EVID-M12-LLM-PROVIDER-ACTIVATION` for the exact-ID LLM slice. No provider is
+selected by documentation alone, and a secondary paid provider is required
+only when reliability or signed-customer evidence funds it.
 
-## Milestone 16 — 5, 10, and 20 hotel rollout
+## Milestone 13 — Pilot-language telephone-quality release
 
-At 5:
+Dependency: accepted Milestone 12.
 
-- Upgrade voice/infrastructure.
-- Provider fallback.
-- Formal support schedule.
+Run final release evaluation through the funded selected telephony route using
+8 kHz audio, noise, accents, code mixing, dates, prices, names, interruption,
+weak networks, and transfer behavior. Define `en-IN`, `hi-IN`, and approved
+Hinglish strata explicitly. Each profile passes and activates independently;
+Telugu, Marathi, and Malayalam remain disabled.
 
-At 10:
+## Milestone 14 — Insights, billing UI, and operational administration
 
-- Multi-instance.
-- Stronger DB/DR.
-- Case studies.
+Dependencies: accepted Milestones 6, 10, and 13.
 
-At 20:
+Build call, booking, conversion, quality, cost, provider-health, usage-balance,
+threshold, invoice, pilot/plan, and commercial-offer views plus internal
+go-live review, flags, incident/support access, audit search, and cost review.
+Recurring checkout, top-ups, and complex self-service upgrades wait for pricing
+and onboarding repeatability evidence.
 
-- Cost routing.
-- SLO tracking.
-- Status page.
-- Stronger customer success.
-- Plan next module.
+## Milestone 15 — Minimal safe n8n automation
+
+Dependencies: accepted Milestones 5, 8, and 11 plus
+`LEGAL-M15-N8N-LICENSE`.
+
+Deploy a minimal justified topology after license, demand, and funding evidence.
+Use signed sanitized events and approved StayZa-owned credentials. Automate
+only proven communication/internal-operation workflows. Booking, availability,
+payment, refund, permission, and live-call decisions remain outside n8n.
+`EVID-M15-N8N-HARDENING` is required. Queue mode waits for measured need.
+
+## Stage E — Production assurance and controlled hotel rollout
+
+## Milestone 16 — Integrated production-readiness review
+
+Dependencies: accepted Milestones 11–15.
+
+This independent assurance gate requires threat/abuse, tenant/authorization,
+dependency, secret, SAST, DAST, API, container, IaC, webhook, SSRF, replay,
+prompt/tool leakage, quota abuse, insider, supply-chain, n8n tampering,
+telemetry, backup, migration, restore, RPO/RTO, accessibility, low-cost Android,
+slow-network, legal/privacy/provider, rollback, emergency-pause, manual
+operation, support, and incident evidence.
+
+It also requires at least 20 concurrent synthetic voice sessions and the named
+Milestone 16 evidence set in Section 44. Milestone 16 does not itself authorize
+go-live.
+
+## Milestone 17 — One-hotel paid supervised pilot
+
+Dependency: accepted Milestone 16 plus current
+`HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE`.
+
+Run one paid property for 14 days with up to the currently documented 150
+included live AI minutes unless a separately approved commercial offer changes
+that cap. Progress from staff test calls to shadow/after-hours handling to
+supervised guest calls.
+
+Automatic normal bookings are allowed only after safety gates remain green and
+only under inventory-authority arrangements 1, 2, or 4. Arrangement 3 remains
+staff-approved for every confirmation. Review every early call and retain
+immediate property, language, provider, and global pause paths.
+
+## Milestone 18 — Two-to-three-hotel commercial validation
+
+Dependency: accepted Milestone 17.
+
+Expand within the same validated wedge and accumulate 500–1,000 funded live
+minutes across the cohort. Require:
+
+- Safety and voice gates remain satisfied.
+- Non-negative per-property contribution at the approved expected-usage
+  percentile using Section 35's canonical formula.
+- At least two renewals, second paid cycles, or equivalent continuation orders.
+- Average staff satisfaction of at least 4/5 with every material complaint
+  dispositioned.
+- Measured onboarding, support, failures, booking attribution, and provider
+  costs.
+- Explicit go, revise, or stop decisions for pricing, provider route, inventory
+  model, and support offer.
+
+## Milestone 19 — Five-hotel readiness gate
+
+Dependency: accepted Milestone 18.
+
+This gate alone raises the cap from at most three to at most five active hotels.
+Require two consecutive green weeks, no unresolved critical security/booking/
+payment/tenant issue, forecast voice utilization below 60% after the next
+property, documented support/fallback, and positive projected contribution.
+
+## Milestone 20 — Ten-hotel readiness gate
+
+Dependency: accepted Milestone 19.
+
+This gate alone raises the cap from five to at most ten active hotels. Add
+multiple instances, stronger database/recovery controls, formal SLO/incident/
+customer-success processes, capacity forecasts, or a second provider only when
+measured evidence requires them.
+
+## Milestone 21 — Twenty-hotel readiness gate
+
+Dependency: accepted Milestone 20.
+
+This gate alone raises the cap from ten to at most twenty active hotels. Require
+autoscaling/connection-pooling evidence, stronger DR and restore/load tests,
+safe cost-aware routing, formal status/customer-success capacity, and stable
+retention, contribution, onboarding, support, and reliability evidence.
+
+Before each Milestone 19–21 decision, freeze the minimum sample and numeric
+safety, retention, contribution, onboarding-time, support-load, reliability,
+and capacity thresholds. No hotel activates above the current accepted cap.
+
+## Stage F — Full product vision
+
+## Milestone 22 — Future-module portfolio gate
+
+Dependency: accepted Milestone 21.
+
+Select one future module at a time through:
+
+1. Discovery and willingness-to-pay evidence.
+2. Explicit scope and non-goals.
+3. Architecture and security review.
+4. Simulator-based vertical slice.
+5. Funded provider/infrastructure gate.
+6. Paid supervised pilot.
+7. Evidence-controlled scale.
+
+Minimal PMS/OTA work may move earlier only when required to preserve truthful
+inventory for the selected wedge. It does not authorize a broad integration
+marketplace.
+
+## Dependency and external-gate model
+
+```text
+M0 accepted
+  -> M1 implemented -> M1 human acceptance/integration gate
+       -> M2 discovery and demand gate
+       -> M3 property configuration
+            -> M4 availability and quotation
+                 -> M5 holds and reservations
+                      -> M6 hotel workspace
+                      -> M7 guest payment and mobile booking
+                           -> M8 messaging continuation
+M4 + M5 + M8 -> M9 synthetic voice and evaluation
+M7 + M8 + M9 -> M10 usage, cost, and platform billing
+Stage D commercial, legal, provider, and cleared-funds gate + M5-M10 -> M11 staging and reliability
+M7-M11 -> M12 real provider vertical slice
+M12 -> M13 telephone-quality language release
+M6 + M10 + M13 -> M14 insights and billing UI
+M5 + M8 + M11 -> M15 safe automation
+M11-M15 -> M16 production readiness
+M16 -> M17 -> M18 -> M19 -> M20 -> M21 -> M22
+```
+
+Commercial, legal, provider, native-review, and responsible-human decisions are
+first-class dependencies with owners, due dates or milestone-entry boundaries,
+evidence references, expiry/revalidation triggers, and concrete rollback or
+blocked-state consequences. The stable parent IDs are
+`HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI`, `COM-D-FUNDS`,
+`LEGAL-D-ACTIVATION`, `PROVIDER-D-ELIGIBILITY`,
+`LEGAL-M15-N8N-LICENSE`, `HUM-M16-SECURITY-ACCEPTANCE`, and
+`HUM-M16-GO-LIVE`.
 
 ---
 
 # 41. PILOT, GO-LIVE, AND CUSTOMER SUCCESS
 
-## 41.1 Pilot criteria
+## 41.1 Inventory authority
 
-Choose properties with:
+Every pilot property must sign and test exactly one scoped arrangement:
 
-- Clear owner contact
-- Accurate room/rate data
-- Staff willingness
-- Moderate call volume
-- Stable phone/WhatsApp
-- No highly complex PMS dependency
+1. StayZa is the booking inventory authority for the scoped rooms and channels.
+2. The hotel assigns an exclusive StayZa allotment that external channels
+   cannot consume.
+3. Every booking remains supervised until staff reconcile external inventory
+   before confirmation.
+4. A required external inventory integration is implemented and validated
+   before activation.
 
-## 41.2 Supervised mode
+Record the arrangement, reconciliation interval, responsible person,
+stale-inventory behavior, and emergency-stop rule per property.
+Automatic reservation confirmation is permitted only under arrangements 1, 2, or 4 after property-specific tests pass.
 
-Initially:
+Arrangement 3 permanently remains `PENDING_APPROVAL` until named staff complete
+and audit external-inventory reconciliation for that booking. Generic pilot or
+cohort performance cannot remove this restriction.
 
-- AI answers.
-- Staff receives summaries.
-- High-risk actions require approval.
-- Failures reviewed daily.
-- Normal verified bookings may automate after passing.
+## 41.2 One-hotel pilot and validation cohort
 
-## 41.3 Success metrics
+Milestone 17 is one paid property for 14 days with up to the currently
+documented 150 included live AI minutes. It begins with staff test calls,
+progresses through shadow/after-hours handling, and then permits supervised
+guest calls only after every current gate passes.
 
-- Answer rate
-- Critical field accuracy
-- Booking completion
-- WhatsApp completion
-- Handoff success
-- Voice rating
-- Latency
-- Hotel satisfaction
-- Guest complaints
-- Cost per minute
-- Cost per booking
-- Revenue/conversion indicators
+Milestone 18 is separate: two-to-three same-wedge hotels and 500–1,000
+cumulative funded live minutes. The first pilot is not a 30-day pilot and its
+150-minute cap must not be conflated with the cohort evidence.
 
-## 41.4 Stop conditions
+## 41.3 Success and commercial evidence
 
-Pause property/language/provider when:
+Track answer rate, critical-field correctness, booking/WhatsApp completion,
+handoff success, voice rating, latency, complaints, cost per minute/booking,
+contribution, onboarding/support time, provider cost, renewal/continuation, and
+staff satisfaction. Milestone 18 requires at least two renewals/continuations
+and average staff satisfaction of at least 4/5.
 
-- Wrong confirmed booking
-- Repeated policy hallucination
-- Payment mismatch
-- Unacceptable latency
-- Voice complaints
-- Transfer failure
-- Security concern
-- Provider outage without fallback
+## 41.4 Activation caps and frozen gates
 
-## 41.5 Training
+- Before Milestone 19: at most three active hotels.
+- Milestone 19 acceptance: at most five.
+- Milestone 20 acceptance: at most ten.
+- Milestone 21 acceptance: at most twenty.
 
-Staff training covers:
+Before every expansion gate, freeze the minimum sample and numeric safety,
+retention, contribution, onboarding-time, support-load, reliability, and
+capacity thresholds. An unset required threshold blocks expansion.
 
-- Dashboard
-- Room states
-- Booking
-- Handoff
-- Payment
-- AI limits
-- Manual fallback
-- Support
-- Emergency pause
+## 41.5 Stop and rollback rules
+
+Immediately pause the affected property, language, provider, or global system
+for a wrong confirmed booking, overlap, unverified payment confirmation,
+tenant/security incident, repeated hallucination, stale inventory, transfer
+silent loss, unacceptable latency/voice quality, provider outage without safe
+fallback, exceeded budget/quota, or support overload.
+
+Rollback returns the affected path to staff approval, callback, WhatsApp,
+simulator, previous accepted provider/flow, or full pause without changing
+booking/payment truth. Each property retains an emergency-pause owner and
+tested manual operating path.
+
+## 41.6 Training
+
+Staff training covers dashboard/room states, bookings, handoff, payments, AI
+limits, inventory reconciliation, manual fallback, support, and every
+property/language/provider/global emergency pause.
 
 ---
 
 # 42. POST-MVP AND LONG-TERM PLATFORM ROADMAP
+
+Milestone 22 is the future-module portfolio gate. Select one module at a time
+using paid-customer evidence and repeat discovery/willingness-to-pay, explicit
+scope/non-goals, architecture/security review, simulator vertical slice,
+funding gate, paid supervised pilot, and evidence-controlled scale.
 
 ## 42.1 Front Desk extensions
 
@@ -5076,6 +5402,10 @@ Staff training covers:
 - PMS
 - OTA
 - Revenue management recommendations
+
+Minimal PMS/OTA integration may move earlier than other future work only when
+required to preserve truthful inventory for the selected customer wedge. That
+exception does not authorize a broad integration marketplace.
 
 ## 42.2 In-Hotel Management AI
 
@@ -5178,35 +5508,137 @@ Mitigation:
 - Future modules separate
 - Pilot evidence required
 
+## Build before validation
+
+Mitigation:
+
+- `COM-M2-ICP` and `COM-M2-LOI`
+- Thin pilot-critical vertical slice
+- Paid evidence before broad feature expansion
+- Stop/revise decisions at every commercial gate
+
+## External inventory mismatch
+
+Mitigation:
+
+- Signed inventory-authority mode
+- Stale-data behavior and emergency stop
+- Permanent staff approval in reconciliation mode
+- Minimal integration moved earlier only when required for truth
+
+## Unfunded or ineligible providers
+
+Mitigation:
+
+- Deterministic simulators
+- Slice-specific `PROVIDER-D-ELIGIBILITY`
+- Eligible-funding and hard-minute-cap gates
+- Disable/rollback on expired terms, quota, or spend
+
+## Unavailable payment method
+
+Mitigation:
+
+- Treat lack of founder card access as a selection constraint
+- Keep affected providers simulated
+- Allow audited bank transfer, UPI, invoice, or payment-link settlement for
+  StayZa pilot fees
+- Never use hotel merchant credentials for StayZa fees
+
+## Pre-revenue lead data
+
+Mitigation:
+
+- Consented business-contact fields only
+- No guest or hotel-operational data
+- Encryption, minimization, abuse controls, retention/deletion, backup/export,
+  monitoring, spend cap, and manual fallback
+
+## Support capacity
+
+Mitigation:
+
+- One-hotel supervised start
+- Hard minute and hotel caps
+- Measured support/onboarding load
+- Named coverage and emergency pause
+- Block expansion when support thresholds or complaint disposition fail
+
 ---
 
 # 44. DEFINITION OF DONE
 
-StayZa MVP is not done until:
+Definition of done is incremental for every milestone, not deferred to
+Milestone 16. Each applicable milestone must include:
 
-- Marketing site works.
-- Account and billing work.
-- Onboarding works.
-- Ten rooms generate ten visual cards.
-- Rates/policies work.
-- Availability is deterministic.
-- Holds prevent conflicts.
-- Payment webhook confirms booking.
-- WhatsApp continuation works.
-- Voice flow works in enabled languages.
-- Human transfer works.
-- Dashboard updates live.
-- n8n automation is configurable.
-- Usage is measured.
-- Audit works.
-- Tenant isolation is tested.
-- Backups restore.
-- 20-call load test passes.
-- Critical fields meet target after confirmation.
-- Native voice rating passes.
-- Pilot succeeds.
-- No unresolved critical security issue.
-- No fake public claims.
+- Domain/API/UI or provider slice with deterministic authority preserved.
+- Tenant isolation, permission, audit, idempotency, migration, concurrency, and
+  rollback evidence.
+- Security/privacy threat-model delta, dependency/license review, secret and
+  data-boundary review.
+- Metering, cost, quota, observability, redaction, alerts, and degraded-state
+  behavior.
+- Accessibility, mobile, slow-network, loading, empty, denied, recovery, and
+  manual-fallback behavior.
+- Focused tests, relevant full suites, lint, formatting, strict types, builds,
+  scans, and repository evidence.
+- Stable evidence IDs with owner, status, review, expiry/revalidation, and
+  disable consequence.
+
+Evidence state is `planned`, `verified`, or `stale`. `Planned` means the named
+milestone has not yet produced accepted reviewable evidence. `Verified` means
+the evidence exists, passed review, and remains current. `Stale` means an
+expiry or material change requires revalidation. Missing, rejected, expired, or
+stale blocking evidence is not a warning: it disables the affected feature,
+provider slice, n8n deployment, release, or Milestone 17 activation.
+
+## 44.1 Controlled-import malware safety
+
+`QG-M03-IMPORT-MALWARE-SAFETY` uses comparator `all` and required-evidence
+semantics. Controlled imports remain disabled until reviewed type and size
+controls, private quarantine, malware controls, archive/path controls,
+formula-injection controls, tenant binding, audit evidence, and safe-deletion
+evidence pass. This decision sets no new numeric upload limit.
+
+Primary evidence is `EVID-M03-IMPORT-MALWARE-SAFETY`, owned by Milestone 3.
+Milestone 16 must revalidate the boundary through
+`EVID-M16-UPLOAD-MALWARE-REVALIDATION` before paid production.
+
+## 44.2 Release and supply-chain assurance
+
+`QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE` uses comparator `all` and
+required-evidence semantics. It covers applicable dependency, secret, SAST,
+DAST, API, container, and IaC checks; CI trust boundaries; SBOM/provenance;
+artifact checksum, signature, and attestation verification; webhook, SSRF, and
+replay defenses; prompt/tool leakage; n8n hardening; telemetry; backup;
+incident/key-rotation readiness; and time-bounded residual risk.
+
+CI and release assurance fail closed. Unavailable required coverage blocks
+activation and cannot be recorded as a false pass.
+
+## 44.3 Blocking evidence ownership
+
+| Evidence ID | Owning milestone or slice |
+|---|---|
+| `EVID-M03-IMPORT-MALWARE-SAFETY` | Milestone 3 |
+| `EVID-M07-WEBHOOK-SECURITY-SIMULATOR` | Milestone 7 |
+| `EVID-M09-PROMPT-TOOL-REGRESSION` | Milestone 9 |
+| `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE` | Applicable Milestone 12 slice |
+| `EVID-M12-LLM-PROVIDER-ACTIVATION` | Applicable Milestone 12 slice |
+| `EVID-M15-N8N-HARDENING` | Milestone 15 |
+| `EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE` | Milestone 16 |
+| `EVID-M16-DAST-API-SECURITY` | Milestone 16 |
+| `EVID-M16-CI-TRUST-BOUNDARY` | Milestone 16 |
+| `EVID-M16-UPLOAD-MALWARE-REVALIDATION` | Milestone 16 |
+| `EVID-M16-RISK-ACCEPTANCE` | Milestone 16 |
+
+## 44.4 Independent security acceptance
+
+`HUM-M16-SECURITY-ACCEPTANCE` is distinct from `HUM-M16-GO-LIVE`. It requires
+an independent security reviewer, evidence-linked residual-risk and
+compensating-control decisions, a named owner, expiry/revalidation rules, and a
+rollback/disable consequence. Milestone 17 remains blocked unless both
+decisions are current and accepted.
 
 ---
 
@@ -5214,7 +5646,20 @@ StayZa MVP is not done until:
 
 Use the following as the top-level execution instruction:
 
-> Build StayZa exactly according to `STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md`. Treat the document as the sole product and engineering source of truth. Do not infer missing features, do not replace the brand, do not give the LLM authority over bookings or payments, and do not place critical logic in n8n. Implement the platform milestone by milestone using test-driven development, small commits, provider adapters, deterministic domain services, PostgreSQL integrity constraints, and production-grade observability. Preserve the approved StayZa brand assets and implement Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark using semantic design tokens. Build for 5–20 hotels, at least 20 concurrent voice sessions, mobile-first guest booking, accessible hotel operations, and language-specific voice evaluation. Use Pipecat and Pipecat Flows for the cascaded voice runtime, with configurable STT, TTS, LLM, telephony, WhatsApp, payment, and storage providers. Use FastAPI, PostgreSQL, Redis, Celery, transactional outbox, self-hosted n8n, Next.js, React, TypeScript, Tailwind, shadcn/ui, Radix, React Aria, Motion, Rive, and selective React Three Fiber/GSAP. Do not claim completion without tests and evidence. If a provider credential, legal approval, commercial quotation, or production account is unavailable, implement and test the adapter with a simulator, clearly document the blocker, and continue with all independent work.
+> Build StayZa exactly according to `STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md`. Treat the document as the sole product and engineering source of truth. Do not infer missing features, do not replace the brand, do not give the LLM authority over bookings or payments, and do not place critical logic in n8n. Execute the dependency-gated M0–M22 roadmap with test-driven development, small coherent commits, provider adapters, deterministic services, PostgreSQL integrity constraints, and production-grade observability. Preserve the approved StayZa brand assets and semantic themes. Build mobile-first, accessible flows and language-specific voice evaluation. Do not claim completion without current tests and evidence. If a provider credential, legal approval, commercial quotation, production account, or responsible-human decision is unavailable, use a simulator or stop the affected transition, record the exact gate, and continue only independent work.
+
+For every active milestone:
+
+- Inspect the repository and dependency graph first.
+- Maintain one approved implementation plan and one coherent evidence set.
+- Verify all required milestone dependencies, human/external gates, evidence
+  status, and expiry/revalidation triggers.
+- Do not assume serial completion where the graph permits parallel work, and do
+  not start a dependent milestone merely because the previous number exists.
+- Stop at unresolved human, legal, commercial, provider, native-review, or
+  production gates.
+- Preserve M0/M1 history and never convert documentation acceptance into
+  product activation.
 
 Codex must produce:
 
@@ -5473,6 +5918,10 @@ Required states:
 - Mobile.
 - Light/Sunset/Dark preview.
 
+The call-to-booking experience is labeled synthetic and uses no guest or
+hotel-operational data. `Login` crosses to the authenticated hotel application
+boundary; the public route never exposes hotel operations.
+
 #### `/product`
 
 Explain:
@@ -5503,6 +5952,10 @@ Use the same factual product capabilities with property-specific examples. Do no
 #### `/pricing`
 
 Must read plan data from the public pricing API or generated configuration. Do not hard-code amounts into the page component.
+
+Label every current numeric value as a configurable launch hypothesis. Do not
+imply self-service production activation or change, hide, or remove a numeric
+price without its separate approval.
 
 Show:
 
@@ -5537,10 +5990,16 @@ Submission:
 
 - Server-side validation
 - Spam protection
-- Lead creation
-- n8n event
+- Consented business-contact lead creation only
+- Secure StayZa-backend persistence
+- Internal/manual sales-task path; n8n is not required
+- Data minimization, encryption, retention/deletion, monitoring, export/backup,
+  hard spend cap, and documented manual fallback
 - Confirmation page
 - No duplicate flood
+
+The form must not request or accept guest data, room inventory, rates, policies,
+credentials, or other hotel-operational data.
 
 #### `/security`
 
@@ -6789,23 +7248,34 @@ Required evidence categories:
 
 - [ ] Double-booking tests pass
 - [ ] Webhook signature test passes
+- [ ] `QG-M03-IMPORT-MALWARE-SAFETY` and
+      `EVID-M03-IMPORT-MALWARE-SAFETY` pass before controlled imports
+- [ ] `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE` and its complete evidence set
+      pass
 - [ ] Human fallback tested
 - [ ] AI pause available
+- [ ] Property, language, provider, and global emergency pause tested
 - [ ] Unknown policy behavior tested
 - [ ] Cross-tenant tests pass
 - [ ] Recording notice configured
 - [ ] Retention configured
+- [ ] `HUM-M16-SECURITY-ACCEPTANCE` accepted by an independent reviewer
+- [ ] `HUM-M16-GO-LIVE` separately accepted by the responsible human
 
 ### Operations
 
+- [ ] Inventory-authority arrangement signed and property-tested
+- [ ] Arrangement 3 confirmations remain permanently staff-approved
 - [ ] Backups active
 - [ ] Restore tested
 - [ ] Alerts active
 - [ ] Support contact shared
 - [ ] Staff trained
+- [ ] Staff transfer destination and fallback tested
 - [ ] Supervised mode enabled
 - [ ] Cost limits configured
 - [ ] Usage thresholds configured
+- [ ] Rollback and manual-operation drill passed
 
 ### Voice
 
@@ -6819,15 +7289,23 @@ Required evidence categories:
 
 ### Commercial
 
-- [ ] Pilot/plan paid
+- [ ] Executed paid-pilot order and cleared eligible funding
+- [ ] Eligible funding covers setup plus 125% of the P90 30-day forecast
+- [ ] Hard minute cap and no uncapped founder liability
 - [ ] Terms accepted
 - [ ] Invoice information
-- [ ] Provider capacity funded
+- [ ] Every required provider slice has current `PROVIDER-D-ELIGIBILITY`
+- [ ] Provider-slice owner, INR cap, expiry, quota alert, and shutoff/fallback
 - [ ] Support hours agreed
 
 ---
 
-## APPENDIX P — FIRST 30 DAYS OF PILOT OPERATIONS
+## APPENDIX P — FIRST 14 DAYS OF ONE-HOTEL PILOT OPERATIONS
+
+This appendix governs Milestone 17 only: one paid property, 14 days, and up to
+the currently documented 150 included live AI minutes unless a separately
+approved commercial offer changes the cap. It is distinct from the Milestone 18
+two-to-three-hotel cohort and its cumulative 500–1,000 funded live minutes.
 
 ### Before day 1
 
@@ -6883,6 +7361,9 @@ Produce:
 - Recommended plan
 - Go/no-go decision
 
+Milestone 17 completion does not itself prove Milestone 18, authorize a fourth
+hotel, or convert the first pilot into a 30-day claim.
+
 ---
 
 ## APPENDIX Q — GLOSSARY
@@ -6892,6 +7373,17 @@ Produce:
 - **Deterministic service:** Backend logic that returns validated operational truth rather than a generative guess.
 - **Handoff:** Transfer or escalation from AI to authorized hotel staff.
 - **Hold:** A temporary inventory allocation with an expiry.
+- **Eligible funding:** Cleared, spendable cash net of GST liability,
+  collection fees, expected credits or refunds, and refundable obligations.
+- **External gate record:** A stable human/commercial/legal/provider decision
+  with owner, due boundary, evidence, expiry/revalidation, and blocked or
+  rollback consequence.
+- **Inventory-authority record:** The property-specific arrangement,
+  reconciliation interval, responsible person, stale-inventory behavior, and
+  emergency stop that determines whether automatic confirmation is truthful.
+- **Launch-profile record:** An independently evaluated locale/routing profile,
+  dataset stratum, exact provider/model/voice route, release flag, evidence,
+  owner, and responsible-human approval. Release flags default to disabled.
 - **Organization:** The commercial owner/account that may manage one or more properties.
 - **Property:** One hotel, villa, lodge, hostel, PG, resort, service apartment, or equivalent location.
 - **Property-local date:** The hotel’s calendar date in its configured timezone.
@@ -6917,6 +7409,12 @@ Produce:
 ### R.2 Scalability
 
 - At least 20 concurrent voice sessions without architectural redesign.
+- Preserve at least 20 concurrent synthetic voice-session evidence before paid
+  production regardless of the compact first-pilot topology.
+- Staged activation caps: one hotel at Milestone 17, two-to-three at Milestone
+  18, at most five after Milestone 19, at most ten after Milestone 20, and at
+  most twenty after Milestone 21.
+- No property activates above the current accepted cap.
 - Horizontal voice-worker scaling.
 - Stateless API instances.
 - Connection pooling.
@@ -6966,7 +7464,35 @@ Produce:
 
 ## APPENDIX S — REVIEW CHANGELOG AND REQUIREMENT TRACEABILITY
 
-### S.1 Version 1.3 comprehensive review, Codex handoff, and license corrections
+### S.1 Version 1.4 revenue-gated roadmap and launch sequencing
+
+Approved on 16 July 2026 through atomic acceptance of CR-0001 and ADR-0012.
+This edition:
+
+- Replaces the serial M2–M16 plan with the dependency-gated M0–M22 roadmap.
+- Preserves accepted Milestone 0 history and implemented-but-unaccepted
+  Milestone 1 history; Milestone 2 remains blocked by
+  `HUM-M1-ACCESSIBILITY`.
+- Adds the candidate launch wedge, commercial discovery/LOI gates, eligible
+  funding, Stage D prerequisites, inventory-authority modes, and staged
+  activation caps.
+- Separates configuration onboarding, provider activation, first pilot, cohort
+  validation, and later scale gates.
+- Authorizes compact first-pilot compute while preserving logical boundaries,
+  managed backup/PITR, monitoring, rollback, and independent voice control.
+- Phases n8n after license, demand, and funding without weakening ADR-0005.
+- Adds `QG-M03-IMPORT-MALWARE-SAFETY`,
+  `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, the stable blocking evidence IDs,
+  and distinct `HUM-M16-SECURITY-ACCEPTANCE`.
+- Preserves reservation/payment/call state lists, official logo rules, current
+  numeric public prices, retention/recording/identity policy, provider
+  candidates without selection, and deterministic authority.
+
+This revision authorizes no production deployment, provider selection, public
+pricing change, production-language activation, live guest traffic, or
+Milestone 1 acceptance.
+
+### S.2 Version 1.3 comprehensive review, Codex handoff, and license corrections
 
 This reviewed edition:
 
@@ -6991,25 +7517,34 @@ This reviewed edition:
 - Clarifies the self-hosted n8n customer-credential restriction and commercial-license gate.
 - Clarifies Codex cloud secret availability and requires simulators or secret-manager-driven CI/CD for production integrations.
 
-### S.2 Requirement-to-implementation mapping
+### S.3 Requirement-to-implementation mapping
 
 | Requirement | Primary specification | Primary milestone |
 |---|---|---|
 | Multi-tenant accounts and RBAC | Sections 6, 29, 31, 32 | Milestone 1 |
-| Marketing and pilot acquisition | Sections 7, 8, 12 | Milestone 2 |
-| Hotel onboarding | Section 13 | Milestone 3 |
-| Room grid and availability | Sections 11, 14, 15 | Milestone 4 |
-| Holds and safe reservations | Sections 16, 29 | Milestone 5 |
-| Verified payments | Section 18 | Milestone 6 |
-| Owner/front-desk dashboard | Sections 10, 11, 28 | Milestone 7 |
-| Voice runtime | Sections 20–24 | Milestones 8–10 |
-| WhatsApp booking | Sections 17, 25 | Milestone 11 |
-| n8n automation | Sections 26–27 | Milestone 12 |
-| Billing and usage | Section 35 | Milestone 13 |
-| Security and production hardening | Sections 32–34, 36 | Milestone 14 |
-| Pilot and rollout | Sections 40–41 | Milestones 15–16 |
+| Discovery, lean public site, secure business leads | Sections 4, 7, 12 | Milestone 2 |
+| Property/commercial configuration and safe import | Sections 13, 44 | Milestone 3 |
+| Availability, quotation, and inventory authority | Sections 14, 15, 41 | Milestone 4 |
+| Holds, reservations, outbox, and workers | Sections 16, 27, 29 | Milestone 5 |
+| Guided onboarding and essential workspace | Sections 10, 11, 13, 28 | Milestone 6 |
+| Guest payment and mobile booking | Sections 17–18 | Milestone 7 |
+| Messaging and WhatsApp continuation | Section 25 | Milestone 8 |
+| Synthetic voice and evaluation | Sections 20–24 | Milestone 9 |
+| Usage, cost, plans, platform billing | Section 35 | Milestone 10 |
+| Customer-funded staging and reliability | Sections 33–34, 39 | Milestone 11 |
+| Real provider vertical slices | Sections 18, 22, 25 | Milestone 12 |
+| Telephone-quality launch profiles | Sections 20, 22–24 | Milestone 13 |
+| Insights, billing UI, operations | Sections 28, 31, 35 | Milestone 14 |
+| Minimal safe n8n | Sections 26–27 | Milestone 15 |
+| Integrated production assurance | Sections 32–36, 44 | Milestone 16 |
+| One-hotel 14-day paid pilot | Sections 40–41, Appendix P | Milestone 17 |
+| Two-to-three-hotel validation cohort | Sections 35, 40–41 | Milestone 18 |
+| Five-hotel activation gate | Sections 33, 40–41, R.2 | Milestone 19 |
+| Ten-hotel activation gate | Sections 33, 40–41, R.2 | Milestone 20 |
+| Twenty-hotel activation gate | Sections 33, 40–41, R.2 | Milestone 21 |
+| Future-module portfolio selection | Sections 42–43 | Milestone 22 |
 
-### S.3 Dynamic validation gates
+### S.4 Dynamic validation gates
 
 The document is internally authoritative, but these external facts require a dated check before activation:
 
@@ -7019,6 +7554,11 @@ The document is internally authoritative, but these external facts require a dat
 - Payment and WhatsApp provider rules
 - Tax, recording, privacy, Aadhaar, and identity-document requirements
 - Production legal agreements and public claims
+
+Use the stable external-decision IDs in Section 40 and
+`OPEN_QUESTIONS_AND_EXTERNAL_GATES.md`. Each record requires an owner, due date
+or milestone-entry boundary, evidence, expiry/revalidation, and rollback
+consequence. Missing or stale evidence blocks the affected transition.
 
 ---
 
@@ -7083,11 +7623,16 @@ Recommended nested instruction files:
 
 ### T.4 Milestone implementation plans
 
-The roadmap in Section 40 defines product milestones, but Codex must create a separate implementation plan for every milestone after inspecting the current repository.
+The dependency roadmap in Section 40 defines product milestones. Codex must
+inspect the current repository and create a separate implementation plan for
+each milestone before that milestone begins. Plans follow actual dependencies
+and external gates rather than assuming simple serial execution.
 
 Each plan must include:
 
 - Exact files to create or modify
+- Required and optional milestone dependencies
+- Human/external decision IDs, due boundaries, evidence, and revalidation
 - Interfaces consumed and produced
 - Database migrations
 - Failing tests first
@@ -7099,7 +7644,10 @@ Each plan must include:
 - Evidence required
 - Commit boundaries
 
-A single prompt must not attempt all milestones in one unreviewed pass.
+Maintain one approved implementation plan and one coherent evidence set per
+active milestone. Parallel plans are permitted only for dependency-independent
+work with non-overlapping authority and commit boundaries. A single prompt must
+not attempt all milestones in one unreviewed pass.
 
 ### T.5 Machine-readable artifacts generated during implementation
 
@@ -7144,6 +7692,13 @@ For Codex cloud tasks, do not design the implementation workflow around producti
 
 Codex cannot independently certify production readiness. Human approval is required for:
 
+- `HUM-M1-ACCESSIBILITY` and explicit Milestone 1 acceptance before Milestone 2
+- `COM-M2-ICP` and `COM-M2-LOI` before Milestone 2 acceptance
+- `COM-D-FUNDS` and `LEGAL-D-ACTIVATION` before Milestone 11
+- Each nested `PROVIDER-D-ELIGIBILITY` slice before its Milestone 12 activation
+- `LEGAL-M15-N8N-LICENSE` before Milestone 15 n8n deployment
+- `HUM-M16-SECURITY-ACCEPTANCE` before Milestone 17
+- `HUM-M16-GO-LIVE` separately before Milestone 17
 - Final visual design and SVG/logo fidelity
 - Native-language STT/TTS acceptance
 - Real telephony quality
@@ -7156,6 +7711,11 @@ Codex cannot independently certify production readiness. Human approval is requi
 - Public marketing claims
 - Pricing after pilot cost measurement
 
+The two Milestone 16 decisions are distinct and both must be current. Approval
+of CR-0001/ADR-0012 is not Milestone 1 acceptance, product implementation
+approval, provider selection, production deployment, or final synchronized-diff
+acceptance.
+
 ### T.8 What Codex can and cannot complete
 
 Codex can implement:
@@ -7163,8 +7723,9 @@ Codex can implement:
 - Repository and environments
 - Frontend, backend, voice, automation, tests, documentation, and IaC
 - Provider adapters and simulators
-- Staging deployment
-- Production deployment after accounts and approvals exist
+- Customer-funded staging after its commercial/legal/inventory gates exist
+- Production deployment only after accounts, evidence, and every responsible-
+  human gate exist
 - Regression, security, and accessibility checks
 
 Codex cannot guarantee:
@@ -7175,8 +7736,12 @@ Codex cannot guarantee:
 - Native voice quality without human testing
 - Real production reliability without pilot evidence
 - A complete production system from one unattended prompt
+- Acceptance of its own security, accessibility, native-language, legal,
+  commercial, or go-live evidence
+- Progress through an unresolved, rejected, expired, or stale external gate
 
-The correct delivery model is milestone-by-milestone implementation with review, testing, and controlled promotion.
+The correct delivery model is dependency-gated milestone implementation with
+review, testing, evidence-controlled promotion, and explicit rollback.
 
 ---
 

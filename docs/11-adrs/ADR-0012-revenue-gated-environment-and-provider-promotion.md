@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed
+Accepted
 
 ## Context
 
@@ -17,8 +17,8 @@ The approved revenue-gated roadmap design proposes a smaller initial compute
 footprint while retaining logical trust boundaries, real-data protections,
 backup, monitoring, rollback, and independently controllable voice operation.
 It also phases n8n until demand and licensing evidence exist. Those changes
-require this ADR and the coupled CR-0001 before they may affect authoritative
-product truth.
+required this ADR and coupled CR-0001 before they could affect authoritative
+product truth. Both records were accepted atomically on 16 July 2026.
 
 ## Decision
 
@@ -46,10 +46,10 @@ Provider slices remain simulated until eligible funding, dated eligibility,
 commercial terms, data terms, quotas, payment method, and rollback are
 approved. This ADR selects no provider and authorizes no production deployment.
 
-No production deployment is authorized while this ADR remains `Proposed`.
-Acceptance would authorize only the later coherent documentation rewrite, not a
-deployment, provider selection, provider replacement, live guest traffic,
-production secret change, or production-language activation.
+No production deployment is authorized by this ADR. Acceptance authorizes only
+the coherent documentation rewrite, not a deployment, provider selection,
+provider replacement, live guest traffic, production secret change, or
+production-language activation.
 
 ## Alternatives
 
@@ -118,7 +118,7 @@ tenant, permission, audit, and provider-control systems.
 ## Migration/rollback
 
 There is no data, infrastructure, provider, or production migration in this
-proposal checkpoint. If CR-0001 and ADR-0012 are later accepted, the Master
+acceptance checkpoint. Because CR-0001 and ADR-0012 are accepted, the Master
 Bible, derived specifications, roadmap, milestone contracts, and
 machine-readable governance must change together and pass their complete
 validation before product work resumes.
@@ -130,12 +130,20 @@ No partial environment or provider policy may remain.
 
 ## Approval
 
-- Reviewer: Responsible human / project owner
-- Status while pending: No authority change
+- Reviewer: Project owner / responsible human
+- Decision date: 16 July 2026
+- Exact decision wording: “i accept everything and you have all my permissions so fastly complete this along simultaneously arrange files in structured way. complete this fastly and correctly in a single go. so, that we can actually start building the product ( coding ).”
+
 - Coupled record:
   `docs/00-governance/change-requests/CR-0001-revenue-gated-roadmap-and-launch-sequencing.md`
-- Decision: Pending explicit atomic approval with CR-0001
-- Approval rule: This ADR and CR-0001 become `Accepted` only through one
-  explicit responsible-human decision. Written-design approval,
-  implementation-plan approval, branch or pull-request existence, general
-  permission, silence, or prospective approval is insufficient.
+- Decision context: This message directly followed the controller's statement
+  that it would be treated as atomic acceptance of CR-0001 and ADR-0012.
+- Exact approval scope: Accept ADR-0012 and CR-0001 together so their decisions
+  may be propagated coherently through the documentation authority chain.
+- Explicit exclusions: This acceptance does not accept Milestone 1, start
+  Milestone 2 product implementation, deploy production, select or replace a
+  provider, change public pricing, enable a production language, change
+  retention/recording/identity policy, rotate production secrets, or satisfy
+  Task 13 synchronized-candidate acceptance or Task 14 final acceptance.
+- Decision: Accepted atomically with CR-0001 on 16 July 2026.
+- Implementation state: `Accepted`, not completed propagation.

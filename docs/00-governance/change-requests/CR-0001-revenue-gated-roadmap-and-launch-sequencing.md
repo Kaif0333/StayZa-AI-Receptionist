@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed
+Accepted
 
 ## Problem
 
@@ -16,9 +16,10 @@ without speculative founder spend.
 
 The approved design preserves StayZa's product vision and safety boundaries but
 proposes a dependency-driven Milestone 2 through Milestone 22 sequence. A formal
-change request is required before that design may alter the Master Bible,
+change request was required before that design could alter the Master Bible,
 roadmap, focused specifications, milestone contracts, or machine-readable
-governance.
+governance. This record and ADR-0012 were accepted atomically on 16 July 2026;
+propagation remains a separate, reviewable implementation step.
 
 ## Current requirement
 
@@ -39,8 +40,10 @@ The current authoritative baseline:
 - keeps current public numeric pricing hypothetical and subject to its separate
   approval gate.
 
-This proposal has no authority to change that baseline while its status remains
-`Proposed`.
+This was the authoritative baseline before the atomic acceptance recorded
+below. Acceptance authorizes only the coherent documentation propagation
+defined by this record; it does not rewrite Milestone 0 history, accept
+Milestone 1, start Milestone 2 product work, or activate production.
 
 ## Proposed change
 
@@ -53,8 +56,8 @@ integrity, and payment-integrity authority, normatively adopt the approved
 - Approved design digest:
   `sha256:49650fe3885f9413a8a5bd3cb60700fd48fe9373092e6a238242c230a5dd9cf4`
 
-The digest is the actual SHA-256 of the approved design file in this proposal
-checkpoint. The decisions, supersessions, and new thresholds below are stated
+The digest is the actual SHA-256 of the approved design file in this acceptance
+record. The decisions, supersessions, and new thresholds below are stated
 explicitly so atomic approval is reviewable without relying on implication.
 
 ### Historical and roadmap boundary
@@ -276,7 +279,7 @@ contracts.
 
 ## Product impact
 
-If accepted and subsequently implemented as one coherent documentation change:
+When propagated as one coherent documentation change:
 
 - the complete StayZa product vision remains intact;
 - Milestone 2 begins with discovery and a lean public experience only after
@@ -287,11 +290,12 @@ If accepted and subsequently implemented as one coherent documentation change:
 - expansion beyond one, three, five, ten, and twenty active hotels remains
   evidence-controlled.
 
-No product behavior changes merely because this proposal exists.
+No product code, provider, infrastructure, data, or production behavior changes
+merely because this governance decision is accepted.
 
 ## Architecture impact
 
-If accepted and implemented, the roadmap permits a compact first-pilot compute
+When propagated, the roadmap permits a compact first-pilot compute
 topology while retaining logical trust boundaries, a separately controllable
 voice worker, managed PostgreSQL backup/PITR, private storage, monitoring, and
 rollback. n8n delivery becomes demand- and license-gated without changing its
@@ -300,7 +304,7 @@ mandatory, and no provider is selected by this change request.
 
 ## Security/privacy impact
 
-The proposal:
+The accepted change:
 
 - prohibits real guest or hotel-operational data in pre-revenue public
   environments;
@@ -315,22 +319,18 @@ The proposal:
 - requires independent, evidence-linked security acceptance before Milestone 17
   in addition to ordinary go-live acceptance.
 
-The proposal weakens no existing safety, privacy, booking, payment, tenant, n8n,
-or provider-credential control.
+The accepted change weakens no existing safety, privacy, booking, payment,
+tenant, n8n, or provider-credential control.
 
 ## Data migration
 
-None. This proposal changes documentation authority only after atomic
-acceptance and authorizes no database, guest-data, hotel-data, production, or
-provider migration.
+None. This accepted decision changes documentation authority only through its
+coherent propagation and authorizes no database, guest-data, hotel-data,
+production, or provider migration.
 
 ## Rollback
 
-Before atomic acceptance, rollback is deletion or reversion of this proposed
-CR, proposed ADR-0012, their registry/index entries, governance test, and
-manifest update.
-
-After acceptance and during the later authoritative rewrite, rollback means
+During the authoritative rewrite, rollback means
 reverting CR-0001, ADR-0012, the Master Bible, every affected derived document,
 milestone contract, and machine-readable file together; restoring the prior
 Master Bible hash declarations and documentation manifest; and preserving all
@@ -340,24 +340,34 @@ conflicting human or machine roadmap records is prohibited.
 ## Tests
 
 - The repository governance contract must verify the approved design, actual
-  design digest review, proposed status, explicit topology supersessions,
-  funding threshold, security gates, stable evidence IDs, and the absence of
-  ADR-0012 from accepted decisions.
+  design digest review, atomic accepted status, explicit topology
+  supersessions, funding threshold, security gates, stable evidence IDs, and
+  the presence of ADR-0012 in accepted decisions.
 - Documentation manifest refresh and repository validation must pass without
-  absorbing files outside the declared Task 1 scope.
+  absorbing files outside the declared coherent change scope.
 - Later authoritative work must add complete document, milestone, schema,
   dependency-graph, evidence, hash, link, secret, and repository validation
   before product implementation can resume.
 
 ## Approval
 
-- Reviewer: Responsible human / project owner
-- Status while pending: No authority change
+- Reviewer: Project owner / responsible human
+- Decision date: 16 July 2026
+- Exact decision wording: “i accept everything and you have all my permissions so fastly complete this along simultaneously arrange files in structured way. complete this fastly and correctly in a single go. so, that we can actually start building the product ( coding ).”
+
 - Coupled record:
   `docs/11-adrs/ADR-0012-revenue-gated-environment-and-provider-promotion.md`
-- Approval rule: CR-0001 and ADR-0012 must be accepted together through one
-  explicit responsible-human decision. Design approval, implementation-plan
-  approval, branch existence, pull-request existence, general permission,
-  silence, or prospective approval does not satisfy this checkpoint.
+- Decision context: This message directly followed the controller's statement
+  that it would be treated as atomic acceptance of CR-0001 and ADR-0012.
+- Exact approval scope: Accept CR-0001 and ADR-0012 together so their decisions
+  may be propagated coherently through the documentation authority chain.
+- Explicit exclusions: This acceptance does not accept Milestone 1, start
+  Milestone 2 product implementation, deploy production, select or replace a
+  provider, change public pricing, enable a production language, change
+  retention/recording/identity policy, rotate production secrets, or satisfy
+  Task 13 synchronized-candidate acceptance or Task 14 final acceptance.
+- Implementation state: `Accepted`, not `Implemented`; final synchronized-diff
+  acceptance in Task 14 remains required before CR-0001 may become
+  `Implemented`.
 
-Decision: Pending explicit atomic approval with ADR-0012
+Decision: Accepted atomically with ADR-0012 on 16 July 2026

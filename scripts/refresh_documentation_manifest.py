@@ -5,10 +5,10 @@ import datetime as dt
 import hashlib
 import json
 import pathlib
-import shutil
-import subprocess
 import sys
 from typing import Any
+
+from repository_files import RepositoryFileContractError, candidate_repository_files
 
 MANIFEST_RELATIVE_PATH = pathlib.PurePosixPath("machine/documentation-manifest.json")
 BRAND_MANIFEST_RELATIVE_PATH = pathlib.PurePosixPath("packages/brand/manifest.json")
@@ -19,29 +19,16 @@ class ManifestContractError(RuntimeError):
 
 
 def discover_repository_files(root: pathlib.Path) -> list[pathlib.PurePosixPath]:
-    git = shutil.which("git")
-    if git is None:
-        raise ManifestContractError("git is required to refresh the documentation manifest")
     try:
-        result = subprocess.run(  # noqa: S603 - absolute executable and constant arguments
-            [git, "ls-files", "--cached", "--others", "--exclude-standard", "-z"],
-            cwd=root,
-            check=True,
-            capture_output=True,
-        )
-    except subprocess.CalledProcessError as error:
+        candidates = candidate_repository_files(root)
+    except RepositoryFileContractError as error:
         raise ManifestContractError("git could not enumerate repository files") from error
 
-    paths: set[pathlib.PurePosixPath] = set()
-    for raw_path in result.stdout.split(b"\0"):
-        if not raw_path:
-            continue
-        relative_path = pathlib.PurePosixPath(
-            raw_path.decode("utf-8", errors="surrogateescape").replace("\\", "/")
-        )
-        if relative_path == MANIFEST_RELATIVE_PATH or ".git" in relative_path.parts:
-            continue
-        paths.add(relative_path)
+    paths = [
+        pathlib.PurePosixPath(path.relative_to(root.resolve()).as_posix())
+        for path in candidates
+        if path.relative_to(root.resolve()).as_posix() != MANIFEST_RELATIVE_PATH.as_posix()
+    ]
     return sorted(paths, key=lambda path: path.as_posix())
 
 

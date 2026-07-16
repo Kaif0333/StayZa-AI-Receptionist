@@ -3,10 +3,17 @@ from __future__ import annotations
 import argparse
 import pathlib
 import re
-import shutil
-import subprocess
 import sys
 from typing import NamedTuple
+
+REPOSITORY_ROOT = pathlib.Path(__file__).resolve().parents[2]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
+
+from scripts.repository_files import (  # noqa: E402
+    RepositoryFileContractError,
+    candidate_repository_files,
+)
 
 
 class Finding(NamedTuple):
@@ -57,26 +64,10 @@ def scan_file(root: pathlib.Path, path: pathlib.Path) -> list[Finding]:
     return scan_text(relative_path, content)
 
 
-def tracked_files(root: pathlib.Path) -> list[pathlib.Path]:
-    git = shutil.which("git")
-    if git is None:
-        raise RuntimeError("git is required for tracked-file secret scanning")
-    result = subprocess.run(  # noqa: S603 - absolute executable and constant arguments
-        [git, "ls-files", "-z"],
-        cwd=root,
-        check=True,
-        capture_output=True,
-    )
-    return [
-        root / pathlib.Path(entry.decode("utf-8", errors="surrogateescape"))
-        for entry in result.stdout.split(b"\0")
-        if entry
-    ]
-
-
 def scan_repository(root: pathlib.Path) -> list[Finding]:
+    root = root.resolve()
     findings: list[Finding] = []
-    for path in tracked_files(root):
+    for path in candidate_repository_files(root):
         findings.extend(scan_file(root, path))
     return sorted(
         findings, key=lambda finding: (finding.path.as_posix(), finding.line, finding.pattern)
@@ -89,7 +80,9 @@ def report_findings(findings: list[Finding]) -> None:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Scan tracked files for secret formats.")
+    parser = argparse.ArgumentParser(
+        description="Scan tracked and non-ignored untracked files for secret formats."
+    )
     parser.add_argument(
         "--root",
         type=pathlib.Path,
@@ -103,14 +96,14 @@ def main() -> int:
     args = parse_args()
     try:
         findings = scan_repository(args.root.resolve())
-    except (OSError, RuntimeError, subprocess.SubprocessError):
-        print("Secret scan failed while enumerating tracked files.", file=sys.stderr)
+    except (OSError, RuntimeError, RepositoryFileContractError):
+        print("Secret scan failed while enumerating repository candidate files.", file=sys.stderr)
         return 2
     report_findings(findings)
     if findings:
         print(f"Secret scan failed with {len(findings)} finding(s).", file=sys.stderr)
         return 1
-    print("Secret scan passed: no supported secret patterns found in tracked files.")
+    print("Secret scan passed: no supported secret patterns found in candidate files.")
     return 0
 
 

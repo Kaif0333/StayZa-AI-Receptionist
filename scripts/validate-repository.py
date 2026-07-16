@@ -4,32 +4,16 @@ import hashlib
 import json
 import pathlib
 import re
-import shutil
-import subprocess
 import sys
 import urllib.parse
+
+from master_bible_hash import MasterBibleHashContractError, find_current_hash_mismatches
+from repository_files import RepositoryFileContractError, candidate_repository_files
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "machine" / "documentation-manifest.json"
 MARKDOWN_LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 EXTERNAL_SCHEMES = ("http://", "https://", "mailto:", "tel:", "data:", "app://", "plugin://")
-
-
-def tracked_files() -> list[pathlib.Path]:
-    git = shutil.which("git")
-    if git is None:
-        raise RuntimeError("git is required for repository validation")
-    result = subprocess.run(  # noqa: S603 - absolute executable and constant arguments
-        [git, "ls-files", "-z"],
-        cwd=ROOT,
-        check=True,
-        capture_output=True,
-    )
-    return [
-        pathlib.Path(entry.decode("utf-8", errors="surrogateescape"))
-        for entry in result.stdout.split(b"\0")
-        if entry
-    ]
 
 
 def validate_json(paths: list[pathlib.Path]) -> list[str]:
@@ -88,7 +72,7 @@ def validate_markdown_links(paths: list[pathlib.Path]) -> list[str]:
     return errors
 
 
-def validate_manifest() -> list[str]:
+def validate_manifest(candidate_paths: list[pathlib.Path]) -> list[str]:
     errors: list[str] = []
     document = json.loads(MANIFEST_PATH.read_text(encoding="utf-8-sig"))
     entries = document.get("files")
@@ -110,7 +94,20 @@ def validate_manifest() -> list[str]:
     if "machine/documentation-manifest.json" in paths:
         errors.append("machine/documentation-manifest.json: manifest must exclude itself")
 
+    expected_paths = {
+        path.as_posix()
+        for path in candidate_paths
+        if path.as_posix() != "machine/documentation-manifest.json"
+    }
+    declared_paths = set(paths)
+    for missing in sorted(expected_paths - declared_paths):
+        errors.append(f"{missing}: candidate file is missing from documentation manifest")
+    for unexpected in sorted(declared_paths - expected_paths):
+        errors.append(f"{unexpected}: manifest entry is not a repository candidate file")
+
     for entry in entries:
+        if entry["path"] not in expected_paths:
+            continue
         relative_path = pathlib.Path(entry["path"])
         path = ROOT / relative_path
         if not path.is_file():
@@ -125,13 +122,21 @@ def validate_manifest() -> list[str]:
 
 def main() -> int:
     try:
-        paths = tracked_files()
+        absolute_paths = candidate_repository_files(ROOT)
+        paths = [path.relative_to(ROOT) for path in absolute_paths]
         errors = [
             *validate_json(paths),
             *validate_markdown_links(paths),
-            *validate_manifest(),
+            *validate_manifest(paths),
+            *find_current_hash_mismatches(ROOT),
         ]
-    except (OSError, RuntimeError, subprocess.SubprocessError, json.JSONDecodeError):
+    except (
+        OSError,
+        RuntimeError,
+        json.JSONDecodeError,
+        MasterBibleHashContractError,
+        RepositoryFileContractError,
+    ):
         print("Repository validation could not complete.", file=sys.stderr)
         return 2
     if errors:
@@ -139,7 +144,7 @@ def main() -> int:
             print(error, file=sys.stderr)
         print(f"Repository validation failed with {len(errors)} error(s).", file=sys.stderr)
         return 1
-    print("Repository validation passed: JSON, links, and manifest are consistent.")
+    print("Repository validation passed: JSON, links, manifest, and Bible hashes are consistent.")
     return 0
 
 

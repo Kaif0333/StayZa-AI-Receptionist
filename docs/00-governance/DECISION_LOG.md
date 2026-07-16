@@ -17,6 +17,7 @@ Approved architecture decisions are stored under `docs/11-adrs/`. Legacy paths n
 | 0009 | Customer-funded production activation |
 | 0010 | Separate guest payments and platform billing |
 | 0011 | Authentication session and RLS boundaries |
+| 0012 | Revenue-gated environment and provider promotion |
 
 ## Proposed decisions
 
@@ -25,6 +26,6 @@ responsible-human approval rule is satisfied.
 
 | ADR | Decision | Status |
 |---|---|---|
-| 0012 | Revenue-gated environment and provider promotion | Proposed; atomic with CR-0001 |
+| — | None | — |
 
 A new decision that changes architecture must use the ADR template and update this log.
