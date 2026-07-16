@@ -1,0 +1,83 @@
+name: StayZa Contribution Tracker
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, closed]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+  issues:
+    types: [opened, edited, closed, reopened, assigned, unassigned]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: stayza-contribution-${{ github.event_name }}-${{ github.event.pull_request.number || github.event.issue.number || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  validate-and-track:
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run tracker tests
+        run: python -m unittest discover -s automation/tests -p "test_*.py" -v
+
+      - name: Check whether Airtable is configured
+        id: airtable-config
+        shell: bash
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+          AIRTABLE_CONTRIBUTIONS_TABLE_ID: ${{ secrets.AIRTABLE_CONTRIBUTIONS_TABLE_ID }}
+          AIRTABLE_TEAM_TABLE_ID: ${{ secrets.AIRTABLE_TEAM_TABLE_ID }}
+        run: |
+          if [[ -n "$AIRTABLE_TOKEN" && -n "$AIRTABLE_BASE_ID" && -n "$AIRTABLE_CONTRIBUTIONS_TABLE_ID" && -n "$AIRTABLE_TEAM_TABLE_ID" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "Airtable secrets are not configured yet. Tests passed; tracking was safely skipped."
+          fi
+
+      - name: Record approved GitHub activity in Airtable
+        if: steps.airtable-config.outputs.configured == 'true' && github.event_name != 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+          AIRTABLE_CONTRIBUTIONS_TABLE_ID: ${{ secrets.AIRTABLE_CONTRIBUTIONS_TABLE_ID }}
+          AIRTABLE_TEAM_TABLE_ID: ${{ secrets.AIRTABLE_TEAM_TABLE_ID }}
+          AIRTABLE_AUTOMATION_HEALTH_TABLE_ID: ${{ secrets.AIRTABLE_AUTOMATION_HEALTH_TABLE_ID }}
+          GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}
+          ALLOWED_REPOSITORY: Kaif0333/StayZa-AI-Receptionist
+        run: python automation/github_to_airtable.py
+
+      - name: Manual configuration test
+        if: steps.airtable-config.outputs.configured == 'true' && github.event_name == 'workflow_dispatch'
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
+          AIRTABLE_CONTRIBUTIONS_TABLE_ID: ${{ secrets.AIRTABLE_CONTRIBUTIONS_TABLE_ID }}
+          AIRTABLE_TEAM_TABLE_ID: ${{ secrets.AIRTABLE_TEAM_TABLE_ID }}
+          AIRTABLE_AUTOMATION_HEALTH_TABLE_ID: ${{ secrets.AIRTABLE_AUTOMATION_HEALTH_TABLE_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ALLOWED_REPOSITORY: Kaif0333/StayZa-AI-Receptionist
+          DRY_RUN: "true"
+        run: |
+          echo "Configuration is present. No contribution is created for workflow_dispatch events."
