@@ -1,1 +1,0 @@
-StayZa contribution history is append-only. New daily and branch activity creates new evidence records and never replaces earlier contributions.
