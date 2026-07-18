@@ -21,6 +21,22 @@ accept the not-yet-presented Task 1 CR-0001/ADR-0012 proposal or the not-yet-
 validated Task 13 synchronized candidate diff; those later checkpoints require
 their own exact responsible-human decisions.
 
+**Execution correction approval:** On 18 July 2026, after review of Tasks 1-5
+and the remaining execution plan, the project owner instructed the delivery
+agent to complete all planning and documentation work, organize it coherently,
+perform deep current research for the voice stack, and apply all necessary
+security hardening. This authorizes the bounded Task 7-13 clarifications below:
+current provider research remains benchmark input rather than provider
+selection; voice facts must pass a deterministic pre-TTS verifier; asynchronous
+workers must reauthorize; teammate pull requests are untrusted; secret scans
+cover the working tree and history; controlled imports are digest-bound and
+sandboxed; roadmap comparators and evidence-currentness semantics are made
+fail-closed; and provider checked dates use the actual research date. This
+correction does not authorize production deployment, production credentials,
+provider activation or replacement, public pricing changes, critical state-
+machine changes, retention/recording/identity-policy changes, or prospective
+Task 13 candidate acceptance.
+
 **Goal:** Convert the approved revenue-gated roadmap design into one coherent, authoritative, machine-validated StayZa documentation baseline without changing product code or falsely advancing Milestone 1.
 
 **Architecture:** Apply the redesign through formal change control. First propose and separately approve CR-0001 plus ADR-0012; then rewrite the Master Bible, align every affected focused specification and milestone contract, generate machine-readable gates and dependency records, and make drift a CI failure. Historical Milestone 0 and Milestone 1 plans/evidence remain immutable records; only current specifications receive the new Master Bible checksum.
@@ -1389,6 +1405,7 @@ git commit -m "docs: align product discovery and commercial gates"
 - Modify: `docs/04-voice-ai/VOICE_DATASET_SPEC.md`
 - Modify: `docs/04-voice-ai/CALL_QUALITY_MONITORING.md`
 - Modify: `docs/04-voice-ai/CONVERSATION_FLOWS.md`
+- Modify: `docs/04-voice-ai/VOICE_FLOW_CATALOG.md`
 - Modify: `docs/04-voice-ai/VOICE_RUNTIME_ARCHITECTURE.md`
 - Modify: `tests/repository/test_roadmap_document_contract.py`
 
@@ -1468,6 +1485,27 @@ def test_prompt_and_tool_activation_requires_regression_evidence(self) -> None:
     for control in ("allowlist", "schema", "authorization", "idempotency"):
         self.assertIn(control, tools)
     self.assertIn("`EVID-M12-LLM-PROVIDER-ACTIVATION`", tools)
+
+def test_voice_truth_is_session_bound_and_verified_before_tts(self) -> None:
+    runtime = (ROOT / "docs/04-voice-ai/VOICE_RUNTIME_ARCHITECTURE.md").read_text(encoding="utf-8")
+    tools = (ROOT / "docs/04-voice-ai/TOOL_CONTRACTS.md").read_text(encoding="utf-8")
+    flows = (ROOT / "docs/04-voice-ai/VOICE_FLOW_CATALOG.md").read_text(encoding="utf-8")
+    self.assertIn("authenticated call-session context", runtime)
+    self.assertIn("deterministic speech-plan and fact verifier", runtime)
+    self.assertIn("critical-response renderer", runtime)
+    self.assertIn("never from model-supplied scope", tools)
+    self.assertIn("caller ID is not authentication", flows)
+    self.assertIn("generic non-enumerating response", flows)
+
+def test_voice_data_and_webhook_intake_are_durable_and_consent_bound(self) -> None:
+    dataset = (ROOT / "docs/04-voice-ai/VOICE_DATASET_SPEC.md").read_text(encoding="utf-8")
+    webhooks = (ROOT / "docs/03-architecture/WEBHOOK_CONTRACTS.md").read_text(encoding="utf-8")
+    for control in ("provenance", "consent", "licence", "manifest hash", "retention and deletion"):
+        self.assertIn(control, dataset)
+    self.assertIn("verified raw event", webhooks)
+    self.assertIn("persisted before success", webhooks)
+    self.assertIn("compressed and decompressed", webhooks)
+    self.assertIn("retry and reconciliation horizon", webhooks)
 ```
 
 - [ ] **Step 2: Run the voice/provider tests and observe the stale sequencing**
@@ -1483,6 +1521,10 @@ Expected: FAIL on M9/M12/M13 sequencing, per-profile activation, and transfer-ga
 - `SYSTEM_ARCHITECTURE.md`: keep the modular-monolith/domain boundaries; show deterministic M4/M5 services before voice and separate synthetic, funded-staging, pilot, and scale deployments.
 - `SUBDOMAIN_AND_NETWORK_ARCHITECTURE.md`: preserve logical public/app/admin/api/hooks/voice boundaries even when early compatible web/API processes share compute. Voice becomes independently controllable before live calls.
 - `PROVIDER_ADAPTERS.md` and `INTEGRATION_CONTRACTS.md`: define one independently accepted slice per telephony/transfer, streaming STT, exact-ID text LLM, streaming TTS, WhatsApp, and property payment adapter. Each slice records dated eligibility, activation owner, INR cap, expiry date, quota alert, shutoff/fallback, terms, data region, provider/model/voice IDs, normalized errors, latency, usage, circuit state, rollback, and evidence.
+- Derive organization, property, call, service audience, enabled route, and
+  authorization scope from authenticated server-side call-session context,
+  never from model-supplied tool arguments. Treat property documents, provider
+  content, knowledge retrieval, and tool results as untrusted data.
 - `WEBHOOK_CONTRACTS.md`: require capture of the exact raw body and
   signature verification before parsing; bounded body sizes; timestamp checks
   and a defined replay window; provider-event deduplication and scoped
@@ -1496,13 +1538,28 @@ Expected: FAIL on M9/M12/M13 sequencing, per-profile activation, and transfer-ga
   `EVID-M07-WEBHOOK-SECURITY-SIMULATOR`; each relevant M12 real slice requires
   `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE`. Invalid, stale, duplicate,
   oversized, unbound, or unsafe-destination events never change booking or
-  payment truth.
+  payment truth. Persist the verified raw event, provider binding, and durable
+  deduplication identity before returning success. If durable intake is
+  unavailable, fail so the provider retries. Bound compressed and decompressed
+  bodies separately, and retain replay/deduplication state through the complete
+  provider retry and reconciliation horizon.
 - `FEATURE_FLAG_STRATEGY.md`: add independently disabled language, property, provider-route, auto-confirmation, transfer, WhatsApp, payment, and global emergency flags. Default every real-provider flag off until its gate passes.
 
 - [ ] **Step 4: Align voice evaluation and language documents**
 
-- `VOICE_AI_SPEC.md` and `VOICE_RUNTIME_ARCHITECTURE.md`: M9 uses Pipecat/Pipecat Flows boundaries, deterministic simulators, typed authenticated tools, VAD/interruption/clarification/maximum-attempt/fallback behavior, and no unverified inventory/payment statements.
-- `STT_TTS_LLM_TELEPHONY.md`: preserve current approved provider preferences as candidates, not selections; add checked-date/official-source fields; add Sarvam only as an optional India-focused challenger. Paid/unavailable candidates cannot block M9 and cannot be claimed tested.
+- `VOICE_AI_SPEC.md` and `VOICE_RUNTIME_ARCHITECTURE.md`: M9 uses Pipecat/Pipecat Flows boundaries, deterministic simulators, typed authenticated tools, VAD/interruption/clarification/maximum-attempt/fallback behavior, and no unverified inventory/payment statements. Freeze the truth path as `STT -> text LLM -> deterministic speech-plan and fact verifier -> critical-response renderer -> streaming TTS`; a critical price, tax, policy, availability, booking, payment, cancellation, refund, identity, or contact fact cannot reach TTS unless bound to an authoritative result identifier/version.
+- `STT_TTS_LLM_TELEPHONY.md`: record the 18 July 2026 official-source research
+  as benchmark ordering only, with actual per-fact checked dates. Keep every
+  provider `candidate` and `not_selected`; add Sarvam only as an optional,
+  blinded India-focused challenger after the owner's failed empirical accent/
+  recognition experience. The deterministic simulator and licensed recorded
+  fixtures are the no-investment default. Unpaid APIs whose terms permit model
+  training or human review are synthetic/non-sensitive only. Funded benchmark
+  candidates may include AssemblyAI, Deepgram, and ElevenLabs for STT;
+  Gemini, Azure, Google Chirp, Cartesia, ElevenLabs, and Smallest for TTS; and
+  Gemini, OpenAI, and Anthropic text models for LLM routing. Paid/unavailable
+  candidates cannot block M9, cannot be claimed tested, and this task selects
+  no production provider.
 - `PROMPT_AND_GUARDRAIL_POLICY.md`, `PROMPT_REGISTRY.md`, and
   `TOOL_CONTRACTS.md`: model direct and indirect prompt injection from property
   documents, knowledge, messages, provider content, and tool outputs; assemble
@@ -1520,9 +1577,19 @@ Expected: FAIL on M9/M12/M13 sequencing, per-profile activation, and transfer-ga
   isolation, unauthorized tool denial, output minimization, redaction, critical
   field truth, and rollback.
 - `VOICE_DATASET_SPEC.md`, `VOICE_EVALUATION_PLAN.md`, and `CALL_QUALITY_MONITORING.md`: preserve ≥500 utterances and ≥100 complete booking conversations, ≥20 native reviewers with average ≥4.3/5, ≥99% confirmed critical-field correctness, zero incorrect confirmed bookings, and real-route 8 kHz/noise/accent/code-mixing/date/price/name/interruption/network tests. Apply the dataset and reviewer minima independently to every enabled `en-IN`, `hi-IN`, or approved Hinglish routing profile; do not pool results across profiles. Add transfer success ≥95% over ≥50 controlled attempts with zero silent loss and an approved fallback for every failure.
+- Every evaluation asset records provenance, speaker/data consent or licence,
+  permitted uses, access boundary, retention/deletion, and manifest hash.
+  Custom or cloned voices stay disabled until speaker rights/consent, legal
+  review, and the applicable TTS-slice gate are all accepted.
 - `VOICE_COST_AND_LATENCY_BUDGET.md`: preserve median audio start ≤1.2 s and p95 ≤2.5 s; separate synthetic estimate, provider benchmark, staging forecast, pilot actual, and scale budget. An active call is never cut because a quota threshold is reached.
 - `LANGUAGE_ROLLOUT.md`: model `en-IN`, `hi-IN`, and approved Hinglish/code-mixing routing profiles explicitly. Each passes independently; a failing profile stays disabled and unclaimed. Write exactly `Telugu: disabled`, `Marathi: disabled`, and `Malayalam: disabled`.
 - `CONVERSATION_FLOWS.md`: remove the stale `te-IN` enabled example and ensure every example consumes only an independently approved profile flag; Telugu, Marathi, and Malayalam remain disabled.
+- `VOICE_FLOW_CATALOG.md`: state that caller ID is not authentication. Existing-
+  booking lookup, stay extension, payment-status disclosure, and other guest-
+  specific flows require an approved verified channel or staffed verification
+  path. Without one, return a generic non-enumerating response and offer safe
+  continuation/handoff. Do not assume a new paid OTP service, and never send
+  guest or booking details to a model-supplied WhatsApp number.
 
 - [ ] **Step 5: Validate, refresh the manifest, and inspect provider-claim language**
 
@@ -1540,7 +1607,7 @@ Expected: tests PASS; every search hit is explicitly historical, conditional, or
 - [ ] **Step 6: Commit the phased voice/provider contract**
 
 ```powershell
-git add docs/03-architecture/SYSTEM_ARCHITECTURE.md docs/03-architecture/SUBDOMAIN_AND_NETWORK_ARCHITECTURE.md docs/03-architecture/PROVIDER_ADAPTERS.md docs/03-architecture/FEATURE_FLAG_STRATEGY.md docs/03-architecture/INTEGRATION_CONTRACTS.md docs/03-architecture/WEBHOOK_CONTRACTS.md docs/04-voice-ai/VOICE_AI_SPEC.md docs/04-voice-ai/STT_TTS_LLM_TELEPHONY.md docs/04-voice-ai/PROMPT_AND_GUARDRAIL_POLICY.md docs/04-voice-ai/PROMPT_REGISTRY.md docs/04-voice-ai/TOOL_CONTRACTS.md docs/04-voice-ai/VOICE_EVALUATION_PLAN.md docs/04-voice-ai/VOICE_COST_AND_LATENCY_BUDGET.md docs/04-voice-ai/LANGUAGE_ROLLOUT.md docs/04-voice-ai/VOICE_DATASET_SPEC.md docs/04-voice-ai/CALL_QUALITY_MONITORING.md docs/04-voice-ai/CONVERSATION_FLOWS.md docs/04-voice-ai/VOICE_RUNTIME_ARCHITECTURE.md tests/repository/test_roadmap_document_contract.py machine/documentation-manifest.json
+git add docs/03-architecture/SYSTEM_ARCHITECTURE.md docs/03-architecture/SUBDOMAIN_AND_NETWORK_ARCHITECTURE.md docs/03-architecture/PROVIDER_ADAPTERS.md docs/03-architecture/FEATURE_FLAG_STRATEGY.md docs/03-architecture/INTEGRATION_CONTRACTS.md docs/03-architecture/WEBHOOK_CONTRACTS.md docs/04-voice-ai/VOICE_AI_SPEC.md docs/04-voice-ai/STT_TTS_LLM_TELEPHONY.md docs/04-voice-ai/PROMPT_AND_GUARDRAIL_POLICY.md docs/04-voice-ai/PROMPT_REGISTRY.md docs/04-voice-ai/TOOL_CONTRACTS.md docs/04-voice-ai/VOICE_EVALUATION_PLAN.md docs/04-voice-ai/VOICE_COST_AND_LATENCY_BUDGET.md docs/04-voice-ai/LANGUAGE_ROLLOUT.md docs/04-voice-ai/VOICE_DATASET_SPEC.md docs/04-voice-ai/CALL_QUALITY_MONITORING.md docs/04-voice-ai/CONVERSATION_FLOWS.md docs/04-voice-ai/VOICE_FLOW_CATALOG.md docs/04-voice-ai/VOICE_RUNTIME_ARCHITECTURE.md tests/repository/test_roadmap_document_contract.py machine/documentation-manifest.json
 git diff --cached --check
 git commit -m "docs: phase voice provider and language activation"
 ```
@@ -1605,6 +1672,15 @@ def test_n8n_activation_requires_hardening_and_restore_evidence(self) -> None:
     for control in ("encryption-key backup", "recovery", "restore drill"):
         self.assertIn(control, credentials)
     self.assertIn("`EVID-M15-N8N-HARDENING`", n8n)
+
+def test_workers_reauthorize_minimal_tenant_bound_replay(self) -> None:
+    jobs = (ROOT / "docs/05-automation-messaging/BACKGROUND_JOBS.md").read_text(encoding="utf-8")
+    queue = (ROOT / "docs/05-automation-messaging/QUEUE_RETRY_AND_DLQ_POLICY.md").read_text(encoding="utf-8")
+    self.assertIn("reauthorize at execution time", jobs)
+    self.assertIn("minimum tenant-bound references", queue)
+    self.assertIn("never secrets", queue)
+    self.assertIn("fail closed", queue)
+    self.assertIn("funding or evidence changes", queue)
 ```
 
 - [ ] **Step 2: Run the tests and confirm old n8n timing fails**
@@ -1617,7 +1693,7 @@ Expected: FAIL until the documents distinguish M2, M5, M8, M12, and M15 responsi
 
 - [ ] **Step 3: Align core job and messaging ownership**
 
-- `BACKGROUND_JOBS.md` and `QUEUE_RETRY_AND_DLQ_POLICY.md`: make the transactional outbox, expiry, retries, reconciliation, idempotency, DLQ/repair, and Celery/Beat entry points part of M5 and core backend authority. Redis remains non-authoritative.
+- `BACKGROUND_JOBS.md` and `QUEUE_RETRY_AND_DLQ_POLICY.md`: make the transactional outbox, expiry, retries, reconciliation, idempotency, DLQ/repair, and Celery/Beat entry points part of M5 and core backend authority. Redis remains non-authoritative. Every worker reauthorizes tenant/property scope and the requested action at execution time against durable backend state. Queue/DLQ payloads contain only minimum tenant-bound references and idempotency metadata, never secrets or unnecessary guest/provider payloads. Delayed or repaired replay fails closed after authorization, state, policy, evidence, or funding changes.
 - `WHATSAPP_EMAIL_SMS.md`: M8 implements provider interfaces, deterministic simulators, templates, localization, consent/opt-out, status, retry, duplicate prevention, retention, booking/payment continuation, callback, handoff, and fallback. Commercial verification/template approval can proceed as an external workstream, but the real slice activates only under M12 funding/eligibility.
 - `WORKFLOW_CATALOG.md`: label each workflow `core`, `provider adapter`, or `n8n`; remove any n8n ownership of lead acceptance, booking confirmation, availability, payments, refunds, permissions, or live-call decisions.
 
@@ -1707,6 +1783,17 @@ git commit -m "docs: defer n8n behind safe automation gates"
 - Modify: `docs/07-engineering/OPERATIONS_MANUAL.md`
 - Modify: `docs/runbooks/local-development.md`
 - Modify: `docs/runbooks/production-operations.md`
+- Modify: `SECURITY.md`
+- Modify: `CONTRIBUTING.md`
+- Modify: `.github/workflows/ci.yml`
+- Create: `.github/CODEOWNERS`
+- Create: `.github/pull_request_template.md`
+- Create: `.github/dependabot.yml`
+- Modify: `scripts/security/scan-secrets.py`
+- Create: `tests/repository/test_secret_scanner_contract.py`
+- Modify: `tests/repository/test_repository_candidate_files.py`
+- Modify: `docs/09-prompts/SECURITY_REVIEW_PROMPT.md`
+- Create: `docs/06-security/DATA_EXPORT_AND_DELETION_RUNBOOK.md`
 - Modify: `tests/repository/test_roadmap_document_contract.py`
 
 **Interfaces:**
@@ -1773,6 +1860,23 @@ def test_release_supply_chain_is_fail_closed_and_auditable(self) -> None:
     ):
         self.assertIn(control, combined)
     self.assertIn("`QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`", combined)
+
+def test_teammate_prs_secrets_and_onedrive_are_treated_as_untrusted(self) -> None:
+    ci = (ROOT / "docs/07-engineering/CI_CD.md").read_text(encoding="utf-8")
+    incident = (ROOT / "docs/06-security/INCIDENT_RESPONSE.md").read_text(encoding="utf-8")
+    env = (ROOT / "docs/07-engineering/ENVIRONMENT_SETUP.md").read_text(encoding="utf-8")
+    self.assertIn("every pull request is untrusted", ci)
+    self.assertIn("same-repository teammate branch", ci)
+    self.assertIn("revoke and rotate first", incident)
+    self.assertIn("deleting the file or commit is not remediation", incident)
+    self.assertIn("OneDrive-synced repository", env)
+    self.assertIn("no production secrets or real guest data", env)
+
+def test_sensitive_actions_require_step_up_and_complete_tenant_scoping(self) -> None:
+    tenancy = (ROOT / "docs/03-architecture/MULTI_TENANCY_AND_RBAC.md").read_text(encoding="utf-8")
+    for surface in ("Redis", "queue", "outbox", "inbox", "DLQ", "export", "feature flag", "provider", "storage", "support"):
+        self.assertIn(surface, tenancy)
+    self.assertIn("recent step-up authentication", tenancy)
 ```
 
 - [ ] **Step 2: Run the tests and confirm old environment assumptions fail**
@@ -1786,15 +1890,34 @@ Expected: FAIL until all seven environment stages and their control boundaries a
 - [ ] **Step 3: Align security and delivery lifecycle controls**
 
 - `THREAT_MODEL.md` and `SECURITY_TEST_PLAN.md`: add business-lead abuse/data leakage, provider cost abuse, unfunded live traffic, preview-secret leakage, cross-property flags, webhook and SSRF abuse, replay, prompt leakage/tool abuse, quota abuse, malicious/oversized/archive-bomb/path-traversal/CSV-formula file imports, insider, supply-chain, n8n tampering, telemetry compromise, inventory staleness, and backup compromise. Map mitigations/evidence to the milestone where exposure begins and include the complete M16 assurance matrix. Preserve the existing upload type/size/malware requirement and bind it to `QG-M03-IMPORT-MALWARE-SAFETY`, `EVID-M03-IMPORT-MALWARE-SAFETY`, and M16 revalidation.
+- Controlled import processing validates content signatures, binds one immutable
+  digest from upload through scan/parse/publish/deletion, and runs in an
+  isolated non-root/no-egress worker with bounded CPU, memory, time, nesting,
+  file count, and total uncompressed size. Scanner definitions must be current.
+  Reject active or macro content, unsafe links, device/reparse entries,
+  ambiguous or normalized-colliding paths, traversal, and archive bombs.
 - `PRIVACY_AND_RETENTION.md`: preserve approved retention/recording policy; classify pre-revenue leads separately; prohibit guest/operational data in public lead intake; require consent, minimization, export, deletion, backup, and retention behavior.
-- `SECURITY_ARCHITECTURE.md`, `MULTI_TENANCY_AND_RBAC.md`, and `DATA_CLASSIFICATION.md`: map every new public, configuration, import, payment, messaging, voice, support, admin, storage, analytics, and automation surface to its data class, tenant/property scope, permission matrix, PostgreSQL RLS/storage-isolation boundary, cross-tenant denial tests, time-bounded support-access rule, separation-of-duties rule, audit evidence, and fail-closed behavior.
-- `INCIDENT_RESPONSE.md` and `ACCESS_REVIEW_AND_KEY_ROTATION.md`: add stage-specific owners, detection, containment, notification/escalation, evidence preservation, customer/legal decision points, kill switches, rollback, and recovery for webhook replay, prompt or PII leakage, provider/cost abuse, CI or software-supply-chain compromise, n8n tampering, telemetry compromise, backup compromise, and credential/key compromise. Require access-review, key/credential rotation, rollback, and restore drills before the applicable M16 acceptance.
+- `SECURITY_ARCHITECTURE.md`, `MULTI_TENANCY_AND_RBAC.md`, and `DATA_CLASSIFICATION.md`: map every new public, configuration, import, payment, messaging, voice, support, admin, storage, analytics, automation, Redis/cache, queue, outbox, inbox, DLQ, export, feature-flag, provider, and background-worker surface to its data class, tenant/property scope, permission matrix, PostgreSQL RLS/storage-isolation boundary, cross-tenant denial tests, time-bounded support-access rule, separation-of-duties rule, audit evidence, and fail-closed behavior. Require recent step-up authentication for data exports, provider credentials, billing/integration changes, support grants, evidence changes, and activation/emergency-pause controls.
+- `INCIDENT_RESPONSE.md` and `ACCESS_REVIEW_AND_KEY_ROTATION.md`: add stage-specific owners, detection, containment, notification/escalation, evidence preservation, customer/legal decision points, kill switches, rollback, and recovery for webhook replay, prompt or PII leakage, provider/cost abuse, CI or software-supply-chain compromise, n8n tampering, telemetry compromise, backup compromise, and credential/key compromise. Suspected credential disclosure triggers revoke/disable and rotate first; deleting a file, alert, or commit is not remediation. Require access-review, key/credential rotation, rollback, and restore drills before the applicable M16 acceptance.
 - `SECURE_SDLC.md`, `DEPENDENCY_AND_VERSION_POLICY.md`, `CI_CD.md`, and `RELEASE_PROCESS.md`: require threat/test review; pinned lockfiles, runtime/model IDs, container base digests, and third-party GitHub Actions by immutable commit or digest; least-privilege `GITHUB_TOKEN`; protected branches/environments and required review; isolation of untrusted-fork workflows with no production secrets; cache-key/content verification and cache-poisoning defenses; dependency provenance/license/maintenance review; SBOM generation linked to the exact release artifact; artifact checksum plus signature or attestation and verification before promotion; and SAST, secret, dependency, DAST, API-security, container, and IaC checks where applicable. Preserve the existing vulnerability remediation policy: unresolved critical/high findings block release unless the responsible human explicitly accepts a time-bounded exception with owner, expiry, compensating controls, evidence, and rollback. Do not invent numeric remediation-day targets in this documentation revision; any future numeric SLA requires its own approved source and machine gate. Do not claim a scanner, signing service, or paid control exists until verified; unavailable required coverage blocks activation.
 - The release-security set must produce `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, `EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, `EVID-M16-DAST-API-SECURITY`, `EVID-M16-CI-TRUST-BOUNDARY`, and `EVID-M16-RISK-ACCEPTANCE`, and must route the distinct `HUM-M16-SECURITY-ACCEPTANCE` decision without replacing `HUM-M16-GO-LIVE`.
+- `SECURITY.md`, `CONTRIBUTING.md`, `.github/CODEOWNERS`, the pull-request
+  template, dependency-update policy, and CI workflow treat every pull request,
+  including same-repository teammate branches, as untrusted. Add per-ref
+  concurrency, non-persisted checkout credentials where unnecessary, no
+  production secrets in PR jobs, temporary protected-surface ownership by
+  `@Kaif0333`, required test/security/evidence fields, and private vulnerability
+  reporting guidance. Branch/ruleset enforcement and private-reporting enablement
+  remain external GitHub evidence and cannot be claimed from repository files.
+- `scan-secrets.py` and its tests preserve format-specific detection while
+  adding generalized/high-entropy and baseline/history scans with exact,
+  reviewed allowlisting. Never print a suspected secret value. The security
+  review prompt and export/deletion runbook enforce the same redaction,
+  revocation-first, tenant, authorization, audit, and evidence rules.
 
 - [ ] **Step 4: Align environments, topology, FinOps, and simulators**
 
-- `ENVIRONMENT_SETUP.md` and `local-development.md`: document the exact seven-stage progression and synthetic/local constraints. CI/Preview remain ephemeral and credential-free for production systems.
+- `ENVIRONMENT_SETUP.md` and `local-development.md`: document the exact seven-stage progression and synthetic/local constraints. CI/Preview remain ephemeral and credential-free for production systems. Prohibit production secrets, real guest data, provider exports, recordings, screenshots, ignored `.env` files, and runtime artifacts in the OneDrive-synced repository or worktrees. Future live secrets enter only an authorized runtime or protected CI environment from an approved non-synced secret system.
 - `DEPLOYMENT_AND_INFRASTRUCTURE.md`: retain logical subdomain/audience/cookie boundaries; permit static/low-cost marketing and compact first-pilot web/backend compute; require controlled migrations, managed PostgreSQL backup/PITR, private storage, non-authoritative Redis, monitoring, rollback, Celery worker and Beat as separate processes on initial compute where safe, and an independently controllable voice worker before live calls. State that no deployment has yet been completed.
 - `FINOPS_AND_COST_CONTROLS.md`: target ₹0 incremental recurring software/provider spend before revenue; require explicit owner approval for capped exceptions; define eligible funding net of GST liability, collection fees, expected credits/refunds, and refundable obligations; enumerate providers, infrastructure, messaging, storage, native review/test callers, legal/commercial work, and incremental support in the forecast; require setup + 125% P90 30-day coverage, hard caps, and no active-call cutoff. Every paid activation records activation owner, INR cap, expiry date, quota alert, shutoff/fallback, and contribution impact.
 - `PROVIDER_SIMULATORS.md`: add deterministic timeout, quota, latency, partial failure, circuit state, webhook retry/replay, payment conflict, and messaging/voice fallback scenarios for M7–M10.
@@ -1805,6 +1928,8 @@ Expected: FAIL until all seven environment stages and their control boundaries a
 - `LOAD_AND_CHAOS_TEST_PLAN.md`: preserve ≥20 concurrent synthetic voice sessions for M16; add measured utilization/capacity expansion before sustained forecast exceeds 60%, provider/Redis/storage/database degradation, and budget/quota failure.
 - `SLO_AND_SLA_POLICY.md`: preserve 99.9% core transactional API and 99.5% dashboard/voice-path internal objectives without advertising them as contractual uptime.
 - `BACKUP_AND_DR_RUNBOOK.md`: preserve transactional RPO ≤15 minutes and major-failure RTO ≤4 hours; require measured restore evidence before M16.
+- Backup/DR acceptance also verifies audit-log integrity and clock assumptions,
+  plus recovery of required encryption/signing keys without exposing them.
 - `OBSERVABILITY_RUNBOOK.md`, `RISK_REGISTER.md`, `ON_CALL_AND_SUPPORT_RUNBOOK.md`, `OPERATIONS_MANUAL.md`, and `production-operations.md`: add stage-specific cost, provider, voice-quality, booking/payment/tenant, malicious-import, CI/supply-chain, prompt/data-leakage, webhook/replay/SSRF, n8n, telemetry, backup, support-capacity, emergency-pause, degraded/manual-operation, incident, and rollback signals. Make production procedures conditional until their environment exists.
 
 - [ ] **Step 6: Validate the document set and refresh the manifest**
@@ -1813,6 +1938,8 @@ Expected: FAIL until all seven environment stages and their control boundaries a
 .\.tools\uv\uv.exe run python scripts/refresh_documentation_manifest.py
 .\.tools\uv\uv.exe run python scripts/refresh_documentation_manifest.py --check
 .\.tools\uv\uv.exe run python -m unittest tests.repository.test_roadmap_document_contract -v
+.\.tools\uv\uv.exe run python scripts/security/scan-secrets.py
+.\.tools\uv\uv.exe run python scripts/security/scan-secrets.py --history
 .\.tools\uv\uv.exe run python scripts/validate-repository.py
 ```
 
@@ -1821,7 +1948,7 @@ Expected: tests and repository validation PASS; documentation contains no claim 
 - [ ] **Step 7: Commit incremental security and operational controls**
 
 ```powershell
-git add docs/06-security/THREAT_MODEL.md docs/06-security/PRIVACY_AND_RETENTION.md docs/06-security/SECURE_SDLC.md docs/06-security/SECURITY_TEST_PLAN.md docs/06-security/SECURITY_ARCHITECTURE.md docs/06-security/INCIDENT_RESPONSE.md docs/06-security/ACCESS_REVIEW_AND_KEY_ROTATION.md docs/06-security/DATA_CLASSIFICATION.md docs/03-architecture/MULTI_TENANCY_AND_RBAC.md docs/07-engineering/ENVIRONMENT_SETUP.md docs/07-engineering/CI_CD.md docs/07-engineering/DEPENDENCY_AND_VERSION_POLICY.md docs/07-engineering/DEPLOYMENT_AND_INFRASTRUCTURE.md docs/07-engineering/FINOPS_AND_COST_CONTROLS.md docs/07-engineering/DEFINITION_OF_DONE.md docs/07-engineering/QA_ACCEPTANCE.md docs/07-engineering/LOAD_AND_CHAOS_TEST_PLAN.md docs/07-engineering/SLO_AND_SLA_POLICY.md docs/07-engineering/BACKUP_AND_DR_RUNBOOK.md docs/07-engineering/OBSERVABILITY_RUNBOOK.md docs/07-engineering/RELEASE_PROCESS.md docs/07-engineering/PROVIDER_SIMULATORS.md docs/07-engineering/RISK_REGISTER.md docs/07-engineering/ON_CALL_AND_SUPPORT_RUNBOOK.md docs/07-engineering/OPERATIONS_MANUAL.md docs/runbooks/local-development.md docs/runbooks/production-operations.md tests/repository/test_roadmap_document_contract.py machine/documentation-manifest.json
+git add SECURITY.md CONTRIBUTING.md .github/workflows/ci.yml .github/CODEOWNERS .github/pull_request_template.md .github/dependabot.yml scripts/security/scan-secrets.py tests/repository/test_secret_scanner_contract.py tests/repository/test_repository_candidate_files.py docs/09-prompts/SECURITY_REVIEW_PROMPT.md docs/06-security/DATA_EXPORT_AND_DELETION_RUNBOOK.md docs/06-security/THREAT_MODEL.md docs/06-security/PRIVACY_AND_RETENTION.md docs/06-security/SECURE_SDLC.md docs/06-security/SECURITY_TEST_PLAN.md docs/06-security/SECURITY_ARCHITECTURE.md docs/06-security/INCIDENT_RESPONSE.md docs/06-security/ACCESS_REVIEW_AND_KEY_ROTATION.md docs/06-security/DATA_CLASSIFICATION.md docs/03-architecture/MULTI_TENANCY_AND_RBAC.md docs/07-engineering/ENVIRONMENT_SETUP.md docs/07-engineering/CI_CD.md docs/07-engineering/DEPENDENCY_AND_VERSION_POLICY.md docs/07-engineering/DEPLOYMENT_AND_INFRASTRUCTURE.md docs/07-engineering/FINOPS_AND_COST_CONTROLS.md docs/07-engineering/DEFINITION_OF_DONE.md docs/07-engineering/QA_ACCEPTANCE.md docs/07-engineering/LOAD_AND_CHAOS_TEST_PLAN.md docs/07-engineering/SLO_AND_SLA_POLICY.md docs/07-engineering/BACKUP_AND_DR_RUNBOOK.md docs/07-engineering/OBSERVABILITY_RUNBOOK.md docs/07-engineering/RELEASE_PROCESS.md docs/07-engineering/PROVIDER_SIMULATORS.md docs/07-engineering/RISK_REGISTER.md docs/07-engineering/ON_CALL_AND_SUPPORT_RUNBOOK.md docs/07-engineering/OPERATIONS_MANUAL.md docs/runbooks/local-development.md docs/runbooks/production-operations.md tests/repository/test_roadmap_document_contract.py machine/documentation-manifest.json
 git diff --cached --check
 git commit -m "docs: make production controls incremental"
 ```
@@ -1963,6 +2090,44 @@ git commit -m "docs: align pilot and customer success gates"
 - `collect_roadmap_errors` uses the versioned roadmap `as_of_date` when no explicit date is passed; validation never depends on the wall clock.
 - Task 11 unit-tests the validator but does not wire it into the aggregate validator until Task 12 has populated all catalogs. The aggregate remains green at every commit.
 
+**Approved 18 July schema correction (authoritative for Task 11):**
+
+- Comparator enum is exactly `gte`, `lte`, `gt`, `lt`, `eq`, `range`, `all`.
+  M19 sustained utilization uses `lt 60`; projected contribution uses `gt 0`.
+- Evidence status is exactly `planned`, `pending_human`, `verified`, `stale`,
+  `rejected`, `superseded`. Report-only `not-run`/`blocked` are not evidence
+  states. Every evidence record has `owner`, nullable `expires_at`, nullable
+  `current_as_of`, non-empty `revalidation_triggers`,
+  `rollback_disable_consequence`, and nullable `status_reason`. Stale/rejected
+  records require a reason. Pending-human evidence requires a safe real path
+  and SHA while verifier/date remain null; planned evidence has no path or
+  verification; verified evidence has path, SHA, verifier/date, and currentness.
+- Scalar comparator thresholds use typed `value` plus `unit`; `range` has
+  explicit minimum/maximum and inclusion flags; `all` names its required
+  evidence set. Freeze these shapes before implementation.
+- `HUM-M16-SECURITY-ACCEPTANCE` can store structured residual risks,
+  compensating controls, exception expiries, and disable consequence. Every
+  provider decision instance independently records owner, approver, status,
+  evidence, due boundary, expiry, revalidation, blocked milestones, rollback,
+  and exact decision wording.
+- Canonical contract heading is `## Rollback and disable path`.
+- Semantic validation is bidirectional and fail-closed across milestone,
+  funding, gate, decision parent/instance, and evidence references. It rejects
+  parent/instance collisions, duplicate stage order, self/cyclic/forward-stage
+  dependencies, input mutation, and active/funded work without current accepted
+  funding. `in_progress` and `accepted` require accepted dependencies. Blocking
+  planned/pending-human/stale/rejected/superseded/expired/unsafe/SHA-mismatched
+  evidence, or unresolved/expired/rejected decisions, blocks active/accepted
+  milestones.
+- `validate_documents` checks structure/status/references only. Filesystem
+  containment, type, existence, and SHA belong to `collect_roadmap_errors`.
+  Evidence paths reject POSIX/drive/UNC absolutes (including `C:relative`),
+  slash or backslash traversal, symlink escape, directories, duplicates,
+  missing files, uppercase/malformed hashes, and unsafe dates.
+- Parse contracts strictly, including missing/duplicate headings/metadata,
+  malformed ID bullets, literal `None`, rollback text, and unexpected fields.
+  YAML uses a safe duplicate-key-detecting loader.
+
 - [ ] **Step 1: Write failing unit tests for schema, references, DAG, and evidence semantics**
 
 Create `tests/repository/test_roadmap_machine_contract.py` with a minimal two-milestone fixture and these tests:
@@ -2047,6 +2212,12 @@ def valid_bundle() -> tuple[dict[str, object], dict[str, object], dict[str, obje
             "source": "M00 acceptance",
             "verified_at": "2026-07-14",
             "verified_by": "Project owner",
+            "owner": "Engineering owner",
+            "expires_at": None,
+            "current_as_of": "2026-07-16",
+            "revalidation_triggers": ["M00 authority change"],
+            "rollback_disable_consequence": "Block M00 acceptance.",
+            "status_reason": None,
             "milestone_ids": ["M00"],
             "gate_ids": ["QG-FOUNDATION"],
             "decision_ids": [],
@@ -2152,9 +2323,9 @@ Add jsonschema 4.26.0 to `THIRD_PARTY_LICENSE_REGISTER.md` with its MIT license,
 
 Add these exact catalog schemas:
 
-- `quality-gates.schema.json`: top-level version and unique gate array; each gate requires `id`, `status` (`inherited_authoritative`, `cr_accepted`, `planned_freeze`, `superseded`), `metric`, comparator (`gte`, `lte`, `eq`, `range`, `all`), typed threshold value/unit, nullable minimum sample, strata, applicability, authoritative source, owner, blocking behavior, evidence IDs, and revalidation trigger.
+- `quality-gates.schema.json`: top-level version and unique gate array; each gate requires `id`, `status` (`inherited_authoritative`, `cr_accepted`, `planned_freeze`, `superseded`), `metric`, comparator (`gte`, `lte`, `gt`, `lt`, `eq`, `range`, `all`), comparator-specific typed threshold, nullable minimum sample, strata, applicability, authoritative source, owner, blocking behavior, evidence IDs, and revalidation trigger.
 - `human-decisions.schema.json`: version, deterministic `as_of_date`, and unique decision array; each decision requires ID, scope, status (`unresolved`, `pending_evidence`, `accepted`, `rejected`, `expired`, `superseded`), owner, approver role, evidence IDs, blocked milestones, decision wording, rollback consequence, non-empty revalidation triggers, nullable expiry date, and either an ISO calendar due date or explicit milestone-entry due boundary. Slice instances repeat status/evidence/expiry/rollback independently.
-- `evidence-index.schema.json`: version and unique evidence array; each entry requires ID, status (`planned`, `pending_human`, `verified`, `rejected`, `superseded`), nullable repository-relative path/SHA-256/verified date/reviewer, source, and milestone/gate/decision references. `verified` requires all verification fields; `planned` permits null path but may not claim verification.
+- `evidence-index.schema.json`: version and unique evidence array; each entry requires ID, status (`planned`, `pending_human`, `verified`, `stale`, `rejected`, `superseded`), nullable repository-relative path/SHA-256/verified date/reviewer, source, owner, expiry/currentness fields, non-empty revalidation triggers, rollback/disable consequence, nullable status reason, and milestone/gate/decision references. Apply the approved status-conditional field rules above.
 
 Every schema sets `additionalProperties: false`, validates its own `$schema` and
 `$id`, and is itself checked with `Draft202012Validator.check_schema`. Schemas
@@ -2190,15 +2361,15 @@ machine/evidence-index.json
 ```
 
 Malformed JSON becomes a returned error rather than an uncaught traceback.
-`collect_roadmap_errors` validates every non-null evidence path as unique,
-repository-relative, non-traversing, regular-file, present, and SHA-matching.
+`collect_roadmap_errors` validates every non-null evidence path against every
+approved path/date/digest safety rule above and reports deterministic failures.
 It uses the passed `as_of_date` or roadmap `as_of_date`, never `date.today()`.
 
 - [ ] **Step 6: Add YAML, schema, placeholder, and contradiction checks without wiring incomplete catalogs**
 
 Extend `scripts/validate-repository.py` to:
 
-- parse every candidate `*.yaml`/`*.yml` with `yaml.safe_load` and return path/line errors;
+- parse every candidate `*.yaml`/`*.yml` with a safe duplicate-key-detecting loader and return path/line errors;
 - run `Draft202012Validator.check_schema` on every candidate `*.schema.json`;
 - preserve JSON, Markdown-link, index, checksum, and manifest checks;
 - scan current (non-historical) Markdown/machine artifacts for unresolved `TBD`, `TODO`, `FIXME`, fake evidence, unsupported completion claims, and the stale Telugu-enabled example;
@@ -2255,6 +2426,20 @@ git commit -m "build: validate roadmap schema and dependencies"
 **Interfaces:**
 
 - Consumes: all accepted human-readable contracts, actual M0/M1 evidence paths, current official provider sources, and unchanged state-machine state lists.
+
+**Approved 18 July catalog correction (authoritative for Task 12):** Use six
+roadmap stages and exactly M00-M22; M00 is accepted, M01 awaits human
+acceptance, and M02-M22 are planned. Preserve all `REQ-001` through `REQ-021`
+and the three state arrays byte-for-value. Mirror Task 11 `stale`, `lt`/`gt`,
+currentness, owner, revalidation, and rollback fields exactly. Enumerate all
+substantive tracked M00/M01 evidence: verified M00 records, verified M01
+implementation artifacts where their content supports that status, and
+pending-human M01 accessibility/owner acceptance. Generate M02-M22 records
+from the strict human contracts and keep both directions of every milestone,
+gate, decision, evidence, funding, parent, and instance link. Provider facts
+use their actual per-fact checked date (`2026-07-18` for this research pass),
+and roadmap `as_of_date` is the actual frozen candidate date; neither may be
+backdated to the design or plan date.
 - Produces: schema-valid M0–M22 records with referential integrity and no fabricated completion evidence.
 
 - [ ] **Step 1: Extend tests to validate the repository artifacts and preserved states**
@@ -2331,7 +2516,7 @@ Add focused artifact tests that:
 - compare the complete accepted quality metric/comparator/threshold/unit/minimum-sample/strata map to the CR/Bible values, including all inherited voice/booking/payment/DR/SLO/usage gates and every CR-approved discovery/funding/transfer/pilot/rollout value;
 - recompute every non-null evidence SHA/path, require M00 verified, M01 implementation evidence verified plus `pending_human` accessibility/owner evidence, and M02–M22 planned evidence unverified/null-path;
 - require every baseline requirement ID from `52920e5:machine/requirements-traceability.json` to remain mapped and require each new M02–M22 decision/quality requirement to map to a milestone, gate, and evidence state;
-- require every provider entry to be `candidate` and `not_selected`, have non-empty official HTTPS sources and `checked_at: 2026-07-16`, use `unknown_pending_revalidation` instead of guesses, expose paid-activation owner/cap/expiry/quota/shutoff fields, and keep Sarvam `optional_challenger`;
+- require every provider entry to be `candidate` and `not_selected`, have non-empty official HTTPS sources and actual per-fact checked dates (`2026-07-18` for the current research pass), use `unknown_pending_revalidation` instead of guesses, expose paid-activation owner/cap/expiry/quota/shutoff fields, and keep Sarvam `optional_challenger`;
 - reject any enabled-by-default real provider/language/auto-confirmation flag and any changed reservation/payment/call state value.
 
 - [ ] **Step 2: Run the expanded tests and confirm legacy machine artifacts fail**
@@ -2420,7 +2605,7 @@ incorrectly linked ID.
 
 - `requirements-traceability.json`: map existing stable requirement IDs to M00–M22, quality gates, human decisions, and evidence; preserve every safety/booking/payment/tenant/brand/accessibility requirement. Map every exact security evidence ID above to its authoritative CR/Bible clause, owning milestone, gate/decision, and planned evidence state. Mark implementation/evidence state separately.
 - `REQUIREMENTS_TRACEABILITY_MATRIX.md`: mirror the machine mapping for humans and state that the JSON is structurally validated while the Bible remains authority.
-- `provider-matrix.json`: preserve provider categories/candidates; add Sarvam only as an optional India-focused challenger; include `candidate`, `not_selected`, `official_sources`, `checked_at: 2026-07-16`, eligibility/commercial/data/quota/region/support/payment-method/exit fields, activation owner, INR cap, expiry, quota alert, shutoff/fallback, and per-slice gate/evidence. Verify every dated fact from official provider material during execution; unsupported fields remain `unknown_pending_revalidation`, never guessed.
+- `provider-matrix.json`: preserve provider categories/candidates; add Sarvam only as an optional India-focused challenger; include `candidate`, `not_selected`, `official_sources`, actual per-fact `checked_at` dates (`2026-07-18` for the current research pass), eligibility/commercial/data/quota/region/support/payment-method/exit fields, activation owner, INR cap, expiry, quota alert, shutoff/fallback, and per-slice gate/evidence. Verify every dated fact from official provider material during execution; unsupported fields remain `unknown_pending_revalidation`, never guessed. Meta/WhatsApp facts remain unresolved when official-source revalidation is unavailable or rate-limited.
 
 - [ ] **Step 6: Extend flags and guards without changing state lists**
 
@@ -2519,6 +2704,11 @@ Expected: FAIL until status and the redesign test report are created.
 - [ ] **Step 3: Synchronize human indexes and truthful current status**
 
 - `README.md`, `DOCUMENTATION_INDEX.md`, and `SPECIFICATIONS.md`: point to the accepted CR/ADR, revised Bible, M0–M22 roadmap, machine schema/catalogs, implementation plan, and candidate evidence. Retain the computed current Bible hash.
+- `SPECIFICATIONS.md` must state the exact repository precedence: safety/legal/
+  privacy/tenant/booking/payment integrity; Master Bible; accepted ADRs;
+  approved supplements; approved change requests; active implementation plan;
+  focused specifications; tests/code; mockups. It may not elevate a derivative
+  index or machine catalog above its human authority.
 - `QUALITY_GATE_MATRIX.md`: ensure every machine gate has the same source/status/threshold and every human-only freeze gate is visibly unresolved.
 - `PRODUCTION_EVIDENCE_INDEX.md`: index real M0/M1 evidence and the roadmap-redesign candidate report; do not list planned M2–M22 evidence as production evidence.
 - `CHANGELOG.md`: record the approved design, atomic CR/ADR decision, Bible/roadmap supersessions, focused-document alignment, machine validation, preserved M0/M1 history, and absence of product/provider/production activation.
@@ -2547,6 +2737,8 @@ before execution. `TEST_REPORT.md` must contain:
 - formatting/lint/type/test/build/security results;
 - M0/M1 ancestry and byte-preservation evidence;
 - known pending gates, especially `HUM-M1-ACCESSIBILITY`;
+- external pending GitHub evidence for branch/ruleset enforcement and private
+  security-reporting enablement;
 - coherent rollback set (CR/ADR/Bible/derivatives/machine/status together) and preserved M0/M1 history;
 - reviewer decision `Pending final responsible-human acceptance`.
 
@@ -2576,6 +2768,8 @@ corepack pnpm typecheck
 corepack pnpm test
 corepack pnpm build
 corepack pnpm openapi:check
+.\.tools\uv\uv.exe run python scripts/security/scan-secrets.py
+.\.tools\uv\uv.exe run python scripts/security/scan-secrets.py --history
 corepack pnpm security:scan
 .\.tools\uv\uv.exe run python scripts/refresh_master_bible_hashes.py --check
 .\.tools\uv\uv.exe run python scripts/refresh_documentation_manifest.py --check
@@ -2613,6 +2807,8 @@ corepack pnpm typecheck
 corepack pnpm test
 corepack pnpm build
 corepack pnpm openapi:check
+.\.tools\uv\uv.exe run python scripts/security/scan-secrets.py
+.\.tools\uv\uv.exe run python scripts/security/scan-secrets.py --history
 corepack pnpm security:scan
 .\.tools\uv\uv.exe run python scripts/refresh_master_bible_hashes.py --check
 git diff --check
