@@ -1,0 +1,63 @@
+name: StayZa Contribution History Backfill
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "automation/github_history_to_airtable.py"
+      - "automation/tests/test_github_history_to_airtable.py"
+      - ".github/workflows/stayza-contribution-history-backfill.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+env:
+  AIRTABLE_BASE_ID: appwJkB7cROLqT6ZM
+  AIRTABLE_CONTRIBUTIONS_TABLE_ID: tblo9093J3DcvkB4k
+  AIRTABLE_TEAM_TABLE_ID: tblQv7egLD4OwmL1n
+  AIRTABLE_AUTOMATION_HEALTH_TABLE_ID: tblHNEZRwbToGQAN5
+  ALLOWED_REPOSITORY: Kaif0333/StayZa-AI-Receptionist
+  HISTORY_MAX_COMMITS: "2000"
+
+jobs:
+  import-history:
+    if: github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run automation tests
+        run: python -m unittest discover -s automation/tests -p "test_*.py" -v
+
+      - name: Check whether Airtable is configured
+        id: airtable-config
+        shell: bash
+        env:
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+        run: |
+          if [[ -n "$AIRTABLE_TOKEN" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "AIRTABLE_TOKEN is not configured. Tests passed; history import was safely skipped."
+          fi
+
+      - name: Import existing commits from every branch
+        if: steps.airtable-config.outputs.configured == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AIRTABLE_TOKEN: ${{ secrets.AIRTABLE_TOKEN }}
+          GOOGLE_CHAT_WEBHOOK_URL: ${{ secrets.GOOGLE_CHAT_WEBHOOK_URL }}
+        run: python automation/github_history_to_airtable.py
