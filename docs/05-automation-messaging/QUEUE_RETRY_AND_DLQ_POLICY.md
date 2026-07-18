@@ -1,49 +1,52 @@
 # Queue Retry and Dead-Letter Policy
 
-## Retry classification
+## Authority and payload boundary
 
-### Retryable
+Redis remains non-authoritative. Queue availability, delivery, or message
+contents never prove tenant scope, booking, inventory, payment, refund,
+permission, or provider state.
 
-- Timeout
-- Temporary provider 5xx
-- Rate limit with backoff
-- Short network failure
-- Temporary database/Redis connectivity
+All queue and DLQ messages carry minimum tenant-bound references plus stable
+command/event ID, idempotency key, schema version, trace ID, issue/expiry time,
+attempt, and integrity metadata. They carry never secrets, raw credentials,
+unnecessary guest/provider payloads, recordings, transcripts, or unrestricted
+model output.
 
-### Non-retryable
+## Execution and replay
 
-- Invalid payload
-- Permission failure
-- Invalid signature
-- Unknown tenant/resource
-- Permanent provider rejection
-- Policy violation
+Workers load durable state and reauthorize organization/property scope, service
+identity, action, policy, consent, feature flags, provider eligibility, evidence,
+and funding before every execution. Delayed retry, scheduled work, operator
+repair, and DLQ replay fail closed after authorization, state, policy, consent,
+provider, feature, funding or evidence changes. Manual replay requires an
+authorized actor, reason, previewed scope, current evidence, and immutable audit.
 
-## Backoff
+## Classification and backoff
 
-Use bounded exponential backoff with jitter. Every task has a maximum attempt count and deadline.
+Retryable failures are bounded timeouts, temporary dependency failures, explicit
+provider retry responses, rate limits with a valid retry window, and recoverable
+transport/database outages. Invalid signatures, unknown/cross-tenant resources,
+expired commands, permission/policy/consent failures, permanent provider
+rejections, unsafe payloads, and deterministic business conflicts are not
+automatically retried.
 
-## Idempotency
+Use bounded exponential backoff with jitter, maximum attempts, absolute deadline,
+per-attempt timeout, circuit state, and provider quota/cost checks. Expired work
+moves to an audited terminal state; it is not silently dropped or extended.
 
-Retries may never duplicate:
+## Idempotency and dead-letter handling
 
-- Booking
-- Payment capture/confirmation
-- Refund
-- Guest confirmation
-- Room state mutation
-- Usage charge
+Retries and concurrent delivery must not duplicate holds, reservations, booking
+confirmation, payment state, refunds, messages, room state, or usage charges.
+PostgreSQL uniqueness/locking and provider-scoped inbox records protect critical
+effects; Redis locks alone are insufficient.
 
-## Dead-letter behavior
+After the bounded attempt/deadline policy, retain a minimal failure record and
+payload reference, normalized error, original event/command identity, attempts,
+trace, scope, and audit. Alert the owning M5/M7/M8 operation, surface an explicit
+repair task, and preserve the approved manual fallback. DLQ data follows the
+same tenant isolation, access, redaction, retention, and deletion rules.
 
-After maximum attempts:
-
-- Store failure reason and payload reference
-- Alert appropriate owner
-- Show operational task
-- Preserve original event
-- Support safe replay after correction
-
-## Queue separation
-
-Separate critical payment/booking, messaging, analytics, documents, and low-priority jobs so non-critical load cannot starve critical work.
+Separate reservation/payment, messaging, document, voice post-processing,
+analytics, and low-priority queues so non-critical load cannot starve critical
+work. Queue priority never overrides deterministic domain checks.

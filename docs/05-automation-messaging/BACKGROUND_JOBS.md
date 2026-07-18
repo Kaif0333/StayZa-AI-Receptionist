@@ -1,91 +1,60 @@
 # Background Jobs and Scheduling
 
-> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
+> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.
+>
 > **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
-> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
-> **Purpose:** Define Celery/Celery Beat responsibilities, retries, schedules, and event delivery.
 
----
+## Milestone ownership
 
-# 27. BACKGROUND JOBS, EVENTS, AND TRANSACTIONAL OUTBOX
+Milestone 5 introduces the transactional outbox, inbox/deduplication records,
+Celery workers, Celery Beat, bounded expiry, generic retry/repair, and dead-letter
+foundations. The domain change and outbox record commit in the same PostgreSQL
+transaction. Redis transports work but is never the source of booking,
+inventory, payment, permission, or tenant truth.
 
-## 27.1 Critical workers
+Milestone 7 owns property-payment reconciliation and late-hold conflict handling.
+Milestone 8 owns messaging delivery, status, retry, duplicate prevention, and
+fallback through deterministic adapters. Milestone 15 may consume signed,
+sanitized events for approved non-authoritative n8n workflows; n8n is not a
+Milestone 5 dependency.
 
-Use Celery and Redis for:
+## Worker authorization contract
 
-- Hold expiry
-- Payment reconciliation
-- WhatsApp retry
-- Invoice generation
-- Call post-processing
-- Transcript redaction
-- Analytics aggregation
-- Owner summary preparation
-- Retention deletion
-- Webhook retry
-- Document scan
-- Export generation
+Every worker must reauthorize at execution time using durable backend state. It
+derives organization, property, resource, actor/service identity, permission,
+current policy, feature flag, evidence, and funding eligibility from trusted
+references, never from a queue payload assertion. Delayed, scheduled, retried,
+or repaired work receives the same check. Unknown, stale, disabled, expired, or
+cross-tenant state fails closed without a side effect.
 
-## 27.2 Celery Beat
+Payloads contain only minimum tenant-bound resource references, command/event
+ID, idempotency key, schema version, trace ID, issue/expiry time, attempt, and
+integrity metadata. Secrets, raw credentials, unrestricted guest data, provider
+payloads, transcripts, recordings, and model output do not travel in generic
+job payloads.
 
-Schedules:
+## Core job groups
 
-- Hold expiry every minute
-- Payment reconciliation every 5–15 minutes
-- Arrival reminders
-- Checkout reminders
-- Daily summary
-- Usage rollup
-- Retention cleanup
-- Backup verification
-- Provider health checks
+- Reservation: hold expiry, safe reservation repair, and outbox publication.
+- Payments: M7 webhook normalization/reconciliation and audited conflict tasks.
+- Messaging: M8 simulated/provider-adapter delivery and callback/handoff tasks.
+- Voice: post-processing and approved redaction, never live-call decisions.
+- Documents: quarantine scan and controlled parsing under M3 controls.
+- Operations: usage rollups, retention deletion, export generation, and evidence
+  checks under their owning milestones.
 
-## 27.3 Event catalog
+Celery Beat schedules only idempotent commands with bounded deadlines. A
+schedule never bypasses a milestone, feature flag, consent, tenant, funding,
+provider, or evidence gate.
 
-Core:
+## Outbox and inbox fields
 
-- `organization.created`
-- `property.created`
-- `property.onboarding_submitted`
-- `property.go_live_approved`
-- `room.created`
-- `room.condition_changed`
-- `enquiry.created`
-- `hold.created`
-- `hold.extended`
-- `hold.expired`
-- `payment.link_created`
-- `payment.succeeded`
-- `payment.failed`
-- `payment.refunded`
-- `booking.confirmed`
-- `booking.cancelled`
-- `guest.checked_in`
-- `guest.checked_out`
-- `call.started`
-- `call.completed`
-- `call.failed`
-- `handoff.requested`
-- `handoff.connected`
-- `usage.threshold_reached`
-- `subscription.payment_failed`
+Durable records include ID, organization/property references, event/aggregate
+type and ID, minimal versioned payload or reference, occurred/available/expiry
+time, publication state, attempt, normalized error, idempotency/deduplication
+key, trace ID, and audit timestamps. Consumer inbox uniqueness is scoped to the
+provider/source and event identity.
 
-## 27.4 Outbox fields
-
-- ID
-- Organization ID
-- Property ID
-- Event type
-- Aggregate type
-- Aggregate ID
-- Payload
-- Occurred at
-- Published at
-- Attempt count
-- Last error
-- Idempotency key
-- Trace ID
-
-Outbox and domain change are saved in the same database transaction.
-
----
+Publication success does not mean the business operation succeeded. Domain
+state changes only through the authoritative deterministic service and its
+PostgreSQL transaction.

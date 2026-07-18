@@ -995,33 +995,33 @@
     },
     {
       "path": "docs/05-automation-messaging/BACKGROUND_JOBS.md",
-      "size_bytes": 1906,
-      "sha256": "57b3e944ed5cdaad8c706fc5a262c8f70ebd686999032b2402c35b69a9a64b34"
+      "size_bytes": 3029,
+      "sha256": "eb04f7833a1253061884e88b08938e435110968d7da441ff280fd65d24f478bd"
     },
     {
       "path": "docs/05-automation-messaging/N8N_AUTOMATION_SPEC.md",
-      "size_bytes": 3417,
-      "sha256": "1a1c3f79218c3fbf0c8f84636b6c4b8a9a68943d44cee12cacd2c98953d7c370"
+      "size_bytes": 4307,
+      "sha256": "457c773cc86e28e85bf2bbc10dcc64e2204c07c87e620e1101938cca56412056"
     },
     {
       "path": "docs/05-automation-messaging/N8N_CREDENTIAL_AND_LICENSE_POLICY.md",
-      "size_bytes": 614,
-      "sha256": "9f39ead8ef359cdeb926fac159e983353e068d95bb8ea909545c9d838bbf687e"
+      "size_bytes": 2396,
+      "sha256": "cd6d9c07b623435894533984c15d68fa8208ce0f22bbbb270f6988541337fe84"
     },
     {
       "path": "docs/05-automation-messaging/QUEUE_RETRY_AND_DLQ_POLICY.md",
-      "size_bytes": 997,
-      "sha256": "8cf7f78982e68fa5add6b54048324567cb01cd48449769fe67de89502cb17d73"
+      "size_bytes": 2698,
+      "sha256": "d30880664dc20592c74ea7eb418a47864e80f046e568cea34ee0867e64b07d69"
     },
     {
       "path": "docs/05-automation-messaging/WHATSAPP_EMAIL_SMS.md",
-      "size_bytes": 1548,
-      "sha256": "9279729d291c957a5c4e323ddbdad1ad6c0f7afc077bc9a2f04e97b07494e320"
+      "size_bytes": 3245,
+      "sha256": "450fc815ae5e3cb2d8c07e2865b17534e47896b6d3953b3fe98fc48ee3574b86"
     },
     {
       "path": "docs/05-automation-messaging/WORKFLOW_CATALOG.md",
-      "size_bytes": 764,
-      "sha256": "79a93721ee3541d0ab5b7c9edc99f7261ac7dc1565514dbdf8325126a4eb8574"
+      "size_bytes": 2216,
+      "sha256": "e954a9a8a9cb8535c18d57f4d799dd31bbe755b6eab613924c3c5ac17b84dcaf"
     },
     {
       "path": "docs/06-security/ACCESS_REVIEW_AND_KEY_ROTATION.md",
@@ -1030,8 +1030,8 @@
     },
     {
       "path": "docs/06-security/COMPLIANCE_AND_LEGAL_GATES.md",
-      "size_bytes": 534,
-      "sha256": "0644f1e22a7131ec2c0fa3f7e124aa770913af1ed057d5195d647baf2bc7ca61"
+      "size_bytes": 2270,
+      "sha256": "23ffc1d8d2943d3b2843722d4b3a3c193f9d9e19b7d067341a0844455c8397fe"
     },
     {
       "path": "docs/06-security/DATA_CLASSIFICATION.md",
@@ -1080,8 +1080,8 @@
     },
     {
       "path": "docs/06-security/VENDOR_AND_PROVIDER_RISK.md",
-      "size_bytes": 557,
-      "sha256": "8ecaba19c55b3e90269632b89d87505dc2e034b73e95b6cc85ad28ccc42a66ca"
+      "size_bytes": 2241,
+      "sha256": "f8fc24bb63c071836aac736c3b2c3a74768c5c2e785662202d69a42010bcb4b7"
     },
     {
       "path": "docs/07-engineering/API_CONTRACT_TESTING.md",
@@ -2820,8 +2820,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_document_contract.py",
-      "size_bytes": 27654,
-      "sha256": "5e26f970117d67b29aea9da71863e3ea81af20b2002b0e777824c0e21202586c"
+      "size_bytes": 31413,
+      "sha256": "7730a66c6999de86aad890184cbb559f9fbfd8958e67404afee3abe9bbed5c30"
     },
     {
       "path": "tests/repository/test_roadmap_governance_contract.py",

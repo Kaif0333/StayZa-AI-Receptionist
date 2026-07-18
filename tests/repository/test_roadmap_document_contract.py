@@ -602,6 +602,91 @@ class RoadmapDocumentContractTest(unittest.TestCase):
                 self.assertNotIn("n8n Main + Workers", document)
                 self.assertNotIn("At least two API/web instances", document)
 
+    def test_n8n_is_not_required_for_public_leads_or_booking_truth(self) -> None:
+        n8n = (ROOT / "docs/05-automation-messaging/N8N_AUTOMATION_SPEC.md").read_text(
+            encoding="utf-8"
+        )
+        jobs = (ROOT / "docs/05-automation-messaging/BACKGROUND_JOBS.md").read_text(
+            encoding="utf-8"
+        )
+        normalized_n8n = " ".join(n8n.split()).casefold()
+        self.assertIn("milestone 15", normalized_n8n)
+        self.assertIn("not required for milestone 2 lead intake", normalized_n8n)
+        self.assertIn("minimal single-node", normalized_n8n)
+        self.assertIn("queue mode only after measured", normalized_n8n)
+        for forbidden_authority in (
+            "lead acceptance",
+            "availability",
+            "reservation confirmation",
+            "payment or refund truth",
+            "permissions",
+            "live-call decisions",
+        ):
+            self.assertIn(forbidden_authority, normalized_n8n)
+        self.assertIn("Milestone 5", jobs)
+        self.assertIn("transactional outbox", jobs)
+        self.assertIn("Celery", jobs)
+
+    def test_messaging_is_simulated_before_the_funded_real_slice(self) -> None:
+        messaging = (ROOT / "docs/05-automation-messaging/WHATSAPP_EMAIL_SMS.md").read_text(
+            encoding="utf-8"
+        )
+        normalized = " ".join(messaging.split()).casefold()
+        self.assertIn("milestone 8", normalized)
+        self.assertIn("deterministic simulators", normalized)
+        self.assertIn("milestone 12", normalized)
+        self.assertIn("provider-d-eligibility:whatsapp", normalized)
+        self.assertIn("real email and sms remain disabled", normalized)
+        for control in (
+            "consent and opt-out",
+            "duplicate prevention",
+            "delivery status",
+            "retention",
+            "callback",
+            "handoff",
+            "fallback",
+        ):
+            self.assertIn(control, normalized)
+
+    def test_n8n_activation_requires_hardening_and_restore_evidence(self) -> None:
+        n8n = (ROOT / "docs/05-automation-messaging/N8N_AUTOMATION_SPEC.md").read_text(
+            encoding="utf-8"
+        )
+        credentials = (
+            ROOT / "docs/05-automation-messaging/N8N_CREDENTIAL_AND_LICENSE_POLICY.md"
+        ).read_text(encoding="utf-8")
+        normalized_n8n = " ".join(n8n.split())
+        for control in (
+            "network and admin isolation",
+            "MFA or SSO where supported",
+            "node and plugin allowlist",
+            "community nodes",
+            "workflow version",
+            "signature or integrity",
+            "execution-data redaction and retention",
+            "egress allowlist",
+            "sanitized authenticated inputs",
+        ):
+            self.assertIn(control, normalized_n8n)
+        for control in ("encryption-key backup", "recovery", "restore drill"):
+            self.assertIn(control, credentials)
+        self.assertIn("`EVID-M15-N8N-HARDENING`: `planned`", n8n)
+        self.assertIn("`LEGAL-M15-N8N-LICENSE`: `unresolved`", credentials)
+
+    def test_workers_reauthorize_minimal_tenant_bound_replay(self) -> None:
+        jobs = (ROOT / "docs/05-automation-messaging/BACKGROUND_JOBS.md").read_text(
+            encoding="utf-8"
+        )
+        queue = (ROOT / "docs/05-automation-messaging/QUEUE_RETRY_AND_DLQ_POLICY.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("reauthorize at execution time", jobs)
+        self.assertIn("minimum tenant-bound references", queue)
+        self.assertIn("never secrets", queue)
+        self.assertIn("fail closed", queue)
+        self.assertIn("funding or evidence changes", queue)
+        self.assertIn("Redis remains non-authoritative", queue)
+
 
 if __name__ == "__main__":
     unittest.main()
