@@ -155,12 +155,17 @@
           }
         },
         {
-          "if": { "properties": { "comparator": { "const": "all" } } },
+          "if": {
+            "properties": { "comparator": { "const": "all" } },
+            "required": ["comparator"]
+          },
           "then": {
             "properties": {
-              "threshold": { "$ref": "#/$defs/all_threshold" },
-              "minimum_sample": { "maxItems": 0 }
+              "threshold": { "$ref": "#/$defs/all_threshold" }
             }
+          },
+          "else": {
+            "properties": { "minimum_sample": { "minItems": 1 } }
           }
         }
       ]

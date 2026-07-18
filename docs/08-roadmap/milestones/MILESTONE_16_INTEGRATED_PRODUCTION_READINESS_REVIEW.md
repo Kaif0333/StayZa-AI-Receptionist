@@ -33,7 +33,9 @@ human decisions required for any paid supervised pilot.
 
 ## Optional dependencies
 
-- None; optional product breadth, scanners, or providers cannot replace any required assurance coverage.
+- None.
+
+Optional product breadth, scanners, or providers cannot replace any required assurance coverage.
 
 ## External and human gates
 
@@ -123,6 +125,11 @@ The integrated operational matrix must additionally:
 
 ## Quantitative exit gates
 
+- `QG-INHERITED-API-AVAILABILITY` — at least 99.9% monthly core transactional API availability as an internal engineering objective over the complete approved observation window with frozen exclusions.
+- `QG-INHERITED-DASHBOARD-AVAILABILITY` — at least 99.5% monthly hotel dashboard availability as an internal engineering objective over the complete approved observation window with frozen exclusions.
+- `QG-INHERITED-VOICE-ANSWERING-AVAILABILITY` — at least 99.5% monthly voice answering-path availability, including approved fallback, as an internal engineering objective over the complete approved observation window with frozen exclusions.
+- `QG-INHERITED-BACKUP-RPO` — transactional-data RPO is 15 minutes or better across every frozen restore scenario and the approved recovery cadence.
+- `QG-INHERITED-RESTORE-RTO` — service or regional-disaster RTO is 4 hours or better across every frozen restore/manual-operation scenario and the approved recovery cadence.
 - `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE` — comparator `all` with required-evidence semantics; every applicable dependency, secret, SAST, DAST, API, container, IaC, SBOM/provenance, artifact, CI, webhook, SSRF, replay, prompt, n8n, telemetry, backup, and residual-risk row passes or activation remains blocked.
 - `QG-M16-INTEGRATED-LOAD` — at least 20 concurrent synthetic voice sessions pass the frozen safety, latency, transfer, quota, authority, observability, and recovery thresholds on the release candidate.
 - `QG-M16-RESTORE-OPERATIONS` — migration rehearsal, measured restore/RPO/RTO, rollback, emergency pause, manual operation, support, and incident drills pass the approved targets.

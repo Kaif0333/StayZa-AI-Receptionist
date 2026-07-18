@@ -169,7 +169,20 @@
           "type": "array",
           "items": { "$ref": "#/$defs/structured_table" }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": { "enum": ["accepted", "in_progress"] }
+            },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": { "evidence_ids": { "minItems": 1 } }
+          }
+        }
+      ]
     }
   }
 }

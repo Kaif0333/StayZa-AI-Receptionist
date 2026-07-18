@@ -28,7 +28,9 @@ route, while retaining safe transfer, clarification, and disable behavior.
 
 ## Optional dependencies
 
-- None; an additional language or provider route requires its own later demand, funding, dataset, native review, eligibility, quality, and approval path.
+- None.
+
+An additional language or provider route requires its own later demand, funding, dataset, native review, eligibility, quality, and approval path.
 
 ## External and human gates
 

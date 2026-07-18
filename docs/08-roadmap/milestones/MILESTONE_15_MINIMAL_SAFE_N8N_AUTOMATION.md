@@ -30,7 +30,9 @@ backend authority and an immediate manual/disable path.
 
 ## Optional dependencies
 
-- Queue mode is optional and may be introduced only after measured concurrency, backlog, recovery, and availability evidence justifies its added topology and cost.
+- None.
+
+Queue mode is optional and may be introduced only after measured concurrency, backlog, recovery, and availability evidence justifies its added topology and cost.
 
 ## External and human gates
 

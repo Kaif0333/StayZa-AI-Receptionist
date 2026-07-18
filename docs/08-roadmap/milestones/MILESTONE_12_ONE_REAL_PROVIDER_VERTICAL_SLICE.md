@@ -32,7 +32,9 @@ security evidence, and a tested disable/fallback path for every slice.
 
 ## Optional dependencies
 
-- A secondary paid route is optional and may be added only when reliability evidence or signed-customer requirements fund and justify it.
+- None.
+
+A secondary paid route is optional and may be added only when reliability evidence or signed-customer requirements fund and justify it.
 
 ## External and human gates
 

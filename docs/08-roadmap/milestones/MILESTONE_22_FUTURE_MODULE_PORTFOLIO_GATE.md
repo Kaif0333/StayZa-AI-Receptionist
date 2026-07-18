@@ -29,7 +29,9 @@ core or opening an unfunded feature portfolio.
 
 ## Optional dependencies
 
-- Minimal PMS/OTA work may move earlier only when required to preserve truthful inventory for the selected wedge; that exception does not authorize a broad integration marketplace.
+- None.
+
+Minimal PMS/OTA work may move earlier only when required to preserve truthful inventory for the selected wedge; that exception does not authorize a broad integration marketplace.
 
 ## External and human gates
 

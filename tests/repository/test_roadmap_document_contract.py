@@ -627,6 +627,58 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertIn("transactional outbox", jobs)
         self.assertIn("Celery", jobs)
 
+    def test_m15_n8n_activation_requires_accepted_foundations_and_current_funding(
+        self,
+    ) -> None:
+        n8n = (ROOT / "docs/05-automation-messaging/N8N_AUTOMATION_SPEC.md").read_text(
+            encoding="utf-8"
+        )
+        activation = " ".join(
+            n8n.split("## Activation gates", maxsplit=1)[1].split("\n## ", maxsplit=1)[0].split()
+        )
+
+        for dependency in ("M05", "M08", "M11"):
+            with self.subTest(dependency=dependency):
+                self.assertRegex(
+                    activation,
+                    rf"`{dependency}`[^.]*explicitly accepted",
+                )
+        self.assertIn("current `COM-D-FUNDS`", activation)
+
+    def test_n8n_internal_calls_and_result_callback_are_narrowly_authenticated(
+        self,
+    ) -> None:
+        n8n = (ROOT / "docs/05-automation-messaging/N8N_AUTOMATION_SPEC.md").read_text(
+            encoding="utf-8"
+        )
+        progression = " ".join(
+            n8n.split("## Minimal deployment progression", maxsplit=1)[1]
+            .split("\n## ", maxsplit=1)[0]
+            .split()
+        ).casefold()
+
+        for control in (
+            "service identity",
+            "signed, short-lived, audience-bound token",
+            "trace id",
+            "network restriction",
+            "authenticated, idempotent, non-authoritative result callback",
+        ):
+            with self.subTest(control=control):
+                self.assertIn(control, progression)
+
+        callback = progression.split("n8n returns execution results only through", maxsplit=1)[1]
+        for callback_control in (
+            "authenticated, idempotent, non-authoritative result callback",
+            "service identity",
+            "signed, short-lived, audience-bound token",
+            "trace id",
+            "network restriction",
+            "reauthorizes any downstream work",
+        ):
+            with self.subTest(callback_control=callback_control):
+                self.assertIn(callback_control, callback)
+
     def test_messaging_is_simulated_before_the_funded_real_slice(self) -> None:
         messaging = (ROOT / "docs/05-automation-messaging/WHATSAPP_EMAIL_SMS.md").read_text(
             encoding="utf-8"
@@ -647,6 +699,82 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             "fallback",
         ):
             self.assertIn(control, normalized)
+
+    def test_m12_whatsapp_activation_requires_parent_child_funding_and_exact_evidence(
+        self,
+    ) -> None:
+        messaging = (ROOT / "docs/05-automation-messaging/WHATSAPP_EMAIL_SMS.md").read_text(
+            encoding="utf-8"
+        )
+        activation = " ".join(
+            messaging.split("Milestone 12 may activate only", maxsplit=1)[1]
+            .split("Real email and SMS", maxsplit=1)[0]
+            .split()
+        )
+
+        for gate in (
+            "current `COM-D-FUNDS`",
+            "accepted parent `PROVIDER-D-ELIGIBILITY`",
+            "accepted child `PROVIDER-D-ELIGIBILITY:whatsapp`",
+            "verified `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE`",
+        ):
+            with self.subTest(gate=gate):
+                self.assertIn(gate, activation)
+
+    def test_automation_docs_reject_positive_n8n_domain_authority_grants(self) -> None:
+        documents = {
+            relative: (ROOT / relative).read_text(encoding="utf-8")
+            for relative in (
+                "docs/05-automation-messaging/N8N_AUTOMATION_SPEC.md",
+                "docs/05-automation-messaging/WHATSAPP_EMAIL_SMS.md",
+                "docs/05-automation-messaging/WORKFLOW_CATALOG.md",
+                "docs/06-security/VENDOR_AND_PROVIDER_RISK.md",
+                "docs/06-security/COMPLIANCE_AND_LEGAL_GATES.md",
+            )
+        }
+
+        required_denials = {
+            "docs/05-automation-messaging/N8N_AUTOMATION_SPEC.md": (
+                "n8n is optional infrastructure, not a domain authority",
+                "it never owns lead acceptance",
+            ),
+            "docs/05-automation-messaging/WHATSAPP_EMAIL_SMS.md": (
+                "never used as truth",
+                "never confirm payment or booking",
+            ),
+            "docs/05-automation-messaging/WORKFLOW_CATALOG.md": (
+                "no n8n workflow owns lead acceptance",
+                "cannot change provider route or caps",
+            ),
+            "docs/06-security/VENDOR_AND_PROVIDER_RISK.md": (
+                "no vendor or provider becomes selected, mandatory, production-ready, or enabled",
+                "separate `legal-m15-n8n-license` approval",
+                "verified `evid-m15-n8n-hardening`",
+            ),
+            "docs/06-security/COMPLIANCE_AND_LEGAL_GATES.md": (
+                "only the named authorized human can accept a legal gate",
+                "n8n remains disabled",
+            ),
+        }
+        for relative, denials in required_denials.items():
+            normalized = " ".join(documents[relative].split()).casefold()
+            for denial in denials:
+                with self.subTest(relative=relative, denial=denial):
+                    self.assertIn(denial, normalized)
+
+        positive_grant = re.compile(
+            r"(?<!\bno )(?<!\bnot )(?<!\bnever )\bn8n(?:\s+workflows?)?\s+"
+            r"(?:(?:may|can|will|must)\s+|is\s+(?:authorized|allowed|permitted)\s+to\s+)?"
+            r"(?:own|control|confirm|verify|decide|approve|set|change|mutate|write(?:\s+to)?)\b"
+            r"[^.]{0,160}\b(?:lead(?:\s+acceptance)?|booking(?:\s+(?:confirmation|state))?|"
+            r"reservation(?:\s+confirmation)?|availability|inventory|payment(?:\s+(?:verification|state|truth))?|"
+            r"refund(?:\s+(?:result|truth))?|permissions?|room\s+overlap|live-call\s+decisions?)\b",
+            flags=re.IGNORECASE,
+        )
+        for relative, document in documents.items():
+            normalized = " ".join(document.split())
+            with self.subTest(relative=relative):
+                self.assertIsNone(positive_grant.search(normalized))
 
     def test_n8n_activation_requires_hardening_and_restore_evidence(self) -> None:
         n8n = (ROOT / "docs/05-automation-messaging/N8N_AUTOMATION_SPEC.md").read_text(

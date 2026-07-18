@@ -29,7 +29,9 @@ success capacity, and stable business and operational outcomes.
 
 ## Optional dependencies
 
-- Additional regions, providers, databases, queues, or service decomposition remain optional and require their own measured need, funding, security, reliability, and rollback evidence.
+- None.
+
+Additional regions, providers, databases, queues, or service decomposition remain optional and require their own measured need, funding, security, reliability, and rollback evidence.
 
 ## External and human gates
 

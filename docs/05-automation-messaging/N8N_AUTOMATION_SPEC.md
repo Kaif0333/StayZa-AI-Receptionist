@@ -26,9 +26,16 @@ an approved manual path.
 
 All of the following must be current and accepted before n8n is enabled:
 
+- `M05` transactional booking, outbox, worker, idempotency, and audit foundations
+  are explicitly accepted;
+- `M08` messaging interfaces, consent, delivery, and fallback are explicitly
+  accepted;
+- `M11` customer-funded staging, secrets, recovery, monitoring, and cost
+  controls are explicitly accepted;
+- current `COM-D-FUNDS`, including funded runtime capacity and a recorded
+  owner/cost cap;
 - measured workflow demand that cannot be met safely by the core worker or a
   provider adapter;
-- funded M11 runtime capacity and a recorded owner/cost cap;
 - written `LEGAL-M15-N8N-LICENSE` approval for the exact commercial-use model;
 - an approved workflow, topology, data-flow, rollback, and disable record; and
 - verified `EVID-M15-N8N-HARDENING` for the exact deployed version and topology.
@@ -44,11 +51,25 @@ isolation evidence shows it is necessary. Do not deploy a main/worker/Redis
 topology merely because it is a common n8n pattern. No staging or production
 n8n deployment is represented as completed by this document.
 
+Every ingress call authenticates a dedicated StayZa service identity with a
+signed, short-lived, audience-bound token, carries a trace ID, and passes an
+allowlisted network restriction where possible. Browser or dashboard sessions
+are not valid internal-service credentials.
+
 The only accepted input is a sanitized authenticated event emitted by StayZa.
 The event contains a stable event ID, minimum tenant/property references,
 workflow type, expiry, issued time, nonce, schema version, and integrity proof.
 n8n loads no hotel truth from model arguments and cannot write authoritative
 booking, inventory, payment, refund, permission, or voice state.
+
+n8n returns execution results only through an authenticated, idempotent,
+non-authoritative result callback to an allowlisted StayZa backend endpoint.
+The callback authenticates the same service identity with a signed, short-lived,
+audience-bound token, carries a trace ID, event ID, workflow ID/version, attempt
+ID, and normalized outcome, and passes an allowlisted network restriction where
+possible. The backend reauthorizes any downstream work and records the outcome
+only as execution telemetry; callback success or failure never becomes booking,
+availability, payment, refund, permission, or live-call truth.
 
 ## Hardening contract
 

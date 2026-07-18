@@ -28,7 +28,9 @@ capacity, support, reliability, and positive projected cohort contribution.
 
 ## Optional dependencies
 
-- Capacity or provider changes are optional and must be justified by measured evidence rather than the milestone number.
+- None.
+
+Capacity or provider changes are optional and must be justified by measured evidence rather than the milestone number.
 
 ## External and human gates
 

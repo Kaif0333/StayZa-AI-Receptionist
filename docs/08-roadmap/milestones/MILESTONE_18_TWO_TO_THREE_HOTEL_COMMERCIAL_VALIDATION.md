@@ -29,7 +29,9 @@ go/revise/stop decision.
 
 ## Optional dependencies
 
-- None; a new wedge, complex integration, extra language, or unsupported inventory model requires its own discovery and assurance path.
+- None.
+
+A new wedge, complex integration, extra language, or unsupported inventory model requires its own discovery and assurance path.
 
 ## External and human gates
 

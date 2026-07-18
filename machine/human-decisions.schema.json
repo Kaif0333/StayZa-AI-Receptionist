@@ -53,7 +53,9 @@
         "disposition": {
           "enum": ["mitigate", "time_bounded_acceptance", "block"]
         },
-        "evidence_ids": { "$ref": "#/$defs/evidence_ids" },
+        "evidence_ids": {
+          "allOf": [{ "$ref": "#/$defs/evidence_ids" }, { "minItems": 1 }]
+        },
         "expires_at": { "type": ["string", "null"], "format": "date" },
         "revalidation_triggers": {
           "type": "array",
@@ -62,7 +64,22 @@
           "items": { "$ref": "#/$defs/text" }
         },
         "disable_consequence": { "$ref": "#/$defs/text" }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "disposition": { "const": "time_bounded_acceptance" }
+            },
+            "required": ["disposition"]
+          },
+          "then": {
+            "properties": {
+              "expires_at": { "type": "string", "format": "date" }
+            }
+          }
+        }
+      ]
     },
     "control": {
       "type": "object",
@@ -85,7 +102,9 @@
         "description": { "$ref": "#/$defs/text" },
         "owner": { "$ref": "#/$defs/text" },
         "status": { "enum": ["planned", "verified", "stale", "rejected"] },
-        "evidence_ids": { "$ref": "#/$defs/evidence_ids" },
+        "evidence_ids": {
+          "allOf": [{ "$ref": "#/$defs/evidence_ids" }, { "minItems": 1 }]
+        },
         "expires_at": { "type": ["string", "null"], "format": "date" },
         "revalidation_triggers": {
           "type": "array",
@@ -116,7 +135,9 @@
         "rationale": { "$ref": "#/$defs/text" },
         "owner": { "$ref": "#/$defs/text" },
         "approver": { "$ref": "#/$defs/text" },
-        "evidence_ids": { "$ref": "#/$defs/evidence_ids" },
+        "evidence_ids": {
+          "allOf": [{ "$ref": "#/$defs/evidence_ids" }, { "minItems": 1 }]
+        },
         "expires_at": { "type": "string", "format": "date" },
         "revalidation_triggers": {
           "type": "array",
@@ -213,10 +234,27 @@
             "due_boundary": { "$ref": "#/$defs/text" }
           }
         }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": { "status": { "const": "accepted" } },
+            "required": ["status"]
+          },
+          "then": {
+            "properties": { "evidence_ids": { "minItems": 1 } }
+          }
+        }
       ]
     },
     "instance": {
-      "allOf": [{ "$ref": "#/$defs/decision_core" }],
+      "allOf": [
+        { "$ref": "#/$defs/decision_core" },
+        {
+          "type": "object",
+          "properties": { "security_review": { "type": "null" } }
+        }
+      ],
       "unevaluatedProperties": false
     },
     "decision": {

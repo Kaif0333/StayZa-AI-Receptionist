@@ -29,7 +29,9 @@ requires it.
 
 ## Optional dependencies
 
-- Multiple application instances, stronger database controls, a formal SLO process, or a second provider route are optional until measured need, contract terms, or error-budget evidence justifies and funds them.
+- None.
+
+Multiple application instances, stronger database controls, a formal SLO process, or a second provider route are optional until measured need, contract terms, or error-budget evidence justifies and funds them.
 
 ## External and human gates
 

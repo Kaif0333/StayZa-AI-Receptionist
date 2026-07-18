@@ -78,6 +78,42 @@ class RepositoryStructuralValidationTest(unittest.TestCase):
         )
         self.assertTrue(any("stale" in error for error in findings))
 
+    def test_unused_allowlist_entry_is_rejected(self) -> None:
+        policy = self.root / "policy.md"
+        line = "This line does not contain a guarded token."
+        policy.write_text(line + "\n", encoding="utf-8")
+        entry = VALIDATOR.AllowlistEntry(
+            path="policy.md",
+            line_number=1,
+            line_sha256=hashlib.sha256(line.encode()).hexdigest(),
+            rule_id="PLACEHOLDER-TODO",
+            rationale="Policy discussion.",
+            owner="Engineering owner",
+            revalidation_trigger="Line changes",
+        )
+        errors = VALIDATOR.validate_rewrite_guards(self.root, [pathlib.Path("policy.md")], [entry])
+        self.assertTrue(any("unused allowlist entry" in error for error in errors), errors)
+
+    def test_each_unallowlisted_placeholder_is_rejected(self) -> None:
+        for token, rule_id in (
+            ("TBD", "PLACEHOLDER-TBD"),
+            ("TODO", "PLACEHOLDER-TODO"),
+            ("FIXME", "PLACEHOLDER-FIXME"),
+        ):
+            with self.subTest(token=token):
+                path = self.root / f"{token.lower()}.md"
+                path.write_text(f"Unresolved {token} value.\n", encoding="utf-8")
+                errors = VALIDATOR.validate_rewrite_guards(self.root, [pathlib.Path(path.name)], [])
+                self.assertTrue(any(rule_id in error for error in errors), errors)
+
+    def test_clean_candidate_set_has_no_rewrite_findings(self) -> None:
+        path = self.root / "clean.md"
+        path.write_text("All values remain explicitly unclaimed.\n", encoding="utf-8")
+        self.assertEqual(
+            VALIDATOR.validate_rewrite_guards(self.root, [pathlib.Path(path.name)], []),
+            [],
+        )
+
     def test_rewrite_guard_does_not_scan_its_allowlist_metadata(self) -> None:
         path = self.root / VALIDATOR.ALLOWLIST_RELATIVE_PATH
         path.parent.mkdir(parents=True)

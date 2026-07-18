@@ -28,7 +28,9 @@ pilot that preserves inventory, booking, payment, tenant, and human authority.
 
 ## Optional dependencies
 
-- None; an approved commercial offer may change the 150-minute cap only through its separate pricing/commercial approval path.
+- None.
+
+An approved commercial offer may change the 150-minute cap only through its separate pricing/commercial approval path.
 
 ## External and human gates
 

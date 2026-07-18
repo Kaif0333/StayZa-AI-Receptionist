@@ -1015,8 +1015,8 @@
     },
     {
       "path": "docs/05-automation-messaging/N8N_AUTOMATION_SPEC.md",
-      "size_bytes": 4307,
-      "sha256": "457c773cc86e28e85bf2bbc10dcc64e2204c07c87e620e1101938cca56412056"
+      "size_bytes": 5536,
+      "sha256": "4edccdeccf6793ac7c3156dd73231516bb07618d50fb9911bfae3241354d7d73"
     },
     {
       "path": "docs/05-automation-messaging/N8N_CREDENTIAL_AND_LICENSE_POLICY.md",
@@ -1030,8 +1030,8 @@
     },
     {
       "path": "docs/05-automation-messaging/WHATSAPP_EMAIL_SMS.md",
-      "size_bytes": 3245,
-      "sha256": "450fc815ae5e3cb2d8c07e2865b17534e47896b6d3953b3fe98fc48ee3574b86"
+      "size_bytes": 3356,
+      "sha256": "cb3c39b5cfca6b302ed8c72dcb4e36c88e540aae4e9e115c0f4153a8f84d8584"
     },
     {
       "path": "docs/05-automation-messaging/WORKFLOW_CATALOG.md",
@@ -1335,13 +1335,13 @@
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_12_ONE_REAL_PROVIDER_VERTICAL_SLICE.md",
-      "size_bytes": 11223,
-      "sha256": "d3e9957ffcd88e44cc6cec3885696ab9a309c93d0e9c7b6e8a47309a438f184f"
+      "size_bytes": 11230,
+      "sha256": "fd9d7b40ee39f7825d73ca65a0b9ba7938db52f43b2f37e7a8cabf85e59fdf21"
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_13_PILOT_LANGUAGE_TELEPHONE_QUALITY_RELEASE.md",
-      "size_bytes": 7480,
-      "sha256": "3a25b4f5a8eeb2798baf0e11e49a4f03feb24369de7675e28f4a1586938a9926"
+      "size_bytes": 7481,
+      "sha256": "e920dd6fbf9fd95d7c0dc1790c374bbbc17e67afb8bb15025b6f315930c22b88"
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_14_INSIGHTS_BILLING_UI_AND_OPERATIONAL_ADMINISTRATION.md",
@@ -1350,43 +1350,43 @@
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_15_MINIMAL_SAFE_N8N_AUTOMATION.md",
-      "size_bytes": 7879,
-      "sha256": "7450353f9e6ef605135d13efbaf20fc671544bc26b3aad74317468da86517b4b"
+      "size_bytes": 7886,
+      "sha256": "c434721bced94a4c89c219da1acace20d8567a6ef1c618a81d3e1874d1505aa0"
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_16_INTEGRATED_PRODUCTION_READINESS_REVIEW.md",
-      "size_bytes": 14147,
-      "sha256": "83d2a6e9fa45b4177121c697d533e358cf9ab3345b839aac5e6cdc857d6b249c"
+      "size_bytes": 15126,
+      "sha256": "9bb49cd55450354116580b7577178f901ddba9a70853217b6cedfd69a3e4d0af"
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_17_ONE_HOTEL_PAID_SUPERVISED_PILOT.md",
-      "size_bytes": 7651,
-      "sha256": "c01d89c4e5933f394c4874588eb62b8cd5ec67a0dc044484bcd267c5db273282"
+      "size_bytes": 7652,
+      "sha256": "b946f23109ac07baf825095c52132dfe8d8101ac2a5b59f8972fb811577d73b9"
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_18_TWO_TO_THREE_HOTEL_COMMERCIAL_VALIDATION.md",
-      "size_bytes": 7232,
-      "sha256": "1595aa6e13b79ede326e28ff189a1722b3aea1ed7796e0bb33d3f6ac154a11c6"
+      "size_bytes": 7233,
+      "sha256": "37cfcaaa983ac69056bc29c1c60cc7f1e2a1c5e5f59413682df4a600cdd86f1f"
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_19_FIVE_HOTEL_READINESS_GATE.md",
-      "size_bytes": 6931,
-      "sha256": "f964ff3f9ce6f751712788867c4b7fb2eef60cbdbd044a84732497f83996f75f"
+      "size_bytes": 6938,
+      "sha256": "bf8f6c41e26452e62cd4f400871a35569d0466f57c9b13d6b8a972f60e8a264f"
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_20_TEN_HOTEL_READINESS_GATE.md",
-      "size_bytes": 7104,
-      "sha256": "3913500e1a1c590b8ac2a5142b092fe75f77d3a5c8d030a1ea15f389356b9cb6"
+      "size_bytes": 7111,
+      "sha256": "5a561c25ec0f5bbb2cffb3b128fa2502b0b1b01a19edbb93a55a6213ab5e0479"
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_21_TWENTY_HOTEL_READINESS_GATE.md",
-      "size_bytes": 7694,
-      "sha256": "1d1837d55b610a268f9d5337880d02a6ffad500f983cfcfb975b7788e3846d50"
+      "size_bytes": 7701,
+      "sha256": "0cfceda785d79f8014c43dd9fc655dc3a53032764b30f9f94aae847764964de5"
     },
     {
       "path": "docs/08-roadmap/milestones/MILESTONE_22_FUTURE_MODULE_PORTFOLIO_GATE.md",
-      "size_bytes": 8366,
-      "sha256": "3cccf92efd73a3ad5cfa45e02a83ab9612bcd266e079b229d32f5e3a7099f208"
+      "size_bytes": 8373,
+      "sha256": "0b9094286d81d891f885c3f8fc95a574e4fbf9111d939b0a4c7c08371136a962"
     },
     {
       "path": "docs/09-prompts/BUGFIX_PROMPT.md",
@@ -1805,8 +1805,8 @@
     },
     {
       "path": "machine/human-decisions.schema.json",
-      "size_bytes": 7524,
-      "sha256": "ce1ee99f9081aa5d84121992bceb5f71de65207946cbad8c0c510befc9020a89"
+      "size_bytes": 8453,
+      "sha256": "cc29792597312fbd63205c3d5eba0c651c377cd521dca3b338a356cdb32c99a8"
     },
     {
       "path": "machine/master-bible-hash-inventory.json",
@@ -1825,8 +1825,8 @@
     },
     {
       "path": "machine/quality-gates.schema.json",
-      "size_bytes": 4829,
-      "sha256": "837c1276675e94bf83c38b279fc1482026dd4ff83ec9cc6f67093009a421cd8a"
+      "size_bytes": 4939,
+      "sha256": "b303a0923d09037440885106772211cca7c94ca3731b9215e0f1b30a63d6226b"
     },
     {
       "path": "machine/requirements-traceability.json",
@@ -1840,8 +1840,8 @@
     },
     {
       "path": "machine/roadmap.schema.json",
-      "size_bytes": 5158,
-      "sha256": "d45b8347c9b751605327c1ca34c2f4a3eda4a11aeb75bbac4f6270eefdab0af2"
+      "size_bytes": 5473,
+      "sha256": "0d3a6c1a4b1c8be433555741eeb8b197cc47f2398d57ecda536146d63cc49631"
     },
     {
       "path": "machine/roles-permissions.yaml",
@@ -2205,8 +2205,8 @@
     },
     {
       "path": "scripts/roadmap_contract.py",
-      "size_bytes": 33310,
-      "sha256": "7a5ccd3c0e1d58de98cf20883dcd9a230b501eac0d9fd91081806273f930f776"
+      "size_bytes": 36198,
+      "sha256": "b8e39fabf99b219989138b34262721b822d17f03a0aee9ee00abbe47c59fe36d"
     },
     {
       "path": "scripts/security/generate-sbom.ps1",
@@ -2865,13 +2865,13 @@
     },
     {
       "path": "tests/repository/test_repository_structural_validation.py",
-      "size_bytes": 4519,
-      "sha256": "64e685b7f238c463e81787940f1504632079cc2be8a0705c2454a73ee732d39e"
+      "size_bytes": 6229,
+      "sha256": "e8d1267c3881f7efef6cf9393f732e02a81570e5c8e659d854974ed8ed2b24a2"
     },
     {
       "path": "tests/repository/test_roadmap_document_contract.py",
-      "size_bytes": 37055,
-      "sha256": "17a6d42e8b4d00143065bd3874d8ad5b1488d4eba2ab9096f7c97097d7b461dc"
+      "size_bytes": 42701,
+      "sha256": "f5d2ada290ea86f51b64b0ed30cbb219186eeaf7aea034b26fe1d5cc6d6f9a26"
     },
     {
       "path": "tests/repository/test_roadmap_governance_contract.py",
@@ -2880,8 +2880,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_machine_contract.py",
-      "size_bytes": 11677,
-      "sha256": "51c46c855b80468658b734f8e94fe970b9d1a7406de9a9c19df742e82ff8b485"
+      "size_bytes": 33607,
+      "sha256": "5ccfb2b0e25d1357c052131391a1657b120e9818f78ea4a28cbab16fb449c77e"
     },
     {
       "path": "tests/repository/test_roadmap_milestone_contract.py",

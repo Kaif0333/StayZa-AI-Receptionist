@@ -223,6 +223,29 @@ def _is_expired(
     return expiry is not None and expiry < as_of_date
 
 
+def _validate_verified_evidence_ids(
+    record: Mapping[str, object],
+    evidence_index: dict[str, dict[str, Any]],
+    as_of_date: date,
+    label: str,
+    errors: list[str],
+) -> None:
+    evidence_ids = record.get("evidence_ids")
+    if not isinstance(evidence_ids, list) or not evidence_ids:
+        errors.append(f"{label}: missing evidence")
+        return
+    for evidence_id in evidence_ids:
+        evidence = evidence_index.get(str(evidence_id))
+        if evidence is None:
+            errors.append(f"{label}: unknown evidence {evidence_id}")
+            continue
+        if evidence.get("status") != "verified":
+            errors.append(f"{label}: unverified evidence {evidence_id}")
+            continue
+        if _is_expired(evidence, as_of_date, f"evidence-index:{evidence_id}", errors):
+            errors.append(f"{label}: expired evidence {evidence_id}")
+
+
 def _validate_security_review(
     decision: dict[str, Any],
     evidence_index: dict[str, dict[str, Any]],
@@ -243,22 +266,35 @@ def _validate_security_review(
             errors.append(f"human-decisions:{risk_id}: blocking residual risk")
         if _is_expired(risk, as_of_date, f"human-decisions:{risk_id}", errors):
             errors.append(f"human-decisions:{risk_id}: expired risk disposition")
-        for evidence_id in risk.get("evidence_ids", []):
-            evidence = evidence_index.get(str(evidence_id))
-            if evidence is None or evidence.get("status") != "verified":
-                errors.append(f"human-decisions:{risk_id}: unverified evidence {evidence_id}")
+        if risk.get("disposition") == "time_bounded_acceptance" and risk.get("expires_at") is None:
+            errors.append(f"human-decisions:{risk_id}: time-bounded risk lacks expiry")
+        _validate_verified_evidence_ids(
+            risk, evidence_index, as_of_date, f"human-decisions:{risk_id}", errors
+        )
     for control in review.get("compensating_controls", []):
         if not isinstance(control, dict):
             continue
+        control_id = str(control.get("id"))
         if control.get("status") != "verified":
-            errors.append(f"human-decisions:{control.get('id')}: control is not verified")
-        if _is_expired(control, as_of_date, f"human-decisions:{control.get('id')}", errors):
-            errors.append(f"human-decisions:{control.get('id')}: expired control")
+            errors.append(f"human-decisions:{control_id}: control is not verified")
+        if _is_expired(control, as_of_date, f"human-decisions:{control_id}", errors):
+            errors.append(f"human-decisions:{control_id}: expired control")
+        _validate_verified_evidence_ids(
+            control, evidence_index, as_of_date, f"human-decisions:{control_id}", errors
+        )
     for exception in review.get("exceptions", []):
-        if isinstance(exception, dict) and _is_expired(
-            exception, as_of_date, f"human-decisions:{exception.get('id')}", errors
-        ):
-            errors.append(f"human-decisions:{exception.get('id')}: expired exception")
+        if not isinstance(exception, dict):
+            continue
+        exception_id = str(exception.get("id"))
+        if _is_expired(exception, as_of_date, f"human-decisions:{exception_id}", errors):
+            errors.append(f"human-decisions:{exception_id}: expired exception")
+        _validate_verified_evidence_ids(
+            exception,
+            evidence_index,
+            as_of_date,
+            f"human-decisions:{exception_id}",
+            errors,
+        )
 
 
 def validate_documents(
@@ -334,6 +370,23 @@ def validate_documents(
                         f"{dependency_id} is not accepted"
                     )
 
+        structured_tables = milestone.get("structured_tables", [])
+        for table_index, table in enumerate(
+            structured_tables if isinstance(structured_tables, list) else [], start=1
+        ):
+            if not isinstance(table, dict):
+                continue
+            columns = table.get("columns")
+            rows = table.get("rows")
+            if not isinstance(columns, list) or not isinstance(rows, list):
+                continue
+            for row_index, row in enumerate(rows, start=1):
+                if isinstance(row, list) and len(row) != len(columns):
+                    errors.append(
+                        f"roadmap:{milestone_id}: structured table {table_index} "
+                        f"row {row_index} has {len(row)} cells; expected {len(columns)}"
+                    )
+
         decision_ids = milestone.get("human_external_decisions", [])
         funding_gate = milestone.get("funding_gate")
         if isinstance(funding_gate, str):
@@ -371,6 +424,10 @@ def validate_documents(
 
         milestone_evidence = milestone.get("evidence_ids", [])
         statuses: list[str] = []
+        if status in ACTIVE_STATUSES and (
+            not isinstance(milestone_evidence, list) or not milestone_evidence
+        ):
+            errors.append(f"roadmap:{milestone_id}: active milestone is missing evidence")
         for evidence_id in milestone_evidence if isinstance(milestone_evidence, list) else []:
             record = evidence_index.get(str(evidence_id))
             if record is None:
@@ -426,6 +483,14 @@ def validate_documents(
                 )
 
     for decision_id, decision in decision_index.items():
+        if decision.get("status") == "accepted":
+            _validate_verified_evidence_ids(
+                decision,
+                evidence_index,
+                as_of_date,
+                f"human-decisions:{decision_id}",
+                errors,
+            )
         for milestone_id in decision.get("blocked_milestones", []):
             milestone = milestone_index.get(str(milestone_id))
             if milestone is None:
@@ -531,11 +596,11 @@ def collect_roadmap_errors(root: pathlib.Path, *, as_of_date: date | None = None
             cwd=root,
             check=True,
             capture_output=True,
+            timeout=10,
         )
         tracked = {item.decode("utf-8") for item in result.stdout.split(b"\0") if item}
-    except (OSError, subprocess.CalledProcessError, UnicodeError):
-        if (root / ".git").exists():
-            errors.append("evidence-index: git could not enumerate tracked evidence")
+    except (OSError, subprocess.SubprocessError, UnicodeError):
+        errors.append("evidence-index: git could not enumerate tracked evidence")
 
     seen_paths: dict[str, str] = {}
     for record in _records(documents["evidence-index"], "evidence"):
@@ -690,11 +755,15 @@ def parse_milestone_contract(path: pathlib.Path) -> dict[str, object]:
     columns, rows, _ = _parse_table(lines, table_start, path)
     if columns != ["Field", "Value"]:
         raise ValueError(f"{path}: metadata columns must be Field and Value")
-    metadata = {row[0]: row[1] for row in rows}
-    if list(metadata) != list(METADATA_FIELDS):
+    if [row[0] for row in rows] != list(METADATA_FIELDS):
         raise ValueError(f"{path}: metadata fields are missing, duplicate, or unexpected")
+    metadata = {row[0]: row[1] for row in rows}
     if metadata["Stable ID"] != stable_id:
         raise ValueError(f"{path}: H1 and Stable ID disagree")
+
+    critical_path = metadata["Critical path"].strip("`").lower()
+    if critical_path not in {"true", "false"}:
+        raise ValueError(f"{path}: Critical path must be `true` or `false`")
 
     structured_tables: list[dict[str, object]] = []
     current_h2: str | None = None
@@ -740,6 +809,8 @@ def parse_milestone_contract(path: pathlib.Path) -> dict[str, object]:
     reviewers = [
         item.strip().removesuffix(".") for item in ownership[1].split(":", 1)[1].split(",")
     ]
+    if reviewers and reviewers[-1].startswith("and "):
+        reviewers[-1] = reviewers[-1][len("and ") :]
     metadata_reviewers = [item.strip() for item in metadata["Reviewers"].split(";")]
     if owner != metadata["Owner"] or reviewers != metadata_reviewers:
         raise ValueError(f"{path}: metadata and ownership owner/reviewers disagree")
@@ -751,7 +822,7 @@ def parse_milestone_contract(path: pathlib.Path) -> dict[str, object]:
         "stage": metadata["Stage"],
         "status": metadata["Status"].strip("`"),
         "type": metadata["Type"].strip("`"),
-        "critical_path": metadata["Critical path"].strip("`").lower() == "true",
+        "critical_path": critical_path == "true",
         "environment": metadata["Environment"].strip("`"),
         "provider_mode": metadata["Provider mode"].strip("`"),
         "spend_class": metadata["Spend class"].strip("`"),

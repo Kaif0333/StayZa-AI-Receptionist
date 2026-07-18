@@ -15,9 +15,12 @@ recipients and do not send real guest traffic.
 Commercial verification and template approval may proceed as an external
 workstream, but a real route does not activate from documentation or account
 availability alone. Milestone 12 may activate only the independently funded
-WhatsApp slice after `PROVIDER-D-ELIGIBILITY:whatsapp`, exact account/sender and
-template approval, privacy/region/retention terms, webhook evidence, INR cap,
-expiry, quota alert, and tested shutoff/fallback are accepted.
+WhatsApp slice after current `COM-D-FUNDS`, accepted parent
+`PROVIDER-D-ELIGIBILITY`, accepted child
+`PROVIDER-D-ELIGIBILITY:whatsapp`, exact account/sender and template approval,
+privacy/region/retention terms, verified
+`EVID-M12-WEBHOOK-SECURITY-REAL-SLICE`, INR cap, expiry, quota alert, and tested
+shutoff/fallback are accepted.
 
 Real email and SMS remain disabled. They are not M12 slices and require a
 separate approved provider, funding, legal/privacy, evidence, and feature-flag
