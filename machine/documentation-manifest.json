@@ -5,7 +5,7 @@
   "last_verified": "2026-07-18",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 561,
+  "file_count_excluding_manifest": 569,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -1230,8 +1230,8 @@
     },
     {
       "path": "docs/07-engineering/THIRD_PARTY_LICENSE_REGISTER.md",
-      "size_bytes": 18216,
-      "sha256": "c68eec330b34cda1d6e68fba07c73bc8bcc1dc07761126f34a3b9a20432f277c"
+      "size_bytes": 18713,
+      "sha256": "effee13a0402d250d84ec7ce264b340dcef7cf1b6658aa8ce40118398f154f1d"
     },
     {
       "path": "docs/08-roadmap/CUSTOMER_ONBOARDING_AND_SUCCESS_PLAYBOOK.md",
@@ -1794,9 +1794,19 @@
       "sha256": "2f15b03c1d119bbe519bbfd6bf727e650dca4e5d288567079965130db9a10dfa"
     },
     {
+      "path": "machine/evidence-index.schema.json",
+      "size_bytes": 6332,
+      "sha256": "ddbb2f2ca6b5c14a8eff073818c5f227050fbee86cb633d60238de6b80d4c843"
+    },
+    {
       "path": "machine/feature-flags.yaml",
       "size_bytes": 592,
       "sha256": "347c26251a4dd674e1cb4822c79be87567ecc20f1728b61f8251dfc8f0fb29dc"
+    },
+    {
+      "path": "machine/human-decisions.schema.json",
+      "size_bytes": 7524,
+      "sha256": "ce1ee99f9081aa5d84121992bceb5f71de65207946cbad8c0c510befc9020a89"
     },
     {
       "path": "machine/master-bible-hash-inventory.json",
@@ -1814,6 +1824,11 @@
       "sha256": "be7cc8e645e9bf493239048d17a1b0e661c99c2340919d04cf085d263169b394"
     },
     {
+      "path": "machine/quality-gates.schema.json",
+      "size_bytes": 4829,
+      "sha256": "837c1276675e94bf83c38b279fc1482026dd4ff83ec9cc6f67093009a421cd8a"
+    },
+    {
       "path": "machine/requirements-traceability.json",
       "size_bytes": 4284,
       "sha256": "cecb97c5a889ea829e19fc3e49662b75b540427986510c4f51c54bb86d9b5678"
@@ -1824,6 +1839,11 @@
       "sha256": "031ddcb4d994d766ce31d5a3a8487dc0a85e26ea91b289ddbf828965b985303a"
     },
     {
+      "path": "machine/roadmap.schema.json",
+      "size_bytes": 5158,
+      "sha256": "d45b8347c9b751605327c1ca34c2f4a3eda4a11aeb75bbac4f6270eefdab0af2"
+    },
+    {
       "path": "machine/roles-permissions.yaml",
       "size_bytes": 4382,
       "sha256": "1168fb3a39cb5a1701cf2717eb47cecbe5b821f8c2e0bdc407936d413a10aa81"
@@ -1832,6 +1852,11 @@
       "path": "machine/state-machines.json",
       "size_bytes": 798,
       "sha256": "3da936e6e8322c53612d2eab682d0e7272f46976bb41d8fb3dabcb77659a79e2"
+    },
+    {
+      "path": "machine/validation-allowlist.json",
+      "size_bytes": 8420,
+      "sha256": "0eba4c81f44974b0958a9b95d1404baf4a4fb007cc8136760ab1fd48438cfbdd"
     },
     {
       "path": "n8n/AGENTS.md",
@@ -2115,8 +2140,8 @@
     },
     {
       "path": "pyproject.toml",
-      "size_bytes": 1431,
-      "sha256": "d6d5d87e31e678afacbdf44c82682a58a47b316dfc0ceb6a9134570f1c8c8ab8"
+      "size_bytes": 1455,
+      "sha256": "7fa1c4f876cc047dca5a2760dc83edc8d43fbe85ba43302c9089d3c1521fd6bd"
     },
     {
       "path": "scripts/bootstrap-uv.ps1",
@@ -2179,6 +2204,11 @@
       "sha256": "b7d633d13eb128e3c116d3d6f4241c6c8c25bacc73f2c2c70d058daf070484ca"
     },
     {
+      "path": "scripts/roadmap_contract.py",
+      "size_bytes": 33310,
+      "sha256": "7a5ccd3c0e1d58de98cf20883dcd9a230b501eac0d9fd91081806273f930f776"
+    },
+    {
       "path": "scripts/security/generate-sbom.ps1",
       "size_bytes": 4308,
       "sha256": "bf574a650936fc88d9e3fcb8db0995faed2279f4e75ff185168de1c8ade202e2"
@@ -2200,8 +2230,8 @@
     },
     {
       "path": "scripts/validate-repository.py",
-      "size_bytes": 6128,
-      "sha256": "333169f198ad9a24f099bda92acfe78df8d463db36f1879da9da5693881afa3e"
+      "size_bytes": 17645,
+      "sha256": "798c3efcc7f36c234245f16de2148850760d8db44535584435a07ecc72f626b1"
     },
     {
       "path": "services/backend/AGENTS.md",
@@ -2834,6 +2864,11 @@
       "sha256": "1dc01de48744a5452bfa29984a81b9890b6f378adc9b13e6cf3d655f468f6c0d"
     },
     {
+      "path": "tests/repository/test_repository_structural_validation.py",
+      "size_bytes": 4519,
+      "sha256": "64e685b7f238c463e81787940f1504632079cc2be8a0705c2454a73ee732d39e"
+    },
+    {
       "path": "tests/repository/test_roadmap_document_contract.py",
       "size_bytes": 37055,
       "sha256": "17a6d42e8b4d00143065bd3874d8ad5b1488d4eba2ab9096f7c97097d7b461dc"
@@ -2842,6 +2877,11 @@
       "path": "tests/repository/test_roadmap_governance_contract.py",
       "size_bytes": 11166,
       "sha256": "18655d87f0c15d53132db8e7d9116e71f693d090b98fbcf264d310eb2866f0a8"
+    },
+    {
+      "path": "tests/repository/test_roadmap_machine_contract.py",
+      "size_bytes": 11677,
+      "sha256": "51c46c855b80468658b734f8e94fe970b9d1a7406de9a9c19df742e82ff8b485"
     },
     {
       "path": "tests/repository/test_roadmap_milestone_contract.py",
@@ -2870,8 +2910,8 @@
     },
     {
       "path": "uv.lock",
-      "size_bytes": 172998,
-      "sha256": "5a0b139bf1cb6ec20bf66b3366ce62db2ed1749d284955a29b5d968d16824ecb"
+      "size_bytes": 173080,
+      "sha256": "95b2c8237f6a20432807afa7ee0219b06f520da9e3572d31dabb9b639f66b7eb"
     }
   ]
 }

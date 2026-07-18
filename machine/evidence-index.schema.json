@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:stayza:schema:evidence-index:2.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "as_of_date", "evidence"],
+  "properties": {
+    "schema_version": { "const": "2.0.0" },
+    "as_of_date": { "type": "string", "format": "date" },
+    "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "pattern": ".*\\S.*" },
+    "sha": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "safe_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z]:)(?!.*\\\\)(?!.*(?:^|/)\\.\\.?/)[^:]+$"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "path",
+        "sha256",
+        "source",
+        "verified_at",
+        "verified_by",
+        "owner",
+        "expires_at",
+        "current_as_of",
+        "revalidation_triggers",
+        "rollback_disable_consequence",
+        "status_reason",
+        "superseded_by",
+        "milestone_ids",
+        "gate_ids",
+        "decision_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^EVID-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+        },
+        "status": {
+          "enum": [
+            "planned",
+            "pending_human",
+            "verified",
+            "stale",
+            "rejected",
+            "superseded"
+          ]
+        },
+        "path": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/safe_path" }]
+        },
+        "sha256": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/sha" }] },
+        "source": { "$ref": "#/$defs/text" },
+        "verified_at": { "type": ["string", "null"], "format": "date" },
+        "verified_by": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/text" }]
+        },
+        "owner": { "$ref": "#/$defs/text" },
+        "expires_at": { "type": ["string", "null"], "format": "date" },
+        "current_as_of": { "type": ["string", "null"], "format": "date" },
+        "revalidation_triggers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "rollback_disable_consequence": { "$ref": "#/$defs/text" },
+        "status_reason": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/text" }]
+        },
+        "superseded_by": {
+          "oneOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^EVID-[A-Z0-9]+(?:-[A-Z0-9]+)*$" }
+          ]
+        },
+        "milestone_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^M(?:0[0-9]|1[0-9]|2[0-2])$"
+          }
+        },
+        "gate_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^QG-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          }
+        },
+        "decision_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?:\\:[a-z0-9]+(?:-[a-z0-9]+)*)?$"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "planned" } } },
+          "then": {
+            "properties": {
+              "path": { "type": "null" },
+              "sha256": { "type": "null" },
+              "verified_at": { "type": "null" },
+              "verified_by": { "type": "null" },
+              "current_as_of": { "type": "null" },
+              "status_reason": { "type": "null" },
+              "superseded_by": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "pending_human" } } },
+          "then": {
+            "properties": {
+              "path": { "$ref": "#/$defs/safe_path" },
+              "sha256": { "$ref": "#/$defs/sha" },
+              "verified_at": { "type": "null" },
+              "verified_by": { "type": "null" },
+              "current_as_of": { "type": "null" },
+              "status_reason": { "$ref": "#/$defs/text" },
+              "superseded_by": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "status": { "enum": ["verified", "stale"] } }
+          },
+          "then": {
+            "properties": {
+              "path": { "$ref": "#/$defs/safe_path" },
+              "sha256": { "$ref": "#/$defs/sha" },
+              "verified_at": { "type": "string", "format": "date" },
+              "verified_by": { "$ref": "#/$defs/text" },
+              "current_as_of": { "type": "string", "format": "date" },
+              "superseded_by": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "stale" } } },
+          "then": {
+            "properties": { "status_reason": { "$ref": "#/$defs/text" } }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "rejected" } } },
+          "then": {
+            "properties": {
+              "path": { "$ref": "#/$defs/safe_path" },
+              "sha256": { "$ref": "#/$defs/sha" },
+              "verified_at": { "type": "string", "format": "date" },
+              "verified_by": { "$ref": "#/$defs/text" },
+              "current_as_of": { "type": "null" },
+              "status_reason": { "$ref": "#/$defs/text" },
+              "superseded_by": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "superseded" } } },
+          "then": {
+            "properties": {
+              "path": { "$ref": "#/$defs/safe_path" },
+              "sha256": { "$ref": "#/$defs/sha" },
+              "verified_at": { "type": "string", "format": "date" },
+              "verified_by": { "$ref": "#/$defs/text" },
+              "current_as_of": { "type": "string", "format": "date" },
+              "status_reason": { "$ref": "#/$defs/text" },
+              "superseded_by": { "type": "string" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

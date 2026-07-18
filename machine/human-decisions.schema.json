@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:stayza:schema:human-decisions:2.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "as_of_date", "decisions"],
+  "properties": {
+    "schema_version": { "const": "2.0.0" },
+    "as_of_date": { "type": "string", "format": "date" },
+    "decisions": { "type": "array", "items": { "$ref": "#/$defs/decision" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "pattern": ".*\\S.*" },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?:\\:[a-z0-9]+(?:-[a-z0-9]+)*)?$"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^EVID-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+      }
+    },
+    "milestone_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^M(?:0[0-9]|1[0-9]|2[0-2])$" }
+    },
+    "residual_risk": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "severity",
+        "description",
+        "owner",
+        "disposition",
+        "evidence_ids",
+        "expires_at",
+        "revalidation_triggers",
+        "disable_consequence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^RISK-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+        },
+        "severity": { "enum": ["low", "medium", "high", "critical"] },
+        "description": { "$ref": "#/$defs/text" },
+        "owner": { "$ref": "#/$defs/text" },
+        "disposition": {
+          "enum": ["mitigate", "time_bounded_acceptance", "block"]
+        },
+        "evidence_ids": { "$ref": "#/$defs/evidence_ids" },
+        "expires_at": { "type": ["string", "null"], "format": "date" },
+        "revalidation_triggers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "disable_consequence": { "$ref": "#/$defs/text" }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "description",
+        "owner",
+        "status",
+        "evidence_ids",
+        "expires_at",
+        "revalidation_triggers",
+        "disable_consequence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^CTRL-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+        },
+        "description": { "$ref": "#/$defs/text" },
+        "owner": { "$ref": "#/$defs/text" },
+        "status": { "enum": ["planned", "verified", "stale", "rejected"] },
+        "evidence_ids": { "$ref": "#/$defs/evidence_ids" },
+        "expires_at": { "type": ["string", "null"], "format": "date" },
+        "revalidation_triggers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "disable_consequence": { "$ref": "#/$defs/text" }
+      }
+    },
+    "exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "scope",
+        "rationale",
+        "owner",
+        "approver",
+        "evidence_ids",
+        "expires_at",
+        "revalidation_triggers",
+        "disable_consequence"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^EXC-[A-Z0-9]+(?:-[A-Z0-9]+)*$" },
+        "scope": { "$ref": "#/$defs/text" },
+        "rationale": { "$ref": "#/$defs/text" },
+        "owner": { "$ref": "#/$defs/text" },
+        "approver": { "$ref": "#/$defs/text" },
+        "evidence_ids": { "$ref": "#/$defs/evidence_ids" },
+        "expires_at": { "type": "string", "format": "date" },
+        "revalidation_triggers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "disable_consequence": { "$ref": "#/$defs/text" }
+      }
+    },
+    "security_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["residual_risks", "compensating_controls", "exceptions"],
+      "properties": {
+        "residual_risks": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/residual_risk" }
+        },
+        "compensating_controls": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/control" }
+        },
+        "exceptions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/exception" }
+        }
+      }
+    },
+    "decision_core": {
+      "type": "object",
+      "required": [
+        "id",
+        "scope",
+        "status",
+        "owner",
+        "approver_role",
+        "evidence_ids",
+        "blocked_milestones",
+        "decision_wording",
+        "rollback_consequence",
+        "revalidation_triggers",
+        "expires_at",
+        "due_date",
+        "due_boundary",
+        "security_review"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/decision_id" },
+        "scope": { "$ref": "#/$defs/text" },
+        "status": {
+          "enum": [
+            "unresolved",
+            "pending_evidence",
+            "accepted",
+            "rejected",
+            "expired",
+            "superseded"
+          ]
+        },
+        "owner": { "$ref": "#/$defs/text" },
+        "approver_role": { "$ref": "#/$defs/text" },
+        "evidence_ids": { "$ref": "#/$defs/evidence_ids" },
+        "blocked_milestones": { "$ref": "#/$defs/milestone_ids" },
+        "decision_wording": { "$ref": "#/$defs/text" },
+        "rollback_consequence": { "$ref": "#/$defs/text" },
+        "revalidation_triggers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "expires_at": { "type": ["string", "null"], "format": "date" },
+        "due_date": { "type": ["string", "null"], "format": "date" },
+        "due_boundary": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/text" }]
+        },
+        "security_review": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/security_review" }]
+        }
+      },
+      "oneOf": [
+        {
+          "required": ["due_date"],
+          "properties": {
+            "due_date": { "type": "string" },
+            "due_boundary": { "type": "null" }
+          }
+        },
+        {
+          "required": ["due_boundary"],
+          "properties": {
+            "due_date": { "type": "null" },
+            "due_boundary": { "$ref": "#/$defs/text" }
+          }
+        }
+      ]
+    },
+    "instance": {
+      "allOf": [{ "$ref": "#/$defs/decision_core" }],
+      "unevaluatedProperties": false
+    },
+    "decision": {
+      "unevaluatedProperties": false,
+      "allOf": [
+        { "$ref": "#/$defs/decision_core" },
+        {
+          "type": "object",
+          "required": ["instances"],
+          "properties": {
+            "instances": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/instance" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "id": { "const": "HUM-M16-SECURITY-ACCEPTANCE" } },
+            "required": ["id"]
+          },
+          "then": {
+            "properties": {
+              "security_review": { "$ref": "#/$defs/security_review" }
+            }
+          },
+          "else": { "properties": { "security_review": { "type": "null" } } }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:stayza:schema:roadmap:2.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "as_of_date", "stages", "milestones"],
+  "properties": {
+    "schema_version": { "const": "2.0.0" },
+    "as_of_date": { "type": "string", "format": "date" },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/stage" }
+    },
+    "milestones": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/milestone" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "pattern": ".*\\S.*" },
+    "milestone_id": {
+      "type": "string",
+      "pattern": "^M(?:0[0-9]|1[0-9]|2[0-2])$"
+    },
+    "gate_id": { "type": "string", "pattern": "^QG-[A-Z0-9]+(?:-[A-Z0-9]+)*$" },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+(?:\\:[a-z0-9]+(?:-[a-z0-9]+)*)?$"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^EVID-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+    },
+    "text_array": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "stage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "order"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-F]$" },
+        "title": { "$ref": "#/$defs/text" },
+        "order": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "structured_table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["section", "ordinal", "columns", "rows"],
+      "properties": {
+        "section": { "$ref": "#/$defs/text" },
+        "ordinal": { "type": "integer", "minimum": 1 },
+        "columns": { "$ref": "#/$defs/text_array" },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/text" }
+          }
+        }
+      }
+    },
+    "milestone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stable_id",
+        "title",
+        "stage",
+        "status",
+        "type",
+        "critical_path",
+        "environment",
+        "provider_mode",
+        "spend_class",
+        "funding_gate",
+        "required_dependencies",
+        "optional_dependencies",
+        "scope",
+        "non_goals",
+        "security_privacy_tenant_impact",
+        "human_external_decisions",
+        "quantitative_exit_gates",
+        "evidence_ids",
+        "rollback_disable_path",
+        "owner",
+        "reviewers",
+        "structured_tables"
+      ],
+      "properties": {
+        "stable_id": { "$ref": "#/$defs/milestone_id" },
+        "title": { "$ref": "#/$defs/text" },
+        "stage": { "type": "string", "pattern": "^[A-F]$" },
+        "status": {
+          "enum": [
+            "accepted",
+            "awaiting_human_acceptance",
+            "planned",
+            "in_progress",
+            "blocked",
+            "rejected",
+            "superseded"
+          ]
+        },
+        "type": { "$ref": "#/$defs/text" },
+        "critical_path": { "type": "boolean" },
+        "environment": { "$ref": "#/$defs/text" },
+        "provider_mode": {
+          "enum": [
+            "none",
+            "simulator",
+            "free_or_credit_feasibility",
+            "funded_staging",
+            "real_supervised",
+            "real_scaled"
+          ]
+        },
+        "spend_class": {
+          "enum": [
+            "zero_recurring",
+            "approved_capped_exception",
+            "customer_funded",
+            "revenue_funded"
+          ]
+        },
+        "funding_gate": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/decision_id" }]
+        },
+        "required_dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/milestone_id" }
+        },
+        "optional_dependencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/milestone_id" }
+        },
+        "scope": { "$ref": "#/$defs/text_array" },
+        "non_goals": { "$ref": "#/$defs/text_array" },
+        "security_privacy_tenant_impact": { "$ref": "#/$defs/text_array" },
+        "human_external_decisions": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/decision_id" }
+        },
+        "quantitative_exit_gates": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/gate_id" }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/evidence_id" }
+        },
+        "rollback_disable_path": { "$ref": "#/$defs/text" },
+        "owner": { "$ref": "#/$defs/text" },
+        "reviewers": { "$ref": "#/$defs/text_array" },
+        "structured_tables": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/structured_table" }
+        }
+      }
+    }
+  }
+}

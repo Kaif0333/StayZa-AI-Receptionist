@@ -1,0 +1,166 @@
+{
+  "entries": [
+    {
+      "path": "AI_HALLUCINATION_PREVENTION_PROTOCOL.md",
+      "line_number": 23,
+      "line_sha256": "a33db75a7fe2063deebcc8a02c2291245483a1255dfc2e88296e6c6e45b05f16",
+      "rule_ids": ["UNSUPPORTED-COMPLETION"],
+      "rationale": "Governance rule prohibits unsupported production-ready claims.",
+      "owner": "Engineering governance owner",
+      "revalidation_trigger": "The complete line or claim policy changes."
+    },
+    {
+      "path": "START_HERE.md",
+      "line_number": 41,
+      "line_sha256": "9220d5b335f0ee3cb7c7b9c8c3012d54d695ae90537e1e10dab0bccd0a2972fa",
+      "rule_ids": ["UNSUPPORTED-COMPLETION"],
+      "rationale": "Orientation text explains that the repository is not production-ready.",
+      "owner": "Engineering governance owner",
+      "revalidation_trigger": "Repository readiness wording changes."
+    },
+    {
+      "path": "docs/00-governance/DOCUMENT_PRECEDENCE.md",
+      "line_number": 53,
+      "line_sha256": "469e0c7625651b60773bbb1f0c1f3414467c6690a6b45a5d5013c45f16fa41d6",
+      "rule_ids": ["UNSUPPORTED-COMPLETION"],
+      "rationale": "Precedence policy rejects unsupported production-ready claims.",
+      "owner": "Engineering governance owner",
+      "revalidation_trigger": "Precedence or claim policy changes."
+    },
+    {
+      "path": "docs/06-security/VENDOR_AND_PROVIDER_RISK.md",
+      "line_number": 5,
+      "line_sha256": "5ae9f50318aba5b77f1c16b573caedfb9796bedf6bc9afcd610bacff6bb9a6e5",
+      "rule_ids": ["UNSUPPORTED-COMPLETION"],
+      "rationale": "Provider policy says candidates are not production-ready by documentation alone.",
+      "owner": "Security governance owner",
+      "revalidation_trigger": "Provider lifecycle policy changes."
+    },
+    {
+      "path": "docs/implementation/status.md",
+      "line_number": 146,
+      "line_sha256": "bca81d081f65b67270f0bf2f8c8904cc712933f6e41c2c9b2463bc72dbe6e8f0",
+      "rule_ids": ["UNSUPPORTED-COMPLETION"],
+      "rationale": "Status explicitly records that production readiness has not been claimed.",
+      "owner": "Delivery owner",
+      "revalidation_trigger": "Verified production-readiness status changes."
+    },
+    {
+      "path": "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md",
+      "line_number": 110,
+      "line_sha256": "f76b4765a1591ee0c806cb38b887a6a673a0f086ae4d4ab3f9a9c4790d325177",
+      "rule_ids": ["PLACEHOLDER-TODO"],
+      "rationale": "The Bible defines placeholder labels that downstream validation must reject.",
+      "owner": "Product authority owner",
+      "revalidation_trigger": "Source-of-truth placeholder policy changes."
+    },
+    {
+      "path": "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md",
+      "line_number": 2835,
+      "line_sha256": "400d9ee421d3a7db3be0c6e2e8b37855d3c2bf13a38021afe4fe227233c200bd",
+      "rule_ids": ["UNSUPPORTED-COMPLETION"],
+      "rationale": "The Bible prohibits calling the product production-ready without evidence.",
+      "owner": "Product authority owner",
+      "revalidation_trigger": "Source-of-truth readiness policy changes."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 70,
+      "line_sha256": "a745a8da6f09a8485285573a1d7e63b7759ce900949131afd6619ccf31be6f86",
+      "rule_ids": ["FAKE-EVIDENCE"],
+      "rationale": "The implementation plan enumerates guarded terms for a negative test.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "The negative-test example line changes."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 70,
+      "line_sha256": "a745a8da6f09a8485285573a1d7e63b7759ce900949131afd6619ccf31be6f86",
+      "rule_ids": ["PLACEHOLDER-FIXME"],
+      "rationale": "The implementation plan enumerates guarded terms for a negative test.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "The negative-test example line changes."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 70,
+      "line_sha256": "a745a8da6f09a8485285573a1d7e63b7759ce900949131afd6619ccf31be6f86",
+      "rule_ids": ["PLACEHOLDER-TBD"],
+      "rationale": "The implementation plan enumerates guarded terms for a negative test.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "The negative-test example line changes."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 70,
+      "line_sha256": "a745a8da6f09a8485285573a1d7e63b7759ce900949131afd6619ccf31be6f86",
+      "rule_ids": ["PLACEHOLDER-TODO"],
+      "rationale": "The implementation plan enumerates guarded terms for a negative test.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "The negative-test example line changes."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 580,
+      "line_sha256": "228d88bf21f3ae414c78b32be802c3268fc9661ae9959f98c97a5ba4aa5429ce",
+      "rule_ids": ["UNSUPPORTED-COMPLETION"],
+      "rationale": "The plan asserts that documentation alone cannot claim production readiness.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "The candidate-only boundary changes."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 1603,
+      "line_sha256": "71e2223edff4c9c7a95a4fe67e8327386287f3344e881e7a1e868e8ed59eebd4",
+      "rule_ids": ["UNSUPPORTED-COMPLETION"],
+      "rationale": "The provider research rule explicitly rejects production-ready claims.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "Provider research wording changes."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 2430,
+      "line_sha256": "c1971900d7690a99bbc80c7defdd3c61bd9cb3f7e3bd31e3c206992cad607915",
+      "rule_ids": ["FAKE-EVIDENCE"],
+      "rationale": "Task 11 specifies the guarded rewrite terms the structural validator must test.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "Structural validation requirements change."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 2430,
+      "line_sha256": "c1971900d7690a99bbc80c7defdd3c61bd9cb3f7e3bd31e3c206992cad607915",
+      "rule_ids": ["PLACEHOLDER-FIXME"],
+      "rationale": "Task 11 specifies the guarded rewrite terms the structural validator must test.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "Structural validation requirements change."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 2430,
+      "line_sha256": "c1971900d7690a99bbc80c7defdd3c61bd9cb3f7e3bd31e3c206992cad607915",
+      "rule_ids": ["PLACEHOLDER-TBD"],
+      "rationale": "Task 11 specifies the guarded rewrite terms the structural validator must test.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "Structural validation requirements change."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 2430,
+      "line_sha256": "c1971900d7690a99bbc80c7defdd3c61bd9cb3f7e3bd31e3c206992cad607915",
+      "rule_ids": ["PLACEHOLDER-TODO"],
+      "rationale": "Task 11 specifies the guarded rewrite terms the structural validator must test.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "Structural validation requirements change."
+    },
+    {
+      "path": "docs/superpowers/plans/2026-07-16-stayza-revenue-gated-roadmap-implementation-plan.md",
+      "line_number": 2490,
+      "line_sha256": "9811842e377ce03e8981c14f815a6e5b3bb037b523e1e8fa6cd2b10b1d1290da",
+      "rule_ids": ["UNSUPPORTED-COMPLETION"],
+      "rationale": "Task 12 requires candidate lifecycle data and rejects production-ready provider states.",
+      "owner": "Roadmap change owner",
+      "revalidation_trigger": "Provider catalog requirements change."
+    }
+  ]
+}
