@@ -10,13 +10,26 @@ It must never control product-critical decisions.
 
 The GitHub Actions workflow records approved activity from `Kaif0333/StayZa-AI-Receptionist`:
 
-- commits
+- commits from every branch
 - pull requests opened, updated, and merged
 - pull request reviews
 - issues created, updated, and closed
 - evidence links, branch names, files changed, additions, and deletions when GitHub exposes them
 
 The actor is mapped to Airtable **Team Members** through the exact `GitHub Username` field. Only members whose `Activity Tracking Enabled` checkbox is selected are mapped as recorded contributors. Unknown users are stored as `Needs Mapping` instead of being silently attributed to another person.
+
+### Append-only history rule
+
+Contribution records form a permanent evidence ledger:
+
+- tomorrow's contribution creates a new record; it never replaces yesterday's record
+- the live workflow listens to pushes on every repository branch
+- each commit uses its repository and SHA as the stable external event ID
+- duplicate delivery of the same GitHub event is skipped
+- a one-time history backfill scans every current branch and imports commits that existed before automation was enabled
+- when one commit exists in several branches, its branch metadata is enriched without deleting or replacing the original contribution record
+
+The Airtable interface includes **Daily Contribution History** and **Branch Contribution Explorer** pages for date, teammate, activity, department, and branch-level review.
 
 ### Google Workspace
 
@@ -54,9 +67,11 @@ Create:
 | `AIRTABLE_TOKEN` | Airtable Personal Access Token |
 | `GOOGLE_CHAT_WEBHOOK_URL` | Optional approved Google Chat incoming webhook |
 
-The Airtable base and table IDs are already configured in the private workflow. `GITHUB_TOKEN` is supplied automatically by GitHub Actions and must not be manually copied into the repository.
+The Airtable base and table IDs are already configured in the private workflows. `GITHUB_TOKEN` is supplied automatically by GitHub Actions and must not be manually copied into the repository.
 
 Use **Actions -> StayZa Contribution Tracker -> Run workflow** to verify the token. A manual run validates configuration but intentionally does not create a contribution record.
+
+The **StayZa Contribution History Backfill** workflow runs automatically when its implementation is first merged into `main`. It can also be run manually. It is idempotent, so rerunning it does not duplicate or replace historical contributions.
 
 ## Add developers
 
@@ -129,8 +144,9 @@ A large number of commits does not prove strong work. Founder reports must prese
 - Unmapped GitHub or Google identities are marked `Needs Mapping`.
 - Integration failures are written to **Automation Health**.
 - A missing `AIRTABLE_TOKEN` causes safe skipping rather than a failed workflow.
+- The history backfill never deletes contribution records.
 - Google collectors update their last-sync cursor only after successful processing.
 
 ## Current activation state
 
-The Airtable database and dashboard are active, and the automation code is merged into `main`. GitHub workflow tests passed. Live GitHub tracking begins after the single required `AIRTABLE_TOKEN` secret is added. Organization-wide Google tracking begins after Google Workspace administrator configuration.
+The Airtable database, daily history dashboard, and branch explorer are active. The live GitHub tracker records future events after `AIRTABLE_TOKEN` is configured. The history backfill imports existing commits from every current branch when merged into `main`. Organization-wide Google tracking begins after Google Workspace administrator configuration.
