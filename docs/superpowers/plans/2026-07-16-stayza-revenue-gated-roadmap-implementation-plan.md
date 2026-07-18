@@ -1348,6 +1348,11 @@ Expected: FAIL on the no-login, data-minimization, hypothesis, and metric-contra
 Apply these rules consistently:
 
 - `PRODUCT_CHARTER.md`, `PERSONAS_AND_ROLES.md`, `MVP_SCOPE.md`, `PRD.md`, and `PRODUCT_REQUIREMENTS.md`: preserve the full 10–80-room market vision, but label owner-led 15–50-room single-property hotels/lodges as the candidate wedge until M2 evidence passes. Add the selected geography, language pair, buyer, named operational champion, conventional inventory, phone/WhatsApp usage, current-alternative/competitor comparison, and complex-PMS/OTA disqualifiers. Specify every durable-lead control and state that M2 remains unaccepted if compliant storage cannot operate inside the approved hard cap.
+- In the preceding bullet, "add the selected" means define the evidence and
+  decision fields required for later selection. Geography, language pair,
+  buyer, champion, competitors, disqualifiers, baselines, and pilotability stay
+  explicitly unresolved until M02 evidence and responsible-human decisions
+  exist; no value may be invented in this documentation task.
 - `USER_JOURNEYS.md`: separate public discovery/application, existing-customer login, guided configuration, human readiness approval, and later live-provider activation. Do not create a marketing login requirement.
 - `GOALS_AND_SUCCESS_METRICS.md`: retain existing safety metrics; add metric-contract fields and the exact M2 samples: 15–20 interviews, 5–8 observations, at least five baseline properties, three same-wedge LOIs, and at least two properties pilotable without a new complex inventory integration. Do not invent funnel conversion targets.
 - `PRICING_BILLING_AND_UNIT_ECONOMICS.md`: retain every existing public numeric value; label all current plan/Founding Hotel values hypotheses; define eligible funding net of GST liability, collection fees, expected credits/refunds, and refundable obligations; include every approved forecast component; require setup plus 125% of P90 30-day coverage and hard minute caps; and retain the canonical property contribution formula. Permit StayZa-owned bank transfer, UPI, invoice, or payment link only with verified settlement, GST, reconciliation, refund/credit, and audit evidence. Keep hotel guest-payment accounts separate from StayZa platform fees.
