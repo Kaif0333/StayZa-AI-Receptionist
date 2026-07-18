@@ -956,6 +956,418 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             self.assertIn(surface, tenancy)
         self.assertIn("recent step-up authentication", tenancy)
 
+    def test_pilot_plan_keeps_m17_and_m18_as_separate_cohorts(self) -> None:
+        pilot = (ROOT / "docs/08-roadmap/PILOT_PLAN.md").read_text(encoding="utf-8")
+        m17 = pilot.split("## Milestone 17", maxsplit=1)[1].split("## Milestone 18", maxsplit=1)[0]
+        m18 = pilot.split("## Milestone 18", maxsplit=1)[1]
+        m17 = re.sub(r"\s+", " ", m17)
+        m18 = re.sub(r"\s+", " ", m18)
+
+        for value in ("one paid property", "14 days", "150 included live AI minutes"):
+            self.assertIn(value, m17)
+        for stage in ("staff test", "shadow/after-hours", "supervised"):
+            self.assertIn(stage, m17)
+        for value in (
+            "2-3 same-wedge properties",
+            "500–1,000 funded minutes",
+            "at least two renewals",
+            "4/5",
+        ):
+            self.assertIn(value, m18)
+        self.assertIn("every property", m18)
+        self.assertIn("non-negative contribution", m18)
+        self.assertIn("frozen minimum sample", m18)
+        self.assertIn("`EVID-M17-PAID-SUPERVISED-PILOT`", m17)
+        self.assertIn("`EVID-M18-COMMERCIAL-VALIDATION`", m18)
+        self.assertIn("Every early call is reviewed", m17)
+        for stop_condition in (
+            "wrong confirmed booking",
+            "confirmed allocation overlap",
+            "unverified payment confirmation",
+            "tenant or security incident",
+            "repeated hallucination",
+            "stale inventory",
+            "silent transfer loss",
+            "unsafe latency or voice",
+            "provider outage without an accepted fallback",
+            "exceeded budget or quota",
+            "support overload",
+        ):
+            self.assertIn(stop_condition, m17)
+
+    def test_go_live_requires_distinct_current_acceptances_and_safe_inventory(self) -> None:
+        checklist = (ROOT / "docs/08-roadmap/GO_LIVE_CHECKLIST.md").read_text(encoding="utf-8")
+        checklist = re.sub(r"\s+", " ", checklist)
+        for decision_id in (
+            "HUM-M16-SECURITY-ACCEPTANCE",
+            "HUM-M16-GO-LIVE",
+        ):
+            self.assertIn(f"`{decision_id}`", checklist)
+        self.assertIn("distinct", checklist)
+        self.assertIn("current and accepted", checklist)
+        self.assertIn("two additional qualified design-partner candidates", checklist)
+        self.assertIn("eligible pilot candidate", checklist)
+        for control in (
+            "executed paid-pilot order",
+            "Cleared eligible funding",
+            "Property-owned merchant verification",
+            "Recording/privacy setup",
+        ):
+            self.assertIn(control, checklist)
+        for arrangement in (
+            "StayZa authoritative",
+            "Transactional integration",
+            "Reconciliation/manual approval",
+            "Dedicated pilot inventory",
+        ):
+            self.assertIn(arrangement, checklist)
+        self.assertIn("permanently `PENDING_APPROVAL`", checklist)
+        self.assertIn("named property staff", checklist)
+        self.assertIn("separate from the guest payment merchant", checklist)
+        self.assertIn("verified settlement", checklist)
+
+    def test_final_decision_register_has_only_authoritative_unresolved_decisions(self) -> None:
+        register = (ROOT / "docs/08-roadmap/FINAL_HUMAN_DECISION_REGISTER.md").read_text(
+            encoding="utf-8"
+        )
+        required_columns = [
+            "Decision ID",
+            "Owner",
+            "Approver",
+            "Status",
+            "Due date or milestone boundary",
+            "Evidence",
+            "Expiry/revalidation",
+            "Blocked milestones",
+            "Rollback consequence",
+            "Decision wording",
+        ]
+        parent_header, parent_rows = self._table_rows(register, "Parent decisions")
+        provider_header, provider_rows = self._table_rows(
+            register, "Provider eligibility instances"
+        )
+        self.assertEqual(parent_header, required_columns)
+        self.assertEqual(provider_header, required_columns)
+
+        expected_parents = {
+            "HUM-M1-ACCESSIBILITY",
+            "COM-M2-ICP",
+            "COM-M2-LOI",
+            "COM-D-FUNDS",
+            "LEGAL-D-ACTIVATION",
+            "PROVIDER-D-ELIGIBILITY",
+            "LEGAL-M15-N8N-LICENSE",
+            "HUM-M16-SECURITY-ACCEPTANCE",
+            "HUM-M16-GO-LIVE",
+        }
+        expected_provider_instances = {
+            "PROVIDER-D-ELIGIBILITY:telephony-transfer",
+            "PROVIDER-D-ELIGIBILITY:streaming-stt",
+            "PROVIDER-D-ELIGIBILITY:exact-id-llm",
+            "PROVIDER-D-ELIGIBILITY:streaming-tts",
+            "PROVIDER-D-ELIGIBILITY:whatsapp",
+            "PROVIDER-D-ELIGIBILITY:property-payment",
+        }
+        self.assertEqual({row["Decision ID"] for row in parent_rows}, expected_parents)
+        self.assertEqual({row["Decision ID"] for row in provider_rows}, expected_provider_instances)
+        for row in [*parent_rows, *provider_rows]:
+            self.assertEqual(row["Status"], "unresolved")
+            for column in required_columns[1:]:
+                self.assertTrue(row[column], f"{row['Decision ID']} has no {column}")
+
+        security = next(
+            row for row in parent_rows if row["Decision ID"] == "HUM-M16-SECURITY-ACCEPTANCE"
+        )
+        for evidence_id in (
+            "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+            "EVID-M16-DAST-API-SECURITY",
+            "EVID-M16-CI-TRUST-BOUNDARY",
+            "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+            "EVID-M16-RISK-ACCEPTANCE",
+        ):
+            self.assertIn(evidence_id, security["Evidence"])
+        self.assertIn("does not block M16 acceptance", security["Blocked milestones"])
+
+    def test_m16_readiness_dossier_cannot_claim_a_pass(self) -> None:
+        dossier = (ROOT / "docs/08-roadmap/PRODUCTION_READINESS_REVIEW.md").read_text(
+            encoding="utf-8"
+        )
+        for gate_id in (
+            "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+            "QG-M16-INTEGRATED-LOAD",
+            "QG-M16-RESTORE-OPERATIONS",
+            "QG-M16-ACCESSIBILITY-CLIENTS",
+            "QG-M16-DECISION-SEPARATION",
+        ):
+            self.assertIn(f"`{gate_id}`", dossier)
+        for evidence_id in (
+            "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+            "EVID-M16-DAST-API-SECURITY",
+            "EVID-M16-CI-TRUST-BOUNDARY",
+            "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+            "EVID-M16-RISK-ACCEPTANCE",
+        ):
+            self.assertIn(f"`{evidence_id}`", dossier)
+        self.assertIn("Current result: `blocked / not assessed`", dossier)
+        self.assertIn("No M16 gate currently passes", dossier)
+        self.assertNotRegex(dossier, r"(?im)^Current result:\s*`?pass(?:ed)?`?")
+
+        gate_header, gate_rows = self._table_rows(dossier, "Gate summary")
+        self.assertEqual(
+            gate_header,
+            ["Gate ID", "Required result", "Current result", "Blocking behavior"],
+        )
+        for row in gate_rows:
+            self.assertEqual(row["Current result"], "blocked / not assessed")
+            self.assertIn("M16 acceptance", row["Blocking behavior"])
+
+        assurance_header, assurance_rows = self._table_rows(dossier, "Exact M16 assurance matrix")
+        self.assertEqual(
+            assurance_header,
+            [
+                "Assurance row",
+                "Required planned proof and blocking behavior",
+                "Owning fixed evidence",
+                "Current result",
+            ],
+        )
+        self.assertEqual(
+            {row["Assurance row"] for row in assurance_rows},
+            {
+                "Dependency security",
+                "Secret security",
+                "SAST",
+                "DAST",
+                "API security",
+                "Container security",
+                "IaC security",
+                "SBOM",
+                "Dependency provenance",
+                "Artifact checksum",
+                "Artifact signature",
+                "Artifact attestation",
+                "CI trust boundary",
+                "CI cache poisoning",
+                "Controlled-import malware revalidation",
+                "Webhook security",
+                "SSRF security",
+                "Replay abuse",
+                "Prompt leakage",
+                "Quota abuse",
+                "Insider abuse",
+                "Supply-chain abuse",
+                "n8n tampering",
+                "Telemetry compromise",
+                "Backup compromise",
+                "Residual-risk acceptance",
+            },
+        )
+        self.assertTrue(
+            all(row["Current result"] == "blocked / not assessed" for row in assurance_rows)
+        )
+
+    def test_scaling_caps_and_thresholds_are_exact_and_frozen(self) -> None:
+        scaling = (ROOT / "docs/08-roadmap/SCALING_TRIGGER_MATRIX.md").read_text(encoding="utf-8")
+        for boundary, cap in (
+            ("Before M19 acceptance", "at most 3 active properties"),
+            ("After M19 acceptance", "at most 5 active properties"),
+            ("After M20 acceptance", "at most 10 active properties"),
+            ("After M21 acceptance", "at most 20 active properties"),
+        ):
+            self.assertIn(boundary, scaling)
+            self.assertIn(cap, scaling)
+        self.assertIn("strictly below 60%", scaling)
+        self.assertIn("strictly greater than zero", scaling)
+        self.assertIn("two consecutive green weeks", scaling)
+        self.assertIn("frozen before observation", scaling)
+        self.assertIn("Do not make speculative infrastructure or provider expansion", scaling)
+        self.assertNotRegex(scaling, r"(?i)(?:>=|at least|greater than)\s*60%")
+
+    def test_future_work_uses_one_module_and_the_exact_m22_cycle(self) -> None:
+        future = "\n".join(
+            (ROOT / relative).read_text(encoding="utf-8")
+            for relative in (
+                "docs/12-future/README.md",
+                "docs/12-future/FUTURE_IMPLEMENTATION_SEQUENCE.md",
+                "docs/12-future/PMS_OTA_INTEGRATION_SPEC.md",
+            )
+        )
+        ordered_steps = (
+            "discovery and willingness-to-pay",
+            "scope and non-goals",
+            "architecture and security",
+            "simulator vertical slice",
+            "funding gate",
+            "paid supervised pilot",
+            "evidence-controlled scale",
+        )
+        positions = [future.index(step) for step in ordered_steps]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn("one module at a time", future)
+        self.assertIn("narrow inventory-truth exception", future)
+        self.assertIn("separately reviewed", future)
+        self.assertIn("does not activate broad PMS/OTA integration", future)
+
+    def test_quality_matrix_freezes_stable_ids_and_inherited_numeric_gates(self) -> None:
+        matrix = (ROOT / "QUALITY_GATE_MATRIX.md").read_text(encoding="utf-8")
+        header, rows = self._table_rows(matrix, "Frozen quality gates")
+        self.assertEqual(
+            header,
+            [
+                "Gate ID",
+                "Comparator",
+                "Threshold",
+                "Minimum sample",
+                "Required evidence",
+                "Source",
+                "Owner",
+                "Applicability",
+                "Expiry/revalidation",
+                "Blocked on failure",
+            ],
+        )
+        gate_ids = [row["Gate ID"].strip("`") for row in rows]
+        self.assertEqual(len(gate_ids), len(set(gate_ids)))
+        self.assertTrue(all(re.fullmatch(r"QG-[A-Z0-9-]+", gate_id) for gate_id in gate_ids))
+        for row in rows:
+            if row["Gate ID"].startswith("`QG-M16-"):
+                self.assertIn("M16 acceptance", row["Blocked on failure"])
+        for required in (
+            "QG-M03-IMPORT-MALWARE-SAFETY",
+            "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+            "QG-M16-INTEGRATED-LOAD",
+            "QG-M19-VOICE-UTILIZATION",
+            "QG-M19-CONTRIBUTION-SUPPORT",
+            "QG-INHERITED-API-AVAILABILITY",
+            "QG-INHERITED-DASHBOARD-AVAILABILITY",
+            "QG-INHERITED-VOICE-ANSWERING-AVAILABILITY",
+            "QG-INHERITED-BACKUP-RPO",
+            "QG-INHERITED-RESTORE-RTO",
+        ):
+            self.assertIn(required, gate_ids)
+        for value in (
+            "99%",
+            "zero incorrect confirmed bookings",
+            "zero allocation overlap",
+            "zero unverified payment",
+            "zero unauthorized refund",
+            "zero direct LLM inventory mutation",
+            "500 utterances",
+            "100 complete booking conversations",
+            "20 native reviewers",
+            "4.3/5",
+            "1.2 seconds",
+            "2.5 seconds",
+            "20 concurrent synthetic",
+            "99.9% monthly",
+            "99.5% monthly",
+            "15 minutes",
+            "4 hours",
+            "70% / 85% / 100%",
+            "95%",
+            "50 controlled attempts",
+            "zero silent loss",
+        ):
+            self.assertIn(value, matrix)
+
+        governance_header, governance_rows = self._table_rows(matrix, "Gate governance")
+        self.assertEqual(
+            governance_header,
+            ["Gate scope", "Owner", "Applicability", "Expiry/revalidation"],
+        )
+        self.assertGreaterEqual(len(governance_rows), 15)
+        for row in governance_rows:
+            for field in governance_header:
+                self.assertTrue(row[field], f"Gate governance row has no {field}")
+
+    def test_templates_separate_report_execution_from_evidence_state(self) -> None:
+        templates = "\n".join(
+            (ROOT / relative).read_text(encoding="utf-8")
+            for relative in (
+                "docs/10-templates/STATUS_TEMPLATE.md",
+                "docs/10-templates/TEST_REPORT_TEMPLATE.md",
+                "docs/10-templates/PILOT_REPORT_TEMPLATE.md",
+                "docs/10-templates/PROVIDER_BENCHMARK_TEMPLATE.md",
+            )
+        )
+        for field in (
+            "Environment",
+            "Data class",
+            "Provider",
+            "Spend",
+            "Gate ID",
+            "Evidence ID",
+            "Threshold",
+            "Deviation",
+            "Approver",
+        ):
+            self.assertIn(field, templates)
+        for evidence_state in ("verified", "pending-human", "planned"):
+            self.assertIn(evidence_state, templates)
+        self.assertIn("not-run", templates)
+        self.assertIn("blocked", templates)
+        self.assertIn("report execution states", templates)
+        self.assertIn("must not be indexed as evidence states", templates)
+
+    def test_planning_contract_preserves_active_status_and_hard_stops(self) -> None:
+        prompt = (ROOT / "docs/09-prompts/MILESTONE_PLANNING_PROMPT.md").read_text(encoding="utf-8")
+        plans = (ROOT / "docs/implementation/plans/README.md").read_text(encoding="utf-8")
+        for requirement in (
+            "one approved milestone at a time",
+            "tests first",
+            "environment, provider, data class, and spend boundary",
+            "evidence state",
+            "rollback",
+            "hard stop",
+        ):
+            self.assertIn(requirement, prompt)
+        precedence = (
+            "Safety, legal, privacy, tenant isolation, booking integrity, and payment integrity",
+            "The Master Product and Development Bible",
+            "Approved ADRs",
+            "Approved specification supplements",
+            "Approved change requests",
+            "active repository-specific milestone plan",
+            "Other focused specifications",
+            "Implemented tests and code",
+            "Mockups and exploratory notes",
+        )
+        positions = [prompt.index(item) for item in precedence]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn(
+            "Milestone 1 implementation is complete but human acceptance is pending",
+            plans,
+        )
+        self.assertIn("Milestone 2 remains blocked", plans)
+        self.assertIn("dependency-driven", plans)
+
+    def test_task10_docs_have_no_placeholder_or_completion_claims(self) -> None:
+        targets = (
+            "docs/08-roadmap/PILOT_PLAN.md",
+            "docs/08-roadmap/PRODUCTION_READINESS_REVIEW.md",
+            "docs/08-roadmap/GO_LIVE_CHECKLIST.md",
+            "docs/08-roadmap/SCALING_TRIGGER_MATRIX.md",
+            "docs/08-roadmap/CUSTOMER_ONBOARDING_AND_SUCCESS_PLAYBOOK.md",
+            "docs/08-roadmap/POST_LAUNCH_OPERATIONS.md",
+            "docs/08-roadmap/FINAL_HUMAN_DECISION_REGISTER.md",
+            "docs/12-future/README.md",
+            "docs/12-future/FUTURE_IMPLEMENTATION_SEQUENCE.md",
+            "docs/12-future/PMS_OTA_INTEGRATION_SPEC.md",
+            "docs/09-prompts/MILESTONE_PLANNING_PROMPT.md",
+            "docs/10-templates/STATUS_TEMPLATE.md",
+            "docs/10-templates/TEST_REPORT_TEMPLATE.md",
+            "docs/10-templates/PILOT_REPORT_TEMPLATE.md",
+            "docs/10-templates/PROVIDER_BENCHMARK_TEMPLATE.md",
+            "docs/implementation/plans/README.md",
+            "QUALITY_GATE_MATRIX.md",
+        )
+        for relative in targets:
+            document = (ROOT / relative).read_text(encoding="utf-8")
+            with self.subTest(relative=relative):
+                self.assertNotRegex(document, r"(?i)\b(?:TODO|TBD|FIXME)\b")
+                self.assertNotIn("M1 accepted", document)
+                self.assertNotIn("M2 started", document)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,22 +1,48 @@
 # Final Human Decision Register
 
-Before production, record approved values for:
+This is the authoritative unresolved-decision inventory. Every row is
+`unresolved`; no wording below records acceptance, chooses a provider, changes
+pricing or policy, or permits deployment. Evidence prepares a decision but never
+substitutes for the named approver's current disposition.
 
-- Cloud/provider/region
-- Domain/DNS
-- Telephony provider and number
-- STT per language
-- TTS voice per language
-- LLM model IDs
-- WhatsApp account/BSP
-- Guest payment provider model
-- StayZa platform billing provider
-- Email/SMS
-- Recording/retention
-- Legal/privacy documents
-- Public pricing
-- Pilot hotels
-- Support hours
-- SLO/public SLA
+## Parent decisions
 
-Each entry includes owner, decision, date, evidence, expiry/review date, and rollback.
+| Decision ID | Owner | Approver | Status | Due date or milestone boundary | Evidence | Expiry/revalidation | Blocked milestones | Rollback consequence | Decision wording |
+|---|---|---|---|---|---|---|---|---|---|
+| HUM-M1-ACCESSIBILITY | Accessibility and product owners | Responsible human | unresolved | Before M1 acceptance and M2 planning | M1 critical-flow accessibility evidence and owner-acceptance package, pending human | Material UI, client, device matrix, assistive-technology, or accessibility-policy change | M1 acceptance; M2 and every dependent milestone | Keep M1 unaccepted and M2 blocked; disable any affected public or staff flow | Record accepted or rejected scope, evidence version, conditions, expiry, and rollback; silence is rejection |
+| COM-M2-ICP | Product and commercial owner | Responsible human | unresolved | M2 acceptance | EVID-M02-DISCOVERY plus the frozen discovery, observation, baseline, wedge, and disqualifier record | New evidence, wedge change, expired baseline, or material market/operational change | M2 acceptance and M3 onward | Preserve the prior accepted scope or stop later planning; make no ICP claim | Record the accepted candidate launch wedge or rejection with evidence, exclusions, review date, and consequences |
+| COM-M2-LOI | Product and commercial owner | Responsible human | unresolved | M2 acceptance and before M3 | EVID-M02-LOI with three same-wedge LOIs and technical pilotability review | LOI expiry/withdrawal, scope change, or loss of at least two technically pilotable properties | M2 acceptance and M3 onward | Stop commercial configuration and later activation planning | Record whether the LOI and pilotability gate is accepted, its exact cohort, expiry, and conditions |
+| COM-D-FUNDS | Finance and commercial owners | Responsible human | unresolved | Before M11 staging entry and each funded activation | EVID-M11-STAGING-ENTRY plus cleared setup and approved 125% P90 30-day capacity funding record | Funding expiry, price/quota change, capacity-model change, reconciliation failure, or wider scope | M11 and every live-provider or pilot milestone | Disable unfunded new work and return to simulator or reduced accepted scope | Record accepted funded envelope, settlement evidence, cap, expiry, approver, and stop behavior or reject activation |
+| LEGAL-D-ACTIVATION | Legal, privacy, and compliance owners | Responsible human after required specialist review | unresolved | Before M11 staging entry and each changed production scope | EVID-M11-STAGING-ENTRY plus current contract, privacy, retention, recording, region, subprocessor, tax, and activation review | Contract/provider/region/data/language/retention/recording/identity change, expiry, or incident | M11 and every production-like or pilot milestone | Disable affected route, language, recording, data flow, or activation and preserve manual operation | Record the exact legally eligible scope, conditions, expiry, and prohibited scope or reject activation |
+| PROVIDER-D-ELIGIBILITY | Provider program owner | Responsible human with legal, security, privacy, finance, and technical review | unresolved | Before M12 for every used service instance | The six dated child-instance records below; the parent has no substitutable aggregate pass | Provider/model/route/region/terms/retention/security/price/quota/failure-mode change, expiry, or incident | M12 and every milestone using an unresolved instance | Keep the instance on simulator/disabled and route through an already accepted fallback | Record only the set of accepted child instances and shared conditions; unresolved child scope remains disabled |
+| LEGAL-M15-N8N-LICENSE | Legal and automation owners | Responsible human after licensing review | unresolved | Before M15 n8n activation | EVID-M15-N8N-HARDENING plus licensing, credential-ownership, topology, data, network, and automation-scope review | License/edition/topology/credential/data/provider/automation-scope change or expiry | M15 and any workflow depending on self-hosted n8n | Keep n8n disabled; retain deterministic in-application paths | Record the approved licensing and narrow automation scope with conditions and expiry or reject n8n activation |
+| HUM-M16-SECURITY-ACCEPTANCE | Security and production-readiness owners | Independent reviewer and responsible human | unresolved | After M16 acceptance and the complete dossier, before HUM-M16-GO-LIVE | EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE, EVID-M16-DAST-API-SECURITY, EVID-M16-CI-TRUST-BOUNDARY, EVID-M16-UPLOAD-MALWARE-REVALIDATION, and EVID-M16-RISK-ACCEPTANCE with its proposed residual-risk record | Release/input/trust-boundary/control/provider/data change, incident, control failure, or recorded expiry | HUM-M16-GO-LIVE and M17 onward; it does not block M16 acceptance | Block new pilot intake; disable affected scope and return to safe manual/simulator operation | Separately accept or reject security risk for the exact build and scope, naming residual risks, controls, owners, expiry, and disable path |
+| HUM-M16-GO-LIVE | Pilot operations owner | Responsible human | unresolved | After current HUM-M16-SECURITY-ACCEPTANCE and before M17 activation | EVID-M16-RISK-ACCEPTANCE plus current property, funding, legal, provider, inventory, support, recovery, and rollback records | Property/build/configuration/provider/language/data/support/inventory/funding change, incident, expiry, or withdrawn security acceptance | M17 and every live pilot cohort | Stop affected new sessions; preserve safe active-call recovery and return control to named staff | Separately authorize or reject the exact property, window, capacity, routes, and supervised operating scope; security acceptance alone is insufficient |
+
+## Provider eligibility instances
+
+| Decision ID | Owner | Approver | Status | Due date or milestone boundary | Evidence | Expiry/revalidation | Blocked milestones | Rollback consequence | Decision wording |
+|---|---|---|---|---|---|---|---|---|---|
+| PROVIDER-D-ELIGIBILITY:telephony-transfer | Telephony owner | Responsible human after technical, security, privacy, legal, and finance review | unresolved | Before the M12 telephony slice or any live transfer | Dated route benchmark and contract review; EVID-M12-WEBHOOK-SECURITY-REAL-SLICE where the route uses webhooks; controlled transfer evidence | Provider/route/number/region/terms/retention/price/quota/security/failure-mode change, expiry, or incident | M12 telephony slice, M13 profile activation, M16, and M17 | Disable the route; use the accepted staffed, callback, WhatsApp, or simulator fallback | Record eligible exact route and conditions or rejection; no vendor-level blanket eligibility |
+| PROVIDER-D-ELIGIBILITY:streaming-stt | Voice/STT owner | Responsible human after technical, security, privacy, legal, and finance review | unresolved | Before the M12 STT slice or an enabled live profile | Dated exact-model/profile benchmark, telephone-quality evaluation, contract, data-use, retention, region, cost, timeout, and failure review | Provider/model/profile/language/region/terms/data-use/retention/price/quota/security change, expiry, or incident | M12 STT slice, M13 profile activation, M16, and M17 | Disable the STT profile; route to an accepted fallback or staffed operation | Record eligible exact model/profile/language/region scope and conditions or rejection |
+| PROVIDER-D-ELIGIBILITY:exact-id-llm | Voice/LLM owner | Responsible human after technical, security, privacy, legal, and finance review | unresolved | Before the M12 LLM slice or any live tool use | EVID-M12-LLM-PROVIDER-ACTIVATION plus dated exact-ID contract, retention/training, region, prompt/tool, cost, timeout, and fallback review | Provider/exact model ID/region/terms/training/retention/tool/prompt/price/quota/security change, expiry, or incident | M12 LLM slice, M13 profile activation, M16, and M17 | Disable the exact model/tool route; use the accepted safe fallback without inventing truth | Record eligible exact model ID, route, tool scope, conditions, and expiry or rejection |
+| PROVIDER-D-ELIGIBILITY:streaming-tts | Voice/TTS owner | Responsible human after technical, security, privacy, legal, and finance review | unresolved | Before the M12 TTS slice or an enabled live profile | Dated exact-model/voice benchmark, telephone-quality and native review, speaker-rights, data-use, retention, region, cost, latency, and failure review | Provider/model/voice/profile/language/region/terms/rights/retention/price/quota/security change, expiry, or incident | M12 TTS slice, M13 profile activation, M16, and M17 | Disable the voice/profile; route to accepted generic speech or staffed operation | Record eligible exact model/voice/profile/language scope and conditions or rejection; custom/cloned voice remains disabled without separate approval |
+| PROVIDER-D-ELIGIBILITY:whatsapp | Messaging owner | Responsible human after technical, security, privacy, legal, and finance review | unresolved | Before the M12 WhatsApp slice or live continuation | EVID-M12-WEBHOOK-SECURITY-REAL-SLICE plus dated BSP/account, consent, template, region, retention, webhook, cost, quota, timeout, and failure review | BSP/account/number/template/region/terms/consent/retention/price/quota/security change, expiry, or incident | M12 WhatsApp slice, M16, and M17 | Disable WhatsApp intake; use an accepted callback or staffed fallback and reconcile queued messages | Record eligible exact BSP/account/number/template scope and conditions or rejection |
+| PROVIDER-D-ELIGIBILITY:property-payment | Payments owner | Responsible human after technical, security, privacy, legal, and finance review | unresolved | Before the M12 property-payment slice or any online guest payment | EVID-M12-WEBHOOK-SECURITY-REAL-SLICE plus dated property-merchant, settlement, signature, replay, idempotency, reconciliation, refund, region, terms, cost, and failure review | Provider/property merchant/account/region/terms/webhook/settlement/refund/price/quota/security change, expiry, or incident | M12 payment slice, M16, and M17 | Disable online guest payment confirmation; preserve booking state and use the accepted property/manual collection path | Record eligible exact property merchant and provider route with conditions or rejection; screenshots and StayZa fee credentials never qualify |
+
+## Advisory topics
+
+Cloud vendor, deployment region, domain/DNS, specific public number, email/SMS,
+support hours, public SLA wording, recording configuration, public pricing, pilot
+property names, and other legacy topics remain advisory until mapped to an
+authoritative parent decision or approved change. They are not additional
+machine decision IDs and cannot bypass a blocking row above.
+
+## Decision record rules
+
+- Acceptance records exact scope, evidence versions, owner, approver, time,
+  conditions, expiry, revalidation triggers, blocked milestones, and rollback.
+- `unresolved`, missing, expired, rejected, withdrawn, or stale means blocked.
+- Parent provider acceptance cannot hide an unresolved child instance, and child
+  evidence cannot authorize a different service, model, route, account, or region.
+- The two M16 decisions are always distinct and revocable independently.

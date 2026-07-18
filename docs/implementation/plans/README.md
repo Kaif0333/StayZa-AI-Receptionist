@@ -13,7 +13,9 @@ authentication, tenancy, RBAC, support-access, audit, OpenAPI/client, UI,
 failure, security, migration, browser, and repository gates locally and in
 exact-product-commit GitHub CI. Task 12 records the validated evidence and asks
 the responsible human for review. Milestone 1 acceptance is pending.
-Milestone 2 must not begin before explicit acceptance.
+Milestone 1 implementation is complete but human acceptance is pending.
+Milestone 2 remains blocked. Milestone 2 must not begin before explicit M1
+acceptance.
 Merge to `main` remains deferred by the project owner.
 
 Future plans must be generated one milestone at a time using:
@@ -21,4 +23,8 @@ Future plans must be generated one milestone at a time using:
 `docs/09-prompts/MILESTONE_PLANNING_PROMPT.md`
 
 Roadmap contracts do not replace exact file-level implementation plans. An
-approved plan does not authorize work outside its milestone boundary.
+approved plan does not authorize work outside its milestone boundary. Planning
+is dependency-driven: inspect the repository and accepted dependency evidence,
+then maintain one active approved implementation plan for one milestone. A
+blocked dependency, unresolved human decision, or stale prerequisite blocks the
+dependent plan rather than being converted into an assumption.
