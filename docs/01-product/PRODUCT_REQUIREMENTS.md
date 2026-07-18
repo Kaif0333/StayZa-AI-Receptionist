@@ -9,6 +9,47 @@
 
 # 5. PRODUCT SCOPE AND RELEASE BOUNDARIES
 
+## 5.0 Revenue-gated discovery and intake contract
+
+The complete product vision remains independent properties with **10–80 rooms**.
+The initial **candidate launch wedge**—an owner-led, single-property
+hotel or lodge with **15–50 rooms**, meaningful phone/WhatsApp usage,
+conventional inventory, and a property-side champion—is an unvalidated M02
+hypothesis and not a validated public market claim.
+
+The following decision fields are **explicitly unresolved** until M02 evidence
+and responsible-human decisions exist:
+
+| Decision field | Required evidence | Current state |
+|---|---|---|
+| Geographic focus | Same-wedge discovery and serviceability evidence | Explicitly unresolved |
+| Language pair | Candidate demand and feasibility evidence | Explicitly unresolved |
+| Economic buyer | Interview and willingness-to-pay evidence | Explicitly unresolved |
+| Operational champion | Named authorized property-side person | Explicitly unresolved |
+| Current alternatives and competitors | Current-alternative and competitor workflow comparison | Explicitly unresolved |
+| Disqualifiers | Complex-PMS/OTA, inventory, legal, provider, support, and operating evidence | Explicitly unresolved |
+| Baseline method | Sanitized collection from at least five candidate properties | Explicitly unresolved |
+| Pilotability | Technical review showing no new complex inventory integration is required | Explicitly unresolved |
+
+Required M02 evidence—15–20 interviews, 5–8 observations, at least five
+baseline properties, three same-wedge LOIs, and at least two pilotable
+properties—remains unverified. Milestone 2 remains unaccepted.
+
+Public marketing and applications require no login; Login only routes existing
+customers to the authenticated hotel app. Durable intake is limited to
+consented business-contact lead data and coarse room-count/call-volume
+qualification. It must never collect guest or hotel-operational data,
+inventory, rates, policies, bookings, payments, credentials, guest records, or
+messages. Required controls are minimization, encryption, access control,
+abuse controls, retention/deletion, export/backup, monitoring, a hard spend
+cap, and a manual fallback through a manual/internal task path. n8n is not
+required. If compliant storage cannot fit the approved cap, M02 cannot be
+accepted.
+
+M03 ends at deterministic configuration. Provider setup, test calls, payment
+and WhatsApp activation, and go-live approval occur later. M16 is an independent
+review, and live traffic begins only through human-approved M17 supervision.
+
 ## 5.1 Front Desk MVP — included
 
 ### Public website
@@ -315,23 +356,26 @@ StayZa support access must be:
 
 ## 7.1 Hotel acquisition journey
 
-1. Owner visits `stayza.ai`.
-2. Owner understands the product within 5–8 seconds.
-3. Owner watches or interacts with the call-to-booking demonstration.
-4. Owner reviews features, pricing, security, and pilot.
-5. Owner books a demo or starts the paid pilot.
-6. Lead is created.
-7. n8n sends follow-up and creates an internal sales task.
-8. Owner pays the pilot or first month.
-9. Organization account is created.
-10. Owner enters onboarding.
-11. StayZa validates readiness.
-12. Test calls are completed.
-13. Hotel is approved for supervised go-live.
-14. Hotel receives staff training.
-15. Live calls begin.
-16. Pilot metrics are reviewed.
-17. Hotel converts to standard plan.
+1. An owner visits the no-login public site and sees a clearly labeled
+   Synthetic demonstration.
+2. The owner submits consented business-contact qualification or chooses the
+   documented manual contact path; n8n is not required.
+3. Founder-led discovery records the unresolved wedge, geography, language,
+   buyer, champion, alternatives, disqualifiers, baselines, and pilotability
+   fields without claiming an answer.
+4. `COM-M2-ICP` and `COM-M2-LOI` remain blocked until their exact interview,
+   observation, baseline, LOI, and pilotability evidence exists.
+5. Only after M02 acceptance may an authenticated customer begin guided M03
+   property and commercial configuration.
+6. Configuration completion does not activate telephony, WhatsApp, payment,
+   language, or live traffic.
+7. Usage/cost, provider slices, language quality, staging, and independent M16
+   readiness proceed through their own funded and evidence-controlled gates.
+8. A responsible human separately accepts security and operational go-live for
+   the exact property/language/provider/inventory scope.
+9. M17 then progresses one paid property from staff tests to shadow/after-hours
+   handling and supervised guest calls, with immediate pause and manual
+   fallback.
 
 ## 7.2 Guest booking journey
 
@@ -425,14 +469,19 @@ Use only if guest cannot or does not want to use WhatsApp.
 
 ## 13.1 Onboarding goals
 
-- Self-service where possible.
-- Assisted when needed.
+- Guided property/configuration onboarding, with self-service drafts where
+  useful.
+- Founder/staff assistance for early properties.
 - Autosave.
 - Progress visibility.
 - Plain language.
 - Bulk room creation.
 - Owner review before publication.
-- Test before go-live.
+- Separate configuration completion from provider activation and go-live.
+
+M03 covers deterministic configuration only. Live activation is
+human-approved later and is never a self-service consequence of finishing a
+draft.
 
 ## 13.2 Onboarding states
 
@@ -631,14 +680,18 @@ StayZa safety rules cannot be disabled.
 
 ## 13.11 Step 9 — Integrations
 
-- Telephony
-- WhatsApp
-- Payment gateway
-- Email
-- SMS
-- Calendar
-- PMS when available
-- n8n-managed external tools
+Record requirements and ownership without activating paid providers:
+
+- Telephony requirement and staff-transfer destination
+- WhatsApp requirement
+- Property-owned guest-payment requirement
+- Email/SMS and calendar requirements
+- PMS/OTA/channel-manager or other external-inventory dependency
+- Candidate internal automations and credential ownership
+
+Provider credentials, KYC, test calls, commercial activation, and live routing
+remain behind M11–M16. Hotel-owned credentials remain in approved StayZa
+provider adapters; n8n is neither required for M03 nor authoritative.
 
 ## 13.12 Step 10 — Review and test
 
@@ -649,24 +702,28 @@ Automated checks:
 - Taxes configured.
 - Check-in/out configured.
 - Mandatory policies answered.
-- Handoff contact available.
-- Payment gateway test passed.
-- WhatsApp template test passed.
-- Telephony test passed.
-- AI test scenarios passed.
+- Inventory-authority mode selected for later review.
+- Handoff-contact requirement recorded.
+- Tenant, permission, validation, version, audit, and safe-import evidence
+  passes.
+
+Payment gateway, WhatsApp template, telephony, real-provider AI, and go-live
+tests are later milestone responsibilities and are not M03 exit criteria.
 
 ## 13.13 Go-live
 
-Go-live requires:
+Later human-approved activation requires:
 
-- Owner confirmation.
-- StayZa review during early-stage rollout.
-- Test calls.
-- Staff training.
-- Emergency fallback.
-- Billing active.
-- Data retention settings.
-- Monitoring enabled.
+- Executed paid-pilot order and cleared eligible funding.
+- Signed inventory-authority arrangement and tested stale-data behavior.
+- Current provider eligibility for each required slice.
+- Approved property-owned guest-payment, WhatsApp, telephony, transfer, and
+  language-profile evidence where used.
+- Staff training, retention, monitoring, emergency fallback, manual operation,
+  and both distinct M16 human decisions.
+
+Completing a configuration draft never promises or triggers automatic
+production activation.
 
 ---
 

@@ -11,23 +11,50 @@
 
 ## 7.1 Hotel acquisition journey
 
-1. Owner visits `stayza.ai`.
-2. Owner understands the product within 5–8 seconds.
-3. Owner watches or interacts with the call-to-booking demonstration.
-4. Owner reviews features, pricing, security, and pilot.
-5. Owner books a demo or starts the paid pilot.
-6. Lead is created.
-7. n8n sends follow-up and creates an internal sales task.
-8. Owner pays the pilot or first month.
-9. Organization account is created.
-10. Owner enters onboarding.
-11. StayZa validates readiness.
-12. Test calls are completed.
-13. Hotel is approved for supervised go-live.
-14. Hotel receives staff training.
-15. Live calls begin.
-16. Pilot metrics are reviewed.
-17. Hotel converts to standard plan.
+### Public discovery and application — M02
+
+1. An owner visits `stayza.ai`; no login is required for public marketing,
+   product, pricing, the Synthetic demonstration, applications, help, contact,
+   privacy, or terms.
+2. The owner reviews unchanged numeric pricing as a commercial hypothesis, not
+   an automatic-activation offer.
+3. The owner submits consented business-contact qualification data or follows
+   the documented manual contact route.
+4. The StayZa backend applies minimization, encryption, abuse controls,
+   retention/deletion, export/backup, monitoring, a hard spend cap, and manual
+   fallback. n8n is not required.
+5. Founder-led discovery records interviews, observations, baselines,
+   alternatives, geography, language, buyer, champion, disqualifiers, and
+   pilotability without inventing unresolved selections.
+6. M02 remains unaccepted until `COM-M2-ICP` and `COM-M2-LOI` are accepted with
+   their exact evidence samples.
+
+### Existing-customer login
+
+1. Login routes an existing customer to the authenticated hotel application.
+2. Authentication never gates public marketing content or exposes hotel
+   operations on the public origin.
+
+### Guided configuration — M03
+
+1. Only after M02 acceptance does the authorized customer create guided
+   property and commercial configuration.
+2. Drafts may be self-service and assisted; validation, tenant isolation,
+   permissions, versions, audit, and safe import remain deterministic.
+3. Configuration completion does not activate telephony, WhatsApp, payments,
+   language profiles, test calls, or guest traffic.
+
+### Human readiness approval and live-provider activation — M11–M17
+
+1. Funding, legal, inventory, provider-slice, language-quality, security,
+   accessibility, recovery, and operations evidence pass their owning gates.
+2. M16 prepares separate security-acceptance and go-live decisions but accepts
+   neither automatically.
+3. Responsible humans approve the exact property, language, provider, and
+   inventory scope.
+4. M17 progresses one paid property from staff test calls to shadow/after-hours
+   handling and supervised guest calls, with immediate pause and manual
+   fallback.
 
 ## 7.2 Guest booking journey
 
@@ -193,26 +220,34 @@ Future or guarded feature:
 
 # 41. PILOT, GO-LIVE, AND CUSTOMER SUCCESS
 
-## 41.1 Pilot criteria
+## 41.1 Candidate and pilot boundaries
 
-Choose properties with:
+Before M02 acceptance, all candidate selection results remain unresolved.
+Evidence tests whether a property has:
 
-- Clear owner contact
-- Accurate room/rate data
-- Staff willingness
-- Moderate call volume
-- Stable phone/WhatsApp
-- No highly complex PMS dependency
+- A named operational champion
+- Conventional and governable room inventory
+- Meaningful phone/WhatsApp enquiry usage
+- No new complex PMS/OTA integration required for pilotability
+- Capacity to sign and test an inventory-authority arrangement
+
+These are candidate evidence fields, not claims that a qualifying hotel or LOI
+already exists.
 
 ## 41.2 Supervised mode
 
-Initially:
+M17 begins only after M16 acceptance and both distinct human decisions. It is
+one paid property, 14 days, and up to the currently documented 150 included
+live AI minutes unless a separately approved offer changes the cap.
 
-- AI answers.
-- Staff receives summaries.
-- High-risk actions require approval.
-- Failures reviewed daily.
-- Normal verified bookings may automate after passing.
+Progression:
+
+- Staff test calls.
+- Shadow/after-hours handling.
+- Supervised guest calls after a recorded green review.
+- Early calls reviewed at the frozen cadence.
+- Automatic normal bookings only under inventory arrangements 1, 2, or 4 after
+  all safety gates stay green; arrangement 3 always requires staff approval.
 
 ## 41.3 Success metrics
 
@@ -241,6 +276,13 @@ Pause property/language/provider when:
 - Transfer failure
 - Security concern
 - Provider outage without fallback
+- Inventory overlap or stale inventory
+- Unverified payment confirmation
+- Tenant/security incident
+- Exceeded budget, quota, or support capacity
+
+Every stop condition preserves booking/payment truth and routes to staff,
+callback, WhatsApp, or approved manual operation.
 
 ## 41.5 Training
 

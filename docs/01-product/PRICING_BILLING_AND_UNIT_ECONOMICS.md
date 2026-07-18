@@ -122,9 +122,52 @@ Required conceptual records:
 
 # 35. PRICING, BILLING, USAGE METERING, AND UNIT ECONOMICS
 
-All prices are configurable launch hypotheses and exclude applicable GST.
+Every current plan, overage, and Founding Hotel value below remains an
+unchanged configurable **commercial hypothesis** and excludes applicable GST.
+Displaying these hypotheses **does not authorize automatic production activation**,
+self-service go-live, provider spend, or a public pricing change.
 
-## 35.1 Public plan baseline
+## 35.0 Eligible funding and activation boundary
+
+Eligible funding is cleared, spendable cash net of:
+
+- GST liability
+- collection fees
+- expected credits or refunds
+- refundable obligations
+
+Before live guest traffic, eligible funding must cover setup charges plus
+**125% of the P90 30-day incremental-cost forecast**. The forecast includes:
+
+- telephony, STT, LLM, TTS, WhatsApp, payment, email, SMS, and other required
+  provider slices
+- production infrastructure, database/backup, monitoring, storage, bandwidth,
+  and observability
+- messaging and payment-collection costs
+- native review, test callers, and telephone-quality evaluation
+- required legal, commercial, tax/GST, privacy, recording, and invoicing work
+- incremental onboarding and support
+- expected retries, failure recovery, credits, and refunds
+
+The paid-pilot order must have a hard minute cap and no uncapped founder
+liability. Every paid activation records an owner, INR cap, expiry, quota alert,
+and shutoff or fallback. Unresolved, stale, unfunded, or expired inputs block
+activation rather than becoming optimistic defaults.
+
+An approved **StayZa-owned** bank transfer, UPI, invoice, or payment link may
+collect a pilot/platform fee only with verified settlement, GST treatment,
+reconciliation, refund/credit terms, and audit evidence. This does not require
+automatic recurring billing and does not activate production by itself.
+
+Hotel guest-payment accounts remain separate from StayZa platform fees:
+
+- Hotel-owned merchant credentials collect guest room revenue.
+- StayZa-owned settlement or `PlatformBillingProvider` credentials collect
+  StayZa pilot, subscription, top-up, or overage revenue.
+- Credentials, webhooks, idempotency scopes, invoices, reconciliation,
+  permissions, refunds/credits, and audit records never cross these contexts.
+
+## 35.1 Public plan commercial hypotheses
 
 | Plan | Monthly price | AI minutes | Rooms | Staff users | Concurrent AI calls | Analytics history |
 |---|---:|---:|---:|---:|---:|---:|
@@ -135,7 +178,7 @@ All prices are configurable launch hypotheses and exclude applicable GST.
 
 All paid plans include the complete core Front Desk feature set. Limits must be enforced through configuration, not scattered conditionals.
 
-## 35.2 Founding Hotel Pilot
+## 35.2 Founding Hotel Pilot commercial hypothesis
 
 Baseline:
 
@@ -150,7 +193,12 @@ Baseline:
 
 No free production traffic. Synthetic demos may be free.
 
-## 35.3 Overage baseline
+This is the M17 one-property, 14-day supervised-pilot hypothesis with 150
+included live AI minutes. It is distinct from the later two-to-three-property,
+500–1,000-funded-minute M18 validation cohort. No value here proves willingness
+to pay, conversion, pilotability, or accepted activation.
+
+## 35.3 Overage commercial hypotheses
 
 Configurable:
 

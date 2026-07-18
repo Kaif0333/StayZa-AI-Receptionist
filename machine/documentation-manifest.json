@@ -705,13 +705,13 @@
     },
     {
       "path": "docs/01-product/FUTURE_ROADMAP.md",
-      "size_bytes": 1073,
-      "sha256": "6ec99b6ada06fd8c170f06aa1e9d15666a659442333d88fc617ad085827e0fdf"
+      "size_bytes": 2088,
+      "sha256": "dd3d63ebd5c974f6067efb7c397d691d28f8d09b08e6e5e5512dcc1b7b291fe4"
     },
     {
       "path": "docs/01-product/GOALS_AND_SUCCESS_METRICS.md",
-      "size_bytes": 1323,
-      "sha256": "ea34fc01f189cd5b1303393aa89e105dc9eb10be03466f8c42e0653deb070c81"
+      "size_bytes": 5563,
+      "sha256": "b36c1cc6ed08ddcc33fb19c779ddb038626f63fa9fbb3af2e63576d1941e5127"
     },
     {
       "path": "docs/01-product/HOTEL_CONFIGURATION_CATALOG.md",
@@ -720,8 +720,8 @@
     },
     {
       "path": "docs/01-product/MVP_SCOPE.md",
-      "size_bytes": 3494,
-      "sha256": "f0911aa96a7b80cead619de26a721559d7fd03742ac7ac397d4ea76acaac258b"
+      "size_bytes": 6706,
+      "sha256": "cda58c27e76631327d6d2f97cc0ab89d12500c58d721c7d1f5167009ab6f5e6a"
     },
     {
       "path": "docs/01-product/NON_GOALS.md",
@@ -735,33 +735,33 @@
     },
     {
       "path": "docs/01-product/PERSONAS_AND_ROLES.md",
-      "size_bytes": 3520,
-      "sha256": "ac93ebac3488b5cfb659e6f30c07d012e4e2a41eb92ad76b0eb7cdb817cdda03"
+      "size_bytes": 5929,
+      "sha256": "54d4cb555667bcf8c45b89a3550b1c4fa897ab9c2e30746821db3e5de500e3b8"
     },
     {
       "path": "docs/01-product/PRD.md",
-      "size_bytes": 2472,
-      "sha256": "0878094bda22ef4f5e08f1975d72a80e1cb9c3579a543d46c04c6494b402276a"
+      "size_bytes": 5316,
+      "sha256": "54a4d40c3f17ab52c3ec38999c3f301e78aab66fcc18485a9fce115bd7662c4a"
     },
     {
       "path": "docs/01-product/PRICING_BILLING_AND_UNIT_ECONOMICS.md",
-      "size_bytes": 8200,
-      "sha256": "9762d3c9bdd601a7576f0b84d2d4b778fab210e450f8b6c5c92821679022256f"
+      "size_bytes": 10596,
+      "sha256": "126601e5246c95b35a9ac5cdd325913fe14539bd5c31ad491b1801521190bc18"
     },
     {
       "path": "docs/01-product/PRODUCT_CHARTER.md",
-      "size_bytes": 5419,
-      "sha256": "78db67f5613a56898c28f03bf620304ca8dc9dc6d4f6c6559431a19764f8fa65"
+      "size_bytes": 8723,
+      "sha256": "cd524b82f41c98bd83dc17c69375708072aa3f03d535e5fc6457f6697877a12d"
     },
     {
       "path": "docs/01-product/PRODUCT_REQUIREMENTS.md",
-      "size_bytes": 13790,
-      "sha256": "9215d56e25907d9ac8f7b309376c736f017cb2a04d822eeeb88e402fdf286473"
+      "size_bytes": 18190,
+      "sha256": "ee7d5bc2044d79e8ef81840677187a200cd4ed7d0d44e36eacce99232f44a283"
     },
     {
       "path": "docs/01-product/REQUIREMENTS_TRACEABILITY_MATRIX.md",
-      "size_bytes": 1662,
-      "sha256": "27971570c33a0619d68840090e824c3f4d26f46455703e680ceb16defd92466e"
+      "size_bytes": 6474,
+      "sha256": "eb66bd286a5013bf49cfbe7f5f1da3f74612f8896d804526a220cacac5b1ba67"
     },
     {
       "path": "docs/01-product/SRS.md",
@@ -770,8 +770,8 @@
     },
     {
       "path": "docs/01-product/USER_JOURNEYS.md",
-      "size_bytes": 5916,
-      "sha256": "990b778d37a60fb7ee123ab4aa5a6c8a26d23560edca313da7407b1f8f32fac6"
+      "size_bytes": 8356,
+      "sha256": "5b9dd29f799667cd77198385841d0185dc3351c8fee3e4c625d0fdc5aa77ef55"
     },
     {
       "path": "docs/01-product/USER_STORIES_AND_ACCEPTANCE_CRITERIA.md",
@@ -805,8 +805,8 @@
     },
     {
       "path": "docs/02-design/CONTENT_DESIGN_AND_COPY.md",
-      "size_bytes": 914,
-      "sha256": "148da8c6b01e97829f17c6480f48dfd4c0f480c7fb2de3b6db52440d5ccb4b9e"
+      "size_bytes": 3544,
+      "sha256": "47e99720621fc6dd95aced4f2bd3fa1f8e64364fe5a3294c0cebb7df88e1ba60"
     },
     {
       "path": "docs/02-design/DESIGN_TOKENS.md",
@@ -820,8 +820,8 @@
     },
     {
       "path": "docs/02-design/INFORMATION_ARCHITECTURE.md",
-      "size_bytes": 8087,
-      "sha256": "3fcf4d6d5b194b8cea84a5044cd83a36cee39994add54cc22dea03ba984b97c6"
+      "size_bytes": 10107,
+      "sha256": "29faba5c30c7efd4de0781e9bde02c0a293a31477b546b074a6908294734c5f4"
     },
     {
       "path": "docs/02-design/MOTION_AND_MEDIA_SPEC.md",
@@ -830,18 +830,18 @@
     },
     {
       "path": "docs/02-design/SEO_AND_CONTENT_STRATEGY.md",
-      "size_bytes": 778,
-      "sha256": "473bb29c15710db49af636331043c1cb01962c0f2e5c0ce9258b0aea6bfd1c74"
+      "size_bytes": 2615,
+      "sha256": "b5ad5e5d4227b2e1d76233a0a10496dc37ef99ee21a50e5252a0628f90a2c511"
     },
     {
       "path": "docs/02-design/UI_UX_SPEC.md",
-      "size_bytes": 10615,
-      "sha256": "6704ab84a0131b915146536122073e94b07525d4cc6283bf57d713785acf7873"
+      "size_bytes": 12866,
+      "sha256": "6bb0d432e0c79bb8dd49001a0f7d6c1fe33eea1c5edccd9f4a97ff25a21a6738"
     },
     {
       "path": "docs/03-architecture/ANALYTICS_EVENT_TAXONOMY.md",
-      "size_bytes": 1362,
-      "sha256": "7cc8b7f3fe22333b5d829ea6026af84432500fcc0be4dfe69d30cd67473a66bd"
+      "size_bytes": 4432,
+      "sha256": "abb6f2a09f7c37510e2c85527d7040f60a782f8e91cc954890616f62806a7d6c"
     },
     {
       "path": "docs/03-architecture/API_ERROR_CATALOG.md",
@@ -2820,8 +2820,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_document_contract.py",
-      "size_bytes": 1795,
-      "sha256": "f9d9e068bae1237e0397c4f1877f20b977cc38e61c0bfc62806f3b69ba94646a"
+      "size_bytes": 5098,
+      "sha256": "b80c77aa886f854d283061d3fc1ca9666b98c0ada0a943411eb5edef096f3fb7"
     },
     {
       "path": "tests/repository/test_roadmap_governance_contract.py",

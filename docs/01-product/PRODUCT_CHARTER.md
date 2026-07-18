@@ -157,14 +157,62 @@ It must not guess.
 
 ## 4.1 Primary launch segment
 
-Independent Indian hotels and similar properties with:
+The complete product vision remains independent Indian hotels and similar
+properties with approximately **10–80 rooms**. Nothing in the discovery
+program narrows or replaces that long-term market vision.
 
-- Approximately 10–80 rooms.
-- Approximately 5–25 booking-related calls per day.
-- Heavy use of phone and WhatsApp.
-- Limited or fragmented property software.
-- An owner or manager who can make decisions quickly.
-- A need to reduce missed calls and repetitive enquiry handling.
+The first **candidate launch wedge** is an owner-led, single-property hotel or
+lodge with approximately **15–50 rooms**, substantial phone/WhatsApp enquiry
+usage, conventional room inventory, and the ability to name an operational
+champion. This is an unvalidated discovery hypothesis and **not a validated public market claim**.
+
+Candidate characteristics to test, rather than claim as facts, are:
+
+- Approximately 15–50 rooms inside the broader 10–80-room vision.
+- Meaningful phone and WhatsApp enquiry volume.
+- Conventional inventory that can use a signed inventory-authority
+  arrangement without a new complex integration.
+- A responsible person who can participate in discovery and operations.
+- No unresolved complex PMS, OTA, channel-manager, or manual-ledger dependency
+  that prevents truthful inventory.
+
+### M02 evidence and decision fields
+
+The following fields are **explicitly unresolved** until M02 evidence is
+complete and the responsible human records the `COM-M2-ICP` and `COM-M2-LOI`
+decisions. A field label is a contract for later evidence, not a selected
+value.
+
+| Decision field | Required evidence | Current state |
+|---|---|---|
+| Geographic focus | Interview, observation, baseline, serviceability, and commercial evidence for a geographic focus within India | Explicitly unresolved |
+| Language pair | Same-wedge demand plus later quality/provider feasibility for a language pair | Explicitly unresolved |
+| Economic buyer | Interview and willingness-to-pay evidence identifying the buyer | Explicitly unresolved |
+| Operational champion | A named property-side person with authority and time to operate the pilot | Explicitly unresolved |
+| Current alternatives and competitors | A current-alternative and competitor comparison grounded in candidate workflows | Explicitly unresolved |
+| Disqualifiers | Evidence-backed complex-PMS/OTA, inventory, legal, support, provider, and operating disqualifiers | Explicitly unresolved |
+| Baseline method | Sanitized operational definitions and collection method from at least five candidate properties | Explicitly unresolved |
+| Pilotability | Technical review showing whether a property is pilotable without a new complex inventory integration | Explicitly unresolved |
+
+Required discovery evidence remains unverified: 15–20 owner/manager
+interviews, 5–8 front-desk observations, sanitized baselines from at least five
+candidate properties, three same-wedge signed LOIs, and at least two technically
+pilotable properties. Milestone 2 remains unaccepted until that evidence and
+both commercial decisions are accepted.
+
+### Safe public lead intake
+
+M02 durable intake is limited to **consented business-contact lead data** and
+qualification fields. Coarse room-count and call-volume estimates may be used;
+the intake must never collect guest or hotel-operational data, including room
+inventory, rates, policies, bookings, payments, credentials, guest records, or
+messages. Delivery uses a StayZa backend and a manual/internal task path; n8n
+is not required.
+
+Required controls are data minimization, encryption, least-privilege access,
+abuse controls, retention/deletion, export/backup, monitoring, a hard spend
+cap, and a documented manual fallback. If compliant durable storage cannot
+operate inside the approved hard cap, Milestone 2 remains unaccepted.
 
 ## 4.2 Supported property types
 
@@ -196,7 +244,8 @@ The system must be designed and load-tested for:
 
 ## 4.4 Geographic and language priorities
 
-Initial language priority:
+The following are product-vision evaluation priorities, not the selected M02
+language pair and not production activation:
 
 1. Indian English
 2. Hindi and Hinglish

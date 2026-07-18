@@ -29,7 +29,35 @@ Public marketing website:
 - Login
 - Get Started
 
-The public site must never expose internal operational endpoints or secrets.
+**No login is required** for public marketing, product education, pricing,
+Synthetic demonstration, Demo/Founding Hotel applications, resources,
+contact/help, privacy, or terms. **Login routes existing customers** to the
+authenticated `app.stayza.ai` hotel-app boundary; it does not gate public
+content or expose hotel operations on the public origin.
+
+The minimum public route contract is:
+
+| Public route | Purpose |
+|---|---|
+| `/` | Truthful product introduction and CTA |
+| `/product` | Front Desk workflow and boundaries |
+| `/solutions` and `/solutions/[property-type]` | Factual property-type examples |
+| `/pricing` | Unchanged numeric commercial hypotheses; no activation promise |
+| `/demo` | Consented business-contact demo application and Synthetic demonstration |
+| `/founding-hotels` | Candidate-program application without implied acceptance |
+| `/security` | Factual controls without unsupported certification claims |
+| `/privacy` and `/terms` | Public legal information |
+| `/contact` and `/help` | Public contact, assistance, and manual fallback |
+
+Additional `/features`, `/how-it-works`, `/pilot`, `/resources`, `/faq`, and
+`/get-started` routes may remain public. No marketing route requires an account.
+
+The public site must never expose internal operational endpoints, production
+secrets, guest data, or hotel-operational data. Application intake is separately
+scoped to consented business contacts and coarse qualification only; it cannot
+accept inventory, rates, policies, bookings, payments, credentials, guest
+records, or messages. If compliant capped durable storage fails, submission is
+disabled and the public contact/manual fallback remains available.
 
 ## 8.2 `app.stayza.ai`
 
@@ -383,7 +411,9 @@ Allow a visitor to:
 - Switch Light/Sunset/Dark.
 - View room state update.
 
-Use synthetic data only.
+Use synthetic data only and display the exact visible label **Synthetic
+demonstration**. The experience cannot imply a live provider, live hotel
+inventory, production readiness, customer deployment, or automatic activation.
 
 ## 12.4 Website sections
 
@@ -404,6 +434,10 @@ Use synthetic data only.
 - FAQ
 - Final CTA
 - Footer
+
+Pricing and application CTAs lead to discovery/qualification. They do not
+create an authenticated property, collect hotel-operational data, take an
+unverified production payment, or promise self-service go-live.
 
 ## 12.5 Performance budget
 

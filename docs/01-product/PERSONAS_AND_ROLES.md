@@ -9,6 +9,43 @@
 
 # 6. PERSONAS, ROLES, AND PERMISSION PHILOSOPHY
 
+## 6.0 Discovery-role boundary
+
+The product supports the complete **10–80 rooms** market vision. The initial
+**candidate launch wedge**—an owner-led, single-property hotel or lodge with
+**15–50 rooms**, meaningful phone/WhatsApp usage, conventional inventory, and
+a property-side champion—is an unvalidated M02 hypothesis, not a public claim.
+The product personas below do not prove who buys, champions, or can operate a
+pilot.
+
+The following M02 evidence fields are **explicitly unresolved** until M02
+evidence and responsible-human decisions exist:
+
+| Decision field | Evidence needed before selection | Current state |
+|---|---|---|
+| Geographic focus | Same-wedge discovery and serviceability evidence for a geographic focus within India | Explicitly unresolved |
+| Language pair | Candidate demand and feasibility evidence for a language pair | Explicitly unresolved |
+| Economic buyer | Interview and willingness-to-pay evidence | Explicitly unresolved |
+| Operational champion | A named authorized property-side person | Explicitly unresolved |
+| Current alternatives and competitors | Current-alternative and competitor workflow comparison | Explicitly unresolved |
+| Disqualifiers | Complex-PMS/OTA, inventory, legal, provider, support, and operational evidence | Explicitly unresolved |
+| Baseline method | Sanitized, reviewable collection method across at least five candidates | Explicitly unresolved |
+| Pilotability | Review showing no new complex inventory integration is required | Explicitly unresolved |
+
+Discovery requires 15–20 interviews, 5–8 observations, at least five baseline
+properties, three same-wedge LOIs, and at least two pilotable properties. The
+M02 evidence remains unverified, so `Hotel owner` and `Hotel manager` below are
+product personas only; neither is declared the selected Economic buyer.
+
+Public intake may retain only consented business-contact lead data and coarse
+room-count/call-volume qualification. It must never collect guest or
+hotel-operational data, inventory, rates, policies, bookings, payments,
+credentials, guest records, or messages. Required controls are minimization,
+encryption, access control, abuse controls, retention/deletion, export/backup,
+monitoring, a hard spend cap, and manual fallback through a manual/internal
+task path. n8n is not required. Milestone 2 remains unaccepted if compliant
+storage cannot fit the approved cap.
+
 ## 6.1 Primary personas
 
 ### Hotel owner

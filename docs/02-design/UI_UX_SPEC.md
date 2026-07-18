@@ -63,6 +63,10 @@ Do not fill every card with this gradient.
 
 ## 10.4 Theme modes
 
+Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark are the three required
+semantic themes. Components consume semantic tokens only; public, hotel, and
+admin surfaces may not create an unreviewed fourth color system.
+
 ### Cloud Light
 
 ```text
@@ -232,12 +236,45 @@ Every critical screen must:
 - Offer undo for reversible actions.
 - Explain destructive actions.
 - Keep help in a consistent location.
-- Support keyboard navigation.
-- Meet WCAG AA contrast.
+- Meet the **WCAG 2.2 AA** target.
+- Support complete keyboard navigation with visible focus and logical order.
+- Expose names, roles, states, errors, and updates to a screen reader.
 - Not depend on color alone.
 - Support longer translated labels.
 - Preserve layout at 200% zoom.
 - Offer plain-language error correction.
+
+Public discovery, applications, onboarding, core hotel work, and recovery must
+also remain usable on low-cost Android devices and under low-bandwidth,
+high-latency, interrupted-network conditions. Required behavior includes:
+
+- Server-rendered or static primary content before decorative media.
+- Optimized images and deferred 3D/video/audio.
+- Static and reduced-motion fallbacks.
+- Bounded payloads and no dependency on animation to understand status.
+- Preserved form drafts or explicit recovery after interruption.
+- Clear loading, empty, denied, degraded, cap-exhausted, and offline/retry
+  states.
+- No horizontal blocking at 360 px or 200% zoom.
+
+Accessibility evidence includes keyboard, screen reader, 200% zoom, reduced
+motion, touch target, long-label, color-independent status, low-cost Android,
+and slow-network review. Missing evidence blocks the affected milestone; it is
+not an unsupported compliance claim.
+
+## 10.9.1 Brand derivative and activation approval
+
+Official StayZa source assets and approved derivatives are preserved. A required
+missing derivative must be recovered, or any vector recreation must receive
+**responsible-human visual approval** against the official source before public
+use. Approximate tracing, automated vectorization, or a visually similar mark
+is not silently accepted.
+
+Onboarding drafts may be guided, assisted, or self-service. Completion displays
+configuration status only. A **human-approved activation** state is separate
+and must show the exact property, language, provider, inventory arrangement,
+evidence currency, owner, cap, and pause/fallback scope. The UI must never turn
+a submitted or complete draft into live traffic automatically.
 
 ## 10.10 Localization and internationalization
 
@@ -478,7 +515,9 @@ Allow a visitor to:
 - Switch Light/Sunset/Dark.
 - View room state update.
 
-Use synthetic data only.
+Use synthetic data only and visibly label it **Synthetic demonstration**. A
+demo state is visually distinct from configured, approved, supervised, live,
+paused, degraded, and blocked states and never implies customer deployment.
 
 ## 12.4 Website sections
 
