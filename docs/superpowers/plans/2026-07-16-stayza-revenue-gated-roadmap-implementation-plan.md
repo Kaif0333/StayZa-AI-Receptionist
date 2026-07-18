@@ -1614,7 +1614,7 @@ Expected: tests PASS; every search hit is explicitly historical, conditional, or
 ```powershell
 git add docs/03-architecture/SYSTEM_ARCHITECTURE.md docs/03-architecture/SUBDOMAIN_AND_NETWORK_ARCHITECTURE.md docs/03-architecture/PROVIDER_ADAPTERS.md docs/03-architecture/FEATURE_FLAG_STRATEGY.md docs/03-architecture/INTEGRATION_CONTRACTS.md docs/03-architecture/WEBHOOK_CONTRACTS.md docs/04-voice-ai/VOICE_AI_SPEC.md docs/04-voice-ai/STT_TTS_LLM_TELEPHONY.md docs/04-voice-ai/PROMPT_AND_GUARDRAIL_POLICY.md docs/04-voice-ai/PROMPT_REGISTRY.md docs/04-voice-ai/TOOL_CONTRACTS.md docs/04-voice-ai/VOICE_EVALUATION_PLAN.md docs/04-voice-ai/VOICE_COST_AND_LATENCY_BUDGET.md docs/04-voice-ai/LANGUAGE_ROLLOUT.md docs/04-voice-ai/VOICE_DATASET_SPEC.md docs/04-voice-ai/CALL_QUALITY_MONITORING.md docs/04-voice-ai/CONVERSATION_FLOWS.md docs/04-voice-ai/VOICE_FLOW_CATALOG.md docs/04-voice-ai/VOICE_RUNTIME_ARCHITECTURE.md tests/repository/test_roadmap_document_contract.py machine/documentation-manifest.json
 git diff --cached --check
-git commit -m "docs: phase voice provider and language activation"
+git commit -m "docs: gate provider and voice activation"
 ```
 
 ---
