@@ -2099,22 +2099,52 @@ git commit -m "docs: align pilot and customer success gates"
 
 - Comparator enum is exactly `gte`, `lte`, `gt`, `lt`, `eq`, `range`, `all`.
   M19 sustained utilization uses `lt 60`; projected contribution uses `gt 0`.
-- Evidence status is exactly `planned`, `pending_human`, `verified`, `stale`,
-  `rejected`, `superseded`. Report-only `not-run`/`blocked` are not evidence
-  states. Every evidence record has `owner`, nullable `expires_at`, nullable
-  `current_as_of`, non-empty `revalidation_triggers`,
-  `rollback_disable_consequence`, and nullable `status_reason`. Stale/rejected
-  records require a reason. Pending-human evidence requires a safe real path
-  and SHA while verifier/date remain null; planned evidence has no path or
-  verification; verified evidence has path, SHA, verifier/date, and currentness.
-- Scalar comparator thresholds use typed `value` plus `unit`; `range` has
-  explicit minimum/maximum and inclusion flags; `all` names its required
-  evidence set. Freeze these shapes before implementation.
-- `HUM-M16-SECURITY-ACCEPTANCE` can store structured residual risks,
-  compensating controls, exception expiries, and disable consequence. Every
-  provider decision instance independently records owner, approver, status,
-  evidence, due boundary, expiry, revalidation, blocked milestones, rollback,
-  and exact decision wording.
+- All four catalogs use `schema_version: 2.0.0` and a required deterministic
+  `as_of_date`; cross-catalog validation rejects snapshot-date skew. Evidence
+  status is exactly `planned`, `pending_human`, `verified`, `stale`, `rejected`,
+  `superseded`. Report-only `not-run`/`blocked` are not evidence states. Every
+  evidence record has `owner`, nullable `expires_at`, nullable `current_as_of`,
+  non-empty `revalidation_triggers`, `rollback_disable_consequence`, nullable
+  `status_reason`, and nullable `superseded_by`.
+- Evidence field requirements are exact: `planned` has null path, SHA,
+  verifier/date/currentness, reason, and supersession; `pending_human` has a
+  safe tracked path and lowercase SHA-256, null verifier/date/currentness and
+  supersession, and a non-empty reason naming the pending human action;
+  `verified` has safe tracked path, lowercase SHA-256, verifier, verification
+  date, and currentness, with null supersession; `stale` preserves the prior
+  path, SHA, verifier/date/currentness and requires a reason; `rejected`
+  preserves the reviewed path, SHA, reviewer/date, requires a reason, and has
+  null currentness; `superseded` preserves path, SHA, verifier/date/currentness,
+  requires a reason and a different resolvable `superseded_by` evidence ID.
+  Expiry is computed from `expires_at` and the explicit catalog/validation date,
+  never represented as another status and never derived from the wall clock.
+- Scalar comparator thresholds (`gte`, `lte`, `gt`, `lt`, `eq`) are exactly
+  `{value, unit}`; `range` is exactly `{minimum, maximum, minimum_inclusive,
+  maximum_inclusive, unit}` with minimum not greater than maximum; `all` is
+  exactly `{required_evidence_ids}` with a non-empty unique evidence-ID list.
+  Every quality gate has `minimum_sample` as a list of typed requirements, never
+  a scalar or null. Each requirement is exactly `{measure, comparator, value,
+  unit, strata}`, comparator is `gte`, and `strata` is a unique string list.
+  Compound samples therefore remain explicit (for example M13 separately
+  records 500 utterances, 100 complete booking conversations, and 20 native
+  reviewers). The list may be empty only for a gate whose `all` threshold is
+  satisfied solely by its named evidence set.
+- `HUM-M16-SECURITY-ACCEPTANCE` requires a `security_review` object rather than
+  free text. It contains `residual_risks`, `compensating_controls`, and
+  `exceptions`. Residual-risk rows require stable ID, severity
+  (`low|medium|high|critical`), description, owner, disposition
+  (`mitigate|time_bounded_acceptance|block`), evidence IDs, expiry,
+  revalidation triggers, and disable consequence. Compensating controls require
+  stable ID, description, owner, status (`planned|verified|stale|rejected`),
+  evidence IDs, expiry, revalidation triggers, and disable consequence.
+  Exceptions require stable ID, exact scope, rationale, owner, approver,
+  evidence IDs, a non-null expiry, revalidation triggers, and disable
+  consequence. An accepted/current security decision rejects blocking risks,
+  unverified/stale/rejected controls, expired risk acceptances/exceptions, or
+  missing evidence. Other decisions have `security_review: null`. Every provider
+  decision instance independently records owner, approver, status, evidence,
+  due boundary, expiry, revalidation, blocked milestones, rollback, and exact
+  decision wording.
 - Canonical contract heading is `## Rollback and disable path`.
 - Semantic validation is bidirectional and fail-closed across milestone,
   funding, gate, decision parent/instance, and evidence references. It rejects
@@ -2130,8 +2160,19 @@ git commit -m "docs: align pilot and customer success gates"
   slash or backslash traversal, symlink escape, directories, duplicates,
   missing files, uppercase/malformed hashes, and unsafe dates.
 - Parse contracts strictly, including missing/duplicate headings/metadata,
-  malformed ID bullets, literal `None`, rollback text, and unexpected fields.
-  YAML uses a safe duplicate-key-detecting loader.
+  malformed ID bullets, literal `None`, rollback text, unexpected fields, and
+  every non-metadata Markdown table. `parse_milestone_contract` returns
+  `structured_tables`, a list in source order. Each item is exactly
+  `{section, ordinal, columns, rows}`: `section` is the exact enclosing H2 text,
+  `ordinal` is one-based within that section, `columns` preserves the trimmed
+  header cells, and each row is an equal-length list of trimmed cell text.
+  Reject duplicate/blank headers, malformed separators, ragged/blank rows, or
+  a table outside an H2. Exclude only the canonical top metadata table, which is
+  parsed into milestone fields. Roadmap milestone records also require
+  `structured_tables` (empty when none), and Task 12 human/machine parity
+  compares it. This preserves M12's decision-instance table and every M16
+  assurance row instead of silently discarding them. YAML uses a safe
+  duplicate-key-detecting loader.
 
 - [ ] **Step 1: Write failing unit tests for schema, references, DAG, and evidence semantics**
 
@@ -2181,6 +2222,7 @@ def valid_bundle() -> tuple[dict[str, object], dict[str, object], dict[str, obje
         "rollback_disable_path": "Revert the foundation change.",
         "owner": "Engineering owner",
         "reviewers": ["Product owner"],
+        "structured_tables": [],
     }
     roadmap = {
         "schema_version": "2.0.0",
@@ -2189,14 +2231,21 @@ def valid_bundle() -> tuple[dict[str, object], dict[str, object], dict[str, obje
         "milestones": [milestone],
     }
     quality = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
+        "as_of_date": "2026-07-16",
         "gates": [{
             "id": "QG-FOUNDATION",
             "status": "inherited_authoritative",
             "metric": "Foundation acceptance",
             "comparator": "eq",
             "threshold": {"value": 1, "unit": "boolean"},
-            "minimum_sample": 1,
+            "minimum_sample": [{
+                "measure": "foundation acceptance checks",
+                "comparator": "gte",
+                "value": 1,
+                "unit": "checks",
+                "strata": [],
+            }],
             "strata": [],
             "applicability": ["M00"],
             "source": "M00 contract",
@@ -2206,9 +2255,10 @@ def valid_bundle() -> tuple[dict[str, object], dict[str, object], dict[str, obje
             "revalidation_trigger": "M00 authority change",
         }],
     }
-    decisions = {"schema_version": "1.0.0", "as_of_date": "2026-07-16", "decisions": []}
+    decisions = {"schema_version": "2.0.0", "as_of_date": "2026-07-16", "decisions": []}
     evidence = {
-        "schema_version": "1.0.0",
+        "schema_version": "2.0.0",
+        "as_of_date": "2026-07-16",
         "evidence": [{
             "id": "EVID-M00",
             "status": "verified",
@@ -2320,7 +2370,7 @@ Add jsonschema 4.26.0 to `THIRD_PARTY_LICENSE_REGISTER.md` with its MIT license,
 
 - top level: `schema_version` exactly `2.0.0`, `as_of_date`, non-empty `stages`, and non-empty `milestones`; semantic repository validation in Task 12 requires the exact M00–M22 set while unit fixtures may remain minimal;
 - stage: `id`, `title`, `order`;
-- milestone: `stable_id`, `title`, `stage`, `status`, `type`, `critical_path`, `environment`, `provider_mode`, `spend_class`, `funding_gate`, `required_dependencies`, `optional_dependencies`, `scope`, `non_goals`, `security_privacy_tenant_impact`, `human_external_decisions`, `quantitative_exit_gates`, `evidence_ids`, `rollback_disable_path`, `owner`, and non-empty `reviewers`;
+- milestone: `stable_id`, `title`, `stage`, `status`, `type`, `critical_path`, `environment`, `provider_mode`, `spend_class`, `funding_gate`, `required_dependencies`, `optional_dependencies`, `scope`, `non_goals`, `security_privacy_tenant_impact`, `human_external_decisions`, `quantitative_exit_gates`, `evidence_ids`, `rollback_disable_path`, `owner`, non-empty `reviewers`, and `structured_tables`;
 - IDs: `M00`–`M22`, gate/decision/evidence identifier patterns, colon-delimited nested decision-instance IDs whose base is uppercase and whose slice slug may be lowercase kebab case, and no unrecognized fields;
 - status enum: `accepted`, `awaiting_human_acceptance`, `planned`, `in_progress`, `blocked`, `rejected`, `superseded`;
 - provider mode enum: `none`, `simulator`, `free_or_credit_feasibility`, `funded_staging`, `real_supervised`, `real_scaled`;
@@ -2328,9 +2378,9 @@ Add jsonschema 4.26.0 to `THIRD_PARTY_LICENSE_REGISTER.md` with its MIT license,
 
 Add these exact catalog schemas:
 
-- `quality-gates.schema.json`: top-level version and unique gate array; each gate requires `id`, `status` (`inherited_authoritative`, `cr_accepted`, `planned_freeze`, `superseded`), `metric`, comparator (`gte`, `lte`, `gt`, `lt`, `eq`, `range`, `all`), comparator-specific typed threshold, nullable minimum sample, strata, applicability, authoritative source, owner, blocking behavior, evidence IDs, and revalidation trigger.
-- `human-decisions.schema.json`: version, deterministic `as_of_date`, and unique decision array; each decision requires ID, scope, status (`unresolved`, `pending_evidence`, `accepted`, `rejected`, `expired`, `superseded`), owner, approver role, evidence IDs, blocked milestones, decision wording, rollback consequence, non-empty revalidation triggers, nullable expiry date, and either an ISO calendar due date or explicit milestone-entry due boundary. Slice instances repeat status/evidence/expiry/rollback independently.
-- `evidence-index.schema.json`: version and unique evidence array; each entry requires ID, status (`planned`, `pending_human`, `verified`, `stale`, `rejected`, `superseded`), nullable repository-relative path/SHA-256/verified date/reviewer, source, owner, expiry/currentness fields, non-empty revalidation triggers, rollback/disable consequence, nullable status reason, and milestone/gate/decision references. Apply the approved status-conditional field rules above.
+- `quality-gates.schema.json`: version `2.0.0`, deterministic `as_of_date`, and unique gate array; each gate requires `id`, `status` (`inherited_authoritative`, `cr_accepted`, `planned_freeze`, `superseded`), `metric`, comparator (`gte`, `lte`, `gt`, `lt`, `eq`, `range`, `all`), the exact comparator-specific threshold union, typed `minimum_sample` list, strata, applicability, authoritative source, owner, blocking behavior, evidence IDs, and revalidation trigger.
+- `human-decisions.schema.json`: version `2.0.0`, deterministic `as_of_date`, and unique decision array; each decision requires ID, scope, status (`unresolved`, `pending_evidence`, `accepted`, `rejected`, `expired`, `superseded`), owner, approver role, evidence IDs, blocked milestones, decision wording, rollback consequence, non-empty revalidation triggers, nullable expiry date, either an ISO calendar due date or explicit milestone-entry due boundary, and nullable `security_review`. Slice instances repeat status/evidence/expiry/rollback independently.
+- `evidence-index.schema.json`: version `2.0.0`, deterministic `as_of_date`, and unique evidence array; each entry requires ID, status (`planned`, `pending_human`, `verified`, `stale`, `rejected`, `superseded`), nullable repository-relative path/SHA-256/verified date/reviewer, source, owner, expiry/currentness fields, non-empty revalidation triggers, rollback/disable consequence, nullable status reason/supersession, and milestone/gate/decision references. Apply the approved exact status-conditional field matrix above.
 
 Every schema sets `additionalProperties: false`, validates its own `$schema` and
 `$id`, and is itself checked with `Draft202012Validator.check_schema`. Schemas
@@ -2506,7 +2556,7 @@ def test_human_and_machine_m02_m22_contracts_are_exactly_equal(self) -> None:
         "optional_dependencies", "scope", "non_goals",
         "security_privacy_tenant_impact", "human_external_decisions",
         "quantitative_exit_gates", "evidence_ids", "rollback_disable_path",
-        "owner", "reviewers",
+        "owner", "reviewers", "structured_tables",
     )
     for stable_id, contract in contracts.items():
         for field in comparable:
