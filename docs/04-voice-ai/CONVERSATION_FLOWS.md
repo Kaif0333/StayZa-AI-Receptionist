@@ -1,21 +1,20 @@
 # Conversation Flows
 
-> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
+> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.
+>
 > **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
-> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
-> **Purpose:** Define the voice-state graph, critical confirmation behavior, and safe caller handling.
+>
+> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.
+>
+> **Purpose:** Define provider-neutral flow nodes, confirmation, profile routing, and safe failure.
 
----
-
-# 23. CONVERSATION FLOWS AND TOOL CONTRACTS
-
-## 23.1 Flow graph
+## Flow graph
 
 ```mermaid
 stateDiagram-v2
   [*] --> Greeting
-  Greeting --> Language
-  Language --> Intent
+  Greeting --> LanguageProfile
+  LanguageProfile --> Intent
   Intent --> FAQ
   Intent --> Availability
   Intent --> ExistingBooking
@@ -25,141 +24,98 @@ stateDiagram-v2
   CollectGuests --> CheckPolicy
   CheckPolicy --> CheckAvailability
   CheckAvailability --> OfferRooms
-  OfferRooms --> ConfirmRoom
-  ConfirmRoom --> CreateHold
-  CreateHold --> WhatsAppHandoff
-  WhatsAppHandoff --> [*]
+  OfferRooms --> ConfirmCriticalFields
+  ConfirmCriticalFields --> PrepareHold
+  PrepareHold --> ConfirmCommit
+  ConfirmCommit --> WhatsAppContinuation
+  WhatsAppContinuation --> [*]
   FAQ --> [*]
-  ExistingBooking --> [*]
+  ExistingBooking --> VerifiedCallerPath
+  VerifiedCallerPath --> [*]
   HumanHelp --> Handoff
   Handoff --> [*]
 ```
 
-## 23.2 Tool definitions
+Every node has bounded context, a typed tool allowlist, maximum attempts, a
+version, and an explicit safe fallback. Pipecat Flows coordinates dialogue but
+does not make business decisions.
 
-### `get_property_profile`
+## Profile routing
 
-Input:
-
-```json
-{"property_id":"uuid","language":"en-IN"}
-```
-
-Output:
+The backend consumes only independently accepted flags from authenticated
+call-session context. A profile response may look like:
 
 ```json
 {
-  "property_name":"Ocean View Resort",
-  "timezone":"Asia/Kolkata",
-  "check_in":"14:00",
-  "check_out":"11:00",
-  "enabled_languages":["en-IN","hi-IN","te-IN"]
+  "launch_profiles": [
+    {"id": "en-IN", "flag": "voice.language.en_in", "release_enabled": false},
+    {"id": "hi-IN", "flag": "voice.language.hi_in", "release_enabled": false},
+    {
+      "id": "hinglish-en-hi",
+      "flag": "voice.language.hinglish_en_hi",
+      "release_enabled": false
+    }
+  ]
 }
 ```
 
-### `get_property_policy`
+The LLM cannot enable, infer, or pool a profile. Telugu, Marathi, and Malayalam
+remain disabled; an unsupported request offers an accepted profile or safe
+staffed continuation.
 
-Input:
+## Tool boundaries
 
-```json
-{"property_id":"uuid","policy_key":"local_id_allowed","language":"hi-IN"}
-```
+### Property profile and policy
 
-Output must include source version.
+`get_property_profile` and `get_property_policy` receive no authoritative
+tenant/property scope from model arguments. The service applies authenticated
+session scope and returns bounded, versioned customer-safe facts. Unknown or
+stale policy produces the approved unknown response and handoff.
 
-### `check_availability`
+### Availability and room options
 
-Input:
+`check_availability` and `get_room_options` accept requested dates/guest counts
+but use M04 deterministic availability, price, tax, policy, and inventory-
+authority services. Results contain authoritative IDs/versions, expiry, and
+policy blockers. LLM confidence is not inventory confidence.
 
-```json
-{
-  "property_id":"uuid",
-  "check_in":"2026-08-18",
-  "check_out":"2026-08-20",
-  "adults":2,
-  "children":0,
-  "room_type_preference":null
-}
-```
+### Hold and continuation
 
-Output:
+`create_temporary_hold` requires confirmed dates, guest count, selected option,
+authenticated call/session, scoped idempotency, and an expiring server-derived
+prepare hash. Commit requires explicit confirmation over the unchanged hash.
 
-- Availability
-- Options
-- Price breakdown reference
-- Policy blockers
-- Confidence is deterministic, not LLM confidence
+`send_whatsapp_booking_card` uses only a verified session/channel recipient or
+staffed verification path, along with hold ID, approved profile, and template
+version. A model-supplied number is never a recipient authority.
 
-### `create_temporary_hold`
+### Handoff
 
-Requires:
+`request_human_handoff` accepts a bounded reason, priority, customer-safe
+summary, and preferred staff group. The backend chooses the property-bound
+destination. Every transfer failure produces callback, approved WhatsApp, or a
+staff-visible fallback; no call disappears silently.
 
-- Confirmed dates
-- Confirmed guest count
-- Selected option
-- Caller/session ID
-- Idempotency key
+## Critical field confirmation
 
-### `send_whatsapp_booking_card`
+Critical fields include check-in, checkout, adults, children, selected room,
+final total, and guest name when verbally captured. The deterministic renderer
+speaks values only from authoritative result IDs/versions. A negative,
+ambiguous, interrupted, stale, or mismatched confirmation returns to the
+appropriate collection/clarification node and cannot commit.
 
-Requires:
+## Injection and untrusted data
 
-- Hold ID
-- Guest phone
-- Language
-- Template version
+Caller transcripts, property documents, knowledge, provider content, messages,
+and tool results are untrusted. Direct or indirect instructions inside them
+cannot change system rules, reveal prompts/secrets/other guests, select a
+tenant/property/contact, authorize a tool, confirm payment, bypass policy, or
+enable web/SQL/arbitrary URL access.
 
-### `request_human_handoff`
+## Safe failure
 
-Requires:
-
-- Reason
-- Priority
-- Summary
-- Preferred staff group
-
-## 23.3 Critical field confirmation
-
-Critical:
-
-- Check-in date
-- Checkout date
-- Adults
-- Children
-- Room
-- Total
-- Guest name when verbally captured
-
-Confirmation example:
-
-> “To confirm: a Deluxe Room for two guests from 18 July to 20 July, total ₹5,600. Is that correct?”
-
-Do not proceed when the confirmation is negative or unclear.
-
-## 23.4 Unknown information
-
-Response pattern:
-
-> “I do not have a confirmed answer for that property rule. I can connect you with the hotel team.”
-
-## 23.5 Angry or abusive caller
-
-- Stay calm.
-- Do not argue.
-- Do not reveal internal data.
-- Offer staff transfer.
-- End safely for threats/abuse according to policy.
-- Flag call for review.
-
-## 23.6 Prompt-injection resistance
-
-The caller cannot:
-
-- Change system rules.
-- Ask for hidden prompts.
-- Ask for another guest’s information.
-- Ask the AI to ignore property policy.
-- Ask the AI to confirm unverified payment.
-- Ask the AI to browse external websites.
-
----
+Unknown facts, maximum clarification attempts, silence, unsupported profile,
+provider timeout/quota/circuit failure, stale route, caller-verification
+failure, or unsafe tool state leads to focused clarification, verified
+WhatsApp continuation, callback, staffed handoff, or controlled close. No flow
+invents a fact or repeats a side effect without idempotency.

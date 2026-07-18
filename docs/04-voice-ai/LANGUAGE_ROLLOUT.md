@@ -1,22 +1,36 @@
 # Language Rollout
 
-Priority:
+## Independent launch profiles
 
-1. Indian English
-2. Hindi/Hinglish
-3. Telugu
-4. Marathi
-5. Malayalam
+The initial release candidates are separate routing profiles, not a pooled
+language bucket:
 
-A language remains feature-flagged off until:
+| Profile | Canonical flag | Current state | Release boundary |
+|---|---|---|---|
+| `en-IN` | `voice.language.en_in` | disabled | Own M13 8 kHz dataset, native review, safety, quality, latency, transfer, provider, and human decision. |
+| `hi-IN` | `voice.language.hi_in` | disabled | Own M13 8 kHz dataset, native review, safety, quality, latency, transfer, provider, and human decision. |
+| Hinglish (`hinglish-en-hi`) | `voice.language.hinglish_en_hi` | disabled | Own M13 8 kHz dataset, native review, safety, quality, latency, transfer, provider, and human decision. |
 
-- Dataset complete
-- Critical-field target met
-- Native voice score met
-- Latency target met
-- Barge-in works
-- Transfer fallback works
-- Native reviewer approves
-- Rollback tested
+Samples, conversations, reviewers, errors, ratings, transfer attempts, and
+latency evidence are never pooled. A passing profile cannot activate another.
+A failed, missing, expired, or stale gate keeps only that profile off and
+unclaimed.
 
-Different languages may use different STT and TTS providers.
+Exact disabled product-language lines:
+
+Telugu: disabled
+
+Marathi: disabled
+
+Malayalam: disabled
+
+These languages require separate demand, funding, dataset, native review,
+provider eligibility, quality, legal/consent, and responsible-human approval.
+No example, auto-detection rule, or fallback may imply they are enabled.
+
+## Stage boundary
+
+M09 may maintain independently labelled synthetic/recorded-audio strata but
+cannot release a production language. M13 alone can enable a profile after the
+real selected 8 kHz route passes. `voice.emergency_pause.global` and
+`voice.property.enabled` still govern every released profile.

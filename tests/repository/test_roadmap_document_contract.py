@@ -77,12 +77,8 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertIn("Milestone 1 acceptance is pending", status)
 
     def test_public_experience_is_no_login_and_lead_data_is_minimized(self) -> None:
-        ia = (ROOT / "docs/02-design/INFORMATION_ARCHITECTURE.md").read_text(
-            encoding="utf-8"
-        )
-        copy = (ROOT / "docs/02-design/CONTENT_DESIGN_AND_COPY.md").read_text(
-            encoding="utf-8"
-        )
+        ia = (ROOT / "docs/02-design/INFORMATION_ARCHITECTURE.md").read_text(encoding="utf-8")
+        copy = (ROOT / "docs/02-design/CONTENT_DESIGN_AND_COPY.md").read_text(encoding="utf-8")
         prd = (ROOT / "docs/01-product/PRD.md").read_text(encoding="utf-8")
         self.assertIn("No login is required", ia)
         self.assertIn("Login routes existing customers", ia)
@@ -103,9 +99,9 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertIn("Milestone 2 remains unaccepted", prd)
 
     def test_current_public_price_values_remain_visible_hypotheses(self) -> None:
-        pricing = (
-            ROOT / "docs/01-product/PRICING_BILLING_AND_UNIT_ECONOMICS.md"
-        ).read_text(encoding="utf-8")
+        pricing = (ROOT / "docs/01-product/PRICING_BILLING_AND_UNIT_ECONOMICS.md").read_text(
+            encoding="utf-8"
+        )
         for value in (
             "₹4,999",
             "₹9,999",
@@ -122,12 +118,10 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertIn("does not authorize automatic production activation", pricing)
 
     def test_launch_wedge_is_explicitly_a_discovery_hypothesis(self) -> None:
-        charter = (ROOT / "docs/01-product/PRODUCT_CHARTER.md").read_text(
+        charter = (ROOT / "docs/01-product/PRODUCT_CHARTER.md").read_text(encoding="utf-8")
+        metrics = (ROOT / "docs/01-product/GOALS_AND_SUCCESS_METRICS.md").read_text(
             encoding="utf-8"
         )
-        metrics = (
-            ROOT / "docs/01-product/GOALS_AND_SUCCESS_METRICS.md"
-        ).read_text(encoding="utf-8")
         self.assertIn("candidate launch wedge", charter)
         self.assertIn("15–50 rooms", charter)
         self.assertIn("not a validated public market claim", charter)
@@ -140,9 +134,9 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertIn("Evidence status: unverified", metrics)
 
     def test_every_named_metric_has_complete_seven_field_contract(self) -> None:
-        metrics = (
-            ROOT / "docs/01-product/GOALS_AND_SUCCESS_METRICS.md"
-        ).read_text(encoding="utf-8")
+        metrics = (ROOT / "docs/01-product/GOALS_AND_SUCCESS_METRICS.md").read_text(
+            encoding="utf-8"
+        )
         expected_metrics = {
             "M02 discovery and commercial samples": (
                 "Owner/manager discovery",
@@ -184,9 +178,9 @@ class RoadmapDocumentContractTest(unittest.TestCase):
                 self.assertEqual(tuple(rows), expected)
 
     def test_metric_contract_preserves_authoritative_targets_and_samples(self) -> None:
-        metrics = (
-            ROOT / "docs/01-product/GOALS_AND_SUCCESS_METRICS.md"
-        ).read_text(encoding="utf-8")
+        metrics = (ROOT / "docs/01-product/GOALS_AND_SUCCESS_METRICS.md").read_text(
+            encoding="utf-8"
+        )
         discovery = self._metric_rows(metrics, "M02 discovery and commercial samples")
         expected_m02_samples = {
             "Owner/manager discovery": "15–20 interviews",
@@ -194,8 +188,7 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             "Operational baseline": "at least five baseline properties",
             "Same-wedge intent": "three same-wedge LOIs",
             "Technical pilotability": (
-                "at least two properties pilotable without a new complex inventory "
-                "integration"
+                "at least two properties pilotable without a new complex inventory integration"
             ),
         }
         for metric, sample in expected_m02_samples.items():
@@ -230,9 +223,9 @@ class RoadmapDocumentContractTest(unittest.TestCase):
                     self.assertIn(value, row_text)
 
     def test_human_requirement_matrix_preserves_all_stable_ids(self) -> None:
-        matrix = (
-            ROOT / "docs/01-product/REQUIREMENTS_TRACEABILITY_MATRIX.md"
-        ).read_text(encoding="utf-8")
+        matrix = (ROOT / "docs/01-product/REQUIREMENTS_TRACEABILITY_MATRIX.md").read_text(
+            encoding="utf-8"
+        )
         requirement_ids = re.findall(r"\| (REQ-\d{3}) \|", matrix)
         self.assertEqual(
             requirement_ids,
@@ -241,6 +234,309 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         for milestone in ("M02", "M03", "M10", "M16", "M17"):
             self.assertIn(milestone, matrix)
         self.assertIn("planned and unverified", matrix)
+
+    def test_voice_work_is_synthetic_before_funded_provider_slices(self) -> None:
+        spec = (ROOT / "docs/04-voice-ai/VOICE_AI_SPEC.md").read_text(encoding="utf-8")
+        providers = (ROOT / "docs/03-architecture/PROVIDER_ADAPTERS.md").read_text(encoding="utf-8")
+        self.assertIn("Milestone 9", spec)
+        self.assertIn("synthetic and recorded-audio evaluation", spec)
+        self.assertIn("licensed, manifest-hashed recorded fixtures", spec)
+        self.assertIn("Milestone 12", providers)
+        self.assertIn("independent funded adapter slice", providers)
+        self.assertIn("PROVIDER-D-ELIGIBILITY", providers)
+        self.assertIn("selects no production provider", providers)
+
+    def test_m12_has_exactly_six_independent_real_provider_slices(self) -> None:
+        providers = (ROOT / "docs/03-architecture/PROVIDER_ADAPTERS.md").read_text(encoding="utf-8")
+        integrations = (ROOT / "docs/03-architecture/INTEGRATION_CONTRACTS.md").read_text(
+            encoding="utf-8"
+        )
+        for slice_name in (
+            "telephony-transfer",
+            "streaming-stt",
+            "exact-id-text-llm",
+            "streaming-tts",
+            "whatsapp",
+            "property-payment",
+        ):
+            with self.subTest(slice_name=slice_name):
+                self.assertIn(slice_name, providers)
+                self.assertIn(slice_name, integrations)
+        for field in (
+            "activation owner",
+            "INR cap",
+            "expiry",
+            "quota alert",
+            "shutoff/fallback",
+            "terms",
+            "data region",
+            "exact IDs",
+            "normalized errors",
+            "latency",
+            "usage",
+            "circuit state",
+            "rollback",
+            "evidence",
+        ):
+            with self.subTest(field=field):
+                self.assertIn(field, providers)
+                self.assertIn(field, integrations)
+        self.assertIn("real email and SMS are not Milestone 12 slices", integrations)
+
+    def test_provider_research_is_dated_candidate_only(self) -> None:
+        matrix = (ROOT / "docs/04-voice-ai/STT_TTS_LLM_TELEPHONY.md").read_text(encoding="utf-8")
+        for candidate in (
+            "AssemblyAI",
+            "Deepgram",
+            "ElevenLabs",
+            "Gemini",
+            "Azure",
+            "Google Chirp",
+            "Cartesia",
+            "Smallest",
+            "OpenAI",
+            "Anthropic",
+            "Exotel",
+        ):
+            with self.subTest(candidate=candidate):
+                self.assertIn(candidate, matrix)
+        self.assertIn("checked_at: 2026-07-18", matrix)
+        self.assertIn("candidate", matrix)
+        self.assertIn("not_selected", matrix)
+        self.assertIn("unknown_pending_revalidation", matrix)
+        self.assertIn("simulator and licensed recorded fixtures", matrix)
+        self.assertIn("₹0 incremental recurring spend", matrix)
+        self.assertIn("free quota is not no-card or no-billing eligibility", matrix)
+        self.assertIn("synthetic, non-sensitive data only", matrix)
+        self.assertNotIn("Primary live conversation model", matrix)
+        self.assertNotIn("Primary production candidate", matrix)
+
+    def test_sarvam_is_only_an_optional_challenger(self) -> None:
+        matrix = (ROOT / "docs/04-voice-ai/STT_TTS_LLM_TELEPHONY.md").read_text(encoding="utf-8")
+        self.assertIn("Sarvam", matrix)
+        self.assertIn("optional India-focused challenger", matrix)
+        self.assertIn("blinded", matrix)
+        self.assertIn("does not select or replace", matrix)
+
+    def test_canonical_activation_flags_are_frozen_and_default_off(self) -> None:
+        strategy = (ROOT / "docs/03-architecture/FEATURE_FLAG_STRATEGY.md").read_text(
+            encoding="utf-8"
+        )
+        providers = (ROOT / "docs/03-architecture/PROVIDER_ADAPTERS.md").read_text(encoding="utf-8")
+        rollout = (ROOT / "docs/04-voice-ai/LANGUAGE_ROLLOUT.md").read_text(encoding="utf-8")
+        runtime = (ROOT / "docs/04-voice-ai/VOICE_RUNTIME_ARCHITECTURE.md").read_text(
+            encoding="utf-8"
+        )
+        flags = (
+            "voice.emergency_pause.global",
+            "voice.property.enabled",
+            "voice.language.en_in",
+            "voice.language.hi_in",
+            "voice.language.hinglish_en_hi",
+            "voice.provider_route.telephony_transfer",
+            "voice.provider_route.streaming_stt",
+            "voice.provider_route.exact_id_text_llm",
+            "voice.provider_route.streaming_tts",
+            "voice.transfer.enabled",
+            "messaging.whatsapp.real_enabled",
+            "payments.property.real_enabled",
+            "booking.auto_confirmation.enabled",
+            "messaging.email.real_enabled",
+            "messaging.sms.real_enabled",
+        )
+        for flag in flags:
+            with self.subTest(flag=flag):
+                self.assertIn(f"`{flag}`", strategy)
+        for flag in flags[5:9]:
+            self.assertIn(f"`{flag}`", providers)
+        for flag in flags[2:5]:
+            self.assertIn(f"`{flag}`", rollout)
+        self.assertIn("`voice.emergency_pause.global`", runtime)
+        self.assertIn("default `off`", strategy)
+
+    def test_language_profiles_release_independently_over_real_8khz_audio(self) -> None:
+        rollout = (ROOT / "docs/04-voice-ai/LANGUAGE_ROLLOUT.md").read_text(encoding="utf-8")
+        evaluation = (ROOT / "docs/04-voice-ai/VOICE_EVALUATION_PLAN.md").read_text(
+            encoding="utf-8"
+        )
+        for profile in ("en-IN", "hi-IN", "Hinglish"):
+            self.assertIn(profile, rollout)
+        for disabled in ("Telugu", "Marathi", "Malayalam"):
+            self.assertIn(f"{disabled}: disabled", rollout)
+        flows = (ROOT / "docs/04-voice-ai/CONVERSATION_FLOWS.md").read_text(encoding="utf-8")
+        self.assertNotIn('"enabled_languages":["en-IN","hi-IN","te-IN"]', flows)
+        self.assertIn(
+            "dataset and reviewer minima apply independently to each enabled routing profile",
+            evaluation,
+        )
+        self.assertIn("real selected telephony route", evaluation)
+        self.assertIn("8 kHz", evaluation)
+        self.assertIn("95%", evaluation)
+        self.assertIn("50 controlled attempts", evaluation)
+        self.assertIn("zero silent loss", evaluation)
+
+    def test_voice_release_thresholds_and_active_call_protection_are_preserved(
+        self,
+    ) -> None:
+        evaluation = (ROOT / "docs/04-voice-ai/VOICE_EVALUATION_PLAN.md").read_text(
+            encoding="utf-8"
+        )
+        budget = (ROOT / "docs/04-voice-ai/VOICE_COST_AND_LATENCY_BUDGET.md").read_text(
+            encoding="utf-8"
+        )
+        for threshold in (
+            "500 utterances",
+            "100 complete booking conversations",
+            "20 native reviewers",
+            "4.3/5",
+            "99%",
+            "zero incorrect confirmed bookings",
+            "1.2 seconds",
+            "2.5 seconds",
+        ):
+            self.assertIn(threshold, evaluation)
+        self.assertIn("active call is never cut", budget)
+        self.assertIn("next new call or session", budget)
+
+    def test_webhook_contracts_fail_closed_and_have_staged_evidence(self) -> None:
+        webhooks = (ROOT / "docs/03-architecture/WEBHOOK_CONTRACTS.md").read_text(encoding="utf-8")
+        for control in (
+            "raw body",
+            "signature verification before parsing",
+            "timestamp and replay window",
+            "deduplication and idempotency",
+            "tenant, property, and provider binding",
+            "key rotation",
+            "body-size limit",
+            "redirect",
+            "DNS",
+            "credentials in URLs",
+            "private, loopback, link-local, or metadata IP",
+        ):
+            self.assertIn(control, webhooks)
+        self.assertIn("`EVID-M07-WEBHOOK-SECURITY-SIMULATOR`", webhooks)
+        self.assertIn("`EVID-M12-WEBHOOK-SECURITY-REAL-SLICE`", webhooks)
+
+    def test_webhook_intake_is_durable_before_success(self) -> None:
+        webhooks = (ROOT / "docs/03-architecture/WEBHOOK_CONTRACTS.md").read_text(encoding="utf-8")
+        self.assertIn("verified raw event", webhooks)
+        self.assertIn("persisted before success", webhooks)
+        self.assertIn("fail so the provider retries", webhooks)
+        self.assertIn("compressed and decompressed", webhooks)
+        self.assertIn("retry and reconciliation horizon", webhooks)
+
+    def test_prompt_and_tool_activation_requires_regression_evidence(self) -> None:
+        policy = (ROOT / "docs/04-voice-ai/PROMPT_AND_GUARDRAIL_POLICY.md").read_text(
+            encoding="utf-8"
+        )
+        registry = (ROOT / "docs/04-voice-ai/PROMPT_REGISTRY.md").read_text(encoding="utf-8")
+        tools = (ROOT / "docs/04-voice-ai/TOOL_CONTRACTS.md").read_text(encoding="utf-8")
+        for control in (
+            "direct and indirect prompt injection",
+            "tenant-bound context",
+            "secret and PII exclusion",
+            "output minimization",
+            "provider retention and training terms",
+            "redaction",
+        ):
+            self.assertIn(control, policy)
+        for control in ("version", "rollback", "disable flag"):
+            self.assertIn(control, registry)
+        self.assertIn("`EVID-M09-PROMPT-TOOL-REGRESSION`", registry)
+        for control in (
+            "allowlist",
+            "typed input and output schema",
+            "service identity",
+            "authorization",
+            "idempotency",
+            "bounded output",
+        ):
+            self.assertIn(control, tools)
+        self.assertIn("`EVID-M12-LLM-PROVIDER-ACTIVATION`", tools)
+
+    def test_voice_truth_is_session_bound_and_verified_before_tts(self) -> None:
+        runtime = (ROOT / "docs/04-voice-ai/VOICE_RUNTIME_ARCHITECTURE.md").read_text(
+            encoding="utf-8"
+        )
+        tools = (ROOT / "docs/04-voice-ai/TOOL_CONTRACTS.md").read_text(encoding="utf-8")
+        self.assertIn("authenticated call-session context", runtime)
+        self.assertIn(
+            "STT -> text LLM -> deterministic speech-plan and fact verifier -> "
+            "critical-response renderer -> streaming TTS",
+            runtime,
+        )
+        self.assertIn("authoritative result identifier and version", runtime)
+        self.assertIn("never from model-supplied scope", tools)
+        self.assertIn("read -> prepare -> confirm -> commit", tools)
+        self.assertIn("expiring server-derived hash", tools)
+
+    def test_guest_specific_voice_flows_require_verified_caller_path(self) -> None:
+        flows = (ROOT / "docs/04-voice-ai/VOICE_FLOW_CATALOG.md").read_text(encoding="utf-8")
+        self.assertIn("caller ID is not authentication", flows)
+        self.assertIn("generic non-enumerating response", flows)
+        self.assertIn("approved verified channel or staffed verification path", flows)
+        self.assertIn("does not add a paid OTP service", flows)
+        self.assertIn("model-supplied WhatsApp number", flows)
+
+    def test_voice_evaluation_assets_are_provenance_and_consent_bound(self) -> None:
+        dataset = (ROOT / "docs/04-voice-ai/VOICE_DATASET_SPEC.md").read_text(encoding="utf-8")
+        for control in (
+            "provenance",
+            "consent",
+            "licence",
+            "permitted use",
+            "access boundary",
+            "manifest hash",
+            "retention and deletion",
+        ):
+            self.assertIn(control, dataset)
+        self.assertIn("custom and cloned voices remain disabled", dataset)
+        self.assertIn("speaker rights", dataset)
+        self.assertIn("legal review", dataset)
+        self.assertIn("TTS-slice eligibility", dataset)
+
+    def test_required_m09_and_m12_security_evidence_stays_planned(self) -> None:
+        documents = "\n".join(
+            path.read_text(encoding="utf-8")
+            for path in (
+                ROOT / "docs/03-architecture/PROVIDER_ADAPTERS.md",
+                ROOT / "docs/03-architecture/WEBHOOK_CONTRACTS.md",
+                ROOT / "docs/04-voice-ai/PROMPT_REGISTRY.md",
+                ROOT / "docs/04-voice-ai/TOOL_CONTRACTS.md",
+                ROOT / "docs/04-voice-ai/VOICE_AI_SPEC.md",
+            )
+        )
+        evidence_ids = (
+            "EVID-M09-PROMPT-TOOL-REGRESSION",
+            "EVID-M09-PROVIDER-FAILURE-SIMULATION",
+            "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+            "EVID-M12-LLM-PROVIDER-ACTIVATION",
+        )
+        for evidence_id in evidence_ids:
+            with self.subTest(evidence_id=evidence_id):
+                self.assertIn(f"`{evidence_id}`: `planned`", documents)
+                evidence_lines = [line for line in documents.splitlines() if evidence_id in line]
+                self.assertTrue(evidence_lines)
+                self.assertFalse(
+                    any("`verified`" in line for line in evidence_lines),
+                    evidence_lines,
+                )
+
+    def test_first_pilot_architecture_does_not_require_early_n8n_or_scale_out(
+        self,
+    ) -> None:
+        for relative in (
+            "docs/03-architecture/SYSTEM_ARCHITECTURE.md",
+            "docs/03-architecture/SUBDOMAIN_AND_NETWORK_ARCHITECTURE.md",
+        ):
+            document = (ROOT / relative).read_text(encoding="utf-8")
+            with self.subTest(relative=relative):
+                self.assertIn("n8n is not a first-pilot prerequisite", document)
+                self.assertIn("compact compatible compute", document)
+                self.assertIn("voice worker is independently controllable", document)
+                self.assertNotIn("n8n Main + Workers", document)
+                self.assertNotIn("At least two API/web instances", document)
+
 
 if __name__ == "__main__":
     unittest.main()

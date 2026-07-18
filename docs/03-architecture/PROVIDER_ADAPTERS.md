@@ -1,223 +1,133 @@
 # Provider Adapter Architecture
 
-> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
+> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.
+>
 > **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
-> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
-> **Purpose:** Define replaceable STT, TTS, LLM, telephony, messaging, payment, email, SMS, and storage providers.
+>
+> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.
+>
+> **Purpose:** Define replaceable provider boundaries without selecting or activating a production provider.
 
----
+## Status and sequencing
 
-# 22. STT, TTS, LLM, TELEPHONY, AND PROVIDER ROUTING
+This document selects no production provider. Every researched route is a
+`candidate` with selection state `not_selected`; dynamic facts require dated
+official-source revalidation before any funded test or activation.
 
-Provider choices are production defaults, not permanent lock-in. All dynamic provider facts must be revalidated before live activation.
+- Milestone 9 uses deterministic simulators plus licensed, manifest-hashed
+  recorded fixtures. Free or credit-backed endpoints are non-binding and may
+  receive synthetic, non-sensitive data only when their terms permit it.
+- Milestone 12 owns one independent funded adapter slice for each of six real
+  capabilities. Passing one slice never activates or supplies evidence for
+  another.
+- Milestone 13 evaluates an accepted funded route over real 8 kHz telephone
+  audio per independently released `en-IN`, `hi-IN`, or Hinglish profile.
 
-## 22.1 Provider-adapter interfaces
+## Provider interfaces
 
-Create:
+Create provider-neutral interfaces for:
 
 - `STTProvider`
 - `TTSProvider`
 - `LLMProvider`
 - `TelephonyProvider`
 - `WhatsAppProvider`
-- `PaymentProvider`
+- `PropertyPaymentProvider`
+- `PlatformBillingProvider`
 - `EmailProvider`
 - `SMSProvider`
 - `StorageProvider`
 
-Every adapter supports:
+Adapters translate transport and provider behavior only. They cannot decide
+availability, price, tax, policy, holds, bookings, payment state, refunds,
+permissions, inventory, consent, or language release.
 
-- Health check
-- Timeout
-- Retry classification
-- Usage/cost reporting
-- Error normalization
-- Provider request ID
-- Circuit-breaker state
-- Model/voice identifier
-- Data-region metadata where relevant
+## Milestone 12 independent funded slices
 
-## 22.2 STT production baseline
+Every row begins disabled, `candidate`, and `not_selected`. Its nested
+`PROVIDER-D-ELIGIBILITY` decision, evidence, credentials, and flag are
+independent.
 
-Initial candidates:
+| Slice | Decision | Canonical flag | Default/fallback |
+|---|---|---|---|
+| `telephony-transfer` | `PROVIDER-D-ELIGIBILITY:telephony-transfer` | `voice.provider_route.telephony_transfer` | Off; simulator, callback, WhatsApp, or staffed handling. |
+| `streaming-stt` | `PROVIDER-D-ELIGIBILITY:streaming-stt` | `voice.provider_route.streaming_stt` | Off; recorded-fixture simulator or safe continuation. |
+| `exact-id-text-llm` | `PROVIDER-D-ELIGIBILITY:exact-id-llm` | `voice.provider_route.exact_id_text_llm` | Off; deterministic model simulator or staffed fallback. |
+| `streaming-tts` | `PROVIDER-D-ELIGIBILITY:streaming-tts` | `voice.provider_route.streaming_tts` | Off; licensed fixture/control audio or safe continuation. |
+| `whatsapp` | `PROVIDER-D-ELIGIBILITY:whatsapp` | `messaging.whatsapp.real_enabled` | Off; deterministic message simulator or approved manual continuation. |
+| `property-payment` | `PROVIDER-D-ELIGIBILITY:property-payment` | `payments.property.real_enabled` | Off; property-payment simulator or approved pay-at-property/staff path. |
 
-- Google Cloud Speech-to-Text V2 as the reference baseline
-- ElevenLabs Scribe Realtime as a per-language challenger
-- Azure Speech as fallback/challenger
+Real email and SMS are not Milestone 12 slices. Their flags remain off absent a
+separate funded, legal, security, consent, delivery, and responsible-human
+approval path.
 
-Target locales:
+## Required slice activation record
 
-- `en-IN`
-- `hi-IN`
-- `te-IN`
-- `mr-IN`
-- `ml-IN`
+Every slice records all of the following before a responsible human may enable
+its flag:
 
-Use adaptation or keyterms for:
+- activation owner;
+- INR cap and payment method;
+- expiry and material-change revalidation trigger;
+- quota alert and next-session enforcement;
+- tested shutoff/fallback;
+- commercial, support, exit, retention, deletion, privacy, and training terms;
+- data region and transfer boundary;
+- exact IDs for provider, account, API, SDK, route, number/sender/merchant, model, and voice where applicable;
+- normalized errors and retry classification;
+- timeout and latency observations;
+- usage and reconciled cost;
+- circuit state and health behavior;
+- rollback version and disable drill; and
+- evidence status and reference.
 
-- Property names
-- Room types
-- Guest names
-- Cities and localities
-- Landmarks
-- Aadhaar
-- Check-in and checkout
-- Deluxe
-- Suite
-- Villa
-- Property-specific terminology
+Unknown, unavailable, rate-limited, or unsupported dynamic facts are recorded
+as `unknown_pending_revalidation`; they never inherit a value from a different
+candidate or slice.
 
-Select the production primary separately for each language through StayZa’s telephony-audio benchmark. Do not assume one STT provider is best for all languages.
+## Common adapter contract
 
-## 22.3 TTS production baseline
+Every adapter exposes or records:
 
-Initial candidates:
+- bounded timeout and retry classification;
+- normalized errors without raw provider secrets or unsafe payloads;
+- provider request/event ID;
+- exact provider/model/voice/route identity, not a moving alias;
+- health and circuit-breaker state;
+- usage/cost metering attributable to organization and property;
+- quota state and alerts;
+- data-region metadata and current terms reference;
+- idempotency behavior for retryable side effects;
+- simulator behavior and contract tests; and
+- disable, fallback, rollback, and revocation behavior.
 
-- Google Cloud Chirp 3 HD locale-specific voices
-- ElevenLabs TTS challenger after revenue/approved commercial access
-- Azure locale-specific neural voices as fallback/challenger
+## Server-derived scope and deterministic authority
 
-Blind-test multiple voices per locale. Candidate voice names are evaluation inputs, not guaranteed final choices.
+Organization, property, call, service audience, enabled route, and
+authorization scope come only from authenticated server-side call-session
+context. They never come from model-supplied tool arguments, caller ID,
+provider text, or an arbitrary callback parameter. Property documents,
+knowledge retrieval, provider content, and tool results are untrusted data.
 
-The final voice may differ by language while preserving the StayZa persona:
+Adapters accept narrow, typed backend commands and return bounded normalized
+results. Critical facts reach speech only after a deterministic fact verifier
+binds them to an authoritative result identifier and version. Schema
+compliance is not factual correctness.
 
-- Native
-- Warm
-- Calm
-- Professional
-- Clear with numbers and dates
-- Natural with approved code-mixing
-- Suitable over telephone audio
+## Security and evidence gates
 
-## 22.4 LLM baseline
+- Applicable real webhook slices require
+  `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE`; its state is `planned`.
+- The exact-ID text-LLM slice requires
+  `EVID-M12-LLM-PROVIDER-ACTIVATION`; its state is `planned`.
+- M09 prompt/tool regression and provider-failure evidence remain planned:
+  `EVID-M09-PROMPT-TOOL-REGRESSION`: `planned` and
+  `EVID-M09-PROVIDER-FAILURE-SIMULATION`: `planned`.
+- Unpaid endpoints whose terms allow training or human review receive only
+  synthetic, non-sensitive data; no guest, hotel-operational, confidential, or
+  credential data is permitted.
 
-Primary live conversation model:
-
-- Provider: Gemini API
-- Fixed model ID: `gemini-3.5-flash`
-
-Background and lower-risk tasks:
-
-- Provider: Gemini API
-- Fixed model ID: `gemini-3.1-flash-lite`
-
-Premium challenger/fallback after revenue:
-
-- A current stable OpenAI model or another approved model selected through benchmark, privacy review, latency, and cost analysis
-
-Rules:
-
-- Never use a moving `latest` alias in production.
-- Pin exact model IDs.
-- Record model ID per call.
-- Use low creativity and bounded response length.
-- Require typed tool schemas and structured output where supported.
-- Do not enable web browsing, code execution, or unrestricted retrieval in live calls.
-- Real guest data must use provider terms suitable for production privacy.
-- Free tiers are limited to synthetic development/evaluation unless their production data terms are explicitly approved.
-
-## 22.5 LLM responsibilities
-
-Allowed:
-
-- Intent understanding
-- Entity interpretation
-- Natural response wording
-- Selecting an allowed tool
-- Clarification
-- Summary
-- Translation within approved languages
-
-Not allowed:
-
-- Inventory truth
-- Final price
-- Tax calculation
-- Payment truth
-- Refund or cancellation decision
-- Policy invention
-- Discount authorization
-- Direct database mutation
-- External internet research during a call
-
-## 22.6 Telephony
-
-Primary production candidate:
-
-- Exotel AgentStream for real-time bidirectional call audio, subject to account access, technical test, capacity, and commercial quotation
-
-Optional/fallback routes:
-
-- Exotel or another approved SIP/telephony route behind `TelephonyProvider`
-- A compatible secondary provider for resilience
-
-Exotel SIP trunking must be treated as a capability requiring revalidation; where official documentation labels it Alpha or limited access, it cannot be assumed production-ready without written confirmation and testing.
-
-Required capabilities:
-
-- Indian virtual number
-- Incoming call routing
-- Bidirectional audio streaming
-- Human transfer
-- Call status webhook
-- Recording control
-- Concurrency
-- DTMF where needed
-- Number masking where appropriate
-- Regional reliability
-- Commercial support
-- Observable provider call IDs
-
-## 22.7 Provider routing and failover
-
-Routing inputs:
-
-- Language
-- Property configuration
-- Provider health
-- Latency
-- Quota
-- Cost
-- Quality benchmark
-- Data-region rule
-- Experiment/feature flag
-
-Failover rules:
-
-- A failure before speaking may switch provider transparently.
-- A mid-call switch must preserve flow state and avoid repeating side-effecting tools.
-- If safe continuation is not possible, transfer or offer WhatsApp/callback.
-- Overflow must route to staff or a configured fallback; it must not silently reject the call.
-- Circuit breakers prevent repeatedly calling a degraded provider.
-
-## 22.8 Provider benchmark policy
-
-Before enabling a language, test:
-
-- Clean and 8 kHz telephone audio
-- Traffic and reception noise
-- Weak mobile-network audio
-- Male and female speakers
-- Age diversity
-- Regional accents
-- Code mixing
-- Names
-- Dates
-- Prices
-- Room terms
-- Barge-in
-- Long and short pauses
-
-Store versioned datasets, provider configuration, results, and reviewer approval.
-
-## 22.9 Free-tier and funding policy
-
-Free tiers are for:
-
-- Synthetic development
-- Internal demos
-- Provider comparison
-
-Real hotel activation requires funded, production-appropriate providers. Pilot or subscription revenue must be collected before enabling billable live traffic when founder funding is unavailable.
-
----
+Missing, rejected, expired, or stale eligibility disables only the affected
+slice and returns it to the last accepted route or deterministic simulator.
+No active call is cut for ordinary quota exhaustion; the next new session uses
+the safe route.

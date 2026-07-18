@@ -885,13 +885,13 @@
     },
     {
       "path": "docs/03-architecture/FEATURE_FLAG_STRATEGY.md",
-      "size_bytes": 792,
-      "sha256": "b3cf90b8d22e3839dd036909669367b212cfd7544a86bbb80778d9184cd4e79a"
+      "size_bytes": 3828,
+      "sha256": "9e1b9dbe87f41818b912467f5b333c59c5aa9d24f28f0a3fee2ea7f44b502f76"
     },
     {
       "path": "docs/03-architecture/INTEGRATION_CONTRACTS.md",
-      "size_bytes": 889,
-      "sha256": "24b5cc6ce05e77034e9f85566baf7ecf13f19a647c36a6c2dcc5ab9ad8b23f94"
+      "size_bytes": 3511,
+      "sha256": "abd66e7b8041c78721e465e2d853737c71647395d7ac829d5b848ea007066022"
     },
     {
       "path": "docs/03-architecture/MULTI_TENANCY_AND_RBAC.md",
@@ -905,8 +905,8 @@
     },
     {
       "path": "docs/03-architecture/PROVIDER_ADAPTERS.md",
-      "size_bytes": 5834,
-      "sha256": "5be85bd40dc58790812549f6846a91e53531f8c9a3bb86bf4c56caf8fced3ebb"
+      "size_bytes": 6198,
+      "sha256": "54b2b405371a8ba508a8960da4c523221ce292b851814a5d40cfbe19c06e92c3"
     },
     {
       "path": "docs/03-architecture/STATE_MACHINES.md",
@@ -915,83 +915,83 @@
     },
     {
       "path": "docs/03-architecture/SUBDOMAIN_AND_NETWORK_ARCHITECTURE.md",
-      "size_bytes": 7244,
-      "sha256": "f804820410cf429dbee6e86fd3708748891275e9d37fa8faa674eca3322283ac"
+      "size_bytes": 8056,
+      "sha256": "dc25791ee1f2616fec46a91bddc9275c7574c81f0aea679fee3f5dcca47fc6ad"
     },
     {
       "path": "docs/03-architecture/SYSTEM_ARCHITECTURE.md",
-      "size_bytes": 12819,
-      "sha256": "7fa5a1331acf089dba00193fa80fd9858a0ef6ae89148ce815dad4bbfab3e167"
+      "size_bytes": 15160,
+      "sha256": "3ca56eeca309c8b8d9a69ee07b565fed27c152d279a78071b56452c8eea4f2e2"
     },
     {
       "path": "docs/03-architecture/WEBHOOK_CONTRACTS.md",
-      "size_bytes": 1254,
-      "sha256": "2dcb62f15f16c5eb52237d457b53251af81c6cf8f8ba6fe8efe98c21dff728a5"
+      "size_bytes": 5410,
+      "sha256": "9c2e6e30040f4e1573f2c53726f3ffa9c1ad86a5424cfe765d53ea1e54764c2c"
     },
     {
       "path": "docs/04-voice-ai/CALL_QUALITY_MONITORING.md",
-      "size_bytes": 935,
-      "sha256": "cdc6c05100bbc517da6bcb5fe964f26d566e922b79746e563f1246616518f977"
+      "size_bytes": 2595,
+      "sha256": "75cc6f96ff233ea06c912bf597740af32da596d7babb88a2452562481a3f539c"
     },
     {
       "path": "docs/04-voice-ai/CONVERSATION_FLOWS.md",
-      "size_bytes": 3141,
-      "sha256": "83648d01e1b287010ac4bb9b6fe90441977ec9b2c15e9fe4d35db4dcec5cc3f4"
+      "size_bytes": 4570,
+      "sha256": "f0ffdb25f161f242bfcd832034b63abffb72b0f6e2709423ffed63b67c875c90"
     },
     {
       "path": "docs/04-voice-ai/LANGUAGE_ROLLOUT.md",
-      "size_bytes": 392,
-      "sha256": "0942ad065368193a4fcfa4a4ae478ee59f0232e5e54408b3509cd54d2d4b3dbb"
+      "size_bytes": 1587,
+      "sha256": "3a3213f3e872f741243a3733ebe9e203b3b217148edbb75a12316470ac825520"
     },
     {
       "path": "docs/04-voice-ai/PROMPT_AND_GUARDRAIL_POLICY.md",
-      "size_bytes": 731,
-      "sha256": "8e9168e15d7ca37871dcf7445cd0a54934b3a780dcd9a26ed3b895dbd7d97ae3"
+      "size_bytes": 2815,
+      "sha256": "180594862e8400a67527c5e9d797c545d47ac532c1c1e0e4705cc9838075c4df"
     },
     {
       "path": "docs/04-voice-ai/PROMPT_REGISTRY.md",
-      "size_bytes": 831,
-      "sha256": "bfdc6a2ed5dcd14fdc8c3174530022870803ecf405ee3fc637e5c6af7f906314"
+      "size_bytes": 1834,
+      "sha256": "009953ff19c6b1380f6d234d3e436c59cf90bb103ff647fc0963821d987a92fc"
     },
     {
       "path": "docs/04-voice-ai/STT_TTS_LLM_TELEPHONY.md",
-      "size_bytes": 5840,
-      "sha256": "264416b474f781e42b9c90126a8054e3ec2728e06de2dd375c678dbed210e36c"
+      "size_bytes": 11104,
+      "sha256": "e6348271e4f1378039a666a49c6ad760e09788584113389bbd2442d17d83efe6"
     },
     {
       "path": "docs/04-voice-ai/TOOL_CONTRACTS.md",
-      "size_bytes": 715,
-      "sha256": "4457ddbc7111a39dafdd10bd93cad4abab24c3447693a477802eb918db65a792"
+      "size_bytes": 2748,
+      "sha256": "3567f85d06d89ecd01da6bcaaa6b230f50b9e3dc12568fe30db207e0093af63b"
     },
     {
       "path": "docs/04-voice-ai/VOICE_AI_SPEC.md",
-      "size_bytes": 3455,
-      "sha256": "94a440d6072ed083f64c2ce90457db03c7adb2a5cc1e7993bdf8c1dcf754c736"
+      "size_bytes": 5525,
+      "sha256": "26b5d6b6f171ebab0ce01d004197d59f6ea14c0a7b86208e6ab31e150b143950"
     },
     {
       "path": "docs/04-voice-ai/VOICE_COST_AND_LATENCY_BUDGET.md",
-      "size_bytes": 778,
-      "sha256": "1b5456cf1d0f4ab2c19d47f1754cd176277fd51cf40e7487cd2c27a449ee808b"
+      "size_bytes": 2133,
+      "sha256": "232ad7280829632e648480459c4fe3342326c1de891e532d3081e6801f0a9cbf"
     },
     {
       "path": "docs/04-voice-ai/VOICE_DATASET_SPEC.md",
-      "size_bytes": 670,
-      "sha256": "1973bfa9952a70887b9d5bba6ff3685affa9cba1af1cf16b0dcec961583fc160"
+      "size_bytes": 2027,
+      "sha256": "8742c4fac87581e19638abcdbdccccee087e1cd92f9848f19befb7ce91cf62a8"
     },
     {
       "path": "docs/04-voice-ai/VOICE_EVALUATION_PLAN.md",
-      "size_bytes": 2078,
-      "sha256": "ff5c95b9d99c1d7df25fa65612a34f569422e5e7794ce5bdb995b75ebf623e4b"
+      "size_bytes": 4105,
+      "sha256": "2a78b101c1422267c1e570469fe520cd47b60f1b178fe4adb38c51566798d0e3"
     },
     {
       "path": "docs/04-voice-ai/VOICE_FLOW_CATALOG.md",
-      "size_bytes": 1553,
-      "sha256": "3239c116ef872072890c2800c5f1fa2dd906baa5234f6e8e94c1f8c558980e85"
+      "size_bytes": 3563,
+      "sha256": "f538bdc2772d368aa692acf5f15655b055a65f6bbd3e438663a60d43a5681743"
     },
     {
       "path": "docs/04-voice-ai/VOICE_RUNTIME_ARCHITECTURE.md",
-      "size_bytes": 3083,
-      "sha256": "d322f1603e4308cbc852319d19da5ce9e991dabbf6dcd37d5d31281ada627951"
+      "size_bytes": 5689,
+      "sha256": "314344743549a04c6c0955db79cc4c86507f001c49b6f69c6c2a6a80a0f05465"
     },
     {
       "path": "docs/05-automation-messaging/BACKGROUND_JOBS.md",
@@ -2820,8 +2820,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_document_contract.py",
-      "size_bytes": 10421,
-      "sha256": "98321b8406c6ef9fd815ae1905dad31818397dc9c88d2a11e0873861ed13e61c"
+      "size_bytes": 24106,
+      "sha256": "01aed6eabc0a6601b3ce22de51e87fec529c6cb6f0165a2d14a2b6e4b29a3727"
     },
     {
       "path": "tests/repository/test_roadmap_governance_contract.py",

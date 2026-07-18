@@ -1,223 +1,118 @@
-# STT, TTS, LLM, and Telephony Strategy
+# STT, TTS, Text LLM, and Telephony Benchmark Strategy
 
-> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
+> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.
+>
 > **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
-> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
-> **Purpose:** Define planned providers, routing, fallbacks, commercial validation, and production restrictions.
+>
+> **Research status:** benchmark input only; no production selection or activation.
+>
+> **checked_at: 2026-07-18**
 
----
+## Decision boundary
 
-# 22. STT, TTS, LLM, TELEPHONY, AND PROVIDER ROUTING
+Every route below has lifecycle status `candidate` and selection state
+`not_selected`. This ordering is an M12 benchmark plan, not provider acceptance,
+quality evidence, commercial eligibility, privacy approval, or language
+release. Dynamic facts must be revalidated from the cited official source
+before a funded test and again before activation. Any fact not established by
+the cited source is `unknown_pending_revalidation`.
 
-Provider choices are production defaults, not permanent lock-in. All dynamic provider facts must be revalidated before live activation.
+The M09 no-investment default is the deterministic simulator and licensed recorded fixtures,
+with manifest hashes and approved use rights. No paid or
+unavailable candidate can block M09. Unpaid endpoints whose terms permit model
+training or human review receive synthetic, non-sensitive data only—never
+guest, hotel-operational, confidential, credential, or production data.
+The default has ₹0 incremental recurring spend. A free quota is not no-card or no-billing eligibility;
+account, payment-method, region, privacy, quota, and commercial terms remain
+part of the independently funded slice gate.
 
-## 22.1 Provider-adapter interfaces
+## Streaming STT candidate register
 
-Create:
+| Provider / candidate | Exact ID for future evidence | Benchmark role | Lifecycle | Selection | Official source(s) | Checked at |
+|---|---|---|---|---|---|---|
+| AssemblyAI Universal-3.5 Pro Realtime | `unknown_pending_revalidation` | Funded benchmark arm for Indian-English/Hindi/Hinglish telephone strata; exact locale, streaming, pricing, quota, data terms, region, and account eligibility remain gated. | `candidate` | `not_selected` | https://www.assemblyai.com/docs/faq/language-support-for-real-time-transcription ; https://www.assemblyai.com/docs/streaming/api-spec/streaming-websocket ; https://www.assemblyai.com/blog/universal-3-5-pro-realtime ; https://www.assemblyai.com/pricing ; https://www.assemblyai.com/docs/data-retention-and-model-training | 2026-07-18 |
+| Deepgram Flux multilingual and Nova-3 | `unknown_pending_revalidation` | Independent funded challenger/hot-standby benchmark; exact model/locale/encoding, pricing, data program, quota, and region remain gated. | `candidate` | `not_selected` | https://developers.deepgram.com/docs/flux/language-prompting ; https://developers.deepgram.com/docs/flux/configuration ; https://developers.deepgram.com/docs/encoding ; https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program ; https://deepgram.com/pricing | 2026-07-18 |
+| ElevenLabs Scribe v2 Realtime | `scribe_v2_realtime` | Additional funded streaming benchmark arm; language, account, price, quota, data, region, and 8 kHz quality still require slice evidence. | `candidate` | `not_selected` | https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime | 2026-07-18 |
 
-- `STTProvider`
-- `TTSProvider`
-- `LLMProvider`
-- `TelephonyProvider`
-- `WhatsAppProvider`
-- `PaymentProvider`
-- `EmailProvider`
-- `SMSProvider`
-- `StorageProvider`
+AWS, Google speech/Chirp STT, Azure Speech, OpenAI realtime-whisper,
+Speechmatics, or another route may enter the register only after dated official
+eligibility is attached. Until then every capability, exact ID, price, quota,
+region, retention, training, and commercial term is
+`unknown_pending_revalidation`; each named route remains `candidate` and
+`not_selected`.
 
-Every adapter supports:
+STT evaluation covers exact 8 kHz/G.711 route audio, Indian names/localities,
+dates, rupee prices, room terms, accent/code mixing, noise, packet impairment,
+barge-in, endpointing, partial/final timing, confidence behavior, and safe
+failure. A score from one routing profile cannot release another.
 
-- Health check
-- Timeout
-- Retry classification
-- Usage/cost reporting
-- Error normalization
-- Provider request ID
-- Circuit-breaker state
-- Model/voice identifier
-- Data-region metadata where relevant
+## Streaming TTS candidate register
 
-## 22.2 STT production baseline
+| Provider / candidate | Exact model and voice ID for future evidence | Benchmark role | Lifecycle | Selection | Official source(s) | Checked at |
+|---|---|---|---|---|---|---|
+| Gemini 2.5 Flash TTS | `unknown_pending_revalidation` | Funded Indian-native human-likeness/pronunciation arm per profile. | `candidate` | `not_selected` | https://docs.cloud.google.com/text-to-speech/docs/gemini-tts ; https://cloud.google.com/text-to-speech/pricing | 2026-07-18 |
+| Azure Speech locale voices / Dragon HD | `unknown_pending_revalidation` | Funded locale-specific challenger; exact Indian locale/voice/streaming/region eligibility remains gated. | `candidate` | `not_selected` | https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support ; https://learn.microsoft.com/en-us/azure/ai-services/speech-service/high-definition-voices | 2026-07-18 |
+| Google Chirp 3 HD | `unknown_pending_revalidation` | Funded locale/voice challenger; exact current Indian voice IDs and streaming route remain gated. | `candidate` | `not_selected` | https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd ; https://docs.cloud.google.com/text-to-speech/docs/list-voices-and-types?hl=en ; https://cloud.google.com/text-to-speech/pricing | 2026-07-18 |
+| Cartesia current TTS models | `unknown_pending_revalidation` | Funded low-latency challenger; exact model lifecycle, locale, voice rights, and route remain gated. | `candidate` | `not_selected` | https://docs.cartesia.ai/build-with-cartesia/tts-models/latest ; https://docs.cartesia.ai/build-with-cartesia/tts-models/api-changes | 2026-07-18 |
+| ElevenLabs current TTS models | `unknown_pending_revalidation` | Funded human-likeness challenger; exact model/voice, streaming, account, and data terms remain gated. | `candidate` | `not_selected` | https://elevenlabs.io/docs/overview/models | 2026-07-18 |
+| Smallest Lightning 3.1 Pro | `unknown_pending_revalidation` | Funded Indian-voice/latency challenger; exact voice, endpoint lifecycle, commercial and data terms remain gated. | `candidate` | `not_selected` | https://docs.smallest.ai/waves/model-cards/text-to-speech/lightning-v-3-1-pro ; https://docs.smallest.ai/waves/api-reference/api-reference/text-to-speech/synthesize-lightning-v-31-speech | 2026-07-18 |
 
-Initial candidates:
+Blind-test voices separately for `en-IN`, `hi-IN`, and Hinglish over the exact
+telephone route. Deterministically normalize rupees, dates, numbers, room IDs,
+phone fragments, and policy wording. Pre-render emergency/control prompts and
+never switch voices mid-utterance. Custom or cloned voices remain disabled
+until speaker rights/consent, legal review, and the applicable TTS-slice and
+profile gates pass.
 
-- Google Cloud Speech-to-Text V2 as the reference baseline
-- ElevenLabs Scribe Realtime as a per-language challenger
-- Azure Speech as fallback/challenger
+## Text-LLM candidate register
 
-Target locales:
+| Provider / candidate label | Exact ID for future evidence | Benchmark role | Lifecycle | Selection | Official source(s) | Checked at |
+|---|---|---|---|---|---|---|
+| Gemini 3.5 Flash | `unknown_pending_revalidation` | Funded conversation benchmark arm; existence/exact stable ID, pricing, terms, strict tools, region, and production data eligibility require revalidation. | `candidate` | `not_selected` | https://ai.google.dev/gemini-api/docs/models ; https://ai.google.dev/gemini-api/docs/pricing ; https://ai.google.dev/gemini-api/terms ; https://ai.google.dev/gemini-api/docs/function-calling | 2026-07-18 |
+| Gemini 3.1 Flash Lite | `unknown_pending_revalidation` | Funded low-latency benchmark arm with the same unresolved eligibility fields. | `candidate` | `not_selected` | https://ai.google.dev/gemini-api/docs/models ; https://ai.google.dev/gemini-api/docs/pricing ; https://ai.google.dev/gemini-api/terms ; https://ai.google.dev/gemini-api/docs/function-calling | 2026-07-18 |
+| OpenAI GPT-5.6 Terra/Luna candidate labels | `unknown_pending_revalidation` | Funded challenger only if an exact current model and suitable strict-output/data terms are revalidated. | `candidate` | `not_selected` | https://developers.openai.com/api/docs/guides/function-calling#strict-mode ; https://developers.openai.com/api/docs/guides/your-data | 2026-07-18 |
+| Anthropic Claude Sonnet 5 / Haiku 4.5 candidate labels | `unknown_pending_revalidation` | Funded challenger only if exact current IDs and suitable structured-output/data terms are revalidated. | `candidate` | `not_selected` | https://platform.claude.com/docs/en/about-claude/models/overview ; https://platform.claude.com/docs/en/build-with-claude/structured-outputs | 2026-07-18 |
 
-- `en-IN`
-- `hi-IN`
-- `te-IN`
-- `mr-IN`
-- `ml-IN`
+Schema compliance is not factual correctness. Text LLMs may classify intent,
+propose typed slots, choose from an allowlist, clarify, summarize, and draft
+bounded non-critical wording. They never own inventory, price, tax, policy,
+payment, booking, discount, cancellation, refund, identity, contact, tenant,
+or permission truth. No live web, arbitrary URL, SQL, code execution,
+unrestricted retrieval, model-supplied property/contact, or unbounded tool
+output is permitted.
 
-Use adaptation or keyterms for:
+## Telephony candidate register
 
-- Property names
-- Room types
-- Guest names
-- Cities and localities
-- Landmarks
-- Aadhaar
-- Check-in and checkout
-- Deluxe
-- Suite
-- Villa
-- Property-specific terminology
+| Provider / route | Exact account/number/route IDs | Benchmark role | Lifecycle | Selection | Official source(s) | Checked at |
+|---|---|---|---|---|---|---|
+| Exotel AgentStream | `unknown_pending_revalidation` | Candidate Indian inbound streaming/transfer arm; account access, number, region, encoding, concurrency, recording control, webhooks, transfer, support, price, and commercial eligibility require funded evidence. | `candidate` | `not_selected` | https://developer.exotel.com/docs/agentstream/developer-guide | 2026-07-18 |
+| Exotel SIP capability | `unknown_pending_revalidation` | Optional route candidate; current access/status and every commercial/technical field require revalidation. | `candidate` | `not_selected` | https://developer.exotel.com/docs/sip-trunking/overview | 2026-07-18 |
 
-Select the production primary separately for each language through StayZa’s telephony-audio benchmark. Do not assume one STT provider is best for all languages.
+No telephony marketing page or successful call establishes transfer safety.
+Acceptance requires at least 95% success over at least 50 controlled attempts,
+zero silent loss, a tested staffed destination, and an approved fallback for
+every failure.
 
-## 22.3 TTS production baseline
+## Sarvam challenger boundary
 
-Initial candidates:
+Sarvam is an optional India-focused challenger only, run blinded if the owner
+funds and approves it after direct failed empirical accent/recognition
+experience with Saaras/Bulbul. It has no preference or incumbent status and
+does not select or replace any route. Sarvam Bulbul documentation is benchmark
+input at https://docs.sarvam.ai/api/getting-started/models/bulbul (checked
+2026-07-18). Exact Saaras/Bulbul IDs, STT/TTS eligibility, pricing, quota,
+terms, region, and quality are `unknown_pending_revalidation`. Status remains
+`candidate`; selection remains `not_selected`.
 
-- Google Cloud Chirp 3 HD locale-specific voices
-- ElevenLabs TTS challenger after revenue/approved commercial access
-- Azure locale-specific neural voices as fallback/challenger
+## Funding, routing, and evidence
 
-Blind-test multiple voices per locale. Candidate voice names are evaluation inputs, not guaranteed final choices.
+M12 activates only independently accepted slices with exact identities,
+owner, INR cap, expiry, quota alert, terms/region, normalized errors, latency,
+usage/cost, circuit state, rollback, webhook/prompt evidence, and tested
+shutoff/fallback. Route health, cost, or quota may affect the next new session
+only within accepted flags. An active call is never cut for ordinary quota
+exhaustion.
 
-The final voice may differ by language while preserving the StayZa persona:
-
-- Native
-- Warm
-- Calm
-- Professional
-- Clear with numbers and dates
-- Natural with approved code-mixing
-- Suitable over telephone audio
-
-## 22.4 LLM baseline
-
-Primary live conversation model:
-
-- Provider: Gemini API
-- Fixed model ID: `gemini-3.5-flash`
-
-Background and lower-risk tasks:
-
-- Provider: Gemini API
-- Fixed model ID: `gemini-3.1-flash-lite`
-
-Premium challenger/fallback after revenue:
-
-- A current stable OpenAI model or another approved model selected through benchmark, privacy review, latency, and cost analysis
-
-Rules:
-
-- Never use a moving `latest` alias in production.
-- Pin exact model IDs.
-- Record model ID per call.
-- Use low creativity and bounded response length.
-- Require typed tool schemas and structured output where supported.
-- Do not enable web browsing, code execution, or unrestricted retrieval in live calls.
-- Real guest data must use provider terms suitable for production privacy.
-- Free tiers are limited to synthetic development/evaluation unless their production data terms are explicitly approved.
-
-## 22.5 LLM responsibilities
-
-Allowed:
-
-- Intent understanding
-- Entity interpretation
-- Natural response wording
-- Selecting an allowed tool
-- Clarification
-- Summary
-- Translation within approved languages
-
-Not allowed:
-
-- Inventory truth
-- Final price
-- Tax calculation
-- Payment truth
-- Refund or cancellation decision
-- Policy invention
-- Discount authorization
-- Direct database mutation
-- External internet research during a call
-
-## 22.6 Telephony
-
-Primary production candidate:
-
-- Exotel AgentStream for real-time bidirectional call audio, subject to account access, technical test, capacity, and commercial quotation
-
-Optional/fallback routes:
-
-- Exotel or another approved SIP/telephony route behind `TelephonyProvider`
-- A compatible secondary provider for resilience
-
-Exotel SIP trunking must be treated as a capability requiring revalidation; where official documentation labels it Alpha or limited access, it cannot be assumed production-ready without written confirmation and testing.
-
-Required capabilities:
-
-- Indian virtual number
-- Incoming call routing
-- Bidirectional audio streaming
-- Human transfer
-- Call status webhook
-- Recording control
-- Concurrency
-- DTMF where needed
-- Number masking where appropriate
-- Regional reliability
-- Commercial support
-- Observable provider call IDs
-
-## 22.7 Provider routing and failover
-
-Routing inputs:
-
-- Language
-- Property configuration
-- Provider health
-- Latency
-- Quota
-- Cost
-- Quality benchmark
-- Data-region rule
-- Experiment/feature flag
-
-Failover rules:
-
-- A failure before speaking may switch provider transparently.
-- A mid-call switch must preserve flow state and avoid repeating side-effecting tools.
-- If safe continuation is not possible, transfer or offer WhatsApp/callback.
-- Overflow must route to staff or a configured fallback; it must not silently reject the call.
-- Circuit breakers prevent repeatedly calling a degraded provider.
-
-## 22.8 Provider benchmark policy
-
-Before enabling a language, test:
-
-- Clean and 8 kHz telephone audio
-- Traffic and reception noise
-- Weak mobile-network audio
-- Male and female speakers
-- Age diversity
-- Regional accents
-- Code mixing
-- Names
-- Dates
-- Prices
-- Room terms
-- Barge-in
-- Long and short pauses
-
-Store versioned datasets, provider configuration, results, and reviewer approval.
-
-## 22.9 Free-tier and funding policy
-
-Free tiers are for:
-
-- Synthetic development
-- Internal demos
-- Provider comparison
-
-Real hotel activation requires funded, production-appropriate providers. Pilot or subscription revenue must be collected before enabling billable live traffic when founder funding is unavailable.
-
----
+M13 release records exact telephony, STT, text-LLM, TTS/voice, prompt, flow,
+dataset, network, and 8 kHz route identities per profile. Documentation
+research alone cannot select, replace, or activate a provider or language.

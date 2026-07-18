@@ -1,136 +1,116 @@
 # Voice Runtime Architecture
 
-> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
+> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.
+>
 > **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
-> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
-> **Purpose:** Define the Pipecat runtime, service boundaries, session state, flow versioning, and failure handling.
+>
+> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.
+>
+> **Purpose:** Define the provider-neutral Pipecat runtime and deterministic speech boundary.
 
----
+## Milestone boundary
 
-# 21. VOICE RUNTIME ARCHITECTURE
+Milestone 9 builds and evaluates this boundary with deterministic simulators,
+synthetic audio, and licensed recorded fixtures only. Milestone 12 may replace
+one simulated capability at a time through six independently funded slices.
+Milestone 13 supplies profile-specific release evidence over an accepted real
+8 kHz route. This document selects no provider or production language.
 
-## 21.1 Core runtime
+## Core runtime
 
-Use:
+Use Python, Pipecat, Pipecat Flows, a telephony transport adapter, authenticated
+FastAPI tool service, Redis for non-authoritative ephemeral coordination, and
+PostgreSQL for durable call/evidence records. Voice workers never write booking,
+payment, policy, room, permission, or inventory tables directly.
 
-- Python
-- Pipecat
-- Pipecat Flows
-- Cascaded streaming `STT -> text LLM -> TTS`
-- Telephony transport adapter
-- FastAPI internal tool service
-- Redis for ephemeral session coordination
-- PostgreSQL for durable call records and outcomes
+The canonical truth path is:
 
-Pipecat Flows is used to divide the conversation into focused nodes with limited context and tools. It is not a substitute for deterministic business rules.
+`STT -> text LLM -> deterministic speech-plan and fact verifier -> critical-response renderer -> streaming TTS`
 
-## 21.2 Live-call pipeline
+Pipecat Flows limits each node's context, transitions, and tool allowlist. The
+text LLM can interpret intent and propose typed slots, but deterministic domain
+services validate every operational fact and side effect.
+
+## Runtime pipeline
 
 ```mermaid
 flowchart LR
-  A[Caller] --> B[Telephony Provider]
-  B --> C[Pipecat Transport]
-  C --> D[VAD / Turn Detection]
-  D --> E[STT Router]
-  E --> F[Pipecat Flow Node]
-  F --> G[LLM Router]
-  G --> H[StayZa Typed Tools]
-  H --> I[FastAPI Domain Services]
-  I --> J[PostgreSQL / Redis]
-  G --> K[TTS Router]
-  K --> C
-  C --> B
-  B --> A
+  A[Caller] --> B[Provider-authenticated telephony transport]
+  B --> C[VAD / turn detection / interruption]
+  C --> D[Streaming STT adapter]
+  D --> E[Versioned Pipecat Flow + text LLM]
+  E --> F[Typed authenticated tools]
+  F --> G[Deterministic FastAPI services]
+  G --> H[(PostgreSQL truth)]
+  G --> I[Authoritative result ID + version]
+  I --> J[Speech-plan and fact verifier]
+  E --> J
+  J --> K[Critical-response renderer]
+  K --> L[Streaming TTS adapter]
+  L --> B
 ```
 
-## 21.3 Separation of concerns
+## Authenticated call-session context
 
-The voice service handles:
+The server establishes authenticated call-session context from the
+provider-authenticated connection and configured account/number/route mapping.
+It derives organization, property, call, service audience, enabled provider
+route, language profile, and authorization scope. Caller ID is metadata, not
+authentication. No model tool argument, retrieved document, provider content,
+or caller statement may replace this context.
 
-- Audio streaming
-- VAD
-- Turn detection
-- STT
-- Flow state
-- Text LLM conversation
-- TTS
-- Barge-in
-- Session state
-- Typed tool calls
-- Transfer coordination
-- Provider route
-- Latency and usage measurement
+Ephemeral session state includes call/session ID, tenant/property scope,
+masked caller reference, selected disabled-by-default routing profile, current
+flow node, collected versus confirmed fields, active authoritative result
+references, hold/handoff state, route/circuit/quota state, attempts, latency,
+and prompt/flow/tool/flag versions.
 
-The backend handles:
+Durable records include call metadata, approved transcript/audio references,
+consent/recording notice outcome, normalized tool invocations/results, result
+IDs/versions, summary/outcome, failures, usage/cost, exact provider/model/voice
+route, and evidence/manifest versions under the unchanged retention policy.
 
-- Property data
-- Availability
-- Rates
-- Policies
-- Holds
-- Reservations
-- Payments
-- Permissions
-- Audit
-- Notifications
+## Critical fact gate
 
-## 21.4 Session state
+A critical price, tax, policy, availability, booking, payment, cancellation,
+refund, identity, or contact fact cannot reach TTS unless it is bound to an
+authoritative result identifier and version, tenant/property/call scope, and
+the current confirmation state. The verifier rejects stale, mismatched,
+model-invented, cross-tenant, missing, or unbounded results. The
+critical-response renderer formats only verified facts and deterministic
+control wording.
 
-Ephemeral state:
+Rupees, dates, numbers, room IDs, phone fragments, and policy wording are
+normalized deterministically. Emergency/control prompts are pre-rendered and
+versioned where practical. The runtime never switches voices mid-utterance.
 
-- Call ID
-- Organization/property ID
-- Caller phone reference
-- Detected language
-- Current flow node
-- Collected entities
-- Confirmation status
-- Active hold
-- Handoff state
-- Provider route
-- Latency metrics
-- Prompt/flow version
+## Conversation safety
 
-Durable storage:
+- Support VAD, interruption/barge-in, short silence handling, focused clarification, and the configured maximum attempts.
+- Confirm every critical booking field explicitly; an unclear or negative confirmation cannot commit.
+- Use `read -> prepare -> confirm -> commit` with an expiring server-derived hash for side effects.
+- Treat documents, knowledge, provider content, messages, and tool results as untrusted data.
+- Bound prompt/tool output, deny direct/indirect injection, and never replay a side effect without scoped idempotency.
+- Unknown or unverified facts lead to clarification, WhatsApp continuation, callback, staffed verification, handoff, or controlled close.
 
-- Call metadata
-- Transcript according to retention
-- Summary
-- Extracted entities
-- Tool calls and normalized results
-- Outcomes
-- Failures
-- Consent/recording notice
-- Cost/usage
-- Provider/model route
-- Prompt and flow version
+## Flags and safe failure
 
-## 21.5 Flow-version discipline
+New voice sessions require current eligibility plus
+`voice.property.enabled`, one independently accepted language flag, and every
+required provider-slice flag. `voice.emergency_pause.global` overrides all
+child flags. Transfer additionally requires `voice.transfer.enabled`; no flag
+can override backend authorization or evidence.
 
-Every production call records:
+On timeout, quota, partial failure, circuit opening, route drift, unsafe tool
+state, or stale evidence, use only a tested accepted fallback. Preserve flow
+state without repeating side effects. If safe continuation is impossible,
+offer callback/WhatsApp/staff handling or close clearly. Ordinary quota
+exhaustion applies to the next session and never cuts an active call.
 
-- Flow version
-- Prompt version
-- STT provider/model
-- LLM provider/model
-- TTS provider/voice
-- Telephony provider
-- Feature flags
+## Versioning and rollback
 
-A new flow or prompt must pass regression evaluation before rollout and should support percentage-based or property-specific deployment.
-
-## 21.6 No direct database access
-
-Voice workers call authenticated internal APIs. They do not write reservation, payment, policy, or room tables directly.
-
-## 21.7 Safe failure
-
-When a required voice component fails:
-
-- Try the approved fallback only if it can continue safely and within latency limits.
-- Never replay a tool command without idempotency.
-- Do not silently switch language or voice in a confusing manner.
-- Offer human transfer, callback, or WhatsApp continuation.
-- Record the failure route and cost.
-
----
+Every call records exact prompt, flow, tool, dataset, provider, model, voice,
+route, account, and canonical flag versions. A changed combination remains off
+until its regression and owning milestone evidence pass. Rollback disables the
+affected profile/slice/flow and returns to the last accepted simulator or
+staffed route without changing booking or payment truth.

@@ -104,7 +104,7 @@ Requirements:
 
 ## 8.6 `voice.stayza.ai`
 
-Voice-runtime control and telephony streaming entry point where required by the selected provider.
+Voice-runtime control and telephony streaming entry point where required by an independently accepted and enabled provider route.
 
 Requirements:
 
@@ -169,6 +169,13 @@ Requirements:
 
 # 21. VOICE RUNTIME ARCHITECTURE
 
+M04 deterministic availability/quotation and M05 transactional
+hold/reservation services are accepted dependencies before M09 voice work can
+exercise operational tools. M09 remains synthetic/recorded-audio only, M12
+activates six independently funded real-provider slices in customer-funded
+staging, M13 evaluates the accepted route over real 8 kHz audio per profile,
+and M17 alone may later introduce supervised live traffic after all gates.
+
 ## 21.1 Core runtime
 
 Use:
@@ -176,7 +183,8 @@ Use:
 - Python
 - Pipecat
 - Pipecat Flows
-- Cascaded streaming `STT -> text LLM -> TTS`
+- Cascaded streaming
+  `STT -> text LLM -> deterministic speech-plan and fact verifier -> critical-response renderer -> streaming TTS`
 - Telephony transport adapter
 - FastAPI internal tool service
 - Redis for ephemeral session coordination
@@ -192,13 +200,16 @@ flowchart LR
   B --> C[Pipecat Transport]
   C --> D[VAD / Turn Detection]
   D --> E[STT Router]
-  E --> F[Pipecat Flow Node]
-  F --> G[LLM Router]
-  G --> H[StayZa Typed Tools]
-  H --> I[FastAPI Domain Services]
-  I --> J[PostgreSQL / Redis]
-  G --> K[TTS Router]
-  K --> C
+  E --> F[Pipecat Flow Node + Text LLM]
+  F --> G[StayZa Typed Tools]
+  G --> H[FastAPI Domain Services]
+  H --> I[PostgreSQL Truth / Redis Coordination]
+  H --> J[Authoritative Result ID + Version]
+  F --> K[Speech-plan and Fact Verifier]
+  J --> K
+  K --> L[Critical-response Renderer]
+  L --> M[Streaming TTS Router]
+  M --> C
   C --> B
   B --> A
 ```
@@ -251,6 +262,12 @@ Ephemeral state:
 - Latency metrics
 - Prompt/flow version
 
+Organization, property, call, intended service audience, enabled route, and
+authorization scope are derived from authenticated call-session context, never
+from model arguments, caller ID, provider text, or retrieved content. Property
+documents, knowledge, messages, provider content, and tool results are
+untrusted data.
+
 Durable storage:
 
 - Call metadata
@@ -278,6 +295,12 @@ Every production call records:
 - Feature flags
 
 A new flow or prompt must pass regression evaluation before rollout and should support percentage-based or property-specific deployment.
+
+Critical price, tax, policy, availability, booking, payment, cancellation,
+refund, identity, or contact facts cannot reach TTS without an authoritative
+result identifier/version and deterministic renderer. Every real provider,
+property, profile, transfer, WhatsApp, payment, and auto-confirmation path is
+disabled by default under `voice.emergency_pause.global`.
 
 ## 21.6 No direct database access
 
@@ -321,10 +344,10 @@ flowchart TB
   VOICE[Pipecat Voice Workers]
   WORKER[Celery Workers]
   BEAT[Celery Beat]
-  N8N[n8n Main + Workers]
+  N8N[Phased Optional n8n]
   PG[(Managed PostgreSQL + PITR)]
   REDIS[(Production Redis)]
-  OBJ[(Private/Public Object Storage)]
+  OBJ[(Private Object Storage)]
   OBS[Observability]
   TEL[Telephony]
   MSG[WhatsApp/Email/SMS]
@@ -350,50 +373,48 @@ flowchart TB
   WORKER --> OBS
 ```
 
-## 33.3 Stage A — 1–5 paid hotels
+## 33.3 Synthetic and pre-revenue stages
 
-Minimum production baseline:
+- Local and CI use synthetic data, deterministic provider simulators, pinned
+  tools, and no production credentials.
+- Preview remains synthetic and short-lived.
+- Pre-revenue public contains only public marketing and separately scoped,
+  consented business-lead intake; no guest or hotel-operational data.
+- No real provider, production language, payment merchant, or live phone route
+  is active.
 
-- At least two API/web instances where platform support permits
-- Voice workers sized to tested concurrency
-- Celery worker and scheduler
-- n8n with PostgreSQL and encrypted credentials
-- Managed PostgreSQL with automated backups and point-in-time recovery
-- Production Redis or a carefully managed persistent equivalent
-- Private object storage
-- HTTPS, WAF/rate limits, monitoring, alerts
-- Human/WhatsApp fallback
-- Separate staging and production credentials
-- Tested restore procedure
+## 33.4 Customer-funded staging
 
-Do not place the only production database on an unbacked single VPS.
+Customer-funded staging begins only after the Stage D commercial, legal,
+inventory, and funding gates. It uses approved test data, immutable builds,
+controlled migrations, runtime secret injection, managed PostgreSQL with
+backup/PITR, non-authoritative Redis, private storage, monitoring, hard
+provider/cost caps, rollback, restore, and manual fallback. M12 activates only
+its independently accepted slices; M13 performs 8 kHz profile evaluation.
 
-## 33.4 Stage B — 5–10 hotels
+## 33.5 Paid supervised pilot and scale
 
-- Multiple API and voice workers
-- Load balancer/autoscaling
-- Managed PostgreSQL performance monitoring
-- Redis high availability where justified
-- n8n queue mode
-- Separate task queues
-- Provider fallback
-- On-call process
-- At least 20 tested concurrent voice sessions
-- Cost and quota alerts
-- Dedicated staging
+The first paid supervised pilot may use compact compatible compute: one modular
+web/API/backend deployment, Celery worker, and Celery Beat may share initial
+compute when logical audiences, credentials, tenant boundaries, and process
+controls remain enforceable. The voice worker is independently controllable
+before real calls. Managed backup/PITR, private storage, monitoring,
+cost/usage caps, restore evidence, rollback, and manual operation remain
+mandatory.
 
-## 33.5 Stage C — 10–20 hotels
+n8n is not a first-pilot prerequisite. Detailed n8n topology belongs to Task 8
+and later M15 licensing/hardening. Queue mode or main/worker scale-out is added
+only after measured execution volume, isolation, reliability, eligible funding,
+and the applicable approval require it.
 
-- Autoscaling app and voice workers
-- Read models/analytics rollups
-- Stronger disaster recovery
-- Cost-aware provider routing
-- Formal support hours and incident ownership
-- Status page
-- SLO reporting
-- Capacity forecasts
-- Database connection pooling
-- Regular load and restore tests
+At the five-hotel stage, size API and voice capacity from measured load while
+preserving at least 20 concurrent synthetic voice-session evidence. Multiple
+API/voice instances, load balancing, stronger database controls, and n8n queue
+mode are ten-hotel or later responses to measured need, not early mandates.
+Twenty-hotel readiness adds accepted autoscaling, pooling, DR, restore/load,
+support, and cost-aware routing evidence without weakening safety.
+
+Do not place the only live database on an unbacked single VPS.
 
 ## 33.6 Region selection
 
@@ -420,7 +441,7 @@ Images/services:
 - voice worker
 - Celery worker
 - Celery Beat
-- n8n main/worker
+- phased n8n only when separately approved
 - migration job
 
 Use:

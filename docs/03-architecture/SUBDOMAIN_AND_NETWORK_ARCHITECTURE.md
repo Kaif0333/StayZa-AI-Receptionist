@@ -104,7 +104,7 @@ Requirements:
 
 ## 8.6 `voice.stayza.ai`
 
-Voice-runtime control and telephony streaming entry point where required by the selected provider.
+Voice-runtime control and telephony streaming entry point where required by an independently accepted and enabled provider route.
 
 Requirements:
 
@@ -114,6 +114,11 @@ Requirements:
 - Explicit concurrency limits
 - Independent health and scaling
 - Restricted internal tool access
+
+The provider-authenticated transport maps configured account/number/route to
+authenticated call-session context. Organization, property, call, service
+audience, enabled route, and authorization never come from caller ID or model
+arguments. The voice boundary is independently controllable before live calls.
 
 ## 8.7 `assets.stayza.ai`
 
@@ -191,10 +196,10 @@ flowchart TB
   VOICE[Pipecat Voice Workers]
   WORKER[Celery Workers]
   BEAT[Celery Beat]
-  N8N[n8n Main + Workers]
+  N8N[Phased Optional n8n]
   PG[(Managed PostgreSQL + PITR)]
   REDIS[(Production Redis)]
-  OBJ[(Private/Public Object Storage)]
+  OBJ[(Private Object Storage)]
   OBS[Observability]
   TEL[Telephony]
   MSG[WhatsApp/Email/SMS]
@@ -220,50 +225,40 @@ flowchart TB
   WORKER --> OBS
 ```
 
-## 33.3 Stage A — 1–5 paid hotels
+## 33.3 Synthetic through customer-funded staging
 
-Minimum production baseline:
+Local, CI, and preview use deterministic simulators and synthetic/approved
+fixtures. Pre-revenue public is limited to marketing and separately scoped
+business-lead intake. Customer-funded staging adds production-like secrets,
+managed PostgreSQL/PITR, non-authoritative Redis, private storage, monitoring,
+hard caps, rollback, restore, and approved test data only. No environment name
+or shared compute grants provider, property, language, payment, or live-call
+authority.
 
-- At least two API/web instances where platform support permits
-- Voice workers sized to tested concurrency
-- Celery worker and scheduler
-- n8n with PostgreSQL and encrypted credentials
-- Managed PostgreSQL with automated backups and point-in-time recovery
-- Production Redis or a carefully managed persistent equivalent
-- Private object storage
-- HTTPS, WAF/rate limits, monitoring, alerts
-- Human/WhatsApp fallback
-- Separate staging and production credentials
-- Tested restore procedure
+## 33.4 Paid supervised pilot
 
-Do not place the only production database on an unbacked single VPS.
+The first pilot may use compact compatible compute when logical public, app,
+admin, API, hook, voice, cookie, service-audience, credential, database, and
+tenant boundaries remain enforceable. A modular web/API/backend process,
+Celery worker, and Celery Beat may share initial compute. The
+voice worker is independently controllable before real calls, with bounded concurrency and a
+tested staff/manual fallback.
 
-## 33.4 Stage B — 5–10 hotels
+n8n is not a first-pilot prerequisite. Detailed n8n deployment remains Task 8
+and M15 work after the licence, demand, funding, and hardening gates. Queue mode
+or main/worker scale-out follows measured execution volume, isolation, or
+reliability need.
 
-- Multiple API and voice workers
-- Load balancer/autoscaling
-- Managed PostgreSQL performance monitoring
-- Redis high availability where justified
-- n8n queue mode
-- Separate task queues
-- Provider fallback
-- On-call process
-- At least 20 tested concurrent voice sessions
-- Cost and quota alerts
-- Dedicated staging
+## 33.5 Evidence-controlled scale
 
-## 33.5 Stage C — 10–20 hotels
+At five hotels, size services from measured load and preserve at least 20
+concurrent synthetic voice-session evidence. Multiple API/voice instances,
+load balancing, stronger database/recovery controls, and n8n queue mode are
+added at ten hotels or later only when accepted capacity evidence requires
+them. Twenty-hotel readiness adds proven autoscaling, pooling, DR,
+restore/load, support, and cost-aware routing without weakening safety.
 
-- Autoscaling app and voice workers
-- Read models/analytics rollups
-- Stronger disaster recovery
-- Cost-aware provider routing
-- Formal support hours and incident ownership
-- Status page
-- SLO reporting
-- Capacity forecasts
-- Database connection pooling
-- Regular load and restore tests
+Do not place the only live database on an unbacked single VPS.
 
 ## 33.6 Region selection
 
@@ -290,7 +285,7 @@ Images/services:
 - voice worker
 - Celery worker
 - Celery Beat
-- n8n main/worker
+- phased n8n only when separately approved
 - migration job
 
 Use:

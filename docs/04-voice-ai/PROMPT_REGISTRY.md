@@ -1,41 +1,42 @@
 # Prompt Registry
 
-## Registry fields
+## Registry record
 
-- Prompt ID
-- Purpose
-- Language
-- Flow node
-- Version
-- Model compatibility
-- Input schema
-- Allowed tools
-- Safety rules
-- Maximum response length
-- Evaluation dataset/version
-- Approval
-- Effective date
-- Rollback version
+Every prompt record contains:
 
-## Prompt classes
+- prompt ID, purpose, class, language/routing profile, and flow node;
+- immutable version and content hash;
+- exact model/provider compatibility and route state;
+- typed input/output schema and allowed tools;
+- maximum context and response length;
+- safety, tenant-bound context, redaction, and output-minimization rules;
+- evaluation dataset and fixture manifest versions;
+- provider retention/training/region/deletion/logging terms reference;
+- approval owner, evidence state, effective/expiry date, and revalidation trigger;
+- rollback version; and
+- disable flag and tested fallback.
 
-- Global safety
-- Language/persona
-- Intent classifier
-- Flow-node instruction
-- Summary/extraction
-- Background analytics wording
-- Translation/localization
+Prompt classes include global safety, language/persona, intent classifier,
+flow-node instruction, summary/extraction, background analytics wording, and
+translation/localization. No prompt contains secrets, unrestricted guest or
+hotel data, or operational facts owned by backend services.
 
 ## Change process
 
-1. Draft.
-2. Run text and audio regression.
-3. Compare tool calls, critical fields, hallucination, latency, and cost.
-4. Native review where language-related.
-5. Approve.
-6. Canary/property flag.
-7. Monitor.
-8. Roll back if threshold fails.
+1. Draft a new immutable version with its intended route and dataset.
+2. Run text/audio regression for direct/indirect injection, hidden-prompt and
+   data leakage, cross-tenant isolation, unauthorized tools, typed schemas,
+   critical-field truth, redaction, output minimization, latency, and cost.
+3. Complete independent native review when language-related.
+4. Record responsible approval without changing the evidence state falsely.
+5. Release only through the applicable disabled-by-default property/profile
+   and provider flags.
+6. Monitor the exact version/route and roll back or disable on threshold drift.
 
-Prompts must not contain secrets, unrestricted customer data, or hard-coded operational facts that belong in backend services.
+Evidence states for this program remain:
+
+- `EVID-M09-PROMPT-TOOL-REGRESSION`: `planned`
+- `EVID-M12-LLM-PROVIDER-ACTIVATION`: `planned`
+
+The M12 record cannot be accepted from the M09 simulator evidence and cannot
+activate any other provider slice.
