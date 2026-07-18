@@ -2,10 +2,10 @@
   "pack": "StayZa Complete Development Documentation Pack",
   "version": "3.1",
   "generated": "2026-07-14",
-  "last_verified": "2026-07-16",
+  "last_verified": "2026-07-18",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 551,
+  "file_count_excluding_manifest": 557,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -1314,34 +1314,64 @@
       "sha256": "ae52f521811330536442b0caea43e7925ec7a8d3a996aa0280ffb2fae8a02d60"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_11_WHATSAPP_AND_GUEST_BOOKING.md",
-      "size_bytes": 1039,
-      "sha256": "97bf639787b3000424f33407bd80a5981cfe5c466dbcafd4d56de40702ce52aa"
+      "path": "docs/08-roadmap/milestones/MILESTONE_11_STAGING_DEPLOYMENT_RELIABILITY_AND_COST_CONTROLS.md",
+      "size_bytes": 8764,
+      "sha256": "604ea01441ab58da990b8f5f9dc2b29b58b3d318bc17068e83535a601639bd7f"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_12_N8N_AUTOMATION.md",
-      "size_bytes": 1021,
-      "sha256": "a6fcea18b58cb2e8b9b1b991f5bf2630f2e0a62aaa94ecfbc204776081c8012c"
+      "path": "docs/08-roadmap/milestones/MILESTONE_12_ONE_REAL_PROVIDER_VERTICAL_SLICE.md",
+      "size_bytes": 11223,
+      "sha256": "d3e9957ffcd88e44cc6cec3885696ab9a309c93d0e9c7b6e8a47309a438f184f"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_13_INSIGHTS_USAGE_PLANS_AND_BILLING.md",
-      "size_bytes": 1029,
-      "sha256": "fdf7011cff82e2470f813d086a920714bbb49c0eb9c5c189a6e77330d4817513"
+      "path": "docs/08-roadmap/milestones/MILESTONE_13_PILOT_LANGUAGE_TELEPHONE_QUALITY_RELEASE.md",
+      "size_bytes": 7480,
+      "sha256": "3a25b4f5a8eeb2798baf0e11e49a4f03feb24369de7675e28f4a1586938a9926"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_14_SECURITY_AND_PRODUCTION_HARDENING.md",
-      "size_bytes": 1063,
-      "sha256": "1fb28cad8adaeeaecd4106943c3c7ebde81ec94dac992fb0dbf87c1d59151aa0"
+      "path": "docs/08-roadmap/milestones/MILESTONE_14_INSIGHTS_BILLING_UI_AND_OPERATIONAL_ADMINISTRATION.md",
+      "size_bytes": 7446,
+      "sha256": "a6f95faf21d975d9feff5cd6fda260bce90258543d1f7b714cbe078d585c6d17"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_15_PAID_PILOT.md",
-      "size_bytes": 999,
-      "sha256": "55d88ddb502a0ff59576e3bb2cd93535e10e4b1e582ea9f8cba4fcd820f6c4e8"
+      "path": "docs/08-roadmap/milestones/MILESTONE_15_MINIMAL_SAFE_N8N_AUTOMATION.md",
+      "size_bytes": 7879,
+      "sha256": "7450353f9e6ef605135d13efbaf20fc671544bc26b3aad74317468da86517b4b"
     },
     {
-      "path": "docs/08-roadmap/milestones/MILESTONE_16_5_10_AND_20_HOTEL_ROLLOUT.md",
-      "size_bytes": 1027,
-      "sha256": "6f288000e270fd1bae43fd9f8b6198fbbe6d1899170d76b0195ae0a975eb5089"
+      "path": "docs/08-roadmap/milestones/MILESTONE_16_INTEGRATED_PRODUCTION_READINESS_REVIEW.md",
+      "size_bytes": 14147,
+      "sha256": "83d2a6e9fa45b4177121c697d533e358cf9ab3345b839aac5e6cdc857d6b249c"
+    },
+    {
+      "path": "docs/08-roadmap/milestones/MILESTONE_17_ONE_HOTEL_PAID_SUPERVISED_PILOT.md",
+      "size_bytes": 7651,
+      "sha256": "c01d89c4e5933f394c4874588eb62b8cd5ec67a0dc044484bcd267c5db273282"
+    },
+    {
+      "path": "docs/08-roadmap/milestones/MILESTONE_18_TWO_TO_THREE_HOTEL_COMMERCIAL_VALIDATION.md",
+      "size_bytes": 7232,
+      "sha256": "1595aa6e13b79ede326e28ff189a1722b3aea1ed7796e0bb33d3f6ac154a11c6"
+    },
+    {
+      "path": "docs/08-roadmap/milestones/MILESTONE_19_FIVE_HOTEL_READINESS_GATE.md",
+      "size_bytes": 6931,
+      "sha256": "f964ff3f9ce6f751712788867c4b7fb2eef60cbdbd044a84732497f83996f75f"
+    },
+    {
+      "path": "docs/08-roadmap/milestones/MILESTONE_20_TEN_HOTEL_READINESS_GATE.md",
+      "size_bytes": 7104,
+      "sha256": "3913500e1a1c590b8ac2a5142b092fe75f77d3a5c8d030a1ea15f389356b9cb6"
+    },
+    {
+      "path": "docs/08-roadmap/milestones/MILESTONE_21_TWENTY_HOTEL_READINESS_GATE.md",
+      "size_bytes": 7694,
+      "sha256": "1d1837d55b610a268f9d5337880d02a6ffad500f983cfcfb975b7788e3846d50"
+    },
+    {
+      "path": "docs/08-roadmap/milestones/MILESTONE_22_FUTURE_MODULE_PORTFOLIO_GATE.md",
+      "size_bytes": 8366,
+      "sha256": "3cccf92efd73a3ad5cfa45e02a83ab9612bcd266e079b229d32f5e3a7099f208"
     },
     {
       "path": "docs/09-prompts/BUGFIX_PROMPT.md",
@@ -2800,8 +2830,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_milestone_contract.py",
-      "size_bytes": 15018,
-      "sha256": "95bbdeda111650408f939186183a6697f3665e1caba734f33c2e00d760d8f517"
+      "size_bytes": 26896,
+      "sha256": "9cb1572bc7e9b633fbf7377b8961783774161f5b3db517b8a1dadd72fb567033"
     },
     {
       "path": "tests/security/test_scan_secrets.py",
