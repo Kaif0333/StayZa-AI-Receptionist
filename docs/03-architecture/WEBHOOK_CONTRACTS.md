@@ -11,19 +11,31 @@ The fail-closed ingress order is:
    headers, and a compressed raw body-size limit before buffering.
 2. Capture the exact raw body bytes required by the provider's signing
    contract. Perform signature verification before parsing business content.
-3. Validate the signed timestamp and replay window plus tenant, property, and provider binding
-   to the endpoint and configured
-   account/merchant/number/sender.
-4. Enforce provider-event deduplication and idempotency using a durable scoped
-   identity. A replay or duplicate never repeats a business transition.
-5. If content encoding is permitted, apply separate compressed and decompressed
-   body-size limits during bounded decompression, then parse with
-   the provider-specific schema.
-6. Persist the verified raw event, signature metadata, provider binding,
-   durable deduplication identity, receive time, trace ID, and protected audit
-   record before acknowledging success.
-7. Queue bounded asynchronous normalization/processing only after durable
+3. Validate the signed timestamp and replay window plus the tenant, property,
+   provider, and endpoint binding available from the authenticated route and
+   signed headers. Body-carried account, merchant, number, sender, and resource
+   bindings are validated after the body is safely parsed.
+4. If content encoding is permitted, enforce separate compressed and
+   decompressed body-size limits; perform bounded decompression before provider-schema parsing.
+   The signature remains bound to the exact raw bytes required by the provider
+   contract.
+5. Parse and validate the provider-specific schema, then derive and validate the
+   provider event ID and all body-carried account, merchant, number, sender,
+   tenant, property, resource, amount, currency, and route bindings applicable
+   to that webhook type.
+6. In one durable transaction, transactionally persist the verified raw event,
+   signature metadata, provider binding, receive time, trace ID, protected audit
+   record, and a unique provider-scoped deduplication identity. A uniqueness
+   conflict is a recognized duplicate and never repeats a business transition.
+   Header-carried event IDs may be checked earlier only when the provider's
+   signed-header contract authenticates them; that optimization cannot replace
+   schema/binding validation or the transactional uniqueness record.
+7. Acknowledge success only after that transaction commits. Queue bounded
+   asynchronous normalization/processing only after durable
    intake. Reauthorize tenant/property scope when the worker executes.
+
+The tenant, property, and provider binding is authoritative only after all
+applicable authenticated-route, signed-header, and validated-body checks agree.
 
 The verified raw event and deduplication state must be persisted before success.
 If durable intake is unavailable, fail so the provider retries; an

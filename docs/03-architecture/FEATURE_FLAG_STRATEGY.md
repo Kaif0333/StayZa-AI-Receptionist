@@ -13,8 +13,15 @@
 
 These names are frozen for human-document consistency and later machine-contract
 parity. Scope is stored as flag metadata, not interpolated into the flag name.
-Every row below has default `off`; a missing, stale, or unreadable value is also
-`off`.
+Every activation/entitlement row below has configured default `off`; a missing,
+stale, or unreadable value is also `off`.
+
+`voice.emergency_pause.global` is the sole negative-polarity containment flag.
+Its configured default is `off` during a healthy, explicitly evaluated control
+state, but missing, stale, or unreadable state is treated as pause active: deny
+new AI sessions and use the approved manual fallback. The control plane must
+represent this evaluation outcome separately from the stored flag value so a
+read failure can never be interpreted as permission to start a call.
 
 | Canonical flag | Scope | Purpose |
 |---|---|---|
@@ -42,11 +49,12 @@ identity policy.
 
 ## Evaluation order
 
-For a new voice session, the backend evaluates the global pause first, followed
-by property, language profile, provider-slice, transfer, messaging/payment, and
+For a new voice session, the backend evaluates the global pause first. It must
+obtain a current, readable explicit `off` result before evaluating property,
+language profile, provider-slice, transfer, messaging/payment, and
 auto-confirmation eligibility. All required decisions, evidence, exact route
 identities, expiry, and caps must be current. No child flag can override a
-disabled parent or the global pause.
+disabled parent, an active global pause, or an unavailable pause evaluation.
 
 Quota exhaustion or a newly disabled route applies to the next new session.
 An active call is never cut; it completes through the accepted route or a
@@ -59,4 +67,4 @@ security or booking-integrity incident.
 - Changes require an authorized actor, reason, scope, expiry/revalidation, and immutable audit.
 - Every risky or real-provider flag has a tested shutoff/fallback and rollback version.
 - Experiments cannot weaken tenant, consent, truth, payment, inventory, or safety gates.
-- A stale flag or stale evidence fails closed to simulator, disabled, staffed, or manual operation.
+- A stale flag or stale evidence fails closed to simulator, disabled, staffed, or manual operation; an unavailable global-pause evaluation activates containment.

@@ -885,8 +885,8 @@
     },
     {
       "path": "docs/03-architecture/FEATURE_FLAG_STRATEGY.md",
-      "size_bytes": 3828,
-      "sha256": "9e1b9dbe87f41818b912467f5b333c59c5aa9d24f28f0a3fee2ea7f44b502f76"
+      "size_bytes": 4489,
+      "sha256": "6fe6f4a6d449d87fb4e3c9d4b81e08c8dd630b710b66d112dc3ff31f26ad1501"
     },
     {
       "path": "docs/03-architecture/INTEGRATION_CONTRACTS.md",
@@ -925,8 +925,8 @@
     },
     {
       "path": "docs/03-architecture/WEBHOOK_CONTRACTS.md",
-      "size_bytes": 5410,
-      "sha256": "9c2e6e30040f4e1573f2c53726f3ffa9c1ad86a5424cfe765d53ea1e54764c2c"
+      "size_bytes": 6293,
+      "sha256": "9820fda5caced27f3b96d4d12953c7ea747b0c0d4c60c45e8082012e29b14dcd"
     },
     {
       "path": "docs/04-voice-ai/CALL_QUALITY_MONITORING.md",
@@ -2820,8 +2820,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_document_contract.py",
-      "size_bytes": 24106,
-      "sha256": "01aed6eabc0a6601b3ce22de51e87fec529c6cb6f0165a2d14a2b6e4b29a3727"
+      "size_bytes": 27654,
+      "sha256": "5e26f970117d67b29aea9da71863e3ea81af20b2002b0e777824c0e21202586c"
     },
     {
       "path": "tests/repository/test_roadmap_governance_contract.py",

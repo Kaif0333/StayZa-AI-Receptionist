@@ -17,6 +17,20 @@ METRIC_FIELDS = (
 
 
 class RoadmapDocumentContractTest(unittest.TestCase):
+    def _table_rows(self, document: str, heading: str) -> tuple[list[str], list[dict[str, str]]]:
+        section_marker = f"## {heading}"
+        self.assertIn(section_marker, document)
+        section = document.split(section_marker, maxsplit=1)[1].split("\n## ", maxsplit=1)[0]
+        table_lines = [line for line in section.splitlines() if line.startswith("|")]
+        self.assertGreaterEqual(len(table_lines), 3, heading)
+        header = [cell.strip() for cell in table_lines[0].strip("|").split("|")]
+        rows: list[dict[str, str]] = []
+        for line in table_lines[2:]:
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            self.assertEqual(len(cells), len(header), f"{heading}: {line}")
+            rows.append(dict(zip(header, cells, strict=True)))
+        return header, rows
+
     def _metric_rows(self, document: str, heading: str) -> dict[str, dict[str, str]]:
         section_marker = f"## {heading}"
         self.assertIn(section_marker, document)
@@ -251,14 +265,21 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         integrations = (ROOT / "docs/03-architecture/INTEGRATION_CONTRACTS.md").read_text(
             encoding="utf-8"
         )
-        for slice_name in (
+        expected_slices = {
             "telephony-transfer",
             "streaming-stt",
             "exact-id-text-llm",
             "streaming-tts",
             "whatsapp",
             "property-payment",
-        ):
+        }
+        _, slice_rows = self._table_rows(providers, "Milestone 12 independent funded slices")
+        self.assertEqual(
+            {row["Slice"].strip("`") for row in slice_rows},
+            expected_slices,
+        )
+        self.assertEqual(len(slice_rows), 6)
+        for slice_name in expected_slices:
             with self.subTest(slice_name=slice_name):
                 self.assertIn(slice_name, providers)
                 self.assertIn(slice_name, integrations)
@@ -310,6 +331,40 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertIn("synthetic, non-sensitive data only", matrix)
         self.assertNotIn("Primary live conversation model", matrix)
         self.assertNotIn("Primary production candidate", matrix)
+        expected_registers = {
+            "Streaming STT candidate register": {
+                "AssemblyAI Universal-3.5 Pro Realtime",
+                "Deepgram Flux multilingual and Nova-3",
+                "ElevenLabs Scribe v2 Realtime",
+            },
+            "Streaming TTS candidate register": {
+                "Gemini 2.5 Flash TTS",
+                "Azure Speech locale voices / Dragon HD",
+                "Google Chirp 3 HD",
+                "Cartesia current TTS models",
+                "ElevenLabs current TTS models",
+                "Smallest Lightning 3.1 Pro",
+            },
+            "Text-LLM candidate register": {
+                "Gemini 3.5 Flash",
+                "Gemini 3.1 Flash Lite",
+                "OpenAI GPT-5.6 Terra/Luna candidate labels",
+                "Anthropic Claude Sonnet 5 / Haiku 4.5 candidate labels",
+            },
+            "Telephony candidate register": {
+                "Exotel AgentStream",
+                "Exotel SIP capability",
+            },
+        }
+        for heading, expected_names in expected_registers.items():
+            with self.subTest(heading=heading):
+                header, rows = self._table_rows(matrix, heading)
+                name_field = header[0]
+                self.assertEqual({row[name_field] for row in rows}, expected_names)
+                self.assertTrue(rows)
+                self.assertTrue(all(row["Lifecycle"] == "`candidate`" for row in rows))
+                self.assertTrue(all(row["Selection"] == "`not_selected`" for row in rows))
+                self.assertTrue(all(row["Checked at"] == "2026-07-18" for row in rows))
 
     def test_sarvam_is_only_an_optional_challenger(self) -> None:
         matrix = (ROOT / "docs/04-voice-ai/STT_TTS_LLM_TELEPHONY.md").read_text(encoding="utf-8")
@@ -353,6 +408,8 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             self.assertIn(f"`{flag}`", rollout)
         self.assertIn("`voice.emergency_pause.global`", runtime)
         self.assertIn("default `off`", strategy)
+        self.assertIn("negative-polarity containment flag", strategy)
+        self.assertIn("missing, stale, or unreadable state is treated as pause active", strategy)
 
     def test_language_profiles_release_independently_over_real_8khz_audio(self) -> None:
         rollout = (ROOT / "docs/04-voice-ai/LANGUAGE_ROLLOUT.md").read_text(encoding="utf-8")
@@ -422,8 +479,16 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertIn("verified raw event", webhooks)
         self.assertIn("persisted before success", webhooks)
         self.assertIn("fail so the provider retries", webhooks)
-        self.assertIn("compressed and decompressed", webhooks)
+        self.assertRegex(webhooks, r"compressed\s+and\s+decompressed")
         self.assertIn("retry and reconciliation horizon", webhooks)
+        signature = webhooks.index("Perform signature verification before parsing business content")
+        decompression = webhooks.index("bounded decompression before provider-schema parsing")
+        parsing = webhooks.index("Parse and validate the provider-specific schema")
+        durable_identity = webhooks.index("transactionally persist the verified raw event")
+        self.assertLess(signature, decompression)
+        self.assertLess(decompression, parsing)
+        self.assertLess(parsing, durable_identity)
+        self.assertIn("Header-carried event IDs may be checked earlier", webhooks)
 
     def test_prompt_and_tool_activation_requires_regression_evidence(self) -> None:
         policy = (ROOT / "docs/04-voice-ai/PROMPT_AND_GUARDRAIL_POLICY.md").read_text(
