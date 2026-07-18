@@ -710,8 +710,8 @@
     },
     {
       "path": "docs/01-product/GOALS_AND_SUCCESS_METRICS.md",
-      "size_bytes": 5563,
-      "sha256": "b36c1cc6ed08ddcc33fb19c779ddb038626f63fa9fbb3af2e63576d1941e5127"
+      "size_bytes": 20082,
+      "sha256": "19687aec1d9142c2fc77f14fb90cadd02da55bf606cbe709dc37683b50b91bfa"
     },
     {
       "path": "docs/01-product/HOTEL_CONFIGURATION_CATALOG.md",
@@ -2820,8 +2820,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_document_contract.py",
-      "size_bytes": 5098,
-      "sha256": "b80c77aa886f854d283061d3fc1ca9666b98c0ada0a943411eb5edef096f3fb7"
+      "size_bytes": 10421,
+      "sha256": "98321b8406c6ef9fd815ae1905dad31818397dc9c88d2a11e0873861ed13e61c"
     },
     {
       "path": "tests/repository/test_roadmap_governance_contract.py",

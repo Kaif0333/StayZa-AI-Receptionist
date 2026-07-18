@@ -5,9 +5,41 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+METRIC_FIELDS = (
+    "Numerator",
+    "Denominator",
+    "Source",
+    "Baseline method",
+    "Minimum sample",
+    "Owner",
+    "Decision action",
+)
 
 
 class RoadmapDocumentContractTest(unittest.TestCase):
+    def _metric_rows(self, document: str, heading: str) -> dict[str, dict[str, str]]:
+        section_marker = f"## {heading}"
+        self.assertIn(section_marker, document)
+        section = document.split(section_marker, maxsplit=1)[1].split("\n## ", maxsplit=1)[0]
+        table_lines = [line for line in section.splitlines() if line.startswith("|")]
+        self.assertGreaterEqual(len(table_lines), 3, heading)
+
+        header = [cell.strip() for cell in table_lines[0].strip("|").split("|")]
+        self.assertEqual(header, ["Metric", *METRIC_FIELDS], heading)
+
+        rows: dict[str, dict[str, str]] = {}
+        for line in table_lines[2:]:
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            self.assertEqual(len(cells), len(header), f"{heading}: {line}")
+            metric = cells[0]
+            self.assertTrue(metric, f"{heading}: metric name is empty")
+            self.assertNotIn(metric, rows, f"{heading}: duplicate metric {metric}")
+            values = dict(zip(METRIC_FIELDS, cells[1:], strict=True))
+            for field, value in values.items():
+                self.assertTrue(value, f"{heading}: {metric} has no {field}")
+            rows[metric] = values
+        return rows
+
     def test_master_bible_contains_revenue_gated_delivery_contract(self) -> None:
         bible = (
             ROOT / "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md"
@@ -105,16 +137,97 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             "language pair",
         ):
             self.assertIn(evidence, charter)
-        for field in (
-            "Numerator",
-            "Denominator",
-            "Source",
-            "Baseline method",
-            "Minimum sample",
-            "Owner",
-            "Decision action",
-        ):
-            self.assertIn(field, metrics)
+        self.assertIn("Evidence status: unverified", metrics)
+
+    def test_every_named_metric_has_complete_seven_field_contract(self) -> None:
+        metrics = (
+            ROOT / "docs/01-product/GOALS_AND_SUCCESS_METRICS.md"
+        ).read_text(encoding="utf-8")
+        expected_metrics = {
+            "M02 discovery and commercial samples": (
+                "Owner/manager discovery",
+                "Front-desk workflow",
+                "Operational baseline",
+                "Same-wedge intent",
+                "Technical pilotability",
+            ),
+            "Safety and quality metrics retained": (
+                "Critical-field correctness after explicit confirmation",
+                "Incorrect confirmed bookings in the release suite",
+                "Online payment confirmation without verified provider state",
+                "Confirmed room overlap",
+                "Native voice rating before profile activation",
+                "Median first response audio",
+                "95th percentile first response audio",
+                "Controlled transfer success",
+                "Safe recovery path",
+            ),
+            "Funnel, cost, and commercial metrics": (
+                "Qualified enquiries",
+                "Confirmed bookings",
+                "AI-to-WhatsApp completion",
+                "Human recovery completion",
+                "Transfer outcomes",
+                "Cost per connected minute",
+                "Cost per confirmed booking",
+                "Contribution per property",
+                "Onboarding effort",
+                "Support effort",
+                "Continuation",
+                "Renewal",
+                "Staff satisfaction",
+            ),
+        }
+        for heading, expected in expected_metrics.items():
+            with self.subTest(heading=heading):
+                rows = self._metric_rows(metrics, heading)
+                self.assertEqual(tuple(rows), expected)
+
+    def test_metric_contract_preserves_authoritative_targets_and_samples(self) -> None:
+        metrics = (
+            ROOT / "docs/01-product/GOALS_AND_SUCCESS_METRICS.md"
+        ).read_text(encoding="utf-8")
+        discovery = self._metric_rows(metrics, "M02 discovery and commercial samples")
+        expected_m02_samples = {
+            "Owner/manager discovery": "15–20 interviews",
+            "Front-desk workflow": "5–8 observations",
+            "Operational baseline": "at least five baseline properties",
+            "Same-wedge intent": "three same-wedge LOIs",
+            "Technical pilotability": (
+                "at least two properties pilotable without a new complex inventory "
+                "integration"
+            ),
+        }
+        for metric, sample in expected_m02_samples.items():
+            with self.subTest(metric=metric):
+                self.assertEqual(discovery[metric]["Minimum sample"], sample)
+
+        safety = self._metric_rows(metrics, "Safety and quality metrics retained")
+        preserved_values = {
+            "Critical-field correctness after explicit confirmation": (
+                "At least 99%",
+                "at least 500 utterances",
+                "at least 100 complete booking conversations",
+            ),
+            "Incorrect confirmed bookings in the release suite": ("Zero",),
+            "Online payment confirmation without verified provider state": ("Zero",),
+            "Confirmed room overlap": ("Zero",),
+            "Native voice rating before profile activation": (
+                "At least 4.3/5",
+                "at least 20 native speakers per language",
+            ),
+            "Median first response audio": ("at or below 1.2 seconds",),
+            "95th percentile first response audio": ("at or below 2.5 seconds",),
+            "Controlled transfer success": (
+                "At least 95%",
+                "at least 50 controlled attempts",
+            ),
+        }
+        for metric, values in preserved_values.items():
+            row_text = " ".join(safety[metric].values())
+            for value in values:
+                with self.subTest(metric=metric, value=value):
+                    self.assertIn(value, row_text)
 
     def test_human_requirement_matrix_preserves_all_stable_ids(self) -> None:
         matrix = (
