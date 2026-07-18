@@ -1,0 +1,13 @@
+# Temporary protected-surface ownership until a reviewed team map replaces it.
+* @Kaif0333
+
+/.github/ @Kaif0333
+/SECURITY.md @Kaif0333
+/CONTRIBUTING.md @Kaif0333
+/docs/00-governance/ @Kaif0333
+/docs/06-security/ @Kaif0333
+/docs/07-engineering/ @Kaif0333
+/docs/11-adrs/ @Kaif0333
+/machine/ @Kaif0333
+/scripts/security/ @Kaif0333
+/services/backend/alembic/ @Kaif0333

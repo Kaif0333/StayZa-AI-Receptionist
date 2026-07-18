@@ -1,98 +1,83 @@
 # StayZa Threat Model
 
-## Assets
+> **Authority:** Derived from the StayZa Master Product & Development Bible 1.4, ADR-0012, and the M02-M22 milestone contracts. The Master Bible wins on conflict.
+> **Current state:** This is a control and evidence contract. Customer-funded staging, paid supervised pilot, and production/revenue-scale infrastructure are not deployed by this document. Evidence named below remains `planned` until produced, reviewed, and current.
 
-- Room inventory
-- Reservations
-- Payments
-- Guest PII
-- Calls/transcripts/recordings
-- Identity documents
-- Hotel credentials
-- Provider credentials
-- Subscription and usage data
-- Brand and intellectual property
+## Security invariants
 
-## Trust boundaries
+- AI communicates; deterministic backend services authorize and validate; PostgreSQL protects transactional truth; verified provider events protect online payment truth; humans control exceptions.
+- Every identity, request, row, object, event, task, cache key, provider account, and audit record is bound to an organization and, where applicable, a property.
+- Redis, queues, read models, provider callbacks, UI state, LLM output, transcripts, screenshots, and n8n are never booking, inventory, permission, or payment authority.
+- Missing, rejected, expired, stale, unavailable, or unfunded required security evidence fails closed. It is never recorded as a pass.
+- Recording, retention, identity, and Aadhaar policy are unchanged. This document introduces no retention period or identity-processing permission.
+- Secrets and suspected secret values never appear in reports, logs, prompts, fixtures, screenshots, or evidence.
 
-- Public browser
-- Authenticated hotel app
-- Internal admin
-- Telephony provider
-- Voice runtime
-- External AI providers
-- Payment gateways
-- WhatsApp/email/SMS
-- n8n
-- PostgreSQL/Redis/object storage
-- Support personnel
+## Assets and trust boundaries
 
-## Major threats and controls
+Assets include business leads; tenant identities and memberships; property configuration; inventory, rates, taxes, policies, quotes, holds, reservations, and audit history; guest PII and documents; payment and billing records; messages; audio, transcripts, prompts, tool traces, and evaluation data; usage/cost records; provider and encryption credentials; release artifacts; telemetry; backups; and the StayZa brand.
 
-### Cross-tenant access
+Trust boundaries include the public browser, authenticated hotel app, internal administration, support sessions, API and webhook ingress, PostgreSQL, Redis/cache, object storage, Celery worker/Beat, outbox/inbox/queue/DLQ paths, voice workers, provider adapters, payment and messaging providers, n8n, CI runners and caches, artifact registries, telemetry, and backup/restore systems.
 
-Controls:
+## Threat-to-milestone and evidence map
 
-- Tenant claims
-- Service authorization
-- Row-level security
-- Scoped storage
-- Tests and audit
+| Exposure / threat | First blocking milestone | Required controls and fail-closed behavior | Blocking evidence | Owner | Incident, rollback, or disable path |
+|---|---:|---|---|---|---|
+| Public business-lead abuse, spam, duplicate intake, consent failure, PII leakage, or unfunded live traffic | M02 | Collect consented business-contact fields only; prohibit guest and hotel-operational data; validate server-side; rate/abuse controls; encryption; minimization; monitoring; hard spend cap; manual path. Disable durable intake if storage, deletion, monitoring, or cap control fails. | `QG-M02-LEAD-CONTROL`, `EVID-M02-LEAD-SECURITY` | Product/commercial owner with security reviewer | Disable submissions; retain factual static pages; use the approved manual founder-contact path. |
+| Preview-secret leakage, unsafe evaluation data, or production credentials in an untrusted environment | M02/M03 | Synthetic data only in Local/CI/Preview; no production secrets; environment/audience separation; prompt and artifact cleanup. A leaked or uncertain credential is disabled/revoked before investigation continues. | Milestone environment evidence; M16 CI/secret revalidation | Platform/security owner | Revoke/disable, rotate through approved authority, invalidate sessions/artifacts, and rebuild from trusted source. |
+| Malicious, oversized, malformed, macro/active, archive-bomb, nested, path-traversal, ambiguous-path, link/device/reparse, or CSV-formula import | M03 | Private tenant/property quarantine; content-signature validation; one immutable digest bound from upload through scan, parse, publish, derived artifacts, and deletion; isolated non-root/no-egress processing; bounded CPU, memory, wall time, nesting, file count, and total uncompressed size; current scanner definitions. Reject before extraction or publication on any unsupported, ambiguous, unavailable, or failed check. | `QG-M03-IMPORT-MALWARE-SAFETY`, `EVID-M03-IMPORT-MALWARE-SAFETY`; M16 revalidation `EVID-M16-UPLOAD-MALWARE-REVALIDATION` | Configuration/data owner with security reviewer | Disable new upload/parse/publish, quarantine unresolved objects, revoke links, preserve redacted evidence, and retain safe manual configuration. |
+| Cross-tenant or cross-property row, object, cache, queue, job, provider, flag, export, or support access | M03 onward | Service authorization, PostgreSQL RLS where applicable, non-bypass application roles, foreign-key scope consistency, tenant-safe object prefixes and cache keys, scoped service audiences, time-bounded support grants, immutable audit, and negative cross-tenant tests. Missing scope is denial. | Milestone tenant-denial gates; `QG-M03-CROSS-TENANT-DENIAL`; M16 integrated revalidation | Owning domain plus security/data reviewer | Revoke sessions/grants, pause affected tenant/shared path, preserve evidence, correct scope without rewriting history, and re-run denial tests. |
+| Inventory/configuration staleness, cache poisoning, or a derived read model presented as truth | M04 | Versioned inputs, explicit authority and reconciliation state, bounded tenant-safe cache TTL/invalidation, PostgreSQL authority, and stale/unavailable response. Never quote or sell when evidence is unsafe. | `QG-M04-AVAILABILITY-TRUTH`, `QG-M04-QUOTE-TRUTH`, `EVID-M04-INVENTORY-AUTHORITY` | Booking-domain owner | Disable sale/quote path, invalidate derived caches, return stale/unavailable/staff-review response. |
+| Booking overlap, invalid transition, duplicate command, replay, poison task, unsafe serialization, or cross-tenant outbox/inbox/queue/DLQ consumption | M05 | Database exclusion/concurrency constraints, request-hash idempotency, transactionally persisted domain/audit/outbox state, authenticated worker audience, bounded retries, DLQ visibility, safe replay, redacted payloads. Redis and workers remain non-authoritative. | M05 booking, idempotency/outbox, and recovery evidence | Booking-domain owner with database/operations reviewers | Stop/drain affected workers, disable automated transitions, preserve outbox/DLQ evidence, use audited repair/manual approval. |
+| Browser session theft, CSRF, stale privileged session, SSE cross-subscription, admin data browsing, or client leakage | M06 | Secure HTTP-only cookies, CSRF protection, narrow audiences, central revocation, backend permission checks, masked client data, authenticated tenant-scoped SSE with bounded replay and grant-expiry revocation. | `QG-M06-PERMISSION-TENANCY`, `EVID-M06-PERMISSION-ADMIN` | Product/frontend owner with security reviewer | Revoke session/grant, disable route/action/SSE, fall back to static/manual workflow. |
+| Forged, malformed, oversized, replayed, wrong-property/reference/amount/currency payment webhook; SSRF through callbacks/media/redirects; screenshot-based confirmation | M07 | Verify raw-body signature before business parsing, constant-time comparison where applicable, body/content limits, replay window, independent event/command idempotency, tenant/account/reference/amount/currency binding, safe DNS/redirect/scheme validation, protected raw-event intake, reconciliation. Screenshots never change payment state. | `QG-M07-WEBHOOK-SAFETY`, `EVID-M07-WEBHOOK-SECURITY-SIMULATOR`; real-slice `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE` | Payments owner | Disable new intents/automated confirmation, preserve raw-event evidence, route to payment-pending staff review or approved policy fallback. |
+| Message recipient leakage, unsafe links/templates, consent or opt-out bypass, duplicate sends, retry storms, or retained provider payloads | M08 | Tenant/purpose-bound consent, strict templates and variables, link safety, idempotent sends, bounded retry, opt-out before retry, provider payload minimization, redaction, retention/deletion, staff-visible fallback. | M08 consent, delivery, privacy, and tenant evidence | Messaging owner with privacy reviewer | Disable channel/template/category, stop retries, preserve delivery history, use callback/staff/manual fallback. |
+| Direct or indirect prompt injection, hidden-prompt/tool-schema extraction, tool abuse, invented facts, other-guest leakage, repeated side effects, or quota/cost abuse | M09 | Bounded/versioned flows and context; typed allowlisted tools; short-lived audience-bound service identity; server-derived tenant/property scope; authorization and idempotency; output minimization and redaction; no browsing/code/SQL; attempts, timeout, quota, circuit, cost cap, and safe fallback. | `QG-M09-PROMPT-TOOL-SAFETY`, `EVID-M09-PROMPT-TOOL-REGRESSION`; exact-provider `EVID-M12-LLM-PROVIDER-ACTIVATION` | Voice AI owner with voice-safety/security reviewers | Disable prompt/flow/tool/model/route, stop side-effecting tools, return to simulator or staff/WhatsApp/callback. |
+| Usage tampering, tariff/version corruption, quota bypass, billing-context confusion, cost abuse, or active-call cutoff | M10 | Immutable idempotent tenant-attributed usage, separate guest-payment and platform-billing credentials/webhooks/audiences, reconciliation, audited alerts/caps, next-session enforcement. An active call is never cut by quota exhaustion. | M10 usage, quota, billing-separation, and reconciliation evidence | Billing/FinOps owner | Disable tariff/rollup/enforcement or billing simulator, preserve raw events, use reviewed manual export/reconciliation. |
+| Runtime secret leakage, telemetry leakage/spoofing/suppression, backup compromise, unsafe restore, or unfunded production-like capacity | M11 | Approved test data only; secret-manager injection; environment/audience separation; managed PostgreSQL backup/PITR; private storage; redaction and integrity controls; caps, alerts, rollback, restore, credential-compromise, degraded/manual-operation drills. | `QG-M11-RECOVERY`, `EVID-M11-DEPLOYMENT-RECOVERY`, `EVID-M11-CAPACITY-OBSERVABILITY` | Platform/reliability owner | Stop promotion/paid route, pause voice independently, revoke/rotate, restore trusted artifact/data, return to simulators/manual operation. |
+| Real-provider account mix-up, stale eligibility, unsafe data terms, webhook/SSRF abuse, exhausted quota, or compromised credential | M12 | Each of six slices has independent decision, exact IDs, tenant/property/account binding, cap/expiry/terms, webhook/SSRF controls, credential separation/rotation, circuit and tested disable/fallback. One slice cannot inherit another's acceptance. | M12 slice gates; `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE`; `EVID-M12-LLM-PROVIDER-ACTIVATION` | Provider-integration owner and slice reviewer | Disable only affected slice, revoke/rotate its credential, preserve redacted event/usage evidence, use accepted route/simulator/manual fallback. |
+| Insider misuse of exports, provider credentials, billing/integration changes, support grants, feature flags, evidence, or activation/pause controls | M14 | Explicit permission, recent step-up authentication, reason and expiry, separation of duties/independent review, bounded export, masking, immutable audit, source/version checks. UI is non-authoritative. | `QG-M14-PERMISSION-TENANCY`, `EVID-M14-OPERATIONAL-ADMIN`; M16 insider row | Product operations/billing owner with security/support reviewers | Revoke grant/session, disable export/action/flag route, preserve audit, return to approved source/manual operation. |
+| n8n forged/replayed events, workflow/version tampering, SSRF, unsafe nodes/expressions, credential exfiltration, duplicate effects, disabled-state bypass, or authoritative access | M15 | Licence and demand gate; signed sanitized allowlisted events; tenant/schema/source/idempotency validation; network/identity/database isolation; safe-node allowlist; bounded retry/concurrency; StayZa-owned credentials only; no authoritative table access; tested disable and manual path. | `QG-M15-HARDENING`, `QG-M15-NON-AUTHORITY`, `EVID-M15-N8N-HARDENING` | Automation/platform owner | Disable workflow/all ingress, revoke/rotate, stop retries/workers, replay only from reviewed authoritative outbox, use backend/manual path. |
+| Compromised dependency, SDK, runner, workflow/action, cache, build, artifact, image, registry, or update channel | M16 (incremental controls begin earlier) | Immutable sources/digests, least privilege, untrusted-PR isolation, cache provenance and write separation, scans as applicable, release-bound SBOM/provenance/checksum/signature or attestation, protected promotion, independent review. Missing required coverage blocks release. | `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, `EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, `EVID-M16-CI-TRUST-BOUNDARY` | Production-readiness/security owner | Stop promotion, revoke runner/release credentials, quarantine artifacts, rebuild from trusted source, repeat assurance. |
+| Live-data breach, wrong confirmed booking, unverified payment, unsafe voice/transfer, support overload, stale evidence, or shared scale failure | M17-M22 | Both M16 human decisions, exact property/language/provider/inventory scope, caps and pause controls, supervision, per-property isolation, revalidation on change, expansion gates and manual operation. | Current M16 evidence and human decisions plus milestone-specific pilot/scale evidence | Pilot/scale owner with security and hotel representative | Pause affected property/slice/language/workflow or globally, stop new AI sessions, preserve transactional truth and evidence, use staff/WhatsApp/callback/manual operation. |
 
-### Double booking
+## Controlled-import acceptance contract
 
-Controls:
+The upload type/size/malware requirement remains owned by `QG-M03-IMPORT-MALWARE-SAFETY` and `EVID-M03-IMPORT-MALWARE-SAFETY`, with M16 revalidation. The approved M03 implementation plan must freeze reviewed allowlisted file types and per-type limits from evidence; this document invents no numeric limit.
 
-- Exclusion constraint
-- Transactions
-- Holds
-- Idempotency
-- Concurrency tests
+Before any parser or extractor receives bytes, the system must validate the content signature independently of the filename, bind the tenant/property and immutable digest, place the object in private quarantine, and use fresh/current scanner definitions. Parsing occurs only in an isolated non-root worker with no network egress and bounded CPU, memory, time, archive nesting, file count, and total uncompressed size.
 
-### Fake payment
+Reject the entire object before extraction/publication for macros or active content, unsafe external/internal links, device files, reparse points, symlinks/hard links, absolute paths, drive-letter or UNC paths, traversal, alternate separators, reserved names, trailing-dot/space ambiguity, Unicode-normalization or case-fold collisions, duplicate normalized paths, nested/archive bombs, unsupported or malformed structures, and CSV/spreadsheet formula injection. Scanner timeout, definition failure, digest mismatch, storage/audit/deletion failure, or ambiguous result is a hard failure. Derived files, retries, queues, and deletion evidence retain the same digest binding without exposing file contents.
 
-Controls:
+## M16 assurance matrix
 
-- Signature verification
-- Amount/reference checks
-- Reconciliation
-- Screenshot rejection
+Every row is required when applicable to the exact release candidate. `Unavailable`, `unfunded`, `not deployed`, `expired`, and `stale` are blocking states, not passes.
 
-### Prompt injection/data leakage
+| Assurance row | Required proof | Primary evidence / blocking result |
+|---|---|---|
+| Dependency security | Lock integrity, vulnerability/licence disposition, update ownership | M16 release evidence; block release |
+| Secret security | Current/history scan, runtime injection boundary, separation, revoke/rotation drill, no-secret artifact/log proof | M16 release and CI evidence; block release |
+| SAST | Applicable backend, frontend, voice, worker, infra, automation results and review | M16 release evidence; block affected scope |
+| DAST | Authenticated/unauthenticated deployed-route, tenant, and state-change negatives | `EVID-M16-DAST-API-SECURITY`; block activation |
+| API security | Authn/authz/object/function/schema/size/rate/idempotency/tenant/error tests | `EVID-M16-DAST-API-SECURITY`; block activation |
+| Container security | Base provenance, non-root/least privilege, packages, configuration, runtime restriction | M16 release evidence; block image |
+| IaC security | Network, identity, storage, database, backup, secret, encryption, logging, exposure review | M16 release evidence; block environment |
+| SBOM | Release-bound SBOM for every shipped artifact/image | M16 release evidence; block promotion |
+| Dependency provenance | Locked origin/integrity and reproducible source records | M16 release evidence; block promotion |
+| Artifact checksum | Verify exact artifact/image checksum before promotion | M16 release evidence; block promotion |
+| Artifact signature / attestation | Create and verify approved signature and/or provenance attestation bound to immutable identity | M16 release evidence; block promotion |
+| CI trust boundary | PR/fork permissions, token and secret scope, protected environment, artifact handoff, approval tests | `EVID-M16-CI-TRUST-BOUNDARY`; block promotion |
+| CI cache poisoning | Key/restore scope, provenance, untrusted-write separation, dependency/artifact contamination tests | `EVID-M16-CI-TRUST-BOUNDARY`; block promotion |
+| Controlled-import revalidation | Type/size, quarantine, current scan, archive/path/formula, tenant, audit, safe deletion | `EVID-M16-UPLOAD-MALWARE-REVALIDATION`; uploads stay disabled |
+| Webhook security | Raw-body signature, replay, idempotency, binding, rotation, size, redaction | `EVID-M16-DAST-API-SECURITY`; disable slice |
+| SSRF security | Scheme/host allowlist, redirect/DNS revalidation, URL-credential and private/reserved/metadata blocking | `EVID-M16-DAST-API-SECURITY`; disable fetch path |
+| Replay abuse | Webhook, command, message, payment, transfer, workflow scoped replay/dedup tests | M16 DAST/API evidence; disable affected path |
+| Prompt leakage | Direct/indirect injection, hidden prompt/schema, tenant context, minimization, redaction | M16 DAST/API plus current M09/M12 evidence; disable model/tool route |
+| Quota abuse | Property/provider/route caps, concurrency/rate, alerts, attribution, active-call protection, shutoff | M16 DAST/API evidence; stop new sessions/paid path |
+| Insider abuse | Privileged admin/support, reason/expiry, dual review, exports, flags, evidence, secrets, audit | M16 risk/API evidence; revoke and block action |
+| Supply-chain abuse | Dependency, runner, artifact, image, SDK, workflow/node, update-channel scenarios | M16 release evidence; quarantine and rebuild |
+| n8n tampering | Version drift, forged event, unsafe node/expression, credential, disabled bypass, retry, non-authority | Current M15 evidence plus M16 release evidence; keep n8n disabled |
+| Telemetry compromise | Spoofing, leakage, suppression, integrity, access, retention, degraded-observability tests | M16 release/risk evidence; block activation or enter safe manual mode |
+| Backup compromise | Unauthorized access/deletion, corruption/ransomware, secret exposure, trusted-point restore | M16 release/restore evidence; isolate backup and restore trusted state |
+| Residual-risk acceptance | Human owner, evidence, compensating control, expiry/revalidation, blocked scope, disable consequence | `EVID-M16-RISK-ACCEPTANCE`; no implicit acceptance |
 
-Controls:
-
-- Flow-limited tools
-- No web/SQL
-- Tenant-bound tool APIs
-- Redaction
-- Refuse hidden prompt/data requests
-
-### Credential theft
-
-Controls:
-
-- Secret manager
-- Envelope encryption
-- rotation
-- no secrets in agent prompts/logs
-- limited n8n credentials
-
-### Document abuse
-
-Controls:
-
-- Signed uploads
-- malware scan
-- access audit
-- masking
-- short retention
-
-### Admin/support misuse
-
-Controls:
-
-- MFA
-- time-limited support access
-- reason and audit
-- least privilege
+The matrix produces `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, `EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, `EVID-M16-DAST-API-SECURITY`, `EVID-M16-CI-TRUST-BOUNDARY`, `EVID-M16-UPLOAD-MALWARE-REVALIDATION`, and `EVID-M16-RISK-ACCEPTANCE`. It prepares, but cannot accept, the distinct `HUM-M16-SECURITY-ACCEPTANCE` and `HUM-M16-GO-LIVE` decisions.

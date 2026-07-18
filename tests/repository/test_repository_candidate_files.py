@@ -117,6 +117,18 @@ class RepositoryCandidateFilesTest(unittest.TestCase):
         self.assertEqual(1, len(findings))
         self.assertEqual(pathlib.Path("untracked.env"), findings[0].path)
 
+    def test_secret_scanner_propagates_candidate_enumeration_failure(self) -> None:
+        scanner = load_scanner()
+        original = scanner.candidate_repository_files
+        scanner.candidate_repository_files = lambda _root: (_ for _ in ()).throw(
+            RepositoryFileContractError("unsafe candidate")
+        )
+        try:
+            with self.assertRaises(RepositoryFileContractError):
+                scanner.scan_repository(self.root)
+        finally:
+            scanner.candidate_repository_files = original
+
 
 if __name__ == "__main__":
     unittest.main()

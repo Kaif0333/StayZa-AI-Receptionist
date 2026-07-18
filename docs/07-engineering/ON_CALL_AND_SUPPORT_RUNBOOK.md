@@ -1,33 +1,15 @@
-# On-Call and Support Runbook
+# On-call and support runbook
 
-## Intake
+On-call becomes mandatory only when a funded live environment exists. Until then, this is activation criteria, not a claim of staffed production coverage.
 
-Collect:
+## Readiness
 
-- Property
-- Time
-- Guest/call/booking reference
-- Impact
-- Screenshot/log reference without sensitive data
-- Reproduction
-- Urgency
+Record primary/backup owner, hours and escalation, supported properties/languages/providers, contact paths, expected support capacity, legal/customer decision owner, incident commander, and rollback authority. Test access, paging, provider escalation, tenant-safe diagnostics, voice emergency pause, manual booking/payment reconciliation, backup restore, and customer communication before pilot activation.
 
-## Priority
+Support access is disabled by default, property/organization-scoped, purpose-specific, read-only unless separately approved, time-bounded, recently step-up authenticated, separation-of-duties reviewed, fully audited, visible/revocable by the customer, and automatically expired. Never ask for or paste credentials, OTPs, full guest/payment data, recordings, or restricted documents into tickets.
 
-- P0: security, booking corruption, widespread outage
-- P1: payment/inventory/voice outage
-- P2: major property workflow
-- P3: minor defect/question
+## Response
 
-## Triage
+Triage cost/provider/voice quality, booking/payment/tenant, malicious import, CI/supply-chain, prompt/data leakage, webhook/replay/SSRF, n8n, telemetry, backup, and support-capacity signals. Contain through admission control, provider/feature pause, grant revocation, quarantine, voice drain, rollback, or supervised/manual operation. Suspected credentials follow revoke/disable and rotate first.
 
-- Check status dashboards.
-- Confirm tenant scope.
-- Inspect trace and provider IDs.
-- Avoid changing booking/payment state manually.
-- Activate safe fallback.
-- Link incident when systemic.
-
-## Communication
-
-Use plain language, acknowledge uncertainty, provide next update time, and never expose another hotel’s information.
+Escalate customer/legal notification decisions with preserved redacted evidence. Do not infer payment or booking state from dashboards or screenshots; reconcile PostgreSQL and verified provider events. Expansion stops when coverage, caps, quality, evidence, or safe fallback is inadequate.

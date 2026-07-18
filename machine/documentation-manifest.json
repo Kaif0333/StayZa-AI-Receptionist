@@ -5,7 +5,7 @@
   "last_verified": "2026-07-18",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 557,
+  "file_count_excluding_manifest": 561,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -159,9 +159,24 @@
       "sha256": "2ebe5adab1b906727d3f9b34f768195acaabf8075806d11e77226a0d722a374b"
     },
     {
+      "path": ".github/CODEOWNERS",
+      "size_bytes": 365,
+      "sha256": "244a1e9cbd7e414c703c9d80c1e0b4f3b0056c17aa238697cafb0c17c70fe104"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "size_bytes": 541,
+      "sha256": "f5fa10029c0d7c0f8ef5ad9cc3f7ac89fccf508c6920e51020e983848610c6e5"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "size_bytes": 1167,
+      "sha256": "2267c97153f35bf93fa4d724ec6a24cd462c38a17639cfa3dff344568ac7c900"
+    },
+    {
       "path": ".github/workflows/ci.yml",
-      "size_bytes": 5944,
-      "sha256": "ce3df2ef96fa010240152bf82b8bda0a90b16795affc2ca14aaf95cd96dcce89"
+      "size_bytes": 6578,
+      "sha256": "47ce7b129f52d3f34e4a242b0ec7df1179bc8ed90ec601b5d68c26496060f33f"
     },
     {
       "path": ".gitignore",
@@ -220,8 +235,8 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "size_bytes": 1230,
-      "sha256": "6418c5de91a0f8d6c5f59faad67a9b311b317f5e9e11b9559aaeffd3cd626150"
+      "size_bytes": 2346,
+      "sha256": "cffe43cb504b4a8f66c637070683141448c5fc569bcb50272738718b43109ae8"
     },
     {
       "path": "DOCUMENTATION_INDEX.md",
@@ -280,8 +295,8 @@
     },
     {
       "path": "SECURITY.md",
-      "size_bytes": 154,
-      "sha256": "0a9bad85f4170963b19fbc0c67934ded72c4dc392b144783bb1e3be7668ab386"
+      "size_bytes": 1786,
+      "sha256": "157c76dded378abb1d100ad938d4493f8a23296f60b84a15341505b53728293c"
     },
     {
       "path": "SPECIFICATIONS.md",
@@ -895,8 +910,8 @@
     },
     {
       "path": "docs/03-architecture/MULTI_TENANCY_AND_RBAC.md",
-      "size_bytes": 7419,
-      "sha256": "5151dbc4ca30133e835f105af8db4c79a37688a67f00835fda15b67568606602"
+      "size_bytes": 23161,
+      "sha256": "92c741728b19d5228b6f46c58644892a4e6aa5b5a236ad119618d2e3d99c0c97"
     },
     {
       "path": "docs/03-architecture/NON_FUNCTIONAL_REQUIREMENTS.md",
@@ -1025,8 +1040,8 @@
     },
     {
       "path": "docs/06-security/ACCESS_REVIEW_AND_KEY_ROTATION.md",
-      "size_bytes": 599,
-      "sha256": "397f7cdc9975a6492f483fa5160630521b1607f588d37a6a7453634b9084ae24"
+      "size_bytes": 10537,
+      "sha256": "5fbb42557c88694cd81fe45b4c256d3b3d22908edb5966654755c8d0915d88fe"
     },
     {
       "path": "docs/06-security/COMPLIANCE_AND_LEGAL_GATES.md",
@@ -1035,13 +1050,13 @@
     },
     {
       "path": "docs/06-security/DATA_CLASSIFICATION.md",
-      "size_bytes": 703,
-      "sha256": "409155ce69faa13e3616115374e5d8a675833f5468452b30ddfa0b6b2fabe003"
+      "size_bytes": 10371,
+      "sha256": "7e3df3aa828d781f612c7f555d69c47fa9f8fe31e0863b418adfb308482a201f"
     },
     {
       "path": "docs/06-security/DATA_EXPORT_AND_DELETION_RUNBOOK.md",
-      "size_bytes": 833,
-      "sha256": "136e8f0a89f90fa1a510444f3151cf31b5125f0322e018fd8c87de3d351f432b"
+      "size_bytes": 11848,
+      "sha256": "e51e770d5cf6a760d181dd1f2e0c9e4a6180cf09db4697fd9d3d7b2d1366eb48"
     },
     {
       "path": "docs/06-security/IDENTITY_AADHAAR_AND_DOCUMENTS.md",
@@ -1050,33 +1065,33 @@
     },
     {
       "path": "docs/06-security/INCIDENT_RESPONSE.md",
-      "size_bytes": 734,
-      "sha256": "56e50201097895c6eb6f6eb6528b39e813a2dfcc7e36535e4c396c5daebe0470"
+      "size_bytes": 13594,
+      "sha256": "1bf19b666925f9a9fb4900b29bb8ec7992706940cf8fa7deef97160afbdd39fd"
     },
     {
       "path": "docs/06-security/PRIVACY_AND_RETENTION.md",
-      "size_bytes": 5310,
-      "sha256": "6212eb893dec9902003496fffc6cabf2cc0df65d9f11fc22606c98b3b6f3dd05"
+      "size_bytes": 11466,
+      "sha256": "48f0d1ca9c167f3e54345b9b7729122636e3cec7d56b98f0312700020876c031"
     },
     {
       "path": "docs/06-security/SECURE_SDLC.md",
-      "size_bytes": 887,
-      "sha256": "d9b2cb10523df32d1b9de17af7cd9a4bf425635fda247288d097a6501fbed19a"
+      "size_bytes": 8944,
+      "sha256": "0f93d98107ee1d7d4434172bf6ac8f5c705caf394ea2db1dfe604deee9a551d7"
     },
     {
       "path": "docs/06-security/SECURITY_ARCHITECTURE.md",
-      "size_bytes": 4692,
-      "sha256": "6c0f02044089cd61950686a6051ede3173a6afb17d27759c2509047d508f4aac"
+      "size_bytes": 11711,
+      "sha256": "d35d3820da11244ce661ae64db9cc9a6cd26b004a09231171cbdc204dccdb34d"
     },
     {
       "path": "docs/06-security/SECURITY_TEST_PLAN.md",
-      "size_bytes": 548,
-      "sha256": "3aa0e549b846d188047a44d93919d3aaa871f73a9912a95f0b7c278277a39b3e"
+      "size_bytes": 13655,
+      "sha256": "c26107e59f634ff5e8ee490da804b0f74adad7cfabdbd163db8a64d6a251e112"
     },
     {
       "path": "docs/06-security/THREAT_MODEL.md",
-      "size_bytes": 1406,
-      "sha256": "4b735fcb05e02d946cef032b8e4f455befc3a206923406afda4e9c04a7c4f7c8"
+      "size_bytes": 19784,
+      "sha256": "b61883a9445cb55c10afefd9ed6e82bac46a7780139d2f81c8d047001d447c8f"
     },
     {
       "path": "docs/06-security/VENDOR_AND_PROVIDER_RISK.md",
@@ -1090,13 +1105,13 @@
     },
     {
       "path": "docs/07-engineering/BACKUP_AND_DR_RUNBOOK.md",
-      "size_bytes": 600,
-      "sha256": "80a363016edc4b1c39db8a0ab3af56ad76f96867b3f21c66dbc9b19b4da9838c"
+      "size_bytes": 2554,
+      "sha256": "27905180a7c1cd8dc4d149f0d49d26c97de80957caa5c27f2a46a633ee7e5579"
     },
     {
       "path": "docs/07-engineering/CI_CD.md",
-      "size_bytes": 1182,
-      "sha256": "22aa000a898fcec6564fede950882619cbad9e46324a5bb44001781a31006677"
+      "size_bytes": 3504,
+      "sha256": "633487f445705a912827709f52dffacf041a5ef194b4c05f56d919db7b907994"
     },
     {
       "path": "docs/07-engineering/CODE_STYLE.md",
@@ -1110,18 +1125,18 @@
     },
     {
       "path": "docs/07-engineering/DEFINITION_OF_DONE.md",
-      "size_bytes": 1160,
-      "sha256": "83e810acedf6b32177fad4ceefcac535ac703d26272166142d794a0ba2cdc005"
+      "size_bytes": 2281,
+      "sha256": "a10be1121a16331983d67db478860777a9fa8efe2dda537c8879f4783a235966"
     },
     {
       "path": "docs/07-engineering/DEPENDENCY_AND_VERSION_POLICY.md",
-      "size_bytes": 774,
-      "sha256": "aafeea39ebd186032264b1bc2e2fe21faee69e4289e55f4645ddd8c10bc71b96"
+      "size_bytes": 1709,
+      "sha256": "193ddbd0f2ae82a6751549de3f5aa7b98c78345376fb36cfbb668db332bc0771"
     },
     {
       "path": "docs/07-engineering/DEPLOYMENT_AND_INFRASTRUCTURE.md",
-      "size_bytes": 3610,
-      "sha256": "3fb460019ea3c2b0bd6e74764ad6e9b459a316f8319487ca3035c405bd5e06ac"
+      "size_bytes": 4461,
+      "sha256": "ef019856d88dd1d7c1378a704bb90fd492b225966d9b0f1d2506f69f205009da"
     },
     {
       "path": "docs/07-engineering/DEVELOPMENT_STANDARDS.md",
@@ -1130,8 +1145,8 @@
     },
     {
       "path": "docs/07-engineering/ENVIRONMENT_SETUP.md",
-      "size_bytes": 658,
-      "sha256": "bb7044ac0604ef9d45265179e753c5b155c8b40255f967883e3696aadc0c9fdb"
+      "size_bytes": 4321,
+      "sha256": "887d35d2f6ae64d2713ff66efbf9f95acd6b3a4558673b7648de363997933ca6"
     },
     {
       "path": "docs/07-engineering/ENVIRONMENT_VARIABLES.md",
@@ -1140,28 +1155,28 @@
     },
     {
       "path": "docs/07-engineering/FINOPS_AND_COST_CONTROLS.md",
-      "size_bytes": 755,
-      "sha256": "6b378a9d9be2190f86b8303cdd7f1aeea6712f9df12c6f15685a0bb105ae9ca0"
+      "size_bytes": 2104,
+      "sha256": "6d259aeaaf98b29c8fbf03267041cee2acd7605665f278abde65ffd806534525"
     },
     {
       "path": "docs/07-engineering/LOAD_AND_CHAOS_TEST_PLAN.md",
-      "size_bytes": 803,
-      "sha256": "245127e81119e130a32ef3965eef6ae59b6b4db07dfb2e5182bf897b47ebf135"
+      "size_bytes": 2073,
+      "sha256": "674fdf8c6cb3f989074b8ff0dd628d780ec0b00838e0344636c7b81c86a8e71e"
     },
     {
       "path": "docs/07-engineering/OBSERVABILITY_RUNBOOK.md",
-      "size_bytes": 2840,
-      "sha256": "4d0a75fa441c130e221f83577bfaa4647f2938498632c573c5d9cb6d087edd9e"
+      "size_bytes": 2472,
+      "sha256": "2368f17ff19cff5a69d5e84f47e72e459ce1dc4520f31ffc1f2cff18dd93dedc"
     },
     {
       "path": "docs/07-engineering/ON_CALL_AND_SUPPORT_RUNBOOK.md",
-      "size_bytes": 689,
-      "sha256": "392807f98e4fc97a314b4207260593ee9275ea3be3a0481fc9274df3c45ba66a"
+      "size_bytes": 1707,
+      "sha256": "350241abafd2f16512c0b4f1b659f619aa0cbff094fa41464bb61a12eaa0964d"
     },
     {
       "path": "docs/07-engineering/OPERATIONS_MANUAL.md",
-      "size_bytes": 916,
-      "sha256": "debc791ac68c9b7d40da8ff85df3fa055385ccd694c811151f8bdea015953c44"
+      "size_bytes": 1933,
+      "sha256": "7207dbb5aaa3eadcc735d327cf219d830eb971d8ac1aed25981d6b6de335b76e"
     },
     {
       "path": "docs/07-engineering/PERFORMANCE_BUDGET.md",
@@ -1170,18 +1185,18 @@
     },
     {
       "path": "docs/07-engineering/PROVIDER_SIMULATORS.md",
-      "size_bytes": 603,
-      "sha256": "ef85d415264cbd1cdfcb612a5c2f4e449259d3c2ff04b5553ecdc3dbd09e645b"
+      "size_bytes": 1556,
+      "sha256": "9d3cca43cb9b09133108f03af1c22c0745200d9d41f06ef26755b5fe16e1bf35"
     },
     {
       "path": "docs/07-engineering/QA_ACCEPTANCE.md",
-      "size_bytes": 488,
-      "sha256": "1ff66a703b1dc75f6b50d44ae717764453acf3f8a5ec8ab13635cc6baed04032"
+      "size_bytes": 1278,
+      "sha256": "534bca0f920cdeaab0398e560eb5a2c3034f7f636a0dc475b638d6cd6e631d4e"
     },
     {
       "path": "docs/07-engineering/RELEASE_PROCESS.md",
-      "size_bytes": 562,
-      "sha256": "c3a41e8f31447eaabc82198c8b8d79a88eb9e0bfca6ee67e36ec1bef35fa9e2b"
+      "size_bytes": 2156,
+      "sha256": "c22766896ec4d3d93da128aa7497bd5bf2ef76572fcf756019cc8fe805aff375"
     },
     {
       "path": "docs/07-engineering/REPOSITORY_STRUCTURE.md",
@@ -1190,8 +1205,8 @@
     },
     {
       "path": "docs/07-engineering/RISK_REGISTER.md",
-      "size_bytes": 1336,
-      "sha256": "b44a8ef10a546d22c48162b697e70ac8f9b58d907b21535c06cd2396725011cd"
+      "size_bytes": 2967,
+      "sha256": "cfe6db044765d2d95f4fcdccaca489bf01d946465c8a4ac81b6d4cf855bbadcd"
     },
     {
       "path": "docs/07-engineering/RUNBOOK_INDEX.md",
@@ -1200,8 +1215,8 @@
     },
     {
       "path": "docs/07-engineering/SLO_AND_SLA_POLICY.md",
-      "size_bytes": 741,
-      "sha256": "0bf6529b2257948ceede44f26114c86ef66a9e6573b837e397da9aa994102e1a"
+      "size_bytes": 1129,
+      "sha256": "1cee3dd21890755f8ab970ac92e9e09668154d2b3c8ceb765f8aba044a738a33"
     },
     {
       "path": "docs/07-engineering/TEST_DATA_STRATEGY.md",
@@ -1405,8 +1420,8 @@
     },
     {
       "path": "docs/09-prompts/SECURITY_REVIEW_PROMPT.md",
-      "size_bytes": 468,
-      "sha256": "a2edb2742d1837112baecb668bd3694ead9531f2d0cba6c0fce49f8b2abcc8d0"
+      "size_bytes": 8340,
+      "sha256": "024ae91fe575970455d6e3663df8c8d8d5240facfff863c70513c43603dcab01"
     },
     {
       "path": "docs/09-prompts/VOICE_EVALUATION_PROMPT.md",
@@ -1720,13 +1735,13 @@
     },
     {
       "path": "docs/runbooks/local-development.md",
-      "size_bytes": 458,
-      "sha256": "669ca5efb2140316932c80108ae11f9393f642b01289714c27e7420bb9077e59"
+      "size_bytes": 1493,
+      "sha256": "70ac975ce22a0938d72c4c21aa76b4a51457a3b7f8ee3ec179363e0e982fb06b"
     },
     {
       "path": "docs/runbooks/production-operations.md",
-      "size_bytes": 725,
-      "sha256": "19f23ecde307319fb1cfc8c5358bec3a34bfcce0bc75b6a070d3b7ccd3eeae28"
+      "size_bytes": 1462,
+      "sha256": "d838e09a98062dd1c32c7012e45850003489533cbb3092f1b7f009e737f06427"
     },
     {
       "path": "docs/source-of-truth/STAYZA_FINAL_DOCUMENT_REVIEW_REPORT.md",
@@ -2180,8 +2195,8 @@
     },
     {
       "path": "scripts/security/scan-secrets.py",
-      "size_bytes": 3593,
-      "sha256": "29b9be50f4d9872221d0d347cf1847f12045803b68288d6236c60ff86814a721"
+      "size_bytes": 14794,
+      "sha256": "2315f3f3bef31c4fe851ae11c7479726cd8b2812757f8577d672dab587c9c468"
     },
     {
       "path": "scripts/validate-repository.py",
@@ -2810,8 +2825,8 @@
     },
     {
       "path": "tests/repository/test_repository_candidate_files.py",
-      "size_bytes": 4830,
-      "sha256": "8326c35a6226e34596a00d7a8c0c2afbe7147bc17538880785a01df29c8dacee"
+      "size_bytes": 5358,
+      "sha256": "91a6b2e6a7544062fc3832b4da43a4969de43b67e69ebc04c7b63a8266a46893"
     },
     {
       "path": "tests/repository/test_repository_contract.py",
@@ -2820,8 +2835,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_document_contract.py",
-      "size_bytes": 31413,
-      "sha256": "7730a66c6999de86aad890184cbb559f9fbfd8958e67404afee3abe9bbed5c30"
+      "size_bytes": 37055,
+      "sha256": "17a6d42e8b4d00143065bd3874d8ad5b1488d4eba2ab9096f7c97097d7b461dc"
     },
     {
       "path": "tests/repository/test_roadmap_governance_contract.py",
@@ -2832,6 +2847,11 @@
       "path": "tests/repository/test_roadmap_milestone_contract.py",
       "size_bytes": 26896,
       "sha256": "9cb1572bc7e9b633fbf7377b8961783774161f5b3db517b8a1dadd72fb567033"
+    },
+    {
+      "path": "tests/repository/test_secret_scanner_contract.py",
+      "size_bytes": 7681,
+      "sha256": "e647f2b639e940cfadeee44a7b019f0f313be699f76c9c4bd24262fde83232ef"
     },
     {
       "path": "tests/security/test_scan_secrets.py",

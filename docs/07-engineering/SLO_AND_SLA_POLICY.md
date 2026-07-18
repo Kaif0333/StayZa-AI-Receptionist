@@ -1,33 +1,11 @@
-# SLO and SLA Policy
+# SLO and SLA policy
 
-## Internal objectives
+These are internal engineering objectives, not contractual uptime, certification, or public marketing claims:
 
-Initial engineering objectives:
+- core transactional API: 99.9% internal availability objective;
+- hotel dashboard: 99.5% internal availability objective;
+- voice path: 99.5% internal availability objective.
 
-- Core transactional API: 99.9% monthly
-- Hotel dashboard: 99.5% monthly
-- Voice answering path including fallback: 99.5% monthly
-- Confirmed room overlap: zero
-- RPO: 15 minutes or better
-- RTO: 4 hours or better
+Each indicator has a defined numerator, denominator, valid/invalid exclusions, source, property/provider/environment dimensions, owner, review window, and fallback action. Availability excludes no failure merely because a provider caused it; provider and platform causes are reported separately. Booking/payment correctness, tenant isolation, and active-call safety are release gates rather than expendable error budget.
 
-## Error budgets
-
-Measure availability and critical-journey success. When an error budget is exhausted:
-
-- Freeze risky releases
-- Prioritize reliability
-- Review provider/fallback/capacity
-- Communicate impact
-
-## Public SLA
-
-Do not publish a contractual SLA until:
-
-- Sufficient production history
-- Staff/on-call coverage
-- Provider contracts
-- Exclusions and remedies
-- Legal/commercial approval
-
-SLO is an internal target; SLA is a contract.
+Error-budget burn triggers investigation, admission control, provider/feature pause, rollback, supervised/manual operation, and capacity work. New activation pauses when evidence is missing, telemetry is untrustworthy, or the budget is exhausted. No external SLA, credit, accuracy, or uptime promise may be published without approved commercial/legal authority and a measured production baseline.

@@ -1,41 +1,26 @@
-# FinOps and Cost Controls
+# FinOps and cost controls
 
-## Measure
+## Pre-revenue boundary
 
-Per tenant/property and provider:
+Target ₹0 incremental recurring software/provider spend before revenue. Local and CI work uses simulators, licensed fixtures, existing committed tooling, and bounded free/local capacity. Any paid pre-revenue exception needs explicit owner approval, business reason, eligible funding source, INR cap, expiry date, quota alert, shutoff/fallback, evidence, and contribution impact.
 
-- Telephony
-- Voice session
-- STT
-- LLM
-- TTS
-- Recording
-- Messaging
-- Storage
-- Infrastructure
-- Support allocation
+Eligible funding means cleared cash available for the relevant slice after GST liability, collection/payment fees, expected credits or refunds, and refundable obligations. A pledge, invoice, free-trial headline, card-required quota, or uncollected LOI is not eligible funding.
 
-## Controls
+## Activation forecast
 
-- Budget and quota alerts
-- Provider rate-limit monitoring
-- Usage thresholds
-- Active-call protection
-- Property concurrency limits
-- Cost anomaly detection
-- Retention/storage lifecycle
-- Cost-aware routing only after quality gates
+The forecast enumerates provider calls and minutes, infrastructure, database/Redis, messaging, storage/egress, monitoring, native review and test callers, legal/commercial work, and incremental support. Activation requires setup cost plus 125% of the P90 30-day forecast to be covered by eligible funding, with the threshold source and assumptions recorded.
 
-## Review
+Each paid activation records:
 
-Weekly during pilot and monthly after launch:
+- activation owner and approver;
+- INR cap and contribution impact;
+- expiry date and revalidation trigger;
+- quota alert and measured usage source;
+- shutoff/fallback and rollback path;
+- environment, provider slice, property scope, and evidence IDs.
 
-- Invoice reconciliation
-- Cost per connected minute
-- Cost per confirmed booking
-- Contribution per plan/property
-- Retry/waste cost
-- Idle infrastructure
-- Pricing fit
+Missing, expired, or exceeded controls fail closed before new work is admitted. Provider/model/language/automation activation is separately switchable. Budget containment rejects new sessions or falls back safely; active calls are never cut. Active calls drain to an approved safe completion or staffed transfer while new cost-generating work is stopped.
 
-Never optimize cost by removing critical confirmation, security, or human fallback.
+## Review cadence
+
+Review actual versus forecast by property, provider, capability, and environment. Investigate duplicate usage, webhook/replay amplification, prompt/tool loops, queue retry storms, abandoned storage, unexpected egress, support load, and contribution erosion. Never publish internal budgets or objectives as public pricing, revenue, or uptime claims.

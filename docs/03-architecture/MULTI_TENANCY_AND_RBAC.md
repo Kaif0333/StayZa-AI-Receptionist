@@ -1,393 +1,104 @@
 # Multi-tenancy, RBAC, and Audit Architecture
 
-> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
-> **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
-> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
-> **Purpose:** Define tenant isolation, permission checks, support access, audit events, and internal administration.
-
----
-
-# 6. PERSONAS, ROLES, AND PERMISSION PHILOSOPHY
-
-## 6.1 Primary personas
-
-### Hotel owner
-
-Needs:
-
-- Revenue and booking visibility
-- Property health
-- AI performance
-- Usage and cost
-- Staff control
-- Policy control
-- Billing
-- Daily summaries
-
-### Hotel manager
-
-Needs:
-
-- Operational control
-- Arrivals and checkouts
-- Handoffs
-- Rates and policies where authorized
-- Staff coordination
-- Reports
-- Exceptions and approvals
-
-### Receptionist
-
-Needs:
-
-- Room map
-- Booking creation
-- Guest lookup
-- Check-in and checkout
-- Payment status
-- AI handoffs
-- Calls
-- Notes
-- Quick room actions
-
-### StayZa support
-
-Needs:
-
-- Property onboarding review
-- Provider status
-- Usage
-- Call failures
-- Temporary audited support access
-- Feature flags
-- Subscription status
-- Diagnostics
-
-### Guest
-
-Needs:
-
-- Fast answer
-- Clear room choice
-- Transparent price
-- Minimal questions
-- WhatsApp convenience
-- Easy payment
-- Confirmation
-- Human help
-
-## 6.2 MVP roles
-
-- `ORG_OWNER`
-- `PROPERTY_MANAGER`
-- `FRONT_DESK_AGENT`
-- `STAYZA_SUPPORT`
-- `STAYZA_ADMIN`
-
-Future roles:
-
-- `HOUSEKEEPING_STAFF`
-- `MAINTENANCE_STAFF`
-- `FNB_STAFF`
-- `CORPORATE_BOOKER`
-- `CORPORATE_APPROVER`
-
-## 6.3 Permission model
-
-Use explicit permissions rather than role-name checks.
-
-Example permissions:
-
-- `property.view`
-- `property.edit`
-- `rooms.view`
-- `rooms.manage`
-- `rates.view`
-- `rates.edit`
-- `policies.view`
-- `policies.edit`
-- `bookings.view`
-- `bookings.create`
-- `bookings.modify`
-- `bookings.cancel_unpaid`
-- `bookings.request_paid_cancellation`
-- `payments.view`
-- `payments.create_link`
-- `payments.refund_request`
-- `guests.view`
-- `guests.export`
-- `calls.view`
-- `calls.listen`
-- `transcripts.view`
-- `documents.view`
-- `team.manage`
-- `integrations.manage`
-- `billing.manage`
-- `ai.configure`
-- `ai.pause`
-- `reports.view`
-- `reports.export`
-- `support.grant_access`
-
-The frontend may hide unavailable actions, but the backend must enforce every permission.
-
-## 6.4 Support access
-
-StayZa support access must be:
-
-- Disabled by default.
-- Granted by owner or authorized manager where possible.
-- Time-limited.
-- Reason-specific.
-- Logged.
-- Read-only unless a specific support action is approved.
-- Revocable.
-- Visible in the audit log.
-
----
-
----
-
-# 29. DATA MODEL AND DATABASE RULES
-
-## 29.1 General rules
-
-- PostgreSQL is the transactional source of truth.
-- Use UUID primary keys.
-- Use `created_at` and `updated_at`.
-- Use UTC `timestamptz` for system events.
-- Store the property IANA timezone.
-- Use property-local `date` values for hotel stay dates.
-- Store money in integer minor units with ISO currency.
-- Use explicit version fields for optimistic concurrency.
-- Soft-delete only where justified; otherwise archive or use terminal status.
-- Audit events are immutable.
-- Every tenant-owned record carries organization and/or property scope.
-- Classify and protect PII.
-- Use migrations for every schema change.
-
-## 29.2 Core tables
-
-### Identity and tenancy
-
-- organizations
-- properties
-- users
-- memberships
-- roles
-- permissions
-- role_permissions
-- membership_roles
-- support_access_grants
-- sessions
-- mfa_methods
-
-### Property setup
-
-- buildings
-- wings
-- floors
-- room_types
-- rooms
-- room_blocks
-- amenities
-- room_type_amenities
-- room_images
-- rate_plans
-- rate_rules
-- tax_rules
-- policies
-- policy_versions
-- knowledge_items
-- pronunciation_terms
-
-### Guests and bookings
-
-- guests
-- guest_contacts
-- enquiries
-- reservations
-- reservation_guests
-- reservation_rooms
-- holds
-- room_allocations
-- reservation_notes
-- checkin_events
-- checkout_events
-
-### Payments
-
-- payment_intents
-- payment_transactions
-- payment_webhook_events
-- refund_requests
-- refunds
-- invoices
-
-### Voice and messaging
-
-- calls
-- call_participants
-- call_transcripts
-- call_segments
-- call_tool_invocations
-- call_summaries
-- handoff_requests
-- conversations
-- messages
-- message_delivery_events
-- templates
-- prompt_versions
-- voice_evaluation_runs
-- provider_routes
-
-### Automation and operations
-
-- automation_settings
-- automation_executions
-- notifications
-- tasks
-- outbox_events
-- inbox_deduplication
-- usage_records
-- usage_balances
-- subscriptions
-- plans
-- plan_prices
-- topup_packs
-- subscription_payment_intents
-- subscription_transactions
-- subscription_webhook_events
-- billing_invoices
-- billing_credit_notes
-
-### Security and administration
-
-- audit_events
-- feature_flags
-- integration_connections
-- provider_health
-- incidents
-- data_export_requests
-- deletion_requests
-- document_files
-- document_access_events
-- encryption_key_versions
-
-## 29.3 Tenant isolation
-
-Use defense in depth:
-
-- Tenant claims in session/token
-- Tenant context in every request
-- Service-layer authorization
-- Repository-level scoped queries
-- PostgreSQL row-level security for tenant-owned production tables
-- Database roles that cannot bypass RLS for normal application traffic
-- Separate object-storage prefixes and authorization
-- Audit logs
-- Automated cross-tenant tests
-
-If a table is intentionally exempt from RLS, record the reason in an ADR and protect it through explicit service rules.
-
-## 29.4 PII and restricted data
-
-Classify:
-
-- Public
-- Internal
-- Confidential
-- Sensitive
-- Restricted identity document
-
-Requirements:
-
-- Normalize phone numbers to E.164.
-- Encrypt raw phone numbers and sensitive identity fields using envelope encryption where appropriate.
-- Use a keyed lookup hash for exact phone matching instead of deterministic plaintext exposure.
-- Mask phone and document numbers in UI based on permission.
-- Rotate encryption keys with version tracking.
-- Never store card credentials.
-- Separate private documents from public assets.
-- Redact sensitive data from logs, traces, analytics, and LLM prompts.
-
-## 29.5 Database integrity
-
-Use database constraints for:
-
-- Unique room number within a property
-- Allocation overlap
-- Valid stay dates
-- Non-negative monetary values
-- Valid status values
-- Provider event uniqueness
-- Idempotency-key uniqueness within scope
-- Foreign-key tenant consistency where practical
-
-Domain validation and database constraints must complement each other.
-
----
-
----
-
-# 31. MULTI-TENANCY, RBAC, AUDIT, AND INTERNAL ADMINISTRATION
-
-## 31.1 Organization model
-
-One organization may own multiple properties.
-
-Subscription default:
-
-- Per property
-
-Enterprise may use organization-level contract.
-
-## 31.2 Staff across properties
-
-Membership may be:
-
-- Organization-wide
-- Property-specific
-
-Permission scope must be explicit.
-
-## 31.3 Audit event
-
-Fields:
-
-- Actor type
-- Actor ID
-- Organization
-- Property
-- Action
-- Resource
-- Before summary
-- After summary
-- Reason
-- IP
-- User agent
-- Trace ID
-- Timestamp
-
-Sensitive data should be redacted.
-
-## 31.4 Internal admin
-
-Must support:
-
-- Account status
-- Onboarding
-- Subscription
-- Usage
-- Call health
-- Provider health
-- Feature flags
-- Support access
-- Audit
-- Incident
-- Suspension
-- Go-live approval
-
-StayZa staff must not casually browse guest data.
-
----
+**Current approved Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+
+> **Authority:** Derived from the StayZa Master Product & Development Bible 1.4 and M01-M22 contracts. The Master Bible wins on conflict.
+> **Purpose:** Define the canonical organization/property, permission, step-up, RLS, storage, event, provider, support, audit, and cross-tenant denial boundary.
+
+## Tenant model and invariants
+
+- An organization may own multiple properties. Membership is explicitly organization-wide or property-specific; there is no implicit “current tenant” fallback.
+- Every tenant-owned row, object, cache key, event, job, task, provider reference, feature flag, export, support grant, and evidence record carries organization scope and property scope where applicable.
+- The authenticated actor or service supplies identity and audience; the server resolves current membership and allowed scope. Client, model, webhook, queue payload, URL, or provider-supplied tenant identifiers are untrusted claims to validate, never authority.
+- Backend services enforce explicit permissions. Frontend hiding, n8n, LLM output, worker code, or provider status does not authorize an action.
+- PostgreSQL is transactional authority. Redis/read models/queues/messages are non-authoritative. Booking, inventory, payment, permission, and audit truth cannot be reconstructed from them alone.
+- Missing, mismatched, ambiguous, expired, stale, or unreadable tenant/property/permission/step-up/evidence context is denied and audited where safe. Error shape/timing/counts/identifiers must not enumerate another tenant.
+
+## Roles and explicit permissions
+
+MVP roles are `ORG_OWNER`, `PROPERTY_MANAGER`, `FRONT_DESK_AGENT`, `STAYZA_SUPPORT`, and `STAYZA_ADMIN`. Roles are reviewed permission bundles, not authorization checks. Service identities use separate audience-specific permissions and are never assigned a human role.
+
+Representative explicit permissions include:
+
+- property/configuration: `property.view`, `property.edit`, `rooms.view`, `rooms.manage`, `rates.view`, `rates.edit`, `policies.view`, `policies.edit`, `imports.manage`;
+- booking/guest/payment: `bookings.view`, `bookings.create`, `bookings.modify`, `bookings.cancel_unpaid`, `bookings.request_paid_cancellation`, `guests.view`, `guests.export`, `payments.view`, `payments.create_link`, `payments.refund_request`;
+- voice/messaging: `calls.view`, `calls.listen`, `transcripts.view`, `messaging.manage`, `ai.configure`, `ai.pause`;
+- administration: `documents.view`, `team.manage`, `integrations.manage`, `billing.manage`, `reports.view`, `reports.export`, `support.grant_access`, `flags.manage`, `evidence.manage`, `activation.manage`.
+
+An implementation plan freezes the exact action-to-permission matrix before each milestone. Permission names do not grant access until assigned through a current membership/service policy and tested against resource scope.
+
+## Authentication and recent step-up
+
+An active session plus base permission is insufficient for high-impact actions. Require recent step-up authentication, bound to the actor, session, audience, action class, tenant/property, and short validity defined by the approved implementation policy, for:
+
+- data exports and restricted file/recording access;
+- viewing, creating, changing, testing, or rotating provider credentials;
+- billing, merchant, payment, integration, or provider-account changes;
+- creating, widening, renewing, using where required, or revoking support grants;
+- changing security/readiness evidence, risk dispositions, or acceptance inputs;
+- property, language/profile, provider route, payment, import, n8n, or release activation; and
+- emergency pause/resume, especially a resume after containment.
+
+Step-up is replay-resistant and invalidated on session/account/grant risk. It never widens permission or tenant/property scope. Failure or unavailability leaves the action disabled. StayZa administrators require MFA; approved owner MFA rules continue to apply.
+
+## Database and durable authorization
+
+- Every request establishes transaction-local organization/property/actor/audience context from verified identity and membership, not user input alone.
+- Service/application authorization runs before repository access. Repository queries include scope even when RLS is also present.
+- Tenant-owned production tables use PostgreSQL RLS where applicable. Normal application and service roles cannot bypass RLS. Migration, maintenance, restore, and emergency roles are distinct, narrowly assigned, step-up/approval protected, and fully audited.
+- Organization/property-consistent foreign keys, unique/index scope, idempotency scope, and ownership checks prevent cross-tenant reference injection.
+- Any intentional RLS exemption requires an approved ADR with reason, service policy, negative tests, reviewer, evidence, and rollback.
+- Audit events are immutable and tenant scoped. They record actor type/ID, organization, property, action, resource, redacted before/after summary, reason, outcome, IP/user agent where appropriate, trace/request/event ID, timestamp, permission, step-up/grant context, and evidence/version.
+
+## Canonical surface / tenant / control matrix
+
+“Step-up” below is additional to authentication, base permission, and tenant scope. “Support” always means time-bounded support access, disabled by default and reason-specific. Exact roles and data limits are frozen by the applicable implementation plan.
+
+| Surface | First milestone | Data class | Organization / property scope | Permission and recent step-up | Durable / RLS boundary | Cache / storage / queue boundary | Support and separation of duties | Audit and cross-tenant denial test | Fail-closed behavior |
+|---|---:|---|---|---|---|---|---|---|---|
+| Public marketing | M02 | Public | No authenticated tenant; publication scope only | Publication/review permission; step-up for protected deployment/claim approval as applicable | No tenant operational tables | Public assets only; never private object prefixes | Support cannot expose hotel app through public route; author/reviewer separated for protected claims | Route test proves no login gate for public content and no authenticated data leakage | Serve last approved static content; disable unsafe route/claim |
+| Business lead intake | M02 | Confidential business contact | Separate lead-purpose scope; never guest/property operations | Lead operations/export permission; recent step-up for export/deletion administration | Separate durable lead store/table policy; no join into guest/booking domain by default | Encrypted intake; rate/dedup; no production cache/payload; bounded backup/export | Narrow commercial access; exporter/reviewer separated for broad export | Reject guest/hotel-operational fields; test cross-purpose and unauthorized export denial | Disable submissions; use manual founder-contact path |
+| Organization, property, membership, role | M01/M03 | Confidential; authentication fields Restricted | Organization and explicit property membership | Team/role permissions; recent step-up for privileged role/MFA/integration-impacting changes | RLS/scoped queries; tenant-consistent foreign keys | No broad client cache; invitations/tokens private | Support cannot grant itself tenant role; privileged grants independently reviewed | Org A cannot enumerate/change Org B or another property; audit grant/revoke | Deny change; revoke stale session/membership |
+| Property configuration, rooms, rates, taxes, policies, knowledge | M03 | Confidential | Required organization/property on every object/version | Domain edit permission; step-up for provider/billing-linked sensitive settings | RLS and foreign-key scope; immutable versions/audit where required | Private property objects; tenant-safe derived cache | Support read-only by default; publisher cannot silently approve own protected exception | Cross-property ID, stale version, duplicate, denied edit tests | Reject mutation/publication; keep last accepted version |
+| Controlled import, quarantine, derivatives | M03 | Restricted until classified | Organization/property bound on object, job, digest, scan, derivative, deletion | `imports.manage`; recent step-up for restricted review/export/override; no bypass override | Metadata/jobs/results RLS; immutable digest and audit | Private quarantine/object-storage isolation; isolated non-root/no-egress worker; scoped queue/retry/DLQ | Support cannot download raw file by default; reviewer cannot approve failed scan | Org A cannot address Org B object/job/digest/link; path/archive/formula/deletion negatives | Quarantine entire object; no parse/publish; imports stay disabled |
+| Inventory authority, availability, quote | M04 | Confidential | Property-specific authority/config/input versions | View/quote/authority permissions; step-up for authority/emergency changes as approved | RLS and tenant-consistent domain constraints | Redis/cache tenant+property+version keys, bounded TTL; non-authoritative | Support cannot change availability/price; authority approval separated | Cross-property IDs, cache collision, stale/missing authority, timing/count leakage | Return unavailable/stale/staff review; invalidate cache |
+| Holds, reservations, allocations, guests | M05 | Confidential/Sensitive | Organization/property and guest/booking scope | Booking/guest action permissions; step-up for restricted export/support or sensitive repair | RLS, FK consistency, exclusion/concurrency, immutable transition/audit | Minimized tenant event payload; no booking truth in cache | Repair is named/reasoned/audited; support read-only unless specific action approved | Org A command/query/repair cannot reach Org B; overlap/idempotency tests | Deny command; preserve truth; route to authorized manual approval |
+| outbox | M05 | Same as minimized event | Organization/property/event/purpose scope | Domain write creates event; publisher has narrow read/publish audience | Outbox committed with domain/audit transaction; RLS/service scope | Bounded publish/retry; payload minimized and redacted | Support cannot edit event; replay needs authorized operator/reviewer | Cross-tenant publish/replay and duplicate tests | Stop publication; preserve row; reviewed replay only |
+| inbox / webhook dedup | M05/M07 | Confidential/Sensitive | Tenant/property/provider/account/event scope | Webhook/consumer service permission; no human mutation | Durable unique scoped event/idempotency record and protected raw-event reference | Raw payload private; bounded intake/retry; no cross-scope dedup key | Support sees redacted status; repair/reconcile separately approved | Same ID in another scope cannot collide or cross-apply; replay test | Reject/record safe failure; provider retries/reconciliation |
+| queue / worker / scheduler | M05 | Same as minimized task | Organization/property/task/audience/idempotency | Workload service permission only; human replay/repair permission and step-up where sensitive | Domain mutation reauthorizes in service and RLS; task is never authority | Tenant-bound queue; safe serialization; bounded retry/backoff | Operator cannot broaden payload scope; replay independently reviewed | Worker for Org A cannot consume/act as Org B; forged task/audience denial | Reject task; stop/drain worker; preserve DLQ evidence |
+| DLQ / poison event / repair | M05 | Sensitive by default | Original tenant/property/event preserved | Narrow operations permission; recent step-up for replay/export/restricted view | Durable failure metadata scoped; repair uses audited domain command | Payload minimized/redacted/private; no unrestricted content | Time-bounded support view; replay actor and reviewer separated | Cross-tenant DLQ list/download/replay denial; poison-loop test | Keep quarantined; no automatic unbounded replay |
+| Hotel web app, internal admin, SSE | M06 | Confidential/Sensitive | Selected property validated against current membership; admin purpose explicit | Route/action permission; step-up for sensitive actions | API reauthorizes and applies RLS; client state not authority | Browser/cache minimized; SSE tenant channel, bounded replay/revocation | Support through grant only; staff cannot casually browse guest data | Cross-tenant route/filter/SSE subscription, expired session/grant, masking tests | 403/404-safe denial; revoke stream/session; static/manual fallback |
+| Payment intent, transaction, webhook, invoice, refund | M07 | Sensitive; credentials/raw event Restricted | Organization/property/reservation/provider account/merchant | Payment permissions; recent step-up for credential/integration/refund-sensitive action | RLS; immutable provider event/payment history; independent command/event idempotency | Raw events private; no credential/browser/n8n cache; bounded webhook intake | Refund remains authorized request/workflow; maker/approver separated where required | Wrong property/account/reference/amount/currency, replay, screenshot, cross-tenant denial | No state change; payment pending/reconcile/staff review |
+| Messaging, recipient, template, consent, delivery | M08 | Confidential/Sensitive | Organization/property/recipient/purpose/channel | Messaging/template permission; step-up for real integration/credential changes | RLS/scoped records; immutable consent/opt-out/delivery audit | Minimized provider payload; scoped retry/queue/DLQ; safe links | Support sees masked delivery; cannot override consent | Cross-tenant recipient/template/route, consent withdrawal, duplicate tests | Stop send/retry; staff/callback/manual fallback |
+| Voice call, transcript, recording, prompt, tool | M09 | Sensitive; recording/system/security material Restricted | Authenticated call-session tenant/property and approved guest purpose | Separate call/transcript/recording/tool permissions; step-up for restricted access/config/activation | Domain tools reauthorize/RLS; voice worker no direct DB write | Bounded session context; minimized provider payload; private audio/recording storage | Recording/transcript support access separately granted; evidence reviewer independent | Model-supplied scope, other guest/tenant, hidden prompt, repeated tool, signed URL denial | Disable prompt/tool/model/route; clarification/handoff/callback |
+| Usage, cost, quota, plan, offer | M10 | Confidential/Sensitive | Organization/property/provider/service/tariff/source event | Billing/report permissions; recent step-up for billing/integration/export | Immutable tenant-attributed usage and RLS; no tenant reassignment | Tenant-safe aggregates/cache; immutable raw source retained | Finance/security review for tariff/plan/exception; support masked | Cross-tenant totals/export, wrong tariff/source, duplicate/late tests | Disable derived rollup/enforcement; manual reviewed reconciliation |
+| Platform billing | M10 | Sensitive; credentials/webhook Restricted | StayZa billing context plus subscribed org/property; separate from guest merchant | Billing permissions; recent step-up for merchant/integration/change/export | Separate provider, webhook, idempotency, invoice, reconciliation tables/scopes | Private events; separate credential/audience/cache | Guest-payment and platform-billing operators/approvals separated | Cross-context credential/reference/webhook/invoice tests | No collection/state change; preserve data/export under policy |
+| Private storage and signed URLs | M03 onward | Same as object; often Sensitive/Restricted | Organization/property/classification/purpose prefix and metadata | Resource permission; recent step-up for restricted download/export | Object metadata RLS/scoped authorization before URL issuance | Private bucket/prefix, short-lived single-purpose access; CDN/public domain excluded | Support grant/object permission required; grantor/use review separated | Guessed key, copied URL, other property, expiry/revocation tests | Deny URL/object; revoke token; quarantine if scope uncertain |
+| export request/archive | M02/M10/M14 | Highest included, staged as Restricted | Exact organization/property/date/resource/field scope | Export permission plus recent step-up; explicit approval for restricted/broad scope | Request/manifest/audit RLS; immutable scope; no cross-tenant join | Private encrypted temporary storage, checksum/manifest, short-lived link; no broad queue payload | Requester/builder/approver separation for high-risk scope; support cannot self-export | Cross-tenant filter/ID, formula, permission, expired link, deletion tests | Fail job/no partial delivery; revoke/delete artifact; incident on mismatch |
+| feature flag / activation / emergency pause | M06/M14 onward | Confidential security/operations | Global, property, language, provider, payment, import, n8n scope explicit | Flag/activation permission plus recent step-up; resume especially protected | Durable versioned desired state and immutable audit; fail-safe read semantics | Cache includes scope/version; invalidation; no untrusted writes | Maker/reviewer/acceptance separation; support cannot self-activate | Cross-property flag, stale/unreadable/default, bypass tests | Missing/stale/unreadable means disabled or pause active |
+| provider credential/account/model/voice/route | M11/M12 | Restricted credential; config Confidential | Environment + audience + provider account + tenant/property slice | Integration/credential permission plus recent step-up | Opaque reference/config scoped; no plaintext DB; RLS where tenant-owned | Approved non-synced secret system; never cache/queue/prompt/export value | Slice owner and security/commercial reviewer; support no value access | Wrong account/property/audience, expiry, rotation, disabled-slice tests | Revoke/disable affected slice; simulator/accepted fallback |
+| security/readiness evidence and risk decision | M11/M16 | Confidential; exploit/secret material Restricted | Exact source/release/environment/property/slice scope | Evidence permission plus recent step-up; human decision authority separate | Immutable version/status/reviewer/expiry history; tenant/access policy | Restricted evidence store; repository only sanitized safe references | Author cannot self-accept required independent review/risk/go-live | Cross-tenant evidence, stale/changed source, unauthorized edit/accept tests | Mark stale/block gate; preserve prior history |
+| support grant and support action | M01/M06/M14 | Confidential/Sensitive | Exact organization/property/resources/actions/reason | `support.grant_access`; recent step-up for grant/change/use as policy requires | Grant and action audit scoped/RLS; expiry/revocation enforced centrally | No broad cache; tokens/session bound to grant version | Time-bounded support access; disabled by default/read-only; owner grant where possible; self-grant prohibited | No/expired/wrong-property/widened/read-write grant denial | Deny/revoke session; notify tenant/security owner as appropriate |
+| audit / incident / telemetry | Each | Confidential to Restricted | Organization/property/resource plus platform/shared incident scope | Narrow view/search/admin permissions; recent step-up for restricted export/evidence change | Immutable audit/incident history, tenant-safe search; platform events segregated | Redacted logs/traces/metrics; access/integrity/clock controls | Evidence custodian; incident roles; no casual guest-data browsing | Cross-tenant search/export, log injection/spoofing/suppression, clock tests | Deny; enter degraded/manual mode or pause if evidence unsafe |
+| n8n workflow/event/execution | M15 | Confidential; credentials Restricted | Organization/property/purpose/workflow/source bound | Automation admin permission plus recent step-up for credential/activation/change | No direct authoritative tables; authenticated callback/status only | Isolated network/DB/storage; sanitized event; scoped retry/DLQ; approved nodes | Licence-approved StayZa credentials; support/editor narrow; workflow approval separated | Forged/replayed/cross-tenant event, unsafe URL/node, disabled bypass, no-authority tests | Keep workflow/n8n disabled; backend/manual path |
+| backup / restore / DR | M11/M16 | Highest source class; Restricted access | Environment and complete tenant set or explicitly isolated tenant scope | Restore/key permissions plus recent step-up and responsible approval | Restore preserves RLS, tenant IDs, audit/booking/payment truth and key versions | Encrypted backup/private catalog; isolated restore target; no ordinary support access | Backup operator, restore approver, key custodian separated where practical | Unauthorized restore/download, corruption, tenant/RLS, key and clock/integrity tests | Isolate copy; do not promote; restore trusted point or remain blocked |
+
+## Support-access lifecycle
+
+1. An owner or authorized manager requests/grants access where possible, naming organization/property, exact resources/actions, reason, start/expiry, and support identity.
+2. The backend checks base support permission, current support grant, tenant/property, allowed action, recent step-up where required, and session/audience at every request.
+3. Access is read-only by default. A specific state-changing support action requires separate explicit approval, reason, step-up, and immutable audit; direct database mutation is prohibited.
+4. The tenant can view and revoke the grant. Expiry/revocation terminates sessions/streams and invalidates grant-bound tokens.
+5. Every view, export, download, query, action, denial, renewal, and revoke is auditable and redacted. StayZa staff must not casually browse guest data.
+
+## Cross-tenant test standard
+
+For each matrix row test two organizations and at least two properties in one organization, plus absent/stale/malformed tenant context. Exercise list/detail/create/update/delete/restore/search/count/filter/export/download/signed URL/SSE, background job, cache collision, queue/replay/DLQ, provider callback/account, flag/evidence, and support paths as applicable.
+
+Assertions cover status and non-enumerating error shape, no row/object/event/task/provider mutation, no timing/count/identifier leakage, no cache/event contamination, correct immutable audit, and successful revocation. Use database roles representative of runtime; an owner/superuser-only test does not prove RLS. All denial evidence remains synthetic/redacted.
+
+## M16 and scale revalidation
+
+M16 revalidates RBAC/RLS, service audiences, time-bounded support access, recent step-up authentication, object-storage isolation, Redis/cache, queue/outbox/inbox/DLQ, export, feature flag, provider, storage, evidence, backup, and cross-tenant denial against the exact release candidate. Missing coverage blocks `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`, `HUM-M16-SECURITY-ACCEPTANCE`, and M17.
+
+M17-M22 revalidate every new property, provider/account/merchant, language, instance, database path, cache/queue, load balancer, support/customer-success role, telemetry/DR copy, and analytics aggregation. Expansion pauses when a shared dependency or evidence failure makes per-property isolation unsafe.

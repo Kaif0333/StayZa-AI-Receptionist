@@ -687,6 +687,147 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertIn("funding or evidence changes", queue)
         self.assertIn("Redis remains non-authoritative", queue)
 
+    def test_environment_progression_and_data_boundaries_are_explicit(self) -> None:
+        env = (ROOT / "docs/07-engineering/ENVIRONMENT_SETUP.md").read_text(encoding="utf-8")
+        for name in (
+            "Local",
+            "CI",
+            "Preview",
+            "Pre-revenue public",
+            "Customer-funded staging",
+            "Paid supervised pilot",
+            "Revenue scale",
+        ):
+            self.assertIn(name, env)
+        self.assertIn("no production secrets", env)
+        self.assertIn("no guest or hotel-operational data", env)
+
+    def test_live_data_requires_backup_voice_isolation_and_funding(self) -> None:
+        infra = (ROOT / "docs/07-engineering/DEPLOYMENT_AND_INFRASTRUCTURE.md").read_text(
+            encoding="utf-8"
+        )
+        finops = (ROOT / "docs/07-engineering/FINOPS_AND_COST_CONTROLS.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("managed PostgreSQL", infra)
+        self.assertIn("point-in-time recovery", infra)
+        self.assertIn("independently controllable voice worker", infra)
+        self.assertIn("compact first-pilot compute", infra)
+        self.assertIn("Celery worker and Beat as separate processes", infra)
+        self.assertIn("125% of the P90 30-day", finops)
+        self.assertIn("active calls are never cut", finops)
+        for field in (
+            "activation owner",
+            "INR cap",
+            "expiry date",
+            "quota alert",
+            "shutoff/fallback",
+        ):
+            self.assertIn(field, finops)
+
+    def test_each_milestone_owns_proportional_controls(self) -> None:
+        dod = (ROOT / "docs/07-engineering/DEFINITION_OF_DONE.md").read_text(encoding="utf-8")
+        for control in (
+            "Security",
+            "Privacy",
+            "Tenant isolation",
+            "Metering",
+            "Observability",
+            "Accessibility",
+            "Rollback",
+            "Evidence",
+        ):
+            self.assertIn(control, dod)
+
+    def test_security_authorities_cover_tenant_incident_and_key_boundaries(self) -> None:
+        architecture = (ROOT / "docs/06-security/SECURITY_ARCHITECTURE.md").read_text(
+            encoding="utf-8"
+        )
+        tenancy = (ROOT / "docs/03-architecture/MULTI_TENANCY_AND_RBAC.md").read_text(
+            encoding="utf-8"
+        )
+        incident = (ROOT / "docs/06-security/INCIDENT_RESPONSE.md").read_text(encoding="utf-8")
+        keys = (ROOT / "docs/06-security/ACCESS_REVIEW_AND_KEY_ROTATION.md").read_text(
+            encoding="utf-8"
+        )
+        for control in (
+            "RLS",
+            "object-storage isolation",
+            "cross-tenant denial",
+            "time-bounded support access",
+            "separation of duties",
+        ):
+            self.assertIn(control, architecture + tenancy)
+        for trigger in (
+            "webhook replay",
+            "prompt leakage",
+            "cost abuse",
+            "CI or supply-chain compromise",
+            "n8n tampering",
+            "telemetry compromise",
+            "backup compromise",
+        ):
+            self.assertIn(trigger, incident)
+        for control in (
+            "rotation drill",
+            "credential-compromise",
+            "rollback",
+            "evidence preservation",
+        ):
+            self.assertIn(control, keys + incident)
+
+    def test_release_supply_chain_is_fail_closed_and_auditable(self) -> None:
+        ci = (ROOT / "docs/07-engineering/CI_CD.md").read_text(encoding="utf-8")
+        dependency = (ROOT / "docs/07-engineering/DEPENDENCY_AND_VERSION_POLICY.md").read_text(
+            encoding="utf-8"
+        )
+        release = (ROOT / "docs/07-engineering/RELEASE_PROCESS.md").read_text(encoding="utf-8")
+        combined = ci + dependency + release
+        for control in (
+            "immutable commit or digest",
+            "least-privilege GITHUB_TOKEN",
+            "untrusted fork",
+            "cache poisoning",
+            "SBOM",
+            "provenance",
+            "artifact checksum",
+            "signature or attestation",
+            "vulnerability remediation",
+            "time-bounded risk exception",
+        ):
+            self.assertIn(control, combined)
+        self.assertIn("`QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`", combined)
+
+    def test_teammate_prs_secrets_and_onedrive_are_treated_as_untrusted(self) -> None:
+        ci = (ROOT / "docs/07-engineering/CI_CD.md").read_text(encoding="utf-8")
+        incident = (ROOT / "docs/06-security/INCIDENT_RESPONSE.md").read_text(encoding="utf-8")
+        env = (ROOT / "docs/07-engineering/ENVIRONMENT_SETUP.md").read_text(encoding="utf-8")
+        self.assertIn("every pull request is untrusted", ci)
+        self.assertIn("same-repository teammate branch", ci)
+        self.assertIn("revoke and rotate first", incident)
+        self.assertIn("deleting the file or commit is not remediation", incident)
+        self.assertIn("OneDrive-synced repository", env)
+        self.assertIn("no production secrets or real guest data", env)
+
+    def test_sensitive_actions_require_step_up_and_complete_tenant_scoping(self) -> None:
+        tenancy = (ROOT / "docs/03-architecture/MULTI_TENANCY_AND_RBAC.md").read_text(
+            encoding="utf-8"
+        )
+        for surface in (
+            "Redis",
+            "queue",
+            "outbox",
+            "inbox",
+            "DLQ",
+            "export",
+            "feature flag",
+            "provider",
+            "storage",
+            "support",
+        ):
+            self.assertIn(surface, tenancy)
+        self.assertIn("recent step-up authentication", tenancy)
+
 
 if __name__ == "__main__":
     unittest.main()

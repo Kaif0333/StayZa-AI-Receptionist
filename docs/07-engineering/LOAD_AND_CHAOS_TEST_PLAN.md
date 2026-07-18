@@ -1,38 +1,18 @@
-# Load and Chaos Test Plan
+# Load and chaos test plan
 
-## Load scenarios
+Tests run with synthetic/consented fixtures, simulators, bounded spend, and a kill switch. They never generate unapproved live-provider traffic or real guest activity.
 
-- 20 concurrent voice sessions
-- 500 room-map SSE clients across tenants
-- Payment webhook burst
-- WhatsApp delivery burst
-- Hold-expiry worker load
-- Daily summary scheduling
-- Search/list pagination
-- n8n execution queue
+## Workloads and gates
 
-## Failure scenarios
+- Preserve the M16 gate of at least 20 concurrent synthetic voice sessions across media, STT/LLM/TTS simulation, tool calls, metering, and graceful transfer/disconnect.
+- Exercise quote/hold/reservation contention, PostgreSQL exclusion constraints, webhook bursts/replay, outbox/inbox, Celery queues/DLQ, SSE reconnects, messaging, usage reconciliation, exports, and import quarantine.
+- Measure CPU, memory, event-loop/thread pressure, database locks/connections/replication/IO, Redis memory/eviction/latency, queue lag, storage throughput, provider quota/latency/error, voice turn latency, and cost per unit.
+- Begin capacity expansion before sustained forecast exceeds 60% of tested safe capacity. Record the workload, sample, headroom, bottleneck, owner, and forecast source; a synthetic pass is not proof of live capacity.
 
-- STT timeout
-- LLM timeout/malformed structured output
-- TTS failure
-- Telephony disconnect
-- Transfer failure
-- Redis restart
-- Celery worker death
-- n8n unavailable
-- Payment webhook duplicate/delay/reorder
-- Database failover
-- Object storage failure
-- Provider quota exhaustion
+## Fault catalogue
 
-## Pass conditions
+Inject database failover/lock contention/read-only state, Redis loss/staleness, queue retry storm/DLQ, storage denial/latency/corruption, provider timeout/quota/partial failure, webhook duplicate/reorder/replay/SSRF attempt, clock skew, telemetry loss/tampering, backup unavailability, malicious/oversized/archive-bomb import, prompt/tool abuse, and budget/quota exhaustion.
 
-- No cross-tenant data
-- No double booking
-- No unverified payment confirmation
-- Side effects remain idempotent
-- Queues recover
-- Safe user message/fallback
-- Alerts fire
-- Recovery and cost are measured
+Expected behavior is fail closed for transactional truth, bounded retries with jitter, idempotent recovery, non-authoritative cache eviction, durable outbox/inbox, safe WhatsApp/human/manual fallback, independent voice pause/drain, no active-call cutoff, redacted alerts, and no cross-tenant leakage.
+
+Evidence records revision, environment, topology, fixtures, scenario/seed, duration, concurrency, latency/error/utilization/cost, thresholds and source, fault timeline, recovery, data-integrity checks, rollback, artifacts/hashes, and verifier. M16 revalidates applicable fault paths after material topology/provider changes.

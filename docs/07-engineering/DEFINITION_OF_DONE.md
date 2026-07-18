@@ -1,38 +1,22 @@
-# Definition of Done
+# Incremental definition of done
 
-> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
-> **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
-> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
-> **Purpose:** Define the minimum evidence required before StayZa MVP or a milestone may be called complete.
+**Current approved Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
 
----
+A milestone is done only when its own contract is accepted; later capabilities are not prerequisites unless declared dependencies. For every applicable surface, the owner records:
 
-# 44. DEFINITION OF DONE
+| Control | Required result |
+|---|---|
+| Security | Threats, abuse cases, secrets, dependencies, negative tests, and unresolved findings are reviewed |
+| Privacy | Data class, consent, minimization, retention, export/deletion, logging, backup, and legal gates are explicit |
+| Tenant isolation | Organization/property scope, permission, RLS/storage/cache/queue boundary, cross-tenant denial, support rule, and audit pass |
+| Metering | Idempotent usage attribution, quota, cost cap, reconciliation, and safe exhaustion behavior pass |
+| Observability | Redacted health, quality, cost, security, and business signals have owners and response paths |
+| Accessibility | Applicable keyboard, screen-reader, contrast, responsive, language, and low-literacy acceptance passes |
+| Rollback | Disable/pause, migration rollback or repair, manual/degraded operation, and recovery are tested |
+| Evidence | Exact revision/environment/provider/data class, commands, outputs, evidence IDs, verifier, date, expiry, and limitations are recorded |
 
-StayZa MVP is not done until:
+`Not applicable` requires written rationale and reviewer; missing evidence is not equivalent to not applicable. Required coverage that cannot run is blocked, not passed.
 
-- Marketing site works.
-- Account and billing work.
-- Onboarding works.
-- Ten rooms generate ten visual cards.
-- Rates/policies work.
-- Availability is deterministic.
-- Holds prevent conflicts.
-- Payment webhook confirms booking.
-- WhatsApp continuation works.
-- Voice flow works in enabled languages.
-- Human transfer works.
-- Dashboard updates live.
-- n8n automation is configurable.
-- Usage is measured.
-- Audit works.
-- Tenant isolation is tested.
-- Backups restore.
-- 20-call load test passes.
-- Critical fields meet target after confirmation.
-- Native voice rating passes.
-- Pilot succeeds.
-- No unresolved critical security issue.
-- No fake public claims.
+Business-critical behavior is deterministic and test-first: inventory has no confirmed overlap, payment truth comes only from verified provider state, every critical booking field is explicitly confirmed, tenancy/permissions fail closed, retries are idempotent, and AI/n8n cannot acquire transactional authority. No fake claim, unresolved critical/high security finding, unapproved live-data path, stale funding decision, or missing rollback may ship.
 
----
+M16 revalidates the complete integrated assurance set, including ≥20 concurrent synthetic voice sessions, restore/RPO/RTO, release supply chain, import malware safety, webhook/SSRF/replay, prompt/tool, tenant denial, provider/cost, DAST/API security, and independent security/go-live decisions.

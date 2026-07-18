@@ -1,146 +1,44 @@
-# Deployment and Infrastructure
+# Deployment and infrastructure
 
-> **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
-> **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
-> **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
-> **Purpose:** Define production topology, first 5–20 hotel stages, regions, containers, and capacity.
+**Current approved Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
 
----
+> **Current state:** No customer-funded staging, pilot, or production deployment has yet been completed or evidenced by this document.
 
-# 33. INFRASTRUCTURE FOR THE FIRST 5–20 HOTELS
+## Audience and network boundaries
 
-## 33.1 Deployment philosophy
+Retain distinct marketing, guest, hotel workspace, API/webhook, internal administration, and automation audiences through logical subdomain, ingress, session-cookie, CORS/CSRF, authorization, and rate-limit boundaries. Public assets never share authorization with private object storage. Provider webhooks enter dedicated authenticated, replay-protected endpoints and cannot call internal URLs.
 
-The product is production-oriented from the first paid hotel.
+| Logical host | Audience and cookie/service boundary |
+|---|---|
+| `stayza.ai` | Public marketing and separately scoped lead intake; no hotel/admin session authority |
+| `app.stayza.ai` | Authenticated hotel workspace with host-scoped secure cookies and CSRF protection |
+| `admin.stayza.ai` | Internal administration with separate audience, stronger reauthentication, and no casual guest browsing |
+| `api.stayza.ai` | Explicit app/admin/service token audiences; backend authorization remains authoritative |
+| `hooks.stayza.ai` | Provider-only ingress; no browser session cookies, redirects, or implicit tenant selection |
+| `voice.stayza.ai` | Narrow voice-worker/service audience with independently revocable identity and control |
+| `assets.stayza.ai` | Public approved media only; never private imports, recordings, exports, or tenant objects |
 
-“No founder investment” means:
+Internal n8n editors, databases, Redis, queues, storage administration, monitoring, and secret systems have no public logical host. CORS and cookies are allowlisted per audience; a parent-domain cookie, wildcard origin, or shared credential must not collapse these boundaries.
 
-- Local/free services may be used for synthetic development.
-- Pilot/subscription revenue funds production providers and infrastructure before live traffic.
-- Real guest data must not depend on unsafe evaluation tiers.
-- A property is not activated until capacity, fallback, monitoring, and billing are funded.
+## Compact first-pilot topology
 
-## 33.2 Reference architecture
+Eligible funding may support static/low-cost marketing and compact first-pilot compute for Next.js and the FastAPI modular monolith; scale-out is evidence-driven, not mandatory before the first pilot. The live-data baseline requires:
 
-```mermaid
-flowchart TB
-  CF[DNS/CDN/WAF]
-  LB[Ingress / Load Balancer]
-  WEB[Next.js Web]
-  API[FastAPI Modular Monolith]
-  VOICE[Pipecat Voice Workers]
-  WORKER[Celery Workers]
-  BEAT[Celery Beat]
-  N8N[n8n Main + Workers]
-  PG[(Managed PostgreSQL + PITR)]
-  REDIS[(Production Redis)]
-  OBJ[(Private/Public Object Storage)]
-  OBS[Observability]
-  TEL[Telephony]
-  MSG[WhatsApp/Email/SMS]
-  PAY[Payment Gateway]
+- managed PostgreSQL with automated backup, point-in-time recovery, scoped non-bypass application roles, controlled migrations, and measured restore;
+- private object storage with organization/property prefixes, signed short-lived access, malware quarantine, lifecycle controls, and denial tests;
+- non-authoritative Redis for cache, rate limit, locks, and queue transport; PostgreSQL remains authoritative for inventory, booking, payment, audit, outbox, and inbox state;
+- Celery worker and Beat as separate processes, initially colocated on compatible compute only where resource isolation, restart, monitoring, and independent control remain safe;
+- an independently controllable voice worker before live calls, with its own capacity, provider routing, emergency pause, graceful drain, and no authority to confirm unverified facts;
+- monitoring, quota/cost alerts, human/WhatsApp fallback, controlled rollback, and tested manual operation.
 
-  CF --> LB
-  LB --> WEB
-  LB --> API
-  TEL --> VOICE
-  VOICE --> API
-  API --> PG
-  API --> REDIS
-  WORKER --> PG
-  WORKER --> REDIS
-  BEAT --> REDIS
-  N8N --> API
-  API --> OBJ
-  API --> MSG
-  API --> PAY
-  WEB --> API
-  API --> OBS
-  VOICE --> OBS
-  WORKER --> OBS
-```
+n8n is not a first-pilot prerequisite. If later admitted at M15, it is isolated and cannot control availability, confirmation, payment truth, refunds, overlap, permissions, or live-call decisions.
 
-## 33.3 Stage A — 1–5 paid hotels
+## Activation and migration
 
-Minimum production baseline:
+Before live data, verify eligible funding, data/legal decisions, property scope, provider eligibility, secret source, backup/PITR, restore evidence, encryption/signing-key recovery, voice isolation, support coverage, cost caps, observability, incident and rollback drills, and both M16 human decisions. Migrations run as a controlled one-shot job, are backward-compatible across the deployment window, and have tested downgrade or forward-repair behavior.
 
-- At least two API/web instances where platform support permits
-- Voice workers sized to tested concurrency
-- Celery worker and scheduler
-- n8n with PostgreSQL and encrypted credentials
-- Managed PostgreSQL with automated backups and point-in-time recovery
-- Production Redis or a carefully managed persistent equivalent
-- Private object storage
-- HTTPS, WAF/rate limits, monitoring, alerts
-- Human/WhatsApp fallback
-- Separate staging and production credentials
-- Tested restore procedure
+Deployments use immutable artifacts, checksum plus signature or attestation, exact configuration revision, least-privilege identities, health/readiness checks, and staged smoke tests. Active calls are drained rather than cut. Failed verification pauses promotion and restores the last known-safe revision or manual/supervised mode.
 
-Do not place the only production database on an unbacked single VPS.
+## Capacity progression
 
-## 33.4 Stage B — 5–10 hotels
-
-- Multiple API and voice workers
-- Load balancer/autoscaling
-- Managed PostgreSQL performance monitoring
-- Redis high availability where justified
-- n8n queue mode
-- Separate task queues
-- Provider fallback
-- On-call process
-- At least 20 tested concurrent voice sessions
-- Cost and quota alerts
-- Dedicated staging
-
-## 33.5 Stage C — 10–20 hotels
-
-- Autoscaling app and voice workers
-- Read models/analytics rollups
-- Stronger disaster recovery
-- Cost-aware provider routing
-- Formal support hours and incident ownership
-- Status page
-- SLO reporting
-- Capacity forecasts
-- Database connection pooling
-- Regular load and restore tests
-
-## 33.6 Region selection
-
-Prefer India or nearby low-latency regions where all required services and data terms permit.
-
-Measure:
-
-- Telephony to voice transport
-- STT
-- LLM
-- TTS
-- Internal tool call
-- End-to-end first audio
-
-Do not select a region solely by price.
-
-## 33.7 Container and service requirements
-
-Images/services:
-
-- marketing web
-- hotel/admin web
-- API modular monolith
-- voice worker
-- Celery worker
-- Celery Beat
-- n8n main/worker
-- migration job
-
-Use:
-
-- Non-root users
-- Read-only filesystem where practical
-- Health/readiness checks
-- Resource limits
-- Immutable image tags
-- Graceful shutdown
-- Secret injection at runtime
-
----
+Measured CPU, memory, database connections/locks, Redis pressure, queue lag, storage throughput, provider quota/latency, and voice session utilization drive expansion. Capacity work begins before sustained forecast exceeds 60% of tested safe capacity. At least 20 concurrent synthetic voice sessions remain an M16 gate; it is not proof of live capacity by itself.

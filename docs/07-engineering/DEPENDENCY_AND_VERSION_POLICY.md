@@ -1,29 +1,18 @@
-# Dependency and Version Policy
+# Dependency and version policy
 
-## Rules
+## Pinning and review
 
-- Pin lockfiles.
-- Use supported runtime versions.
-- Pin production AI model IDs.
-- Prefer mature libraries with active maintenance.
-- Avoid duplicate libraries for the same purpose.
-- Review license and security before adding production dependencies.
-- Document dependency reason and replacement path.
-- Update in controlled batches.
-- Test migrations and behavior.
+- Commit deterministic lockfiles and verify frozen installs.
+- Pin runtimes, package managers, provider API versions, exact model IDs, container base images by digest, and third-party GitHub Actions by immutable commit or digest.
+- A new or updated dependency needs purpose, owner, provenance, license compatibility, maintenance health, transitive-risk, data/telemetry, region, and rollback review.
+- Prefer a maintained existing dependency or standard library over overlapping packages. Remove unused dependencies and unreachable provider SDKs.
 
-## Cadence
+Automated update pull requests are untrusted and are never auto-merged. A version bump must pass regression, security, license, SBOM, and artifact checks. A mutable tag, unreviewed binary download, install script, abandoned package, unexpected telemetry, or unverifiable provenance fails closed.
 
-- Critical security fixes: immediate controlled patch
-- Routine dependencies: monthly
-- Major framework upgrades: planned milestone
-- Provider API deprecation: migration project with fallback
+## Vulnerability remediation
 
-## Required artifacts
+Dependency and container findings are triaged by reachability, exploitability, exposure, and business impact. Unresolved critical/high findings block release unless a responsible human approves a time-bounded risk exception containing owner, expiry, compensating controls, evidence, and rollback. This revision intentionally defines no numeric remediation-day SLA; a future target requires approved authority and a machine gate.
 
-- JavaScript lockfile
-- Python lockfile
-- Container base image digest
-- SBOM
-- Third-party license register
-- Renovation/update policy
+## Release evidence
+
+Generate an SBOM from the locked, built revision and bind it to the exact artifact checksum and provenance. Verify the artifact checksum and signature or attestation before promotion. Re-run dependency and license review at M16 and whenever a material dependency, runtime/model, base image, provider SDK, or build path changes.
