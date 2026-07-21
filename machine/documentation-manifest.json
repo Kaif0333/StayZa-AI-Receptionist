@@ -5,7 +5,7 @@
   "last_verified": "2026-07-21",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 573,
+  "file_count_excluding_manifest": 574,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -220,8 +220,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 7816,
-      "sha256": "b05df78397bba8116a7787a51ba581c72f5454107b8efa8a4ad5a9a681e58a0b"
+      "size_bytes": 7637,
+      "sha256": "c9f95b998b18ebeed64ffba0455e42224046afbcd69fa49874263b5ae810cd16"
     },
     {
       "path": "CLAUDE.md",
@@ -710,13 +710,13 @@
     },
     {
       "path": "docs/00-governance/change-requests/CR-0001-revenue-gated-roadmap-and-launch-sequencing.md",
-      "size_bytes": 18400,
-      "sha256": "a0e5bb4e34ecfaf8629960c3f4da5efdd6ad8c190f24f2d50aac7a4822d4fc0b"
+      "size_bytes": 18403,
+      "sha256": "c49e33ea6ff4a97b8ea191fa38a138a7e26481f610ef72f9b2b88d4371f70871"
     },
     {
       "path": "docs/00-governance/change-requests/README.md",
-      "size_bytes": 796,
-      "sha256": "f475b0fb9c7382da989bfbb65d89669dbf24d0ff6af50cf28bafa8df46aab2f8"
+      "size_bytes": 753,
+      "sha256": "a93116de0cd59070a66c744b9db6dab0a63dcbc8653bd4a6e1e55e73705867cc"
     },
     {
       "path": "docs/01-product/FUTURE_ROADMAP.md",
@@ -1709,6 +1709,11 @@
       "sha256": "c82e6c66ffe48c5500a449e578bbdeb94939e201f032c8d7a01278e2d4d170d3"
     },
     {
+      "path": "docs/implementation/evidence/roadmap-redesign/FINAL_ACCEPTANCE.md",
+      "size_bytes": 2254,
+      "sha256": "ab1c2f7602d6b5315632d0ac31b0893292b51690dfba5b097df59a6047f647ce"
+    },
+    {
       "path": "docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md",
       "size_bytes": 9845,
       "sha256": "fbd66bba617abe18c95b26cbacf42340684356b4e099c96df5bb5138029ea5c2"
@@ -1730,8 +1735,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 30802,
-      "sha256": "953ab3e815793dde957bfae28e5533db0af75d704cfa0fef5287c3bcce345356"
+      "size_bytes": 30538,
+      "sha256": "c9ee60ded3253896b77a07b20e1abbba7a6c4e77ffee33c7701bb729f0cf5c48"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -1800,8 +1805,8 @@
     },
     {
       "path": "machine/evidence-index.json",
-      "size_bytes": 54621,
-      "sha256": "458dabd53fe04af5ccebef0754abc93d5a8e2dd42ad6fd93a344aaa0a1e0824b"
+      "size_bytes": 54464,
+      "sha256": "cabf2bf58d50fa2f228106e4547f0ed16b9eb443ce48819898d741955f49921b"
     },
     {
       "path": "machine/evidence-index.schema.json",
@@ -1825,8 +1830,8 @@
     },
     {
       "path": "machine/master-bible-hash-inventory.json",
-      "size_bytes": 2277,
-      "sha256": "5622cc1913bc348f3072b633e490d3edc1aff2c0bf22dff7389343d68255d7f7"
+      "size_bytes": 2350,
+      "sha256": "dce50dc3ad1000909aaf884f687226b3c7daa1a2cfd88ec9cf23fa271b2382b7"
     },
     {
       "path": "machine/notification-matrix.yaml",
@@ -1876,7 +1881,7 @@
     {
       "path": "machine/validation-allowlist.json",
       "size_bytes": 8420,
-      "sha256": "32c43af4835b42e6033d22208a3b77addbdf3da4653df3959f262d0e34c30fc8"
+      "sha256": "119ea2ea8753517c43d98129509ed4e755aa26a0ede4bf0bf52651ddb36ec885"
     },
     {
       "path": "n8n/AGENTS.md",
@@ -2860,8 +2865,8 @@
     },
     {
       "path": "tests/repository/test_master_bible_hash_contract.py",
-      "size_bytes": 13079,
-      "sha256": "75b6f6cbf76ab6ec903c94be31c7aba95272437f73237f63bac6de70c7e1c5d2"
+      "size_bytes": 13164,
+      "sha256": "50d3891ee76e55eea465f26928daeb2b0774168d70d936f13e313ca1ac39afdf"
     },
     {
       "path": "tests/repository/test_milestone_one_contract.py",
@@ -2890,18 +2895,18 @@
     },
     {
       "path": "tests/repository/test_roadmap_document_contract.py",
-      "size_bytes": 61542,
-      "sha256": "7704679c2186b526795afcf3a365035599116efa0a559ac7af7928273b5ef00d"
+      "size_bytes": 61274,
+      "sha256": "90c8663aca1595739fcc07524244aea9c07aa65f1d247a759f4af3b08d0ffd35"
     },
     {
       "path": "tests/repository/test_roadmap_governance_contract.py",
-      "size_bytes": 11166,
-      "sha256": "18655d87f0c15d53132db8e7d9116e71f693d090b98fbcf264d310eb2866f0a8"
+      "size_bytes": 11175,
+      "sha256": "f0d5c3cfaa1100899685bc7b5acf1b9247a69234a3a536be164421a6e4415aea"
     },
     {
       "path": "tests/repository/test_roadmap_machine_contract.py",
       "size_bytes": 52554,
-      "sha256": "ba7cf2d80163add5a9a49cab0a3f109d9335059c827a01830185cb98782291ad"
+      "sha256": "a6adac292226c0e05ecee66f42ab19ddc9ae6cc65a31fb027691761a953099cc"
     },
     {
       "path": "tests/repository/test_roadmap_milestone_contract.py",

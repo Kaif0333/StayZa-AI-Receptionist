@@ -142,9 +142,10 @@ class MasterBibleHashContractTest(unittest.TestCase):
             {
                 "docs/00-governance/SOURCE_OF_TRUTH.md",
                 "docs/00-governance/EXECUTION_BASELINE.md",
+                "docs/implementation/evidence/roadmap-redesign/FINAL_ACCEPTANCE.md",
             }
         )
-        self.assertEqual(44, len(inventory["current"]))
+        self.assertEqual(45, len(inventory["current"]))
         self.assertEqual(2, len(inventory["historical"]))
         self.assertEqual(expected_current, set(inventory["current"]))
         self.assertEqual(HISTORICAL_PATHS, set(inventory["historical"]))

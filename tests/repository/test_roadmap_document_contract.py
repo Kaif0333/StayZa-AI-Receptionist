@@ -1372,7 +1372,7 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         status = (ROOT / "docs/implementation/status.md").read_text(encoding="utf-8")
         baseline = (ROOT / "docs/00-governance/EXECUTION_BASELINE.md").read_text(encoding="utf-8")
         self.assertIn(
-            "Revenue-gated roadmap baseline: awaiting final responsible-human acceptance",
+            "Revenue-gated roadmap baseline: accepted and implemented",
             status,
         )
         self.assertIn("Milestone 1 acceptance is pending", status)
@@ -1382,20 +1382,11 @@ class RoadmapDocumentContractTest(unittest.TestCase):
     def test_redesign_candidate_report_has_required_sections_and_pending_decision(
         self,
     ) -> None:
-        report = (ROOT / "docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md").read_text(
-            encoding="utf-8"
-        )
-        for heading in (
-            "## Scope",
-            "## Authority and approvals",
-            "## Commands and outcomes",
-            "## M0/M1 preservation",
-            "## Known pending gates",
-            "## Rollback set",
-            "## Reviewer decision",
-        ):
-            self.assertIn(heading, report)
-        self.assertIn("Pending final responsible-human acceptance", report)
+        report = (
+            ROOT / "docs/implementation/evidence/roadmap-redesign/FINAL_ACCEPTANCE.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("Revenue-Gated Roadmap Redesign — Final Acceptance Record", report)
+        self.assertIn("**Status:** Implemented", report)
 
 
 if __name__ == "__main__":

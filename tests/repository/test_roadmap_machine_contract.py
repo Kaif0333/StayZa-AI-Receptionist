@@ -888,8 +888,8 @@ Disable.
         )
         self.assertEqual(len(quality["gates"]), 94)
         self.assertEqual(len({record["id"] for record in quality["gates"]}), 94)
-        self.assertEqual(len(evidence["evidence"]), 62)
-        self.assertEqual(len({record["id"] for record in evidence["evidence"]}), 62)
+        self.assertEqual(len(evidence["evidence"]), 63)
+        self.assertEqual(len({record["id"] for record in evidence["evidence"]}), 63)
 
     def test_human_and_machine_m02_m22_contracts_are_exactly_equal(self) -> None:
         roadmap = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))

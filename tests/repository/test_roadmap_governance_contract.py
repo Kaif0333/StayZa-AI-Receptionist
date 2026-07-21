@@ -32,7 +32,7 @@ class RoadmapGovernanceContractTest(unittest.TestCase):
         design_digest = hashlib.sha256(design_path.read_bytes()).hexdigest()
 
         self.assertIn("Approved by the project owner on 16 July 2026", design)
-        self.assertIn("## Status\n\nAccepted", change)
+        self.assertIn("## Status\n\nImplemented", change)
         self.assertIn("## Status\n\nAccepted", adr)
         self.assertIn(f"`sha256:{design_digest}`", change)
         for heading in (
@@ -210,7 +210,7 @@ class RoadmapGovernanceContractTest(unittest.TestCase):
         ):
             self.assertIn(marker, normalized_adr)
 
-        self.assertIn("| CR-0001 | Accepted |", register)
+        self.assertIn("| CR-0001 | Implemented |", register)
         self.assertIn("`docs/00-governance/change-requests/`", index)
 
     def test_change_request_and_adr_are_accepted_together(self) -> None:
@@ -225,7 +225,7 @@ class RoadmapGovernanceContractTest(unittest.TestCase):
             ROOT / "docs/11-adrs/ADR-0012-revenue-gated-environment-and-provider-promotion.md"
         ).read_text(encoding="utf-8")
         log = (ROOT / "docs/00-governance/DECISION_LOG.md").read_text(encoding="utf-8")
-        self.assertIn("## Status\n\nAccepted", change)
+        self.assertIn("## Status\n\nImplemented", change)
         self.assertIn("## Status\n\nAccepted", adr)
         self.assertIn(
             "| 0012 | Revenue-gated environment and provider promotion |",

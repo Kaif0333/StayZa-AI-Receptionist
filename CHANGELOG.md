@@ -1,11 +1,9 @@
 # Documentation Pack Changelog
 
-## Revenue-gated roadmap redesign candidate — 21 July 2026
+## Revenue-gated roadmap redesign — 21 July 2026
 
-- Accepted CR-0001 (revenue-gated roadmap and launch sequencing) and ADR-0012
-  (revenue-gated environment and provider promotion). Both remain at their
-  current statuses (`Accepted`); CR-0001 may be marked `Implemented` only after
-  the responsible human accepts the final synchronized candidate diff.
+- Implemented CR-0001 (revenue-gated roadmap and launch sequencing) and ADR-0012
+  (revenue-gated environment and provider promotion).
 - Rewrote the Master Bible's roadmap narrative, delivery sequencing, milestone
   descriptions, and provider notes to reflect the revenue-gated M0–M22 model.
   The Bible's SHA-256 changed; the previous hash is recorded in

@@ -43,7 +43,8 @@
     "docs/07-engineering/RISK_REGISTER.md",
     "docs/07-engineering/TEST_STRATEGY.md",
     "docs/08-roadmap/PILOT_PLAN.md",
-    "docs/08-roadmap/ROADMAP.md"
+    "docs/08-roadmap/ROADMAP.md",
+    "docs/implementation/evidence/roadmap-redesign/FINAL_ACCEPTANCE.md"
   ],
   "historical": [
     "docs/implementation/plans/MILESTONE_00_REPOSITORY_SOURCE_OF_TRUTH_AND_LOCAL_PLATFORM_IMPLEMENTATION_PLAN.md",
