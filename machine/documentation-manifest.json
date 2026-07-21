@@ -5,7 +5,7 @@
   "last_verified": "2026-07-21",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 585,
+  "file_count_excluding_manifest": 586,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -675,8 +675,8 @@
     },
     {
       "path": "automation/google_workspace/Code.gs",
-      "size_bytes": 18354,
-      "sha256": "0798829d7b547c98b188ef16a560f3c7483ed6d4cb00cc5a364159eb7312ba65"
+      "size_bytes": 18877,
+      "sha256": "a681d55c94f9522436ebbca7ebeac2ebc897b8e8c96699429899b2ab975a66a6"
     },
     {
       "path": "automation/google_workspace/appsscript.json",
@@ -1915,8 +1915,8 @@
     },
     {
       "path": "machine/roadmap.json",
-      "size_bytes": 118112,
-      "sha256": "b60d823978a35964a39184647b1278cac2b8c55cada10f5592741ed9581838ed"
+      "size_bytes": 116413,
+      "sha256": "f16c45b184f25e5c62f1f9d1d8fc4cda52b8f926fbbc9909c6d23f0c81876dd2"
     },
     {
       "path": "machine/roadmap.schema.json",
@@ -2002,6 +2002,11 @@
       "path": "packages/brand/source/drive-originals/Monogram Blur.jpg",
       "size_bytes": 15362,
       "sha256": "1c1fb2236e5fa5e7ba079be6b1914707826a5f9975f1d3d98e800bd22ab3ba26"
+    },
+    {
+      "path": "packages/brand/source/drive-originals/Reference for Frontend.png",
+      "size_bytes": 1770746,
+      "sha256": "2e4f3af9e63a230bee25cffabca649ca855b03a9059ac48b473a7f8b0f7b65c5"
     },
     {
       "path": "packages/brand/source/drive-originals/StayZa App icon.jpg",
