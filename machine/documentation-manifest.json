@@ -5,7 +5,7 @@
   "last_verified": "2026-07-21",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 574,
+  "file_count_excluding_manifest": 585,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -177,6 +177,16 @@
       "path": ".github/workflows/ci.yml",
       "size_bytes": 6578,
       "sha256": "47ce7b129f52d3f34e4a242b0ec7df1179bc8ed90ec601b5d68c26496060f33f"
+    },
+    {
+      "path": ".github/workflows/stayza-contribution-history-backfill.yml",
+      "size_bytes": 1922,
+      "sha256": "5defc439ac417a364617222b5731b466b2e04e03ba5a196dea04d3889a031df6"
+    },
+    {
+      "path": ".github/workflows/stayza-contribution-tracker.yml",
+      "size_bytes": 2864,
+      "sha256": "fad1e305df06eb49c5eb746f1d696fd381edaf3b63e219a8dfec93b74465f97d"
     },
     {
       "path": ".gitignore",
@@ -647,6 +657,41 @@
       "path": "apps/marketing-web/tsconfig.json",
       "size_bytes": 670,
       "sha256": "5c51df4c59f4510d8c7dadf07a5c32132228826a3b331da5e286207b4df7ef9c"
+    },
+    {
+      "path": "automation/README.md",
+      "size_bytes": 7174,
+      "sha256": "e43bb82c12cde10fae480c66ec72233a1a269bcac214910ef4a02b1956408439"
+    },
+    {
+      "path": "automation/github_history_to_airtable.py",
+      "size_bytes": 12154,
+      "sha256": "87779f3568bb0c9be0100550b81ded08c75671d2e823c521eb6747676b2526a7"
+    },
+    {
+      "path": "automation/github_to_airtable.py",
+      "size_bytes": 17154,
+      "sha256": "ab4b8237c9e6c43a70c3fcc831a1fb19c37a9f090b204bf3a6d8058f7f4d9710"
+    },
+    {
+      "path": "automation/google_workspace/Code.gs",
+      "size_bytes": 18354,
+      "sha256": "0798829d7b547c98b188ef16a560f3c7483ed6d4cb00cc5a364159eb7312ba65"
+    },
+    {
+      "path": "automation/google_workspace/appsscript.json",
+      "size_bytes": 439,
+      "sha256": "812bcf67ba1932d8e0de334d8bd0010094ba924ec9d88121dbc485ef64042cdc"
+    },
+    {
+      "path": "automation/tests/test_github_history_to_airtable.py",
+      "size_bytes": 1600,
+      "sha256": "8295caaf61695508179b65b169e57fc2cb93f5f81e1b5bc46b273396ed1ac0f5"
+    },
+    {
+      "path": "automation/tests/test_github_to_airtable.py",
+      "size_bytes": 3054,
+      "sha256": "aa83dfcf88736a9738c027caf2e233264e47e6654768d63307bc7da5ebe91b3a"
     },
     {
       "path": "compose.yaml",
@@ -1644,6 +1689,11 @@
       "sha256": "e0f93a32999ce25e6858478087b93e73aa1be4bcad3cbabc842c285c353aaecf"
     },
     {
+      "path": "docs/implementation/APPEND_ONLY_CONTRIBUTION_HISTORY.md",
+      "size_bytes": 1093,
+      "sha256": "67e0d2cd0fd4bed85048e4ec1497138ce6ab76d65c6bad1bccd08cda01dcea63"
+    },
+    {
       "path": "docs/implementation/STAYZA_CODEX_HANDOFF_CHECKLIST.md",
       "size_bytes": 2416,
       "sha256": "bca56ec52c85e7ec803fc0a3310f71629b15afad8d1b67294822c4b574439a1f"
@@ -1734,9 +1784,14 @@
       "sha256": "d54747ba0587de94b00e5f44c2e4a76d262be70ac8218a8b26b3fb2199ae0a92"
     },
     {
+      "path": "docs/implementation/plans/STAYZA_AUTOMATED_WORK_TRACKING_IMPLEMENTATION.md",
+      "size_bytes": 4505,
+      "sha256": "aa9e1d0c5c433c3e241258fb64414617d2ee86821de73190ef568aeaa352fb0d"
+    },
+    {
       "path": "docs/implementation/status.md",
-      "size_bytes": 30538,
-      "sha256": "c9ee60ded3253896b77a07b20e1abbba7a6c4e77ffee33c7701bb729f0cf5c48"
+      "size_bytes": 32182,
+      "sha256": "7466c5d7a796da045fd22ba33bf35fd5672f79eda1001ce7dd17071a957b1182"
     },
     {
       "path": "docs/runbooks/README.md",
