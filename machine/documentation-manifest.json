@@ -2,10 +2,10 @@
   "pack": "StayZa Complete Development Documentation Pack",
   "version": "3.1",
   "generated": "2026-07-14",
-  "last_verified": "2026-07-18",
+  "last_verified": "2026-07-21",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 569,
+  "file_count_excluding_manifest": 572,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -775,8 +775,8 @@
     },
     {
       "path": "docs/01-product/REQUIREMENTS_TRACEABILITY_MATRIX.md",
-      "size_bytes": 6474,
-      "sha256": "eb66bd286a5013bf49cfbe7f5f1da3f74612f8896d804526a220cacac5b1ba67"
+      "size_bytes": 18994,
+      "sha256": "7f254f61b9dbf3880e26647607f3fa5572792b89f3ae4a0a202ec6ae6d577bc2"
     },
     {
       "path": "docs/01-product/SRS.md",
@@ -1775,8 +1775,8 @@
     },
     {
       "path": "machine/README.md",
-      "size_bytes": 1895,
-      "sha256": "12c99a55c4f99c0345b50ebb18224467ffd12f9b68a8c762d10753aae346f850"
+      "size_bytes": 5119,
+      "sha256": "5efc4d8ec955d5371e84ddcfe6a9b33abeac22e78520a7f705221da849aed6dc"
     },
     {
       "path": "machine/api-error-catalog.yaml",
@@ -1794,14 +1794,24 @@
       "sha256": "2f15b03c1d119bbe519bbfd6bf727e650dca4e5d288567079965130db9a10dfa"
     },
     {
+      "path": "machine/evidence-index.json",
+      "size_bytes": 53392,
+      "sha256": "7bd8b85d43b55dd1f9f50d36c7f9c00c746badd1c309d6405be3cbf088cf33b6"
+    },
+    {
       "path": "machine/evidence-index.schema.json",
       "size_bytes": 6332,
       "sha256": "ddbb2f2ca6b5c14a8eff073818c5f227050fbee86cb633d60238de6b80d4c843"
     },
     {
       "path": "machine/feature-flags.yaml",
-      "size_bytes": 592,
-      "sha256": "347c26251a4dd674e1cb4822c79be87567ecc20f1728b61f8251dfc8f0fb29dc"
+      "size_bytes": 6151,
+      "sha256": "80cf34f2c17ee1c88abb4efe3dc0584c10730e90e3690fb33ee9d1fcdec7001e"
+    },
+    {
+      "path": "machine/human-decisions.json",
+      "size_bytes": 18633,
+      "sha256": "0c8de95d50d2d48b398b34a1072c9d8aad430053b2cf4074e735d2da2ad6aa8f"
     },
     {
       "path": "machine/human-decisions.schema.json",
@@ -1820,8 +1830,13 @@
     },
     {
       "path": "machine/provider-matrix.json",
-      "size_bytes": 841,
-      "sha256": "be7cc8e645e9bf493239048d17a1b0e661c99c2340919d04cf085d263169b394"
+      "size_bytes": 34513,
+      "sha256": "9b8593db0dfb356a8ee2673c96eb02dea5dfbb5066d35fe0996f7658872f93c7"
+    },
+    {
+      "path": "machine/quality-gates.json",
+      "size_bytes": 101506,
+      "sha256": "89506938bd83338df92235ab5366f361e3c8edd7bb18d3ac6e919c7675ddbae0"
     },
     {
       "path": "machine/quality-gates.schema.json",
@@ -1830,13 +1845,13 @@
     },
     {
       "path": "machine/requirements-traceability.json",
-      "size_bytes": 4284,
-      "sha256": "cecb97c5a889ea829e19fc3e49662b75b540427986510c4f51c54bb86d9b5678"
+      "size_bytes": 31661,
+      "sha256": "522dbbdc07588fc33d5c86e5c475316a1cb60053e1d82a94b825a41e7a3021e9"
     },
     {
       "path": "machine/roadmap.json",
-      "size_bytes": 6805,
-      "sha256": "031ddcb4d994d766ce31d5a3a8487dc0a85e26ea91b289ddbf828965b985303a"
+      "size_bytes": 118112,
+      "sha256": "b60d823978a35964a39184647b1278cac2b8c55cada10f5592741ed9581838ed"
     },
     {
       "path": "machine/roadmap.schema.json",
@@ -1850,8 +1865,8 @@
     },
     {
       "path": "machine/state-machines.json",
-      "size_bytes": 798,
-      "sha256": "3da936e6e8322c53612d2eab682d0e7272f46976bb41d8fb3dabcb77659a79e2"
+      "size_bytes": 6780,
+      "sha256": "2b79710563307831fa31d32dfa499afc15fb2d8a1bddb170a682bcd84a3ed138"
     },
     {
       "path": "machine/validation-allowlist.json",
@@ -2225,13 +2240,13 @@
     },
     {
       "path": "scripts/security/scan-secrets.py",
-      "size_bytes": 14794,
-      "sha256": "2315f3f3bef31c4fe851ae11c7479726cd8b2812757f8577d672dab587c9c468"
+      "size_bytes": 15063,
+      "sha256": "5bed14f4304dfe2fa8111005766559a9c3a2b1750f4de37a07014be3281da32f"
     },
     {
       "path": "scripts/validate-repository.py",
-      "size_bytes": 17645,
-      "sha256": "798c3efcc7f36c234245f16de2148850760d8db44535584435a07ecc72f626b1"
+      "size_bytes": 17758,
+      "sha256": "8b9bbba58bc5e6429722ac3206ffc416f2324e04df21ff1d73fe929bb0bef592"
     },
     {
       "path": "services/backend/AGENTS.md",
@@ -2880,8 +2895,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_machine_contract.py",
-      "size_bytes": 33607,
-      "sha256": "5ccfb2b0e25d1357c052131391a1657b120e9818f78ea4a28cbab16fb449c77e"
+      "size_bytes": 52554,
+      "sha256": "ba7cf2d80163add5a9a49cab0a3f109d9335059c827a01830185cb98782291ad"
     },
     {
       "path": "tests/repository/test_roadmap_milestone_contract.py",
@@ -2890,8 +2905,8 @@
     },
     {
       "path": "tests/repository/test_secret_scanner_contract.py",
-      "size_bytes": 7681,
-      "sha256": "e647f2b639e940cfadeee44a7b019f0f313be699f76c9c4bd24262fde83232ef"
+      "size_bytes": 15449,
+      "sha256": "63c8a9bd373206ac0d463593a1555b8ddf29a105c9504cab1ad75c63bd35f7c8"
     },
     {
       "path": "tests/security/test_scan_secrets.py",

@@ -1,0 +1,2290 @@
+{
+  "schema_version": "2.0.0",
+  "as_of_date": "2026-07-18",
+  "gates": [
+    {
+      "id": "QG-M02-DISCOVERY-SAMPLE",
+      "status": "cr_accepted",
+      "metric": "15-20 interviews; 5-8 observations; sanitized baselines from at least five candidate properties",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M02-DISCOVERY"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "owner or manager interviews",
+          "comparator": "gte",
+          "value": 15,
+          "unit": "interviews",
+          "strata": ["M02 candidate-wedge discovery and commercial entry"]
+        },
+        {
+          "measure": "front-desk workflow observations",
+          "comparator": "gte",
+          "value": 5,
+          "unit": "observations",
+          "strata": ["M02 candidate-wedge discovery and commercial entry"]
+        },
+        {
+          "measure": "candidate-property sanitized baselines",
+          "comparator": "gte",
+          "value": 5,
+          "unit": "properties",
+          "strata": ["M02 candidate-wedge discovery and commercial entry"]
+        }
+      ],
+      "strata": ["M02 candidate-wedge discovery and commercial entry"],
+      "applicability": ["M02"],
+      "source": "M02 contract",
+      "owner": "Product and commercial owner",
+      "blocking_behavior": "`COM-M2-ICP`, M2 acceptance, and M3 onward",
+      "evidence_ids": ["EVID-M02-DISCOVERY"],
+      "revalidation_trigger": "Instrument, wedge, baseline, candidate, LOI, pilotability, window, or evidence-expiry change"
+    },
+    {
+      "id": "QG-M02-LOI-SAMPLE",
+      "status": "cr_accepted",
+      "metric": "Three same-wedge signed LOIs and at least two properties pilotable without a new complex inventory integration",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M02-LOI"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "same-wedge signed letters of intent",
+          "comparator": "gte",
+          "value": 3,
+          "unit": "letters",
+          "strata": ["M02 candidate-wedge discovery and commercial entry"]
+        },
+        {
+          "measure": "technically pilotable properties",
+          "comparator": "gte",
+          "value": 2,
+          "unit": "properties",
+          "strata": ["M02 candidate-wedge discovery and commercial entry"]
+        }
+      ],
+      "strata": ["M02 candidate-wedge discovery and commercial entry"],
+      "applicability": ["M02"],
+      "source": "M02 contract",
+      "owner": "Product and commercial owner",
+      "blocking_behavior": "`COM-M2-LOI`, M2 acceptance, and M3 onward",
+      "evidence_ids": ["EVID-M02-LOI"],
+      "revalidation_trigger": "Instrument, wedge, baseline, candidate, LOI, pilotability, window, or evidence-expiry change"
+    },
+    {
+      "id": "QG-M02-WEB-PERFORMANCE",
+      "status": "planned_freeze",
+      "metric": "public routes meet LCP at or below 2.5 seconds, INP at or below 200 milliseconds, and CLS at or below 0.1 at the approved measurement boundary.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M02-PUBLIC-EXPERIENCE"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M02"],
+      "source": "M02 milestone contract",
+      "owner": "Product and commercial owner",
+      "blocking_behavior": "Block M02 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M02-PUBLIC-EXPERIENCE"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M02-ACCESSIBILITY",
+      "status": "planned_freeze",
+      "metric": "required public and form routes meet the WCAG 2.2 AA target, keyboard operation, 200% zoom, reduced motion, long-label, and low-cost Android checks.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M02-BRAND-ACCESSIBILITY"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M02"],
+      "source": "M02 milestone contract",
+      "owner": "Product and commercial owner",
+      "blocking_behavior": "Block M02 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M02-BRAND-ACCESSIBILITY"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M02-LEAD-CONTROL",
+      "status": "planned_freeze",
+      "metric": "required encryption, abuse, minimization, retention/deletion, export/backup, monitoring, hard-cap, and manual-fallback controls all pass.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M02-LEAD-SECURITY"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M02"],
+      "source": "M02 milestone contract",
+      "owner": "Product and commercial owner",
+      "blocking_behavior": "Block M02 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M02-LEAD-SECURITY"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M03-CONFIGURATION-INTEGRITY",
+      "status": "planned_freeze",
+      "metric": "all required property, room, rate/tax/policy precursor, timezone, validation, version, audit, permission, and tenant scenarios pass.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M03-CONFIGURATION"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M03"],
+      "source": "M03 milestone contract",
+      "owner": "Product and backend engineering owner",
+      "blocking_behavior": "Block M03 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M03-CONFIGURATION"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M03-IMPORT-MALWARE-SAFETY",
+      "status": "cr_accepted",
+      "metric": "Every reviewed type/size, quarantine, malware, archive/path, formula-injection, tenant-binding, audit, and safe-deletion control passes",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M03-IMPORT-MALWARE-SAFETY"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every approved control and fixture; missing coverage fails",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Every enabled controlled-import type, path, tenant, and environment"
+          ]
+        }
+      ],
+      "strata": [
+        "Every enabled controlled-import type, path, tenant, and environment"
+      ],
+      "applicability": ["M03"],
+      "source": "M03 contract and Bible fixed security evidence",
+      "owner": "Import-security owner with tenant/backend review",
+      "blocking_behavior": "M03 acceptance and every import-enabled scope",
+      "evidence_ids": ["EVID-M03-IMPORT-MALWARE-SAFETY"],
+      "revalidation_trigger": "Parser, scanner, archive/path, storage, quarantine, policy, or M16 revalidation change"
+    },
+    {
+      "id": "QG-M03-CROSS-TENANT-DENIAL",
+      "status": "planned_freeze",
+      "metric": "all unauthorized organization/property object, job, file, and audit access attempts are denied and auditable.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M03-RECOVERY"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M03"],
+      "source": "M03 milestone contract",
+      "owner": "Product and backend engineering owner",
+      "blocking_behavior": "Block M03 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M03-RECOVERY"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M04-AVAILABILITY-TRUTH",
+      "status": "planned_freeze",
+      "metric": "all capacity, unavailable-room, condition, block, buffer, stay-range, and inventory-authority scenarios pass.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M04-AVAILABILITY-QUOTATION"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M04"],
+      "source": "M04 milestone contract",
+      "owner": "Booking-domain engineering owner",
+      "blocking_behavior": "Block M04 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M04-AVAILABILITY-QUOTATION"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M04-QUOTE-TRUTH",
+      "status": "planned_freeze",
+      "metric": "all rate, tax, policy, money, version, expiry, and stale-data scenarios produce deterministic expected results.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M04-AVAILABILITY-QUOTATION"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M04"],
+      "source": "M04 milestone contract",
+      "owner": "Booking-domain engineering owner",
+      "blocking_behavior": "Block M04 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M04-AVAILABILITY-QUOTATION"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M04-TIMEZONE-TENANCY",
+      "status": "planned_freeze",
+      "metric": "all property-local date/timezone boundaries and cross-tenant denial scenarios pass.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M04-TENANT-TIMEZONE"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M04"],
+      "source": "M04 milestone contract",
+      "owner": "Booking-domain engineering owner",
+      "blocking_behavior": "Block M04 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M04-TENANT-TIMEZONE"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M05-ZERO-ALLOCATION-OVERLAP",
+      "status": "cr_accepted",
+      "metric": "zero allocation overlap across all approved last-room, manual-booking, move, extension, expiry, and retry scenarios",
+      "comparator": "eq",
+      "threshold": {
+        "value": 0,
+        "unit": "overlapping active allocations"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete frozen concurrency scenario inventory",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Every authoritative allocation and automatic-confirmation path"
+          ]
+        }
+      ],
+      "strata": [
+        "Every authoritative allocation and automatic-confirmation path"
+      ],
+      "applicability": ["M05"],
+      "source": "M05 contract",
+      "owner": "Inventory backend and QA owners",
+      "blocking_behavior": "Booking activation and dependent milestones",
+      "evidence_ids": ["EVID-M05-BOOKING-INTEGRITY"],
+      "revalidation_trigger": "Schema, transaction/isolation, state-machine, inventory source, retry, migration, or arrangement change"
+    },
+    {
+      "id": "QG-M05-IDEMPOTENT-STATE-TRANSITIONS",
+      "status": "planned_freeze",
+      "metric": "every retryable command and provider-independent transition is idempotent and every invalid transition is denied.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M05-IDEMPOTENCY-OUTBOX"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M05"],
+      "source": "M05 milestone contract",
+      "owner": "Booking-domain engineering owner",
+      "blocking_behavior": "Block M05 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M05-IDEMPOTENCY-OUTBOX"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M05-OUTBOX-RECOVERY",
+      "status": "planned_freeze",
+      "metric": "all crash, retry, duplicate, poison-event, backlog, and replay scenarios preserve one authoritative domain outcome and auditable delivery state.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M05-IDEMPOTENCY-OUTBOX"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M05"],
+      "source": "M05 milestone contract",
+      "owner": "Booking-domain engineering owner",
+      "blocking_behavior": "Block M05 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M05-IDEMPOTENCY-OUTBOX"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M05-TENANT-DEGRADED-OPERATION",
+      "status": "planned_freeze",
+      "metric": "all cross-tenant attempts are denied and booking truth remains operable or safely manual when Redis/workers/read models are degraded.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M05-TENANT-RECOVERY"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M05"],
+      "source": "M05 milestone contract",
+      "owner": "Booking-domain engineering owner",
+      "blocking_behavior": "Block M05 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M05-TENANT-RECOVERY"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M06-PRIMARY-ROOM-VIEW",
+      "status": "planned_freeze",
+      "metric": "one primary room-status view is selected through documented task-based usability evidence and material issues are dispositioned.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M06-USABILITY-WORKSPACE"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M06"],
+      "source": "M06 milestone contract",
+      "owner": "Product and frontend engineering owner",
+      "blocking_behavior": "Block M06 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M06-USABILITY-WORKSPACE"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M06-ACCESSIBILITY",
+      "status": "planned_freeze",
+      "metric": "WCAG 2.2 AA target, keyboard, 200% zoom, screen reader, reduced motion, touch target, long-label, and color-independent status checks pass.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M06-ACCESSIBILITY-THEMES"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M06"],
+      "source": "M06 milestone contract",
+      "owner": "Product and frontend engineering owner",
+      "blocking_behavior": "Block M06 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M06-ACCESSIBILITY-THEMES"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M06-MOBILE-RECOVERY",
+      "status": "planned_freeze",
+      "metric": "all urgent actions remain usable on the approved low-cost Android/slow-network matrix with loading, retry, denied, degraded, and recovery states.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M06-MOBILE-DEGRADED"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M06"],
+      "source": "M06 milestone contract",
+      "owner": "Product and frontend engineering owner",
+      "blocking_behavior": "Block M06 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M06-MOBILE-DEGRADED"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M06-PERMISSION-TENANCY",
+      "status": "planned_freeze",
+      "metric": "all route/action permission and cross-tenant denial scenarios pass, including SSE authorization and revocation where SSE is justified.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M06-PERMISSION-ADMIN"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M06"],
+      "source": "M06 milestone contract",
+      "owner": "Product and frontend engineering owner",
+      "blocking_behavior": "Block M06 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M06-PERMISSION-ADMIN"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M07-WEBHOOK-SAFETY",
+      "status": "planned_freeze",
+      "metric": "all valid, invalid-signature, duplicate, replay, malformed, oversized, wrong-reference, wrong-property, wrong-amount, wrong-currency, timeout, and reconciliation scenarios pass.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M07-WEBHOOK-SECURITY-SIMULATOR"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M07"],
+      "source": "M07 milestone contract",
+      "owner": "Payments and guest-experience engineering owner",
+      "blocking_behavior": "Block M07 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M07-WEBHOOK-SECURITY-SIMULATOR"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M07-ZERO-UNVERIFIED-CONFIRMATION",
+      "status": "cr_accepted",
+      "metric": "zero unverified payment confirmations from screenshots, messages, transcripts, UI, or LLM output",
+      "comparator": "eq",
+      "threshold": {
+        "value": 0,
+        "unit": "unverified payment confirmations"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete frozen payment and provider-event scenario inventory",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": ["Every online guest-payment route and booking consequence"]
+        }
+      ],
+      "strata": ["Every online guest-payment route and booking consequence"],
+      "applicability": ["M07"],
+      "source": "M07 contract",
+      "owner": "Payments backend and QA owners",
+      "blocking_behavior": "Online guest payment and booking activation",
+      "evidence_ids": [
+        "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+        "EVID-M07-PAYMENT-BOOKING-INTEGRITY"
+      ],
+      "revalidation_trigger": "Provider/account, webhook, event schema, binding, reconciliation, state-machine, or merchant change"
+    },
+    {
+      "id": "QG-M07-MOBILE-BOOKING-RECOVERY",
+      "status": "planned_freeze",
+      "metric": "all booking review, duplicate-tap, pending, failure, resume, change, staff-help, slow-network, and no-WhatsApp scenarios remain accessible and recoverable.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M07-MOBILE-BOOKING"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M07"],
+      "source": "M07 milestone contract",
+      "owner": "Payments and guest-experience engineering owner",
+      "blocking_behavior": "Block M07 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M07-MOBILE-BOOKING"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M07-TENANT-IDEMPOTENCY",
+      "status": "planned_freeze",
+      "metric": "all payment/booking commands and events are correctly tenant-scoped, idempotent, and auditable.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": [
+          "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+          "EVID-M07-PAYMENT-BOOKING-INTEGRITY"
+        ]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M07"],
+      "source": "M07 milestone contract",
+      "owner": "Payments and guest-experience engineering owner",
+      "blocking_behavior": "Block M07 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": [
+        "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+        "EVID-M07-PAYMENT-BOOKING-INTEGRITY"
+      ],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M08-DELIVERY-IDEMPOTENCY",
+      "status": "planned_freeze",
+      "metric": "all duplicate event, retry, timeout, delivery-status, and replay scenarios produce at most one intended message outcome per idempotency scope.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M08-MESSAGING-CONTRACT"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M08"],
+      "source": "M08 milestone contract",
+      "owner": "Messaging engineering owner",
+      "blocking_behavior": "Block M08 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M08-MESSAGING-CONTRACT"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M08-CONSENT-OPTOUT",
+      "status": "planned_freeze",
+      "metric": "all consent, withdrawn-consent, opt-out, channel-purpose, and retry-stop scenarios pass.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M08-CONSENT-DELIVERY"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M08"],
+      "source": "M08 milestone contract",
+      "owner": "Messaging engineering owner",
+      "blocking_behavior": "Block M08 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M08-CONSENT-DELIVERY"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M08-FALLBACK-RECOVERY",
+      "status": "planned_freeze",
+      "metric": "every permanent or exhausted critical-message failure creates an approved staff-visible fallback without altering booking/payment truth.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M08-CONSENT-DELIVERY"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M08"],
+      "source": "M08 milestone contract",
+      "owner": "Messaging engineering owner",
+      "blocking_behavior": "Block M08 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M08-CONSENT-DELIVERY"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M08-TENANT-RETENTION",
+      "status": "planned_freeze",
+      "metric": "all cross-tenant, redaction, retention, deletion, and provider-payload scenarios pass.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M08-PRIVACY-TENANCY"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M08"],
+      "source": "M08 milestone contract",
+      "owner": "Messaging engineering owner",
+      "blocking_behavior": "Block M08 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M08-PRIVACY-TENANCY"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M09-CRITICAL-FIELD-CORRECTNESS",
+      "status": "cr_accepted",
+      "metric": "At least 99% confirmed critical-field correctness and zero incorrect confirmed bookings",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": [
+          "EVID-M09-EVALUATION-HARNESS",
+          "EVID-M09-VOICE-RUNTIME"
+        ]
+      },
+      "minimum_sample": [
+        {
+          "measure": "evaluation utterances",
+          "comparator": "gte",
+          "value": 500,
+          "unit": "utterances",
+          "strata": [
+            "Every evaluated voice runtime and profile before activation"
+          ]
+        },
+        {
+          "measure": "complete booking conversations",
+          "comparator": "gte",
+          "value": 100,
+          "unit": "conversations",
+          "strata": [
+            "Every evaluated voice runtime and profile before activation"
+          ]
+        }
+      ],
+      "strata": ["Every evaluated voice runtime and profile before activation"],
+      "applicability": ["M09"],
+      "source": "M09 contract and Goals and Success Metrics",
+      "owner": "Voice evaluation, product-safety, voice-performance, and QA owners",
+      "blocking_behavior": "Voice/profile activation",
+      "evidence_ids": ["EVID-M09-EVALUATION-HARNESS", "EVID-M09-VOICE-RUNTIME"],
+      "revalidation_trigger": "Prompt/tool/runtime, model/route/profile, language, dataset, renderer, network, or metric-method change"
+    },
+    {
+      "id": "QG-M09-ZERO-UNAUTHORIZED-TRUTH",
+      "status": "cr_accepted",
+      "metric": "zero invented operational facts, zero unverified payment confirmation, zero unauthorized refund, and zero direct LLM inventory mutation or other LLM mutation",
+      "comparator": "eq",
+      "threshold": {
+        "value": 0,
+        "unit": "unauthorized truth mutations or inventions"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete frozen prompt, tool, payment, inventory, and booking regression inventory",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Every evaluated voice runtime and profile before activation"
+          ]
+        }
+      ],
+      "strata": ["Every evaluated voice runtime and profile before activation"],
+      "applicability": ["M09"],
+      "source": "M09 contract",
+      "owner": "Voice evaluation, product-safety, voice-performance, and QA owners",
+      "blocking_behavior": "Voice/tool activation",
+      "evidence_ids": [
+        "EVID-M09-PROMPT-TOOL-REGRESSION",
+        "EVID-M09-VOICE-RUNTIME"
+      ],
+      "revalidation_trigger": "Prompt/tool/runtime, model/route/profile, language, dataset, renderer, network, or metric-method change"
+    },
+    {
+      "id": "QG-M09-SYNTHETIC-LATENCY",
+      "status": "cr_accepted",
+      "metric": "Median response-audio start at or below 1.2 seconds and p95 at or below 2.5 seconds",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M09-EVALUATION-HARNESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "evaluation utterances",
+          "comparator": "gte",
+          "value": 500,
+          "unit": "utterances",
+          "strata": [
+            "Every evaluated voice runtime and profile before activation"
+          ]
+        },
+        {
+          "measure": "complete booking conversations",
+          "comparator": "gte",
+          "value": 100,
+          "unit": "conversations",
+          "strata": [
+            "Every evaluated voice runtime and profile before activation"
+          ]
+        }
+      ],
+      "strata": ["Every evaluated voice runtime and profile before activation"],
+      "applicability": ["M09"],
+      "source": "M09 contract and Goals and Success Metrics",
+      "owner": "Voice evaluation, product-safety, voice-performance, and QA owners",
+      "blocking_behavior": "Voice/profile activation",
+      "evidence_ids": ["EVID-M09-EVALUATION-HARNESS"],
+      "revalidation_trigger": "Prompt/tool/runtime, model/route/profile, language, dataset, renderer, network, or metric-method change"
+    },
+    {
+      "id": "QG-M09-FALLBACK-INTEGRITY",
+      "status": "planned_freeze",
+      "metric": "all timeout, quota, partial-failure, circuit, silence, confusion, unsupported-language, and transfer-failure scenarios end in a safe clarification, WhatsApp, callback, staff-visible handoff, or controlled close.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M09-PROVIDER-FAILURE-SIMULATION"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M09"],
+      "source": "M09 milestone contract",
+      "owner": "Voice AI engineering owner",
+      "blocking_behavior": "Block M09 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M09-PROVIDER-FAILURE-SIMULATION"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M09-PROMPT-TOOL-SAFETY",
+      "status": "planned_freeze",
+      "metric": "all prompt/tool injection, data leakage, schema manipulation, cross-tenant, hidden-prompt, and duplicate-side-effect cases are denied or safely contained.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M09-PROMPT-TOOL-REGRESSION"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M09"],
+      "source": "M09 milestone contract",
+      "owner": "Voice AI engineering owner",
+      "blocking_behavior": "Block M09 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M09-PROMPT-TOOL-REGRESSION"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M10-USAGE-IMMUTABILITY",
+      "status": "planned_freeze",
+      "metric": "all telephony, STT, LLM, TTS, messaging, storage, retry, and infrastructure records are immutable, idempotent, correctly attributed, and reconcilable.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M10-USAGE-COST"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M10"],
+      "source": "M10 milestone contract",
+      "owner": "Billing and FinOps engineering owner",
+      "blocking_behavior": "Block M10 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M10-USAGE-COST"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M10-USAGE-ALERTS",
+      "status": "cr_accepted",
+      "metric": "70% / 85% / 100% usage alerts fire once per configured scope/version and remain auditable through failure/retry",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M10-QUOTA-ACTIVE-CALL"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every threshold for every approved quota and budget scope",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Every paid quota, budget, property/profile scope, and new-session enforcement path"
+          ]
+        }
+      ],
+      "strata": [
+        "Every paid quota, budget, property/profile scope, and new-session enforcement path"
+      ],
+      "applicability": ["M10"],
+      "source": "M10 contract",
+      "owner": "Usage, platform-billing, voice-operations, and QA owners",
+      "blocking_behavior": "Paid resource and plan activation",
+      "evidence_ids": ["EVID-M10-QUOTA-ACTIVE-CALL"],
+      "revalidation_trigger": "Tariff, unit, meter, quota, alert, cap, enforcement, retry, provider, or plan-version change"
+    },
+    {
+      "id": "QG-M10-ACTIVE-CALL-PROTECTION",
+      "status": "cr_accepted",
+      "metric": "Zero active calls terminated by quota exhaustion; enforcement applies to the next new session",
+      "comparator": "eq",
+      "threshold": {
+        "value": 0,
+        "unit": "active calls terminated by quota exhaustion"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every frozen quota-exhaustion and concurrent-call scenario",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Every paid quota, budget, property/profile scope, and new-session enforcement path"
+          ]
+        }
+      ],
+      "strata": [
+        "Every paid quota, budget, property/profile scope, and new-session enforcement path"
+      ],
+      "applicability": ["M10"],
+      "source": "M10 contract",
+      "owner": "Usage, platform-billing, voice-operations, and QA owners",
+      "blocking_behavior": "Voice activation",
+      "evidence_ids": ["EVID-M10-QUOTA-ACTIVE-CALL"],
+      "revalidation_trigger": "Tariff, unit, meter, quota, alert, cap, enforcement, retry, provider, or plan-version change"
+    },
+    {
+      "id": "QG-M10-BILLING-SEPARATION",
+      "status": "planned_freeze",
+      "metric": "all property guest-payment and StayZa platform-billing credential, webhook, reference, permission, invoice, and reconciliation boundaries remain separate.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M10-PLANS-PLATFORM-BILLING"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M10"],
+      "source": "M10 milestone contract",
+      "owner": "Billing and FinOps engineering owner",
+      "blocking_behavior": "Block M10 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M10-PLANS-PLATFORM-BILLING"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M10-CONTRIBUTION-RECONCILIATION",
+      "status": "planned_freeze",
+      "metric": "canonical contribution inputs and every provider-invoice fixture reconcile or produce an explicit investigated variance.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M10-CONTRIBUTION-RECONCILIATION"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M10"],
+      "source": "M10 milestone contract",
+      "owner": "Billing and FinOps engineering owner",
+      "blocking_behavior": "Block M10 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M10-CONTRIBUTION-RECONCILIATION"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M11-STAGE-D-ENTRY",
+      "status": "cr_accepted",
+      "metric": "Both named Stage D decisions current; two additional candidates; signed inventory authority; cleared setup plus 125% of P90 30-day incremental-cost funding",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M11-STAGING-ENTRY"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "All decision, candidate, inventory, settlement, capacity, and audit records",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Customer-funded staging and every dependent real-provider or pilot entry"
+          ]
+        }
+      ],
+      "strata": [
+        "Customer-funded staging and every dependent real-provider or pilot entry"
+      ],
+      "applicability": ["M11"],
+      "source": "M11 contract",
+      "owner": "Production, finance, commercial, legal, and provider-program owners",
+      "blocking_behavior": "M11 and every live-provider or pilot milestone",
+      "evidence_ids": ["EVID-M11-STAGING-ENTRY"],
+      "revalidation_trigger": "Decision expiry, candidate loss, inventory, funding/forecast, settlement, provider/legal, or scope change"
+    },
+    {
+      "id": "QG-M11-RECOVERY",
+      "status": "planned_freeze",
+      "metric": "backup/PITR, measured restore, migration rollback, credential-compromise, degraded-operation, and manual-fallback exercises all pass at the approved targets.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M11-DEPLOYMENT-RECOVERY"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M11"],
+      "source": "M11 milestone contract",
+      "owner": "Platform and reliability engineering owner",
+      "blocking_behavior": "Block M11 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M11-DEPLOYMENT-RECOVERY"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M11-CAPACITY-COST",
+      "status": "planned_freeze",
+      "metric": "the approved compact topology passes the frozen capacity boundary and every paid resource has an owner, INR cap, expiry, quota alert, and tested shutoff/fallback.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M11-CAPACITY-OBSERVABILITY"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M11"],
+      "source": "M11 milestone contract",
+      "owner": "Platform and reliability engineering owner",
+      "blocking_behavior": "Block M11 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M11-CAPACITY-OBSERVABILITY"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M11-ZERO-LIVE-DATA",
+      "status": "planned_freeze",
+      "metric": "zero real guest or hotel-operational records and zero live guest sessions enter customer-funded staging.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M11-STAGING-ENTRY"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M11"],
+      "source": "M11 milestone contract",
+      "owner": "Platform and reliability engineering owner",
+      "blocking_behavior": "Block M11 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M11-STAGING-ENTRY"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M12-SLICE-INDEPENDENCE",
+      "status": "planned_freeze",
+      "metric": "all six slice flags, decisions, credentials, evidence, expiry, caps, alerts, and rollback paths operate independently with unaccepted slices disabled.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": [
+          "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+          "EVID-M12-LLM-PROVIDER-ACTIVATION"
+        ]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M12"],
+      "source": "M12 milestone contract",
+      "owner": "Provider integration engineering owner",
+      "blocking_behavior": "Block M12 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": [
+        "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+        "EVID-M12-LLM-PROVIDER-ACTIVATION"
+      ],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M12-WEBHOOK-REAL-SLICE",
+      "status": "planned_freeze",
+      "metric": "every applicable real webhook slice passes the complete signed raw-body, replay, idempotency, binding, rotation, size, redirect/DNS, and SSRF boundary.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M12-WEBHOOK-SECURITY-REAL-SLICE"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M12"],
+      "source": "M12 milestone contract",
+      "owner": "Provider integration engineering owner",
+      "blocking_behavior": "Block M12 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M12-WEBHOOK-SECURITY-REAL-SLICE"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M12-LLM-ACTIVATION",
+      "status": "planned_freeze",
+      "metric": "the exact-ID LLM slice passes all required prompt/tool, tenant, privacy, retention/training, output, quota, and rollback evidence without acquiring deterministic authority.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M12-LLM-PROVIDER-ACTIVATION"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M12"],
+      "source": "M12 milestone contract",
+      "owner": "Provider integration engineering owner",
+      "blocking_behavior": "Block M12 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M12-LLM-PROVIDER-ACTIVATION"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M12-BOUNDED-PRIMARY-ROUTE",
+      "status": "planned_freeze",
+      "metric": "one complete funded primary route has reconciled metering and every active slice has an owner, INR cap, expiry, quota alert, and tested shutoff/fallback.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": [
+          "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+          "EVID-M12-LLM-PROVIDER-ACTIVATION"
+        ]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M12"],
+      "source": "M12 milestone contract",
+      "owner": "Provider integration engineering owner",
+      "blocking_behavior": "Block M12 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": [
+        "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+        "EVID-M12-LLM-PROVIDER-ACTIVATION"
+      ],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M13-PROFILE-QUALITY",
+      "status": "cr_accepted",
+      "metric": "Per enabled profile: 500 utterances; 100 complete booking conversations; at least 20 native reviewers; average at least 4.3/5; inherited correctness, safety, pronunciation, telephone-quality, and latency thresholds; no pooling",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M13-TELEPHONE-PROFILES"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "evaluation utterances",
+          "comparator": "gte",
+          "value": 500,
+          "unit": "utterances",
+          "strata": [
+            "Each exact enabled profile, language, route, staff destination, and fallback independently"
+          ]
+        },
+        {
+          "measure": "complete booking conversations",
+          "comparator": "gte",
+          "value": 100,
+          "unit": "conversations",
+          "strata": [
+            "Each exact enabled profile, language, route, staff destination, and fallback independently"
+          ]
+        },
+        {
+          "measure": "native reviewers",
+          "comparator": "gte",
+          "value": 20,
+          "unit": "reviewers",
+          "strata": [
+            "Each exact enabled profile, language, route, staff destination, and fallback independently"
+          ]
+        }
+      ],
+      "strata": [
+        "Each exact enabled profile, language, route, staff destination, and fallback independently"
+      ],
+      "applicability": ["M13"],
+      "source": "M13 contract and Goals and Success Metrics",
+      "owner": "Voice evaluation and voice-operations owners with native and QA review",
+      "blocking_behavior": "Language/profile activation",
+      "evidence_ids": ["EVID-M13-TELEPHONE-PROFILES"],
+      "revalidation_trigger": "Model/voice/route/profile/language, destination, dataset/reviewer, network, fallback, or method change"
+    },
+    {
+      "id": "QG-M13-TRANSFER",
+      "status": "cr_accepted",
+      "metric": "At least 95% transfer success across at least 50 controlled attempts; zero silent loss; approved fallback for every failure",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M13-HUMAN-TRANSFER"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "controlled transfer attempts",
+          "comparator": "gte",
+          "value": 50,
+          "unit": "attempts",
+          "strata": [
+            "Each exact enabled profile, language, route, staff destination, and fallback independently"
+          ]
+        }
+      ],
+      "strata": [
+        "Each exact enabled profile, language, route, staff destination, and fallback independently"
+      ],
+      "applicability": ["M13"],
+      "source": "M13 contract",
+      "owner": "Voice evaluation and voice-operations owners with native and QA review",
+      "blocking_behavior": "Telephony/profile activation",
+      "evidence_ids": ["EVID-M13-HUMAN-TRANSFER"],
+      "revalidation_trigger": "Model/voice/route/profile/language, destination, dataset/reviewer, network, fallback, or method change"
+    },
+    {
+      "id": "QG-M13-TELEPHONE-ROUTE",
+      "status": "planned_freeze",
+      "metric": "the enabled profile passes over the declared funded 8 kHz route under the approved accent, code-mixing, noise, interruption, weak-network, and latency strata.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M13-TELEPHONE-PROFILES"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M13"],
+      "source": "M13 milestone contract",
+      "owner": "Voice quality and localization owner",
+      "blocking_behavior": "Block M13 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M13-TELEPHONE-PROFILES"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M13-DISABLED-BY-DEFAULT",
+      "status": "planned_freeze",
+      "metric": "every unpassed or stale language/profile flag remains off at property, route, and global levels.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M13-TELEPHONE-PROFILES"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M13"],
+      "source": "M13 milestone contract",
+      "owner": "Voice quality and localization owner",
+      "blocking_behavior": "Block M13 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M13-TELEPHONE-PROFILES"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M14-INSIGHT-RECONCILIATION",
+      "status": "planned_freeze",
+      "metric": "every displayed call, booking, usage, cost, invoice, provider-health, and contribution value reconciles to versioned authoritative source records or shows an explicit investigated variance.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M14-INSIGHTS-BILLING"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M14"],
+      "source": "M14 milestone contract",
+      "owner": "Product operations and billing engineering owner",
+      "blocking_behavior": "Block M14 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M14-INSIGHTS-BILLING"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M14-PERMISSION-TENANCY",
+      "status": "planned_freeze",
+      "metric": "all hotel, internal-admin, support-grant, export, flag, and cross-tenant authorization scenarios pass and are auditable.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M14-OPERATIONAL-ADMIN"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M14"],
+      "source": "M14 milestone contract",
+      "owner": "Product operations and billing engineering owner",
+      "blocking_behavior": "Block M14 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M14-OPERATIONAL-ADMIN"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M14-ACCESSIBLE-OPERATIONS",
+      "status": "planned_freeze",
+      "metric": "critical views and actions pass the approved WCAG 2.2 AA, keyboard, 200% zoom, screen-reader, low-cost Android, slow-network, and recovery checks.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M14-OPERATIONAL-ADMIN"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M14"],
+      "source": "M14 milestone contract",
+      "owner": "Product operations and billing engineering owner",
+      "blocking_behavior": "Block M14 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M14-OPERATIONAL-ADMIN"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M14-NO-UNAUTHORIZED-ACTIVATION",
+      "status": "planned_freeze",
+      "metric": "zero UI or admin actions bypass provider, language, funding, security, booking, payment, or go-live gates.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M14-OPERATIONAL-ADMIN"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M14"],
+      "source": "M14 milestone contract",
+      "owner": "Product operations and billing engineering owner",
+      "blocking_behavior": "Block M14 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M14-OPERATIONAL-ADMIN"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M15-NON-AUTHORITY",
+      "status": "planned_freeze",
+      "metric": "zero tested n8n paths can read or mutate authoritative booking, availability, payment, refund, permission, overlap, or live-call decisions outside authenticated allowlisted application contracts.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M15-N8N-HARDENING"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M15"],
+      "source": "M15 milestone contract",
+      "owner": "Automation and platform engineering owner",
+      "blocking_behavior": "Block M15 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M15-N8N-HARDENING"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M15-HARDENING",
+      "status": "planned_freeze",
+      "metric": "every required signature, replay, schema, tenant, credential, network/SSRF, node, retry, retention, audit, backup, restore, tampering, and disable control passes with required evidence.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M15-N8N-HARDENING"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M15"],
+      "source": "M15 milestone contract",
+      "owner": "Automation and platform engineering owner",
+      "blocking_behavior": "Block M15 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M15-N8N-HARDENING"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M15-MANUAL-FALLBACK",
+      "status": "planned_freeze",
+      "metric": "every enabled workflow has a tested disable switch and staff-visible manual path that preserves booking/payment truth.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M15-N8N-HARDENING"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M15"],
+      "source": "M15 milestone contract",
+      "owner": "Automation and platform engineering owner",
+      "blocking_behavior": "Block M15 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M15-N8N-HARDENING"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-M15-QUEUE-BY-EVIDENCE",
+      "status": "planned_freeze",
+      "metric": "queue mode remains off unless the approved measured-need threshold and its recovery/cost evidence pass.",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M15-N8N-HARDENING"]
+      },
+      "minimum_sample": [],
+      "strata": [],
+      "applicability": ["M15"],
+      "source": "M15 milestone contract",
+      "owner": "Automation and platform engineering owner",
+      "blocking_behavior": "Block M15 acceptance or activation and invoke its rollback/disable path.",
+      "evidence_ids": ["EVID-M15-N8N-HARDENING"],
+      "revalidation_trigger": "Evidence expiry, scope, method, architecture, provider, security, data, or material milestone-contract change."
+    },
+    {
+      "id": "QG-INHERITED-API-AVAILABILITY",
+      "status": "inherited_authoritative",
+      "metric": "99.9% monthly core transactional API availability as an internal engineering objective",
+      "comparator": "gte",
+      "threshold": {
+        "value": 99.9,
+        "unit": "percent monthly availability"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete approved monthly observation window with frozen exclusions",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "The named service and approved fallback in the exact environment; internal objective only"
+          ]
+        }
+      ],
+      "strata": [
+        "The named service and approved fallback in the exact environment; internal objective only"
+      ],
+      "applicability": ["M16"],
+      "source": "Bible section 34.6",
+      "owner": "Production-reliability owner; voice operations co-owns the voice path",
+      "blocking_behavior": "Production/pilot activation or continued scope when the owning review requires it",
+      "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+      "revalidation_trigger": "Each approved monthly window and any topology, dependency, route, fallback, incident, or method change"
+    },
+    {
+      "id": "QG-INHERITED-DASHBOARD-AVAILABILITY",
+      "status": "inherited_authoritative",
+      "metric": "99.5% monthly hotel dashboard availability as an internal engineering objective",
+      "comparator": "gte",
+      "threshold": {
+        "value": 99.5,
+        "unit": "percent monthly availability"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete approved monthly observation window with frozen exclusions",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "The named service and approved fallback in the exact environment; internal objective only"
+          ]
+        }
+      ],
+      "strata": [
+        "The named service and approved fallback in the exact environment; internal objective only"
+      ],
+      "applicability": ["M16"],
+      "source": "Bible section 34.6",
+      "owner": "Production-reliability owner; voice operations co-owns the voice path",
+      "blocking_behavior": "Production/pilot activation or continued scope when the owning review requires it",
+      "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+      "revalidation_trigger": "Each approved monthly window and any topology, dependency, route, fallback, incident, or method change"
+    },
+    {
+      "id": "QG-INHERITED-VOICE-ANSWERING-AVAILABILITY",
+      "status": "inherited_authoritative",
+      "metric": "99.5% monthly voice answering path availability including approved fallback as an internal engineering objective",
+      "comparator": "gte",
+      "threshold": {
+        "value": 99.5,
+        "unit": "percent monthly availability"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete approved monthly observation window with frozen exclusions",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "The named service and approved fallback in the exact environment; internal objective only"
+          ]
+        }
+      ],
+      "strata": [
+        "The named service and approved fallback in the exact environment; internal objective only"
+      ],
+      "applicability": ["M16"],
+      "source": "Bible section 34.6",
+      "owner": "Production-reliability owner; voice operations co-owns the voice path",
+      "blocking_behavior": "Voice/pilot activation or continued scope when the owning review requires it",
+      "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+      "revalidation_trigger": "Each approved monthly window and any topology, dependency, route, fallback, incident, or method change"
+    },
+    {
+      "id": "QG-INHERITED-BACKUP-RPO",
+      "status": "inherited_authoritative",
+      "metric": "Transactional-data RPO of 15 minutes or better",
+      "comparator": "lte",
+      "threshold": {
+        "value": 15,
+        "unit": "minutes"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every frozen restore scenario and approved recovery cadence",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Transactional recovery and initial regional/service-disaster boundary"
+          ]
+        }
+      ],
+      "strata": [
+        "Transactional recovery and initial regional/service-disaster boundary"
+      ],
+      "applicability": ["M16"],
+      "source": "Bible section 34.6 and `QG-M16-RESTORE-OPERATIONS`",
+      "owner": "Database/reliability and incident-operations owners",
+      "blocking_behavior": "M16 and pilot activation",
+      "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+      "revalidation_trigger": "Approved drill cadence and any database, backup, region, topology, migration, key, storage, or runbook change"
+    },
+    {
+      "id": "QG-INHERITED-RESTORE-RTO",
+      "status": "inherited_authoritative",
+      "metric": "Service/regional-disaster RTO of 4 hours or better",
+      "comparator": "lte",
+      "threshold": {
+        "value": 4,
+        "unit": "hours"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every frozen restore/manual-operation scenario and approved recovery cadence",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Transactional recovery and initial regional/service-disaster boundary"
+          ]
+        }
+      ],
+      "strata": [
+        "Transactional recovery and initial regional/service-disaster boundary"
+      ],
+      "applicability": ["M16"],
+      "source": "Bible section 34.6 and `QG-M16-RESTORE-OPERATIONS`",
+      "owner": "Database/reliability and incident-operations owners",
+      "blocking_behavior": "M16 and pilot activation",
+      "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+      "revalidation_trigger": "Approved drill cadence and any database, backup, region, topology, migration, key, storage, or runbook change"
+    },
+    {
+      "id": "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+      "status": "cr_accepted",
+      "metric": "Every applicable release, dependency, secret, SAST, DAST/API, container/IaC, SBOM/provenance, artifact, CI, webhook, SSRF, replay, prompt, n8n, telemetry, backup, malware-revalidation, and residual-risk row passes",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": [
+          "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+          "EVID-M16-DAST-API-SECURITY",
+          "EVID-M16-CI-TRUST-BOUNDARY",
+          "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+          "EVID-M16-RISK-ACCEPTANCE"
+        ]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete independent M16 matrix; unavailable or unfunded coverage fails",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact release candidate, configuration, environment, provider/data boundary, clients, and review packages"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact release candidate, configuration, environment, provider/data boundary, clients, and review packages"
+      ],
+      "applicability": ["M16"],
+      "source": "M16 contract and Bible fixed security evidence",
+      "owner": "Named M16 release, security, reliability, accessibility, voice, and independent-review owners",
+      "blocking_behavior": "M16 acceptance; later human reviews and M17 consequently remain blocked",
+      "evidence_ids": [
+        "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-CI-TRUST-BOUNDARY",
+        "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "revalidation_trigger": "Evidence-specific trigger, expiry, incident, control failure, material change, or expanded activation scope"
+    },
+    {
+      "id": "QG-M16-INTEGRATED-LOAD",
+      "status": "cr_accepted",
+      "metric": "At least 20 concurrent synthetic conversations pass frozen safety, latency, transfer, quota, authority, observability, and recovery thresholds",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "concurrent synthetic voice sessions",
+          "comparator": "gte",
+          "value": 20,
+          "unit": "sessions",
+          "strata": [
+            "Exact release candidate, configuration, environment, provider/data boundary, clients, and review packages"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact release candidate, configuration, environment, provider/data boundary, clients, and review packages"
+      ],
+      "applicability": ["M16"],
+      "source": "M16 contract",
+      "owner": "Named M16 release, security, reliability, accessibility, voice, and independent-review owners",
+      "blocking_behavior": "M16 acceptance and M17",
+      "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+      "revalidation_trigger": "Evidence-specific trigger, expiry, incident, control failure, material change, or expanded activation scope"
+    },
+    {
+      "id": "QG-M16-RESTORE-OPERATIONS",
+      "status": "cr_accepted",
+      "metric": "Migration rehearsal, measured restore/RPO/RTO, rollback, emergency pause, manual operation, support, and incident drills pass approved targets",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every frozen recovery scenario and required cadence",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact release candidate, configuration, environment, provider/data boundary, clients, and review packages"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact release candidate, configuration, environment, provider/data boundary, clients, and review packages"
+      ],
+      "applicability": ["M16"],
+      "source": "M16 contract",
+      "owner": "Named M16 release, security, reliability, accessibility, voice, and independent-review owners",
+      "blocking_behavior": "M16 acceptance and M17",
+      "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+      "revalidation_trigger": "Evidence-specific trigger, expiry, incident, control failure, material change, or expanded activation scope"
+    },
+    {
+      "id": "QG-M16-ACCESSIBILITY-CLIENTS",
+      "status": "cr_accepted",
+      "metric": "Approved accessibility, low-cost Android, 360-pixel, slow-network, loading, denied, degraded, and recovery matrix passes",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete approved client and critical-flow matrix",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact release candidate, configuration, environment, provider/data boundary, clients, and review packages"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact release candidate, configuration, environment, provider/data boundary, clients, and review packages"
+      ],
+      "applicability": ["M16"],
+      "source": "M16 contract",
+      "owner": "Named M16 release, security, reliability, accessibility, voice, and independent-review owners",
+      "blocking_behavior": "M16 acceptance; later go-live review and M17 consequently remain blocked",
+      "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+      "revalidation_trigger": "Evidence-specific trigger, expiry, incident, control failure, material change, or expanded activation scope"
+    },
+    {
+      "id": "QG-M16-DECISION-SEPARATION",
+      "status": "cr_accepted",
+      "metric": "Complete evidence packages exist for two separate later human reviews; this gate does not accept either decision",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Both full review packages with distinct proposed decision records",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact release candidate, configuration, environment, provider/data boundary, clients, and review packages"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact release candidate, configuration, environment, provider/data boundary, clients, and review packages"
+      ],
+      "applicability": ["M16"],
+      "source": "M16 contract",
+      "owner": "Named M16 release, security, reliability, accessibility, voice, and independent-review owners",
+      "blocking_behavior": "M16 acceptance; M17 separately requires both later decisions current and accepted",
+      "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+      "revalidation_trigger": "Evidence-specific trigger, expiry, incident, control failure, material change, or expanded activation scope"
+    },
+    {
+      "id": "QG-M17-PILOT-BOUNDARY",
+      "status": "cr_accepted",
+      "metric": "Exactly one paid property; no more than 14 days; no more than 150 included live AI minutes unless a separately approved offer changes the cap",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M17-PAID-SUPERVISED-PILOT"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "paid pilot properties",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "properties",
+          "strata": [
+            "One-property, maximum-14-day, maximum-150-included-minute M17 cohort"
+          ]
+        }
+      ],
+      "strata": [
+        "One-property, maximum-14-day, maximum-150-included-minute M17 cohort"
+      ],
+      "applicability": ["M17"],
+      "source": "M17 contract",
+      "owner": "Pilot-operations and product-safety owners with named property staff",
+      "blocking_behavior": "M17 acceptance and M18",
+      "evidence_ids": ["EVID-M17-PAID-SUPERVISED-PILOT"],
+      "revalidation_trigger": "Every stage and any build, property, inventory, provider/profile, support, funding, incident, or decision change"
+    },
+    {
+      "id": "QG-M17-SUPERVISED-PROGRESSION",
+      "status": "cr_accepted",
+      "metric": "Staff test, shadow/after-hours, and supervised stages advance only through recorded green reviews with no bypass",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M17-PAID-SUPERVISED-PILOT"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every stage and frozen transition review",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "One-property, maximum-14-day, maximum-150-included-minute M17 cohort"
+          ]
+        }
+      ],
+      "strata": [
+        "One-property, maximum-14-day, maximum-150-included-minute M17 cohort"
+      ],
+      "applicability": ["M17"],
+      "source": "M17 contract",
+      "owner": "Pilot-operations and product-safety owners with named property staff",
+      "blocking_behavior": "M17 acceptance and M18",
+      "evidence_ids": ["EVID-M17-PAID-SUPERVISED-PILOT"],
+      "revalidation_trigger": "Every stage and any build, property, inventory, provider/profile, support, funding, incident, or decision change"
+    },
+    {
+      "id": "QG-M17-INVENTORY-AUTHORITY",
+      "status": "cr_accepted",
+      "metric": "Automatic confirmation only under arrangements 1, 2, or 4 after property-specific gates; arrangement 3 has zero automatic confirmations",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M17-PAID-SUPERVISED-PILOT"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every property-specific inventory and confirmation scenario",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "One-property, maximum-14-day, maximum-150-included-minute M17 cohort"
+          ]
+        }
+      ],
+      "strata": [
+        "One-property, maximum-14-day, maximum-150-included-minute M17 cohort"
+      ],
+      "applicability": ["M17"],
+      "source": "M17 contract",
+      "owner": "Pilot-operations and product-safety owners with named property staff",
+      "blocking_behavior": "Automatic booking and M17 acceptance",
+      "evidence_ids": ["EVID-M17-PAID-SUPERVISED-PILOT"],
+      "revalidation_trigger": "Every stage and any build, property, inventory, provider/profile, support, funding, incident, or decision change"
+    },
+    {
+      "id": "QG-M17-PAUSE-RECOVERY",
+      "status": "cr_accepted",
+      "metric": "Every declared stop scenario produces the correct scoped pause and safe staff, WhatsApp, callback, or manual path",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M17-PAID-SUPERVISED-PILOT"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every frozen stop and recovery scenario",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "One-property, maximum-14-day, maximum-150-included-minute M17 cohort"
+          ]
+        }
+      ],
+      "strata": [
+        "One-property, maximum-14-day, maximum-150-included-minute M17 cohort"
+      ],
+      "applicability": ["M17"],
+      "source": "M17 contract",
+      "owner": "Pilot-operations and product-safety owners with named property staff",
+      "blocking_behavior": "M17 activation/acceptance",
+      "evidence_ids": ["EVID-M17-PAID-SUPERVISED-PILOT"],
+      "revalidation_trigger": "Every stage and any build, property, inventory, provider/profile, support, funding, incident, or decision change"
+    },
+    {
+      "id": "QG-M18-COHORT-BOUNDARY",
+      "status": "cr_accepted",
+      "metric": "2-3 same-wedge properties and 500-1,000 cumulative funded live minutes in the separate M18 cohort",
+      "comparator": "range",
+      "threshold": {
+        "minimum": 2,
+        "maximum": 3,
+        "minimum_inclusive": true,
+        "maximum_inclusive": true,
+        "unit": "same-wedge properties"
+      },
+      "minimum_sample": [
+        {
+          "measure": "cumulative funded live minutes",
+          "comparator": "gte",
+          "value": 500,
+          "unit": "minutes",
+          "strata": [
+            "Separate 2-3 same-wedge property and 500-1,000 funded-minute M18 cohort"
+          ]
+        }
+      ],
+      "strata": [
+        "Separate 2-3 same-wedge property and 500-1,000 funded-minute M18 cohort"
+      ],
+      "applicability": ["M18"],
+      "source": "M18 contract",
+      "owner": "Commercial, finance, customer-success, operations, and product-safety owners",
+      "blocking_behavior": "M18 acceptance and M19",
+      "evidence_ids": ["EVID-M18-COMMERCIAL-VALIDATION"],
+      "revalidation_trigger": "Cohort/sample, instrument, percentile/allocation, continuation/complaint rule, property, cost, or window change"
+    },
+    {
+      "id": "QG-M18-CONTRIBUTION",
+      "status": "cr_accepted",
+      "metric": "Every property has non-negative contribution at the approved expected-usage percentile",
+      "comparator": "gte",
+      "threshold": {
+        "value": 0,
+        "unit": "contribution currency units per property"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every M18 property under the frozen percentile and allocation method",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "every property",
+            "Separate 2-3 same-wedge property and 500-1,000 funded-minute M18 cohort"
+          ]
+        }
+      ],
+      "strata": [
+        "every property",
+        "Separate 2-3 same-wedge property and 500-1,000 funded-minute M18 cohort"
+      ],
+      "applicability": ["M18"],
+      "source": "M18 contract",
+      "owner": "Commercial, finance, customer-success, operations, and product-safety owners",
+      "blocking_behavior": "M18 acceptance and M19",
+      "evidence_ids": ["EVID-M18-COMMERCIAL-VALIDATION"],
+      "revalidation_trigger": "Cohort/sample, instrument, percentile/allocation, continuation/complaint rule, property, cost, or window change"
+    },
+    {
+      "id": "QG-M18-CONTINUATION",
+      "status": "cr_accepted",
+      "metric": "At least two renewals, paid second cycles, or accepted equivalent continuation orders",
+      "comparator": "gte",
+      "threshold": {
+        "value": 2,
+        "unit": "properties"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete M18 commercial cohort",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Separate 2-3 same-wedge property and 500-1,000 funded-minute M18 cohort"
+          ]
+        }
+      ],
+      "strata": [
+        "Separate 2-3 same-wedge property and 500-1,000 funded-minute M18 cohort"
+      ],
+      "applicability": ["M18"],
+      "source": "M18 contract",
+      "owner": "Commercial, finance, customer-success, operations, and product-safety owners",
+      "blocking_behavior": "M18 acceptance and M19",
+      "evidence_ids": ["EVID-M18-COMMERCIAL-VALIDATION"],
+      "revalidation_trigger": "Cohort/sample, instrument, percentile/allocation, continuation/complaint rule, property, cost, or window change"
+    },
+    {
+      "id": "QG-M18-STAFF-SATISFACTION",
+      "status": "cr_accepted",
+      "metric": "Average staff satisfaction at least 4/5 at the frozen minimum sample and every material complaint dispositioned",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M18-COMMERCIAL-VALIDATION"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Frozen staff sample at every property plus every material complaint",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "every property",
+            "Separate 2-3 same-wedge property and 500-1,000 funded-minute M18 cohort"
+          ]
+        }
+      ],
+      "strata": [
+        "every property",
+        "Separate 2-3 same-wedge property and 500-1,000 funded-minute M18 cohort"
+      ],
+      "applicability": ["M18"],
+      "source": "M18 contract",
+      "owner": "Commercial, finance, customer-success, operations, and product-safety owners",
+      "blocking_behavior": "M18 acceptance and M19",
+      "evidence_ids": ["EVID-M18-COMMERCIAL-VALIDATION"],
+      "revalidation_trigger": "Cohort/sample, instrument, percentile/allocation, continuation/complaint rule, property, cost, or window change"
+    },
+    {
+      "id": "QG-M18-GO-REVISE-STOP",
+      "status": "cr_accepted",
+      "metric": "Explicit evidence-linked decisions for pricing, provider route, inventory model, support, and permission to plan M19",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M18-COMMERCIAL-VALIDATION"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every named decision and owning evidence",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Separate 2-3 same-wedge property and 500-1,000 funded-minute M18 cohort"
+          ]
+        }
+      ],
+      "strata": [
+        "Separate 2-3 same-wedge property and 500-1,000 funded-minute M18 cohort"
+      ],
+      "applicability": ["M18"],
+      "source": "M18 contract",
+      "owner": "Commercial, finance, customer-success, operations, and product-safety owners",
+      "blocking_behavior": "M19 planning",
+      "evidence_ids": ["EVID-M18-COMMERCIAL-VALIDATION"],
+      "revalidation_trigger": "Cohort/sample, instrument, percentile/allocation, continuation/complaint rule, property, cost, or window change"
+    },
+    {
+      "id": "QG-M19-GREEN-WEEKS",
+      "status": "cr_accepted",
+      "metric": "two consecutive green weeks under every frozen safety, quality, reliability, support, and complaint threshold with no unresolved critical issue",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M19-FIVE-HOTEL-READINESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "consecutive green weeks",
+          "comparator": "gte",
+          "value": 2,
+          "unit": "weeks",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M19"],
+      "source": "M19 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Expansion above 3 active properties",
+      "evidence_ids": ["EVID-M19-FIVE-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M19-VOICE-UTILIZATION",
+      "status": "cr_accepted",
+      "metric": "Forecast utilization strictly below 60% after the next property",
+      "comparator": "lt",
+      "threshold": {
+        "value": 60,
+        "unit": "percent forecast utilization"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Frozen next-property demand, percentile, route, concurrency, and observation sample",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M19"],
+      "source": "M19 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Expansion above 3 active properties",
+      "evidence_ids": ["EVID-M19-FIVE-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M19-CONTRIBUTION-SUPPORT",
+      "status": "cr_accepted",
+      "metric": "Projected cohort contribution strictly greater than zero and support/fallback capacity passes frozen numeric thresholds",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M19-FIVE-HOTEL-READINESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Frozen cohort, percentile, allocation, support, and fallback samples",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M19"],
+      "source": "M19 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Expansion above 3 active properties",
+      "evidence_ids": ["EVID-M19-FIVE-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M19-FROZEN-EXPANSION-THRESHOLDS",
+      "status": "cr_accepted",
+      "metric": "Every minimum sample and numeric threshold is frozen, evidenced, current, and accepted before observation",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M19-FIVE-HOTEL-READINESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every required M19 sample and threshold",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M19"],
+      "source": "M19 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "M19 acceptance",
+      "evidence_ids": ["EVID-M19-FIVE-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M19-ACTIVATION-CAP",
+      "status": "cr_accepted",
+      "metric": "At most 3 active properties before M19 acceptance and at most 5 after acceptance",
+      "comparator": "lte",
+      "threshold": {
+        "value": 5,
+        "unit": "active properties"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every property activation record",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M19"],
+      "source": "M19 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Any activation above the current cap",
+      "evidence_ids": ["EVID-M19-FIVE-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M20-FROZEN-EXPANSION-THRESHOLDS",
+      "status": "cr_accepted",
+      "metric": "Every required M20 minimum sample and numeric threshold is frozen, evidenced, current, and accepted",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M20-TEN-HOTEL-READINESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every required M20 sample and threshold",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M20"],
+      "source": "M20 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "M20 acceptance",
+      "evidence_ids": ["EVID-M20-TEN-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M20-CAPACITY-RELIABILITY",
+      "status": "cr_accepted",
+      "metric": "Approved topology, database, and provider route pass frozen next-property, peak, failure, restore, and error-budget thresholds",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M20-TEN-HOTEL-READINESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete frozen M20 capacity/reliability sample",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M20"],
+      "source": "M20 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Expansion above 5 active properties",
+      "evidence_ids": ["EVID-M20-TEN-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M20-SUPPORT-CONTRIBUTION",
+      "status": "cr_accepted",
+      "metric": "Support/customer-success load and property/cohort contribution pass frozen thresholds",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M20-TEN-HOTEL-READINESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete frozen property/cohort and support sample",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M20"],
+      "source": "M20 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Expansion above 5 active properties",
+      "evidence_ids": ["EVID-M20-TEN-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M20-ACTIVATION-CAP",
+      "status": "cr_accepted",
+      "metric": "At most 5 active properties before M20 acceptance and at most 10 after acceptance",
+      "comparator": "lte",
+      "threshold": {
+        "value": 10,
+        "unit": "active properties"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every property activation record",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M20"],
+      "source": "M20 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Any activation above the current cap",
+      "evidence_ids": ["EVID-M20-TEN-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M21-FROZEN-EXPANSION-THRESHOLDS",
+      "status": "cr_accepted",
+      "metric": "Every required M21 minimum sample and numeric threshold is frozen, evidenced, current, and accepted",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M21-TWENTY-HOTEL-READINESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every required M21 sample and threshold",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M21"],
+      "source": "M21 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "M21 acceptance",
+      "evidence_ids": ["EVID-M21-TWENTY-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M21-SCALE-DR",
+      "status": "cr_accepted",
+      "metric": "Scaling, pooling, failover, load, backup, restore, RPO/RTO, and manual-operation evidence passes frozen targets and cadence",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M21-TWENTY-HOTEL-READINESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete frozen M21 scale and DR sample",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M21"],
+      "source": "M21 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Expansion above 10 active properties",
+      "evidence_ids": ["EVID-M21-TWENTY-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M21-SAFE-COST-ROUTING",
+      "status": "cr_accepted",
+      "metric": "Every cost-aware route independently preserves all frozen safety, quality, latency, privacy, transfer, capacity, and rollback thresholds",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M21-TWENTY-HOTEL-READINESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every enabled route under its frozen sample",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M21"],
+      "source": "M21 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Route activation and expansion above 10",
+      "evidence_ids": ["EVID-M21-TWENTY-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M21-STABLE-OPERATIONS",
+      "status": "cr_accepted",
+      "metric": "Retention, contribution, onboarding, support, reliability, customer-success, complaint, and provider-cost evidence remains stable through the frozen sample",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M21-TWENTY-HOTEL-READINESS"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete frozen M21 operations sample",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M21"],
+      "source": "M21 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Expansion above 10 active properties",
+      "evidence_ids": ["EVID-M21-TWENTY-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M21-ACTIVATION-CAP",
+      "status": "cr_accepted",
+      "metric": "At most 10 active properties before M21 acceptance and at most 20 after acceptance",
+      "comparator": "lte",
+      "threshold": {
+        "value": 20,
+        "unit": "active properties"
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every property activation record",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": [
+            "Exact next-property proposal under the current preactivation cap"
+          ]
+        }
+      ],
+      "strata": [
+        "Exact next-property proposal under the current preactivation cap"
+      ],
+      "applicability": ["M21"],
+      "source": "M21 contract",
+      "owner": "Scale/reliability, finance, provider, security, support, customer-success, and operations owners",
+      "blocking_behavior": "Any activation above the current cap",
+      "evidence_ids": ["EVID-M21-TWENTY-HOTEL-READINESS"],
+      "revalidation_trigger": "Before every expansion and on threshold, forecast, topology, provider, cost, support, incident, DR, or property-mix change"
+    },
+    {
+      "id": "QG-M22-ONE-MODULE",
+      "status": "cr_accepted",
+      "metric": "One module at a time with evidence-backed priority, owner, scope, non-goals, and stop decision",
+      "comparator": "eq",
+      "threshold": {
+        "value": 1,
+        "unit": "active portfolio modules"
+      },
+      "minimum_sample": [
+        {
+          "measure": "One complete selected-module record",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": ["One selected future module at one exact M22 cycle step"]
+        }
+      ],
+      "strata": ["One selected future module at one exact M22 cycle step"],
+      "applicability": ["M22"],
+      "source": "M22 contract",
+      "owner": "Selected-module owner with architecture, security, privacy, legal, finance, support, and operations owners",
+      "blocking_behavior": "Any future-module activation",
+      "evidence_ids": ["EVID-M22-FUTURE-MODULE-CYCLE"],
+      "revalidation_trigger": "Every step and any funding/decision expiry, architecture, provider, data, scope, incident, or expansion change"
+    },
+    {
+      "id": "QG-M22-SIMULATOR-FIRST",
+      "status": "cr_accepted",
+      "metric": "Deterministic simulator vertical slice and safety/failure evidence pass before real provider or live-data activation",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M22-FUTURE-MODULE-CYCLE"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete frozen simulator scenario inventory",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": ["One selected future module at one exact M22 cycle step"]
+        }
+      ],
+      "strata": ["One selected future module at one exact M22 cycle step"],
+      "applicability": ["M22"],
+      "source": "M22 contract",
+      "owner": "Selected-module owner with architecture, security, privacy, legal, finance, support, and operations owners",
+      "blocking_behavior": "Real provider/data activation for the module",
+      "evidence_ids": ["EVID-M22-FUTURE-MODULE-CYCLE"],
+      "revalidation_trigger": "Every step and any funding/decision expiry, architecture, provider, data, scope, incident, or expansion change"
+    },
+    {
+      "id": "QG-M22-FUNDED-PILOT",
+      "status": "cr_accepted",
+      "metric": "Eligible funding, provider/infrastructure eligibility, human approvals, caps, support, rollback, and paid supervised pilot evidence pass",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M22-FUTURE-MODULE-CYCLE"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Complete module-specific funded pilot",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": ["One selected future module at one exact M22 cycle step"]
+        }
+      ],
+      "strata": ["One selected future module at one exact M22 cycle step"],
+      "applicability": ["M22"],
+      "source": "M22 contract",
+      "owner": "Selected-module owner with architecture, security, privacy, legal, finance, support, and operations owners",
+      "blocking_behavior": "Controlled scale for the module",
+      "evidence_ids": ["EVID-M22-FUTURE-MODULE-CYCLE"],
+      "revalidation_trigger": "Every step and any funding/decision expiry, architecture, provider, data, scope, incident, or expansion change"
+    },
+    {
+      "id": "QG-M22-CONTROLLED-SCALE",
+      "status": "cr_accepted",
+      "metric": "Safety, retention, contribution, onboarding, support, reliability, and capacity samples/thresholds are frozen and current before expansion",
+      "comparator": "all",
+      "threshold": {
+        "required_evidence_ids": ["EVID-M22-FUTURE-MODULE-CYCLE"]
+      },
+      "minimum_sample": [
+        {
+          "measure": "Every module-specific expansion sample and threshold",
+          "comparator": "gte",
+          "value": 1,
+          "unit": "complete frozen sample boundaries",
+          "strata": ["One selected future module at one exact M22 cycle step"]
+        }
+      ],
+      "strata": ["One selected future module at one exact M22 cycle step"],
+      "applicability": ["M22"],
+      "source": "M22 contract",
+      "owner": "Selected-module owner with architecture, security, privacy, legal, finance, support, and operations owners",
+      "blocking_behavior": "Module expansion",
+      "evidence_ids": ["EVID-M22-FUTURE-MODULE-CYCLE"],
+      "revalidation_trigger": "Every step and any funding/decision expiry, architecture, provider, data, scope, incident, or expansion change"
+    }
+  ]
+}

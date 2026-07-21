@@ -1,4 +1,6 @@
 {
+  "schema_version": "2.0.0",
+  "as_of_date": "2026-07-18",
   "reservation": {
     "states": [
       "ENQUIRY",
@@ -20,6 +22,44 @@
       "NO_SHOW",
       "EXPIRED",
       "REJECTED"
+    ],
+    "guards": [
+      {
+        "id": "tenant_property_scope",
+        "rule": "Derive organization, property, actor, and permission scope from authenticated server context and deny any mismatch."
+      },
+      {
+        "id": "quote_version_staleness",
+        "rule": "Require the authoritative quote, rate, policy, tax, currency, property-local dates, version, and expiry to be current; stale or missing truth returns to re-quote or staff review."
+      },
+      {
+        "id": "inventory_authority",
+        "rule": "Require the current signed inventory-authority arrangement and a transactionally protected allocation before any automatic confirmation."
+      },
+      {
+        "id": "critical_fields_confirmed",
+        "rule": "Require explicit guest confirmation of every critical booking field before a consequential transition."
+      },
+      {
+        "id": "payment_confirmation_authority",
+        "rule": "For online prepayment or deposit, require a valid signed provider event bound to property, merchant, reference, amount, and currency; screenshots never satisfy this guard."
+      },
+      {
+        "id": "idempotent_transaction",
+        "rule": "Authorize and validate the transition transactionally, bind retries to one idempotency key and request, create immutable audit evidence, and emit through the transactional outbox."
+      },
+      {
+        "id": "feature_flag_eligibility",
+        "rule": "Require current property, provider, language, continuation, and auto-confirmation flags plus their decisions and evidence; missing, invalid, stale, or disabled activation data fails closed."
+      },
+      {
+        "id": "pause_scope",
+        "rule": "Deny automation when the applicable property, language, provider, or global containment path is paused or cannot be evaluated."
+      },
+      {
+        "id": "human_approval",
+        "rule": "Require an authorized audited backend command for manual, policy-exception, no-prepayment, cancellation, reinstatement, or other human-controlled decisions."
+      }
     ]
   },
   "payment": {
@@ -33,6 +73,36 @@
       "PARTIALLY_REFUNDED",
       "REFUNDED",
       "DISPUTED"
+    ],
+    "guards": [
+      {
+        "id": "tenant_property_merchant_scope",
+        "rule": "Bind every intent, event, command, credential, merchant, reference, and result to authenticated organization and property scope."
+      },
+      {
+        "id": "quote_and_intent_current",
+        "rule": "Require the authoritative reservation, quote version, amount, currency, payment requirement, merchant, and intent expiry to be current and mutually consistent."
+      },
+      {
+        "id": "verified_provider_event",
+        "rule": "Verify the signed raw provider event before parsing business truth, enforce replay time, bind account and reference fields, and reconcile late or conflicting states."
+      },
+      {
+        "id": "idempotency_and_replay",
+        "rule": "Persist raw receipt durably and process each provider event or command idempotently; duplicate, reordered, or replayed delivery cannot repeat a side effect."
+      },
+      {
+        "id": "feature_flag_eligibility",
+        "rule": "Require the independently current property-payment slice and any consequential booking flag; missing, invalid, stale, or disabled activation data denies new real intents and automated confirmation."
+      },
+      {
+        "id": "pause_preserves_truth",
+        "rule": "A property, provider, language, or global pause stops new automated effects but never rewrites verified payment or booking truth."
+      },
+      {
+        "id": "human_financial_authority",
+        "rule": "Refunds, cancellations, exceptions, and manual resolution require the configured permission, recent authorization where required, reason, audit, and responsible-human approval."
+      }
     ]
   },
   "call": {
@@ -45,6 +115,44 @@
       "COMPLETED",
       "FAILED",
       "ABANDONED"
+    ],
+    "guards": [
+      {
+        "id": "tenant_property_session_scope",
+        "rule": "Derive organization, property, call, service audience, route, and tool authorization from authenticated server-side session context, never caller or model input."
+      },
+      {
+        "id": "provider_language_property_flags",
+        "rule": "Before a new AI session, require current property, exact provider-route, exact language-profile, and applicable continuation flags plus current decisions, evidence, identities, expiry, and caps."
+      },
+      {
+        "id": "global_pause_first",
+        "rule": "Evaluate the global emergency pause first and require a current readable explicit off result; missing, invalid, or stale evaluation activates containment."
+      },
+      {
+        "id": "critical_fact_verification",
+        "rule": "Speak consequential availability, price, tax, policy, payment, or booking facts only after binding them to a current authoritative result and version and explicitly confirming critical fields."
+      },
+      {
+        "id": "tool_idempotency",
+        "rule": "Authorize typed tools server-side and prevent provider failover, retry, or model repetition from duplicating a side effect."
+      },
+      {
+        "id": "transfer_destination_and_fallback",
+        "rule": "Require a tested staffed transfer destination, at least one approved fallback for every failure, and zero silent loss before live transfer is eligible."
+      },
+      {
+        "id": "safe_provider_failure",
+        "rule": "Preserve flow state across safe failover; otherwise offer transfer, WhatsApp, callback, staffed handling, or controlled close without inventing truth."
+      },
+      {
+        "id": "active_call_protection",
+        "rule": "Ordinary quota exhaustion or route disablement affects the next new session and does not terminate an active call; immediate containment remains available for integrity or security incidents."
+      },
+      {
+        "id": "human_exception_control",
+        "rule": "Policy exceptions, uncertain consequential actions, unsupported languages, and unsafe continuation require clarification or responsible-human handling."
+      }
     ]
   }
 }

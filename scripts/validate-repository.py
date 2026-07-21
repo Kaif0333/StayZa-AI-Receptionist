@@ -12,6 +12,7 @@ import yaml
 from jsonschema import Draft202012Validator
 from master_bible_hash import MasterBibleHashContractError, find_current_hash_mismatches
 from repository_files import RepositoryFileContractError, candidate_repository_files
+from roadmap_contract import collect_roadmap_errors
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANIFEST_RELATIVE_PATH = pathlib.Path("machine/documentation-manifest.json")
@@ -398,6 +399,7 @@ def main() -> int:
             *validate_markdown_links(ROOT, paths),
             *validate_manifest(ROOT, paths),
             *find_current_hash_mismatches(ROOT),
+            *collect_roadmap_errors(ROOT),
         ]
     except (
         OSError,
@@ -418,7 +420,7 @@ def main() -> int:
         return 1
     print(
         "Repository validation passed: JSON/YAML/schema, rewrite guards, links, "
-        "manifest, and Bible hashes are consistent."
+        "manifest, Bible hashes, and roadmap catalogs are consistent."
     )
     return 0
 

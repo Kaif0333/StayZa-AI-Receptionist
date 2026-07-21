@@ -1,331 +1,1699 @@
-[
-  {
-    "milestone": 0,
-    "title": "Repository, source of truth, and local platform",
-    "scope": [
-      "Monorepo",
-      "Agent instructions",
-      "Documentation",
-      "Local dependencies",
-      "CI",
-      "health endpoints",
-      "brand import",
-      "theme tokens"
-    ],
-    "exit_criteria": [
-      "One command starts local stack",
-      "CI passes",
-      "Three theme shells render",
-      "API/database health visible"
-    ]
-  },
-  {
-    "milestone": 1,
-    "title": "Authentication, tenancy, and RBAC",
-    "scope": [
-      "Registration/login",
-      "sessions",
-      "organizations",
-      "properties",
-      "memberships",
-      "permissions",
-      "audit",
-      "support grants"
-    ],
-    "exit_criteria": [
-      "Cross-tenant denial",
-      "permission denial",
-      "session expiry",
-      "support grant expiry"
-    ]
-  },
-  {
-    "milestone": 2,
-    "title": "Public website and lead/pilot flow",
-    "scope": [
-      "Marketing routes",
-      "demo form",
-      "pricing",
-      "pilot",
-      "security",
-      "SEO",
-      "analytics consent",
-      "lead automation"
-    ],
-    "exit_criteria": [
-      "Mobile performance",
-      "no fake claims",
-      "brand consistency",
-      "lead reaches internal workflow"
-    ]
-  },
-  {
-    "milestone": 3,
-    "title": "Hotel onboarding",
-    "scope": [
-      "All onboarding steps",
-      "autosave",
-      "bulk room generation",
-      "CSV import",
-      "validation",
-      "review and readiness"
-    ],
-    "exit_criteria": [
-      "Ten rooms produce ten cards",
-      "policies validated",
-      "progress persists",
-      "admin can request changes"
-    ]
-  },
-  {
-    "milestone": 4,
-    "title": "Rooms, rates, policies, and availability",
-    "scope": [
-      "Room types",
-      "rooms",
-      "conditions/blocks",
-      "rates",
-      "taxes",
-      "policies",
-      "knowledge",
-      "availability and quote"
-    ],
-    "exit_criteria": [
-      "Capacity, policy, rate, tax, condition, unavailable-room, and tenant tests"
-    ]
-  },
-  {
-    "milestone": 5,
-    "title": "Holds and reservations",
-    "scope": [
-      "Enquiry",
-      "quote",
-      "hold",
-      "expiry",
-      "approval",
-      "state machines",
-      "manual confirmation",
-      "check-in/out",
-      "move",
-      "outbox"
-    ],
-    "exit_criteria": [
-      "Last-room concurrency",
-      "expiry",
-      "idempotency",
-      "transition denial",
-      "overlap constraint"
-    ]
-  },
-  {
-    "milestone": 6,
-    "title": "Guest payments and platform billing",
-    "scope": [
-      "Property payment adapter",
-      "platform billing adapter",
-      "links",
-      "webhooks",
-      "idempotency",
-      "invoice",
-      "reconciliation",
-      "refund requests"
-    ],
-    "exit_criteria": [
-      "No screenshot confirmation",
-      "duplicate webhooks safe",
-      "wrong amount rejected",
-      "subscription and guest payments separated"
-    ]
-  },
-  {
-    "milestone": 7,
-    "title": "Hotel dashboard",
-    "scope": [
-      "Owner overview",
-      "front desk",
-      "room grid/calendar/list/timeline",
-      "bookings",
-      "guests",
-      "payments",
-      "mobile",
-      "themes",
-      "SSE"
-    ],
-    "exit_criteria": [
-      "Usability, mobile urgent actions, realtime updates, accessibility"
-    ]
-  },
-  {
-    "milestone": 8,
-    "title": "Voice foundation",
-    "scope": [
-      "Pipecat runtime",
-      "transport",
-      "STT/TTS/LLM adapters",
-      "session state",
-      "VAD",
-      "barge-in",
-      "flows",
-      "tool auth",
-      "test harness"
-    ],
-    "exit_criteria": [
-      "Synthetic availability call",
-      "typed tools",
-      "unknown policy handoff",
-      "provider swappable"
-    ]
-  },
-  {
-    "milestone": 9,
-    "title": "Language flows and evaluation",
-    "scope": [
-      "English",
-      "Hindi/Hinglish",
-      "Telugu",
-      "Marathi",
-      "Malayalam",
-      "pronunciation",
-      "datasets",
-      "native review",
-      "latency"
-    ],
-    "exit_criteria": [
-      "Enable only passing languages"
-    ]
-  },
-  {
-    "milestone": 10,
-    "title": "Telephony and human transfer",
-    "scope": [
-      "AgentStream/SIP-capable adapter",
-      "incoming calls",
-      "streaming",
-      "status webhooks",
-      "transfer",
-      "recording config",
-      "fallback",
-      "metering"
-    ],
-    "exit_criteria": [
-      "Real call",
-      "transfer success",
-      "transfer failure fallback",
-      "no invented booking"
-    ]
-  },
-  {
-    "milestone": 11,
-    "title": "WhatsApp and guest booking",
-    "scope": [
-      "Templates",
-      "booking card",
-      "pre-filled page",
-      "payment continuation",
-      "confirmation",
-      "reminders",
-      "opt-out",
-      "localization"
-    ],
-    "exit_criteria": [
-      "Voice-to-WhatsApp-to-verified-booking",
-      "low-end mobile",
-      "duplicate prevention"
-    ]
-  },
-  {
-    "milestone": 12,
-    "title": "n8n automation",
-    "scope": [
-      "n8n deployment",
-      "queue mode",
-      "workflow catalog",
-      "settings UI",
-      "signed events",
-      "execution results",
-      "backups"
-    ],
-    "exit_criteria": [
-      "Hotel timing",
-      "disabled workflows respected",
-      "no booking-table access",
-      "retry-safe"
-    ]
-  },
-  {
-    "milestone": 13,
-    "title": "Insights, usage, plans, and billing",
-    "scope": [
-      "Call/booking metrics",
-      "usage",
-      "plans",
-      "balance",
-      "thresholds",
-      "top-ups",
-      "billing UI",
-      "daily summary",
-      "cost"
-    ],
-    "exit_criteria": [
-      "Usage reconciles",
-      "active calls not cut",
-      "configuration-driven pricing"
-    ]
-  },
-  {
-    "milestone": 14,
-    "title": "Security and production hardening",
-    "scope": [
-      "Threat model",
-      "security scans",
-      "tenant tests",
-      "file scanning",
-      "secrets",
-      "rate limits",
-      "restore",
-      "incident",
-      "load",
-      "accessibility",
-      "privacy"
-    ],
-    "exit_criteria": [
-      "All production gates pass",
-      "20 concurrent calls tested",
-      "restore evidence"
-    ]
-  },
-  {
-    "milestone": 15,
-    "title": "Paid pilot",
-    "scope": [
-      "1\u20133 design partners",
-      "supervised mode",
-      "training",
-      "daily review",
-      "500\u20131,000 minutes",
-      "cost/conversion/voice review"
-    ],
-    "exit_criteria": [
-      "Pilot report",
-      "go/no-go",
-      "pricing/provider decisions"
-    ]
-  },
-  {
-    "milestone": 16,
-    "title": "5, 10, and 20 hotel rollout",
-    "scope": [
-      "Capacity upgrades",
-      "provider fallback",
-      "support",
-      "multi-instance",
-      "DR",
-      "SLOs",
-      "status page",
-      "customer success"
-    ],
-    "exit_criteria": [
-      "Stable staged expansion and evidence before each capacity step"
-    ]
-  }
-]
+{
+  "schema_version": "2.0.0",
+  "as_of_date": "2026-07-18",
+  "stages": [
+    {
+      "id": "A",
+      "title": "Close and preserve the repository, source-of-truth, authentication, tenancy, and RBAC foundation.",
+      "order": 1
+    },
+    {
+      "id": "B",
+      "title": "Validate founding-hotel demand and build deterministic property, inventory, quotation, hold, and reservation truth without recurring provider spend.",
+      "order": 2
+    },
+    {
+      "id": "C",
+      "title": "Complete an integrated synthetic digital journey for hotel operations, guest payment, messaging, voice evaluation, usage, cost, and platform-billing foundations.",
+      "order": 3
+    },
+    {
+      "id": "D",
+      "title": "Enter customer-funded staging and validate real provider slices only after commercial, legal, inventory-authority, and funding gates pass.",
+      "order": 4
+    },
+    {
+      "id": "E",
+      "title": "Complete independent production assurance, one supervised paid pilot, commercial validation, and capped expansion to five, ten, and twenty hotels.",
+      "order": 5
+    },
+    {
+      "id": "F",
+      "title": "Select one future module at a time through evidence, funding, security review, and a paid supervised pilot.",
+      "order": 6
+    }
+  ],
+  "milestones": [
+    {
+      "stable_id": "M00",
+      "title": "Repository, source of truth, and local platform",
+      "stage": "A",
+      "status": "accepted",
+      "type": "foundation",
+      "critical_path": true,
+      "environment": "local_ci",
+      "provider_mode": "simulator",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [],
+      "optional_dependencies": [],
+      "scope": [
+        "Monorepo, agent instructions, and authoritative documentation.",
+        "Local dependencies, CI, health endpoints, brand import, and semantic theme tokens."
+      ],
+      "non_goals": [
+        "Authentication, tenant operations, booking, payment, voice, or production deployment."
+      ],
+      "security_privacy_tenant_impact": [
+        "Synthetic local data only; no production secrets, hotel data, guest data, or provider authority."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [],
+      "evidence_ids": [
+        "EVID-M00-ACCEPTANCE",
+        "EVID-M00-TESTS"
+      ],
+      "rollback_disable_path": "Stop the local stack, preserve named volumes unless an explicit local reset is approved, and revert the affected coherent change.",
+      "owner": "Platform engineering owner",
+      "reviewers": [
+        "Responsible human / project owner"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M01",
+      "title": "Authentication, tenancy, and RBAC",
+      "stage": "A",
+      "status": "awaiting_human_acceptance",
+      "type": "security_and_tenancy_foundation",
+      "critical_path": true,
+      "environment": "local_ci",
+      "provider_mode": "simulator",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M00"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Registration, login, sessions, organizations, properties, memberships, permissions, audit, and support grants.",
+        "Forced tenant isolation, explicit RBAC, expiring support access, and deterministic local acceptance evidence."
+      ],
+      "non_goals": [
+        "Milestone 2 implementation, production deployment, real messaging, or real provider activation."
+      ],
+      "security_privacy_tenant_impact": [
+        "Tenant and property scope, forced RLS, runtime authorization, immutable redacted audit, secure sessions, and time-limited support grants.",
+        "Manual keyboard order, visible focus, 200% zoom, screen-reader review, and explicit human acceptance remain pending."
+      ],
+      "human_external_decisions": [
+        "HUM-M1-ACCESSIBILITY"
+      ],
+      "quantitative_exit_gates": [],
+      "evidence_ids": [
+        "EVID-M01-ACCEPTANCE",
+        "EVID-M01-TASK-10-TESTS",
+        "EVID-M01-TESTS",
+        "EVID-M01-API-EXAMPLES",
+        "EVID-M01-DATA-MODEL",
+        "EVID-M01-ROLLBACK",
+        "EVID-M01-SECURITY-MATRIX"
+      ],
+      "rollback_disable_path": "Keep Milestone 2 blocked, revoke affected sessions or grants, use the proved local rollback path, and preserve audit and tenant boundaries.",
+      "owner": "Identity and tenancy engineering owner",
+      "reviewers": [
+        "Responsible human / project owner",
+        "Security reviewer",
+        "Accessibility reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M02",
+      "title": "Founding-hotel discovery and lean public experience",
+      "stage": "B",
+      "status": "planned",
+      "type": "commercial_discovery_and_public_experience",
+      "critical_path": true,
+      "environment": "pre_revenue_public",
+      "provider_mode": "simulator",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M01"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Public route/page set: `/`, `/product`, `/features`, `/solutions/[property-type]`, `/how-it-works`, `/pricing`, `/demo`, `/founding-hotels`, `/pilot`, `/security`, `/resources`, `/faq`, `/contact`, `/help`, `/privacy`, `/terms`, and `/get-started`.",
+        "The complete public marketing surface requires no login, including product education, pricing hypotheses, synthetic demonstration, Founding Hotel/pilot applications, resources, help, contact, and legal pages.",
+        "Login only routes existing customers to the authenticated hotel application; it does not gate public marketing content or expose authenticated hotel operations.",
+        "Provide a clearly labeled synthetic demonstration of the call-to-booking, WhatsApp, payment-verification, and room-state story using synthetic data only.",
+        "Provide Demo and Founding Hotel application forms with server-side validation, spam and abuse controls, consent, deduplication, confirmation, and an internal/manual task path.",
+        "Keep every existing numeric plan and Founding Hotel value visible only as an unchanged configurable launch hypothesis; do not imply self-service production activation.",
+        "Limit durable intake to consented business-contact fields and require encryption, access controls, abuse controls, data minimization, retention and deletion, export and backup, monitoring, a hard spend cap, and documented manual fallback.",
+        "Block acceptance if compliant durable lead storage cannot operate within the approved cap.",
+        "Implement consent-aware analytics, SEO essentials, accessibility, reduced motion, low-bandwidth behavior, and low-cost Android performance.",
+        "Use official StayZa brand assets and the Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark semantic themes.",
+        "Recover any missing approved derivative or obtain responsible-human visual approval for a vector recreation before using it publicly.",
+        "Complete 15–20 owner or manager interviews and 5–8 front-desk workflow observations.",
+        "Collect sanitized baseline operational data from at least five candidate properties.",
+        "Document the current-alternative and competitor comparison plus the baseline method.",
+        "Record the selected geography, language pair, buyer, operational champion, and disqualifiers.",
+        "Obtain three signed same-wedge letters of intent, including at least two technically pilotable properties that need no new complex inventory integration.",
+        "Maintain a provider and commercial feasibility register without selecting or activating a provider.",
+        "Cover negative paths for form floods, duplicate submissions, storage unavailability, cap exhaustion, denied consent, invalid data, degraded analytics, missing assets, slow networks, and manual lead recovery."
+      ],
+      "non_goals": [
+        "Accepting Milestone 1 through this contract.",
+        "Receiving guest data, hotel-operational data, room inventory, rates, policies, identity documents, or provider credentials.",
+        "Live calls, WhatsApp production traffic, payment activation, hotel onboarding, booking confirmation, or production deployment.",
+        "Requiring n8n for lead delivery.",
+        "Changing, hiding, or removing current numeric public pricing.",
+        "Publishing fake customer counts, certifications, accuracy, uptime, security, revenue, or production-readiness claims.",
+        "Replacing the official StayZa logo or using an unapproved vector recreation."
+      ],
+      "security_privacy_tenant_impact": [
+        "Isolate pre-revenue lead data from authenticated hotel, guest, booking, payment, admin, voice, and provider systems.",
+        "Minimize collected fields, record purpose and consent, encrypt data, enforce least privilege, redact logs, rate-limit public endpoints, and prevent duplicate or abusive intake.",
+        "Define and test retention, deletion, export, backup, monitoring, incident response, cap exhaustion, and manual recovery.",
+        "Keep production secrets and customer credentials absent from preview and public builds.",
+        "Treat business leads as confidential data; never reuse them as synthetic hotel or guest fixtures.",
+        "Fail closed when durable storage, encryption, access control, deletion, monitoring, or the hard spend cap cannot be maintained."
+      ],
+      "human_external_decisions": [
+        "HUM-M1-ACCESSIBILITY",
+        "COM-M2-ICP",
+        "COM-M2-LOI"
+      ],
+      "quantitative_exit_gates": [
+        "QG-M02-DISCOVERY-SAMPLE",
+        "QG-M02-LOI-SAMPLE",
+        "QG-M02-WEB-PERFORMANCE",
+        "QG-M02-ACCESSIBILITY",
+        "QG-M02-LEAD-CONTROL"
+      ],
+      "evidence_ids": [
+        "EVID-M02-DISCOVERY",
+        "EVID-M02-LOI",
+        "EVID-M02-PUBLIC-EXPERIENCE",
+        "EVID-M02-LEAD-SECURITY",
+        "EVID-M02-BRAND-ACCESSIBILITY"
+      ],
+      "rollback_disable_path": "Disable lead submission and route visitors to the documented manual founder\ncontact path if durable intake, privacy controls, monitoring, or the spend cap\nfails; disable the synthetic demo or affected asset independently if its claims,\nperformance, accessibility, or visual approval fails; preserve static factual\npages and unchanged hypothesis pricing; and revert the milestone change without\ntouching Milestone 0 or Milestone 1 history.",
+      "owner": "Product and commercial owner",
+      "reviewers": [
+        "Project owner",
+        "security reviewer",
+        "accessibility reviewer",
+        "brand reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M03",
+      "title": "Property and commercial configuration",
+      "stage": "B",
+      "status": "planned",
+      "type": "deterministic_configuration",
+      "critical_path": true,
+      "environment": "local_ci_preview",
+      "provider_mode": "simulator",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M02"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Connect organizations and properties to the Milestone 1 authentication, tenancy, permission, membership, audit, and support-grant model.",
+        "Configure property basics, buildings, optional wings, floors, room types, rooms, amenities, meal plans, taxes, policies, knowledge, contacts, and property-local time.",
+        "Support bulk room generation and guided configuration without creating duplicate room identity or cross-property references.",
+        "Provide autosave, plain-language validation, draft and published versions, optimistic concurrency, effective dates, review status, and immutable audit events.",
+        "Enforce tenant isolation and permission checks on every object, query, mutation, job, file, and audit record.",
+        "Add controlled import only behind reviewed allowlisted file types and per-type size limits frozen in the later M03 implementation plan from operational evidence.",
+        "Store uploads in private quarantine storage with tenant/property binding on every object and job.",
+        "Perform malware scanning before parsing or publication and keep untrusted bytes unavailable to active configuration.",
+        "Canonicalize, normalize, and validate every archive entry before extraction; reject the entire archive before extracting any entry if a normalized entry is absolute, contains path traversal, resolves outside the private quarantine root, or uses an unsafe link/reparse-point target.",
+        "Defend against archive-bomb payloads, nested archive abuse, decompression/resource exhaustion, path collisions, and platform-specific path ambiguity.",
+        "Neutralize CSV/formula-injection risks for both imported and exported spreadsheet data.",
+        "Produce redacted audit events for upload, scan, parse, validation, publication, rejection, deletion, and administrative review.",
+        "Implement safe deletion from quarantine, active storage, derived artifacts, retry/dead-letter paths, and lifecycle queues.",
+        "Unscanned, scan-failed, unsupported, oversized, malformed, cross-tenant, or deletion-failed objects remain unavailable.",
+        "Cover negative paths for invalid timezone/date data, duplicate room numbers, stale versions, partial autosave, import failure, storage failure, scanner timeout, audit failure, denied permission, and cross-tenant access."
+      ],
+      "non_goals": [
+        "Telephony, STT, TTS, LLM, WhatsApp, email, SMS, payment, or n8n provider credentials and activation.",
+        "Test calls, live calls, production messaging, payment collection, or final go-live readiness.",
+        "Availability, quote, hold, reservation, payment-confirmation, or booking-state authority.",
+        "Enabling controlled imports before the complete malware-safety gate and evidence pass.",
+        "This roadmap contract invents no numeric upload threshold.",
+        "Accepting extracted AI suggestions without responsible owner review and publication."
+      ],
+      "security_privacy_tenant_impact": [
+        "Every database record, object-storage key, import job, scan result, derivative, queue item, and audit event is organization/property scoped.",
+        "Normal application paths must enforce service authorization and PostgreSQL RLS where applicable; support access remains time-limited, reason-specific, audited, and least privilege.",
+        "Private files never use the public asset domain and never become accessible through predictable paths.",
+        "Logs, traces, errors, and audit summaries must redact file contents, formulas, secrets, identity data, and unnecessary PII.",
+        "Scanner failure, timeout, unavailable required coverage, or ambiguous result is a hard failure, not a pass.",
+        "Deletion failure blocks completion and creates a staff-visible remediation path without exposing the object."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M03-CONFIGURATION-INTEGRITY",
+        "QG-M03-IMPORT-MALWARE-SAFETY",
+        "QG-M03-CROSS-TENANT-DENIAL"
+      ],
+      "evidence_ids": [
+        "EVID-M03-CONFIGURATION",
+        "EVID-M03-IMPORT-MALWARE-SAFETY",
+        "EVID-M03-RECOVERY"
+      ],
+      "rollback_disable_path": "Keep controlled import disabled until the required evidence is verified; on any\nscan, storage, deletion, tenant, or audit regression, disable new uploads,\nquarantine all unresolved objects, stop parsing/publication, preserve safe\nmanual form and bulk-generation configuration, revoke affected access, and\nrevert the milestone change without weakening tenant or audit history.",
+      "owner": "Product and backend engineering owner",
+      "reviewers": [
+        "Project owner",
+        "security reviewer",
+        "data reviewer",
+        "accessibility reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M04",
+      "title": "Availability and quotation truth",
+      "stage": "B",
+      "status": "planned",
+      "type": "transactional_truth",
+      "critical_path": true,
+      "environment": "local_ci",
+      "provider_mode": "none",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M03"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Model room operational conditions separately from occupancy and add time-bound blocks for maintenance, owner use, cleaning, safety, and out-of-service periods.",
+        "Implement rate plans, date rules, day-of-week and occupancy adjustments, extra-person/bed rules, meal plans, deposits, minimum/maximum stay, and effective dates.",
+        "Evaluate taxes and structured property policies deterministically from versioned configuration.",
+        "Implement availability search for property-local half-open stay dates, room capacity, conditions, blocks, allocations, rates, policies, and operational buffers.",
+        "Implement deterministic quote calculation with money in minor units, currency, night count, line items, tax breakdown, policy warnings, source versions, expiry/staleness markers, and a stable quote reference.",
+        "Define the per-property inventory-authority mode, reconciliation interval, responsible person, stale-data behavior, and emergency-stop rule.",
+        "Refuse or downgrade availability/quotation when required configuration is missing, conflicting, stale, out of effective date, or outside the signed authority boundary.",
+        "Ensure the LLM, UI, n8n, and provider adapters can consume results but cannot calculate or override availability, final price, tax, or policy truth.",
+        "Cover capacity, policy blockers, rate windows, taxes, unavailable rooms, room conditions, blocks, timezone/date boundaries, stale inventory, invalid versions, missing authority, and cross-tenant access."
+      ],
+      "non_goals": [
+        "Creating holds, reservations, allocation state transitions, payment intents, or booking confirmations.",
+        "Signing or activating a real hotel inventory-authority arrangement.",
+        "Real PMS, OTA, channel-manager, telephony, messaging, or payment integration.",
+        "Allowing the LLM, frontend, n8n, or provider adapters to determine inventory, price, tax, or policy.",
+        "Treating cached/read-model state as the transactional source of truth."
+      ],
+      "security_privacy_tenant_impact": [
+        "Scope every room, block, rate, tax, policy, knowledge, authority, availability, and quote operation to the authenticated organization/property.",
+        "Enforce permissions, RLS where applicable, foreign-key tenant consistency, immutable audit, request/trace IDs, and redacted operational logs.",
+        "Reject cross-property IDs, stale versions, negative money, invalid date ranges, and unauthorized policy/rate changes.",
+        "Cache only derived non-authoritative results with tenant-safe keys, bounded TTL, and explicit invalidation/staleness behavior.",
+        "Expose no other tenant's inventory existence through timing, identifiers, errors, or counts."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M04-AVAILABILITY-TRUTH",
+        "QG-M04-QUOTE-TRUTH",
+        "QG-M04-TIMEZONE-TENANCY"
+      ],
+      "evidence_ids": [
+        "EVID-M04-AVAILABILITY-QUOTATION",
+        "EVID-M04-INVENTORY-AUTHORITY",
+        "EVID-M04-TENANT-TIMEZONE"
+      ],
+      "rollback_disable_path": "Disable affected sale/quote paths and return an explicit unavailable,\nstale-data, or staff-review result when inventory authority, configuration,\ntenant scope, or calculation evidence is unsafe; invalidate derived caches,\npreserve the last accepted configuration and immutable audit trail, and revert\nthe affected implementation without fabricating availability or price.",
+      "owner": "Booking-domain engineering owner",
+      "reviewers": [
+        "Project owner",
+        "product reviewer",
+        "security reviewer",
+        "database reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M05",
+      "title": "Holds, reservations, outbox, and workers",
+      "stage": "B",
+      "status": "planned",
+      "type": "transactional_booking_core",
+      "critical_path": true,
+      "environment": "local_ci",
+      "provider_mode": "none",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M04"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Model enquiries, quotes, holds, hold extension and expiry, approval, reservations, manual confirmation, cancellation intake, no-show, check-in, checkout, room movement, and audited repair commands.",
+        "Enforce the approved reservation and room-allocation state machines and explicit payment-requirement modes.",
+        "Protect active room allocations with PostgreSQL exclusion and concurrency controls over property-local half-open stay ranges.",
+        "Recheck deterministic availability and quote/version requirements before creating a hold and before any late confirmation after expiry.",
+        "Require idempotent commands for retryable side effects and reject reuse of an idempotency key with a different request.",
+        "Persist domain state, immutable audit, and transactional outbox events in the same database transaction.",
+        "Implement Celery worker and Celery Beat scheduler entry points that import the shared backend domain package instead of duplicating business logic.",
+        "Process hold expiry, outbox publication, retries, reconciliation triggers, and repair queues with bounded attempts, backoff, dead-letter visibility, and safe replay.",
+        "Keep workers, routes, UI, voice, n8n, and provider adapters unable to bypass domain authorization, transition rules, inventory constraints, or payment requirements.",
+        "Provide explicit degraded operation when Redis, workers, notification delivery, or read models fail while preserving PostgreSQL booking truth and manual hotel operation.",
+        "Cover last-room concurrency, overlapping allocation, expiry during payment, duplicate command, invalid transition, stale version, worker crash, outbox replay, poison event, repair denial, and cross-tenant access."
+      ],
+      "non_goals": [
+        "Real payment gateways, messaging providers, telephony, voice runtime, or n8n deployment.",
+        "Confirming an online prepayment or deposit without a later verified provider event.",
+        "Automatic confirmation under inventory-authority arrangement 3.",
+        "Allowing the LLM, n8n, routes, workers, or UI components to mutate booking truth outside authorized domain commands.",
+        "Treating Redis, Celery, read models, messages, screenshots, or transcripts as booking authority."
+      ],
+      "security_privacy_tenant_impact": [
+        "Every command, query, allocation, reservation, audit event, outbox event, task, and worker execution carries validated organization/property scope.",
+        "Enforce backend permissions, service identity/audience for internal workers, RLS where applicable, idempotency scope, optimistic concurrency, and foreign-key tenant consistency.",
+        "Redact PII from logs, traces, queue error payloads, dead-letter views, and operational alerts.",
+        "Prevent unsafe serialization, arbitrary task invocation, unbounded retries, poison-message loops, and cross-tenant queue consumption.",
+        "Preserve an immutable history for transitions and repairs; never delete or rewrite confirmed booking/payment facts to simplify recovery."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M05-ZERO-ALLOCATION-OVERLAP",
+        "QG-M05-IDEMPOTENT-STATE-TRANSITIONS",
+        "QG-M05-OUTBOX-RECOVERY",
+        "QG-M05-TENANT-DEGRADED-OPERATION"
+      ],
+      "evidence_ids": [
+        "EVID-M05-BOOKING-INTEGRITY",
+        "EVID-M05-IDEMPOTENCY-OUTBOX",
+        "EVID-M05-TENANT-RECOVERY"
+      ],
+      "rollback_disable_path": "Disable new automated holds or affected transitions, preserve existing\nreservation and allocation truth, route new requests to authorized staff/manual\napproval, stop or drain affected workers, retain outbox/dead-letter evidence,\nrepair only through audited commands, and revert the affected implementation\nwithout dropping constraints or rewriting immutable history.",
+      "owner": "Booking-domain engineering owner",
+      "reviewers": [
+        "Project owner",
+        "security reviewer",
+        "database reviewer",
+        "operations reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M06",
+      "title": "Guided onboarding and essential hotel workspace",
+      "stage": "C",
+      "status": "planned",
+      "type": "hotel_workspace",
+      "critical_path": true,
+      "environment": "preview_synthetic",
+      "provider_mode": "simulator",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M05"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Provide guided configuration progress, readiness states, missing-item explanations, change requests, and safe resume behavior.",
+        "Build a today/front-desk overview for room availability, arrivals, checkouts, holds, approvals, payments, handoffs, and urgent staff actions.",
+        "Implement one primary room-status view selected through measured usability evidence with non-technical hotel users.",
+        "Provide essential bookings, guests, holds, pending approvals, handoffs, payments, and urgent mobile actions.",
+        "Provide essential internal-admin review, evidence inspection, readiness decision support, and change requests without casual guest-data browsing.",
+        "Preserve explicit permission-denied, loading, empty, stale, degraded, error, and recovery states on every critical route.",
+        "Implement Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark through shared semantic tokens.",
+        "Meet the WCAG 2.2 AA target with keyboard operation, visible focus, 200% zoom, reduced motion, touch targets, screen-reader semantics, long translations, and color-independent status.",
+        "Support low-cost Android devices, 360-pixel layouts, slow networks, offline/retry guidance, and plain-language error correction.",
+        "Add SSE only where measured user value requires one-way updates and where reconnect, authorization, tenant scope, and stale-state behavior are safe.",
+        "Cover wrong property selection, expired session, missing permission, stale write, partial data, empty property, worker/provider degradation, SSE loss, slow network, and mobile recovery."
+      ],
+      "non_goals": [
+        "Building calendar, list, timeline, advanced analytics, or multiple equal-priority room visualization variants without measured usability/value evidence.",
+        "Adding SSE or WebSockets merely for architectural completeness.",
+        "Real provider activation, live calls, production messaging, guest payment processing, or go-live.",
+        "Letting the UI calculate or override availability, rate, tax, policy, payment, reservation, or permission truth.",
+        "Replacing official brand assets or weakening themes/accessibility to match an exploratory mockup."
+      ],
+      "security_privacy_tenant_impact": [
+        "Derive every route and action from authenticated organization/property context and backend permission checks; frontend hiding is not authorization.",
+        "Mask sensitive guest/payment/call data by permission and avoid PII in browser logs, analytics, error reports, and cached client state.",
+        "Keep internal-admin access stronger, MFA-ready, reason-specific, time-limited for support, and fully audited.",
+        "Authenticate and tenant-scope SSE streams, revoke them on session/grant expiry, bound replay, and prevent cross-tenant channel subscription.",
+        "Use secure, HTTP-only cookies, CSRF protection for state changes, safe redirects, narrow audiences, and central session revocation."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M06-PRIMARY-ROOM-VIEW",
+        "QG-M06-ACCESSIBILITY",
+        "QG-M06-MOBILE-RECOVERY",
+        "QG-M06-PERMISSION-TENANCY"
+      ],
+      "evidence_ids": [
+        "EVID-M06-USABILITY-WORKSPACE",
+        "EVID-M06-ACCESSIBILITY-THEMES",
+        "EVID-M06-MOBILE-DEGRADED",
+        "EVID-M06-PERMISSION-ADMIN"
+      ],
+      "rollback_disable_path": "Disable the affected route, action, room-view feature, or SSE path through a\nscoped feature flag; fall back to the last accepted static/read-only or manual\nworkflow; preserve backend booking/payment truth and audit history; provide\nstaff-visible degraded guidance; and revert the UI change without altering\nMilestone 5 domain state.",
+      "owner": "Product and frontend engineering owner",
+      "reviewers": [
+        "Project owner",
+        "hotel-operations reviewer",
+        "accessibility reviewer",
+        "security reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M07",
+      "title": "Guest payment and mobile booking",
+      "stage": "C",
+      "status": "planned",
+      "type": "guest_payment_and_booking",
+      "critical_path": true,
+      "environment": "preview_synthetic",
+      "provider_mode": "simulator",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M05"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Define the `PropertyPaymentProvider` interface and deterministic simulator for hotel-owned guest room payments.",
+        "Implement payment intent and payment link creation from a validated reservation, hold, amount, currency, property, payment-requirement mode, and idempotency key.",
+        "Define signed webhook verification, raw-event protection, replay resistance, event idempotency, request limits, normalized errors, provider references, and reconciliation.",
+        "Validate amount, currency, property, reservation, provider reference, event identity, and configured successful-payment condition before any state change.",
+        "Handle payment expiry, hold expiry, late success, inventory conflict, failure, unknown reference, wrong amount, wrong currency, wrong property, duplicate/replayed event, timeout, and reconciliation mismatch.",
+        "Create invoice records and an authorized refund-request workflow; the AI and receptionist cannot execute refunds.",
+        "Build the mobile-first booking review with dates, guests, room, price/tax, important policy, primary guest name, policy acceptance, and one clear payment action.",
+        "Provide change details, staff help, payment pending, payment failure, resume, duplicate tap, slow network, no-WhatsApp, and safe return-to-confirmation paths.",
+        "Keep guest room revenue on property-owned merchant accounts and keep all StayZa platform billing outside this milestone.",
+        "Treat payment screenshots as unverified attachments that never change payment state or confirm a booking.",
+        "Cover authorization, idempotency, webhook, reconciliation, inventory, tenant, accessibility, low-cost Android, slow-network, retry, and recovery negative paths."
+      ],
+      "non_goals": [
+        "Selecting, activating, or onboarding a real property payment gateway.",
+        "Collecting StayZa pilot fees, subscriptions, top-ups, or overages.",
+        "Confirming payment from a screenshot, message, transcript, UI assertion, or LLM conclusion.",
+        "Letting n8n, the LLM, frontend, provider adapter, or receptionist bypass verified-event and deterministic booking rules.",
+        "Executing refunds automatically or without authorized review.",
+        "Receiving real guest money or production data."
+      ],
+      "security_privacy_tenant_impact": [
+        "Scope every intent, event, transaction, invoice, refund request, reconciliation, and booking command to the correct organization/property.",
+        "Verify webhook authenticity before interpreting business meaning; reject invalid signatures, replays, unknown references, cross-property payloads, wrong amount/currency, and malformed events.",
+        "Use constant-time signature verification where applicable, bounded raw-body handling, secure secret injection, strict content types, request limits, redacted logs, and protected raw-event retention.",
+        "Make webhook and command idempotency independent and auditable.",
+        "Never expose merchant credentials, raw provider errors, payment secrets, or other tenant identifiers to browsers, logs, n8n, or LLM prompts.",
+        "Preserve payment and reservation history immutably across expiry, conflict, reconciliation, and refund-request paths."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M07-WEBHOOK-SAFETY",
+        "QG-M07-ZERO-UNVERIFIED-CONFIRMATION",
+        "QG-M07-MOBILE-BOOKING-RECOVERY",
+        "QG-M07-TENANT-IDEMPOTENCY"
+      ],
+      "evidence_ids": [
+        "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+        "EVID-M07-PAYMENT-BOOKING-INTEGRITY",
+        "EVID-M07-MOBILE-BOOKING"
+      ],
+      "rollback_disable_path": "Disable new payment intents and automated payment-to-booking confirmation,\npreserve existing payment/reservation truth and raw-event audit evidence, route\naffected bookings to payment-pending staff review or pay-at-property only when\nthe configured policy authorizes it, keep the simulator/manual reconciliation\npath available, and revert the affected change without marking any unverified\npayment successful.",
+      "owner": "Payments and guest-experience engineering owner",
+      "reviewers": [
+        "Project owner",
+        "security reviewer",
+        "payments reviewer",
+        "accessibility reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M08",
+      "title": "Messaging and WhatsApp continuation",
+      "stage": "C",
+      "status": "planned",
+      "type": "guest_messaging",
+      "critical_path": true,
+      "environment": "preview_synthetic",
+      "provider_mode": "simulator",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M07"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Define `WhatsAppProvider`, email, and SMS provider interfaces with health, timeout, normalized error, request ID, usage/cost, and deterministic simulator behavior.",
+        "Create a versioned template catalog for booking card, payment continuation, payment reminder, confirmation, expiry/failure, arrival, late arrival, checkout, callback, human handoff, critical fallback, and staff/owner alerts.",
+        "Support localization, locale-aware dates/times/currency, approved message variables, longer labels, and native-review status without publishing unreviewed production translations.",
+        "Record channel consent, purpose, opt-out, recipient scope, template version, and the lawful/approved send boundary.",
+        "Store provider delivery status, attempts, normalized failure, retry time, deduplication/event ID, trace ID, and final outcome.",
+        "Implement bounded retry, duplicate prevention, idempotent send commands, provider timeout handling, dead-letter visibility, and staff-visible permanent failure.",
+        "Apply approved retention/deletion and redaction to message content, metadata, provider payloads, and delivery events.",
+        "Support booking card, payment continuation, verified booking confirmation, callback, human handoff, and critical fallback messages.",
+        "Prevent messaging from changing availability, quote, hold, booking, payment, refund, permission, or inventory truth.",
+        "Cover duplicate events, recipient correction, opt-out, withdrawn consent, invalid template variables, provider timeout, transient/permanent failure, missing delivery update, retry exhaustion, cross-tenant target, retention expiry, and manual fallback."
+      ],
+      "non_goals": [
+        "Commercial WhatsApp verification, production template approval, real sender activation, or production messaging.",
+        "Selecting a WhatsApp, email, or SMS provider.",
+        "Using messages, screenshots, delivery receipts, or n8n as booking or payment authority.",
+        "Sending full identity numbers, payment credentials, unrestricted transcripts, internal notes, or another tenant's data.",
+        "Deploying n8n or making it a messaging critical-path dependency.",
+        "Enabling unreviewed machine translations as production language support."
+      ],
+      "security_privacy_tenant_impact": [
+        "Scope every template, consent, opt-out, conversation, message, delivery event, retry, and recipient to the authenticated organization/property and intended guest/staff purpose.",
+        "Encrypt or tokenize sensitive recipient fields, mask them in broad UI, and redact message content from logs, traces, analytics, and error reports.",
+        "Require authenticated internal send commands, strict template variables, content validation, link safety, rate/abuse controls, and idempotency.",
+        "Honor opt-out and consent withdrawal before retrying; ensure one tenant cannot reference another tenant's template, recipient, booking, or provider route.",
+        "Keep simulator credentials and production credentials separate; production secrets never enter preview, fixtures, logs, screenshots, prompts, or n8n exports.",
+        "Make retention/deletion jobs and provider payload handling auditable and recoverable."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M08-DELIVERY-IDEMPOTENCY",
+        "QG-M08-CONSENT-OPTOUT",
+        "QG-M08-FALLBACK-RECOVERY",
+        "QG-M08-TENANT-RETENTION"
+      ],
+      "evidence_ids": [
+        "EVID-M08-MESSAGING-CONTRACT",
+        "EVID-M08-CONSENT-DELIVERY",
+        "EVID-M08-PRIVACY-TENANCY"
+      ],
+      "rollback_disable_path": "Disable the affected channel, template, property, or message category; stop new\nsends and retries where consent or safety is uncertain; preserve delivery and\naudit history; route critical communication to the approved staff-visible\nmanual/callback path; keep booking/payment truth unchanged; and revert the\nadapter or template version to the last accepted simulator configuration.",
+      "owner": "Messaging engineering owner",
+      "reviewers": [
+        "Project owner",
+        "security/privacy reviewer",
+        "product reviewer",
+        "localization reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M09",
+      "title": "Synthetic voice foundation and evaluation system",
+      "stage": "C",
+      "status": "planned",
+      "type": "synthetic_voice_and_evaluation",
+      "critical_path": true,
+      "environment": "synthetic_recorded_audio",
+      "provider_mode": "free_or_credit_feasibility",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M04",
+        "M05",
+        "M08"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Establish Pipecat and Pipecat Flows runtime boundaries with focused flow nodes, bounded context, explicit transitions, versioned prompts, and limited tools.",
+        "Define telephony transport, STT, TTS, and LLM interfaces plus health, timeout, normalized errors, request IDs, model/voice IDs, route state, quota, and usage/cost reporting.",
+        "Implement typed and authenticated internal tools for property profile, policy, availability, temporary hold, WhatsApp continuation, human handoff, and call outcome.",
+        "Keep voice workers away from direct database writes and require short-lived service identity, audience, trace ID, tenant/property scope, permission, idempotency, and redacted audit.",
+        "Implement session state, VAD, turn detection, barge-in/interruption, silence handling, clarification, explicit critical-field confirmation, maximum-attempt behavior, safe fallback, and call evidence.",
+        "Record flow, prompt, provider/model/voice/route, feature-flag, tool, latency, cost, outcome, failure, and consent/recording-notice versions per synthetic call.",
+        "Build a versioned synthetic and recorded-audio evaluation harness for `en-IN` and `hi-IN`/approved Hinglish strata with dataset manifests and native-review workflow.",
+        "Exercise dates, prices, names, room terms, accents, code mixing, noise, telephone encoding, weak networks, barge-in, silence, unknown policy, no availability, prompt injection, data-exfiltration requests, and repeated clarification.",
+        "Simulate provider tariffs, quota exhaustion, timeouts, latency, partial failure, circuit breaker states, route changes, retries, and safe transfer/WhatsApp/callback fallback.",
+        "Prevent tool/prompt injection, hidden-prompt disclosure, unrestricted retrieval, web browsing, code execution, other-guest disclosure, policy override, invented facts, and repeated side effects.",
+        "Produce call evidence, normalized tool traces, semantic response assertions, critical-field assertions, latency measures, and human-review queues without claiming paid-provider or telephone-route quality."
+      ],
+      "non_goals": [
+        "Selecting or activating telephony, STT, TTS, LLM, WhatsApp, or payment providers.",
+        "Real phone calls, funded 8 kHz route benchmarking, production language activation, production recording, or live guest traffic.",
+        "Treating free/credit-backed feasibility as production eligibility, provider acceptance, native quality, quota sufficiency, privacy approval, or commercial durability.",
+        "Enabling Telugu, Marathi, or Malayalam; they remain separately demand-, dataset-, native-review-, provider-, quality-, funding-, and human-gated.",
+        "Letting the LLM invent availability, price, tax, policy, payment, booking, cancellation, refund, discount authority, or another guest's data.",
+        "Allowing voice workers, prompts, or tools to bypass deterministic backend authorization and idempotency."
+      ],
+      "security_privacy_tenant_impact": [
+        "Authenticate every internal tool call with narrow service identity/audience, tenant/property scope, short expiry, trace ID, permission, and idempotency.",
+        "Minimize and redact audio, transcripts, prompts, tool arguments/results, logs, traces, datasets, review artifacts, and provider payloads; use synthetic or approved evaluation data only.",
+        "Defend against prompt injection, tool injection, hidden-prompt extraction, schema manipulation, oversized content, repeated side effects, cross-tenant enumeration, and sensitive-data leakage.",
+        "Pin dependencies and model/voice identifiers used in evidence; record route and version rather than relying on moving aliases.",
+        "Apply provider timeout, quota, rate/abuse, circuit-breaker, cost-cap, and safe-failure controls with no uncontrolled automatic retry of side-effecting tools.",
+        "Keep recording/transcript policy unchanged and do not infer production consent or retention from synthetic evaluation."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M09-CRITICAL-FIELD-CORRECTNESS",
+        "QG-M09-ZERO-UNAUTHORIZED-TRUTH",
+        "QG-M09-SYNTHETIC-LATENCY",
+        "QG-M09-FALLBACK-INTEGRITY",
+        "QG-M09-PROMPT-TOOL-SAFETY"
+      ],
+      "evidence_ids": [
+        "EVID-M09-PROMPT-TOOL-REGRESSION",
+        "EVID-M09-VOICE-RUNTIME",
+        "EVID-M09-EVALUATION-HARNESS",
+        "EVID-M09-PROVIDER-FAILURE-SIMULATION"
+      ],
+      "rollback_disable_path": "Disable the affected prompt, flow, tool, route, provider candidate, or language\nprofile; return to the last accepted simulator configuration; stop side-effecting\ntools and route callers to WhatsApp, callback, or staff-visible handoff; preserve\ncall/evaluation evidence and booking/payment truth; and keep every production\nprovider and language flag off.",
+      "owner": "Voice AI engineering owner",
+      "reviewers": [
+        "Project owner",
+        "voice safety reviewer",
+        "security reviewer",
+        "native-language reviewers"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M10",
+      "title": "Usage, cost, plans, and platform-billing foundation",
+      "stage": "C",
+      "status": "planned",
+      "type": "usage_cost_and_platform_billing",
+      "critical_path": true,
+      "environment": "synthetic_instrumented",
+      "provider_mode": "simulator",
+      "spend_class": "zero_recurring",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M07",
+        "M08",
+        "M09"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Record immutable granular usage for connected telephony seconds, AI session seconds, STT seconds, LLM input/output tokens, TTS characters/audio, messaging, storage, chargeable retries, and infrastructure allocation.",
+        "Attribute every record to organization/property, provider, service, model/voice/route where applicable, unit, quantity, currency, tariff/version, source event, idempotency key, trace ID, and event time.",
+        "Aggregate per-property and per-provider cost attribution without losing the immutable source records.",
+        "Implement quotas and 70%, 85%, and 100% usage alerts with deduplication, audit, and staff-visible delivery state.",
+        "Protect every active call from mid-call termination and apply exhaustion/overage/overflow policy only to the next session.",
+        "Configure plans, limits, prices, overage, top-ups, pilot terms, and commercial-offer versions without scattering plan conditionals.",
+        "Preserve all existing public numeric prices as configurable hypotheses; do not change, hide, or remove them.",
+        "Define `PlatformBillingProvider` simulator records for StayZa pilot fees, subscriptions, top-ups, overages, invoices, GST fields, payment events, failed payment, grace, suspension, reactivation, reconciliation, refund/credit terms, and audit.",
+        "Keep platform billing and property guest payments in separate providers, credentials, webhooks, idempotency scopes, transactions, invoices, reconciliation, permissions, and accounting records.",
+        "Calculate canonical property contribution as recognized subscription revenue plus overage/top-up revenue minus telephony, STT, TTS, LLM, messaging, infrastructure allocation, payment collection, and support allocation.",
+        "Reconcile internal usage/cost records to provider-invoice fixtures and surface missing, duplicate, misattributed, wrong-unit, wrong-tariff, and unexplained variance.",
+        "Cover late events, duplicates, corrections, tariff-version change, timezone boundary, retry cost, cap exhaustion, active-call behavior, failed alert, billing simulator webhook, cross-tenant access, and export/audit recovery."
+      ],
+      "non_goals": [
+        "Selecting or activating a StayZa platform billing provider or merchant account.",
+        "Collecting pilot fees, subscriptions, top-ups, overages, or real guest payments.",
+        "Changing public pricing or treating hypothesis values as commercially approved.",
+        "Using hotel merchant credentials to collect StayZa fees or StayZa credentials to collect hotel room revenue.",
+        "Terminating an active call when a quota is exhausted.",
+        "Treating estimates as recognized revenue, net profit, or provider-invoice truth.",
+        "Building recurring checkout, self-service upgrades, or production suspension before commercial repeatability and later gates."
+      ],
+      "security_privacy_tenant_impact": [
+        "Scope usage, cost, quota, plan, offer, invoice, transaction, reconciliation, alert, and export records to the authorized organization/property and billing context.",
+        "Keep guest-payment and platform-billing credentials, webhook secrets, references, and service audiences separate.",
+        "Make raw usage and billing events immutable, idempotent, auditable, redacted, and protected against tenant reassignment or silent deletion.",
+        "Apply least privilege, MFA-ready sensitive actions, RLS where applicable, signed webhooks for simulator contracts, rate/abuse controls, and secure exports.",
+        "Do not log payment secrets, full guest details, provider credentials, or sensitive invoice data.",
+        "Preserve data/export access during configured suspension according to policy and never delete hotel data as a billing shortcut."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M10-USAGE-IMMUTABILITY",
+        "QG-M10-USAGE-ALERTS",
+        "QG-M10-ACTIVE-CALL-PROTECTION",
+        "QG-M10-BILLING-SEPARATION",
+        "QG-M10-CONTRIBUTION-RECONCILIATION"
+      ],
+      "evidence_ids": [
+        "EVID-M10-USAGE-COST",
+        "EVID-M10-QUOTA-ACTIVE-CALL",
+        "EVID-M10-PLANS-PLATFORM-BILLING",
+        "EVID-M10-CONTRIBUTION-RECONCILIATION"
+      ],
+      "rollback_disable_path": "Disable the affected tariff, rollup, quota enforcement, offer, or platform-\nbilling simulator path; retain immutable raw usage and billing events; fall\nback to manual reviewed usage/export and the last accepted plan configuration;\nnever terminate an active call or merge payment contexts; and revert derived\ncalculations without rewriting source records.",
+      "owner": "Billing and FinOps engineering owner",
+      "reviewers": [
+        "Project owner",
+        "finance/commercial reviewer",
+        "security reviewer",
+        "operations reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M11",
+      "title": "Staging, deployment, reliability, and cost controls",
+      "stage": "D",
+      "status": "planned",
+      "type": "customer_funded_staging",
+      "critical_path": true,
+      "environment": "customer_funded_staging",
+      "provider_mode": "funded_staging",
+      "spend_class": "customer_funded",
+      "funding_gate": "COM-D-FUNDS",
+      "required_dependencies": [
+        "M05",
+        "M06",
+        "M07",
+        "M08",
+        "M09",
+        "M10"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Confirm that two additional qualified design-partner candidates remain available and record this as Stage D entry-scope evidence, not as an additional external gate ID.",
+        "Confirm one signed inventory-authority arrangement with reconciliation interval, responsible person, stale-data behavior, and emergency stop; record it as entry-scope evidence, not as an additional external gate ID.",
+        "Build immutable, checksum-verifiable artifacts and controlled forward/rollback migration jobs with promotion records.",
+        "Inject runtime secrets from the approved secret system, separate them by environment and audience, rotate safely, and keep them out of source, logs, artifacts, and prompts.",
+        "Provide managed PostgreSQL backup and point-in-time recovery, non-authoritative Redis, private object storage, lifecycle controls, and tested restore paths.",
+        "Provide logs, metrics, traces, redaction, health, alerts, quota and cost budgets, error tracking, and incident correlation without exposing guest, hotel, payment, or secret data.",
+        "Permit compact first-pilot-compatible web/API compute only when measured capacity, monitoring, rollback, and manual fallback pass and logical domain, cookie, audience, webhook, database, and tenant boundaries remain intact.",
+        "Run Celery worker and Celery Beat as separate processes where safe while importing the shared backend domain package and preserving PostgreSQL authority.",
+        "Isolate the voice worker so it can be paused, rolled back, or replaced without coupling failures to booking or payment truth.",
+        "Rehearse deployment, rollback, restore, degraded operation, credential compromise, provider outage, quota exhaustion, and staff manual operation.",
+        "Preserve the approved cardless StayZa pilot-fee path: a StayZa-owned bank transfer, UPI, invoice, or payment link only after verified settlement, GST treatment, reconciliation, refund/credit terms, and audit evidence.",
+        "Keep hotel merchant credentials exclusively for hotel guest payments; they never collect StayZa fees."
+      ],
+      "non_goals": [
+        "Live guest calls, real guest or hotel-operational data, production deployment, or Milestone 17 activation.",
+        "Selecting or activating telephony, STT, LLM, TTS, WhatsApp, or property-payment providers.",
+        "Treating cleared funds, staging availability, or successful deployment as provider, security, language, or go-live acceptance.",
+        "Requiring an oversized multi-instance topology before measured capacity justifies it.",
+        "Deploying n8n or weakening its later licence and non-authoritative boundary.",
+        "Placing production secrets in Markdown, source control, CI output, screenshots, prompts, fixtures, or cloud-agent context."
+      ],
+      "security_privacy_tenant_impact": [
+        "Preserve tenant isolation, RBAC, RLS where applicable, service audiences, CSRF/cookie boundaries, webhook isolation, audit, idempotency, and least privilege across every staged process.",
+        "Use approved test data only and keep production/customer credentials absent until their independently accepted slice requires them.",
+        "Encrypt data in transit and at rest, keep storage private, redact telemetry, and test backup access, restore authorization, secret compromise, and cross-tenant denial.",
+        "Apply hard spend caps, rate/abuse controls, quota alerts, circuit breakers, and kill switches before enabling paid capacity.",
+        "Fail closed when backup, restore, monitoring, secret injection, tenant protection, cost control, or manual fallback evidence is missing or stale."
+      ],
+      "human_external_decisions": [
+        "COM-D-FUNDS",
+        "LEGAL-D-ACTIVATION"
+      ],
+      "quantitative_exit_gates": [
+        "QG-M11-STAGE-D-ENTRY",
+        "QG-M11-RECOVERY",
+        "QG-M11-CAPACITY-COST",
+        "QG-M11-ZERO-LIVE-DATA"
+      ],
+      "evidence_ids": [
+        "EVID-M11-STAGING-ENTRY",
+        "EVID-M11-DEPLOYMENT-RECOVERY",
+        "EVID-M11-CAPACITY-OBSERVABILITY"
+      ],
+      "rollback_disable_path": "Stop promotion, disable every paid route, pause voice independently, drain or\nstop workers, restore the last accepted artifact/database state, revoke or\nrotate affected secrets, retain audit and recovery evidence, and return to\nlocal/CI/preview simulators or staff manual operation without changing booking\nor payment truth.",
+      "owner": "Platform and reliability engineering owner",
+      "reviewers": [
+        "Project owner",
+        "security reviewer",
+        "finance/commercial reviewer",
+        "operations reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M12",
+      "title": "One real provider vertical slice",
+      "stage": "D",
+      "status": "planned",
+      "type": "independent_real_provider_slices",
+      "critical_path": true,
+      "environment": "customer_funded_staging",
+      "provider_mode": "funded_staging",
+      "spend_class": "customer_funded",
+      "funding_gate": "COM-D-FUNDS",
+      "required_dependencies": [
+        "M07",
+        "M08",
+        "M09",
+        "M10",
+        "M11"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Integrate the telephony/transfer, streaming STT, exact-ID text LLM, streaming TTS, WhatsApp, and property-payment adapters as six independently testable and disableable slices.",
+        "Pin exact provider, API, account, model, voice, number, sender, merchant, route, SDK, and contract versions used by any future evidence; moving aliases cannot establish acceptance.",
+        "Normalize health, latency, timeouts, retries, quota, cost, request/event IDs, circuit state, error categories, usage, and fallback across adapters.",
+        "Require credentials/KYC, commercial and payment-method eligibility, data use/training/retention/region terms, support, quotas, exit/export/deletion, and dated revalidation independently per slice.",
+        "Apply `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE` to each applicable telephony, WhatsApp, or property-payment webhook slice.",
+        "Apply `EVID-M12-LLM-PROVIDER-ACTIVATION` to the exact-ID LLM slice, including prompt/tool regression, tenant-bound context, redaction, retention/training terms, output minimization, and rollback.",
+        "Verify raw-body signature checks before parsing, replay windows, idempotency, tenant/property/account binding, key rotation, body limits, safe redirects/DNS, and SSRF controls for applicable webhooks.",
+        "Verify a tested staff transfer destination and explicit fallback for every transfer failure before telephony acceptance.",
+        "Verify property-owned merchant setup and keep hotel guest payments separate from StayZa platform fees.",
+        "Preserve metering, per-property attribution, hard caps, expiry, quota alerts, circuit breakers, and staff-visible disable status for every slice.",
+        "Keep all unaccepted slices on deterministic simulators so one slice cannot inherit another slice's eligibility or evidence."
+      ],
+      "non_goals": [
+        "Selecting a vendor through documentation, benchmark reputation, prior experience, or a concurrent research result.",
+        "Activating all six slices because one slice passes or because the parent decision exists.",
+        "Requiring a secondary paid provider without reliability or signed-customer evidence and eligible funding.",
+        "Treating free/credit feasibility, credentials/KYC, a successful request, or provider marketing as quality, privacy, quota, support, or commercial acceptance.",
+        "Allowing provider adapters, the LLM, messaging, payment events, or telephony status to override deterministic booking/payment truth.",
+        "Production language activation, live guest traffic, public pricing change, or go-live."
+      ],
+      "security_privacy_tenant_impact": [
+        "Bind every request, webhook, callback, media fetch, event, credential, account, model, merchant, and route to its intended tenant/property and narrow service audience.",
+        "Keep credentials in approved secret systems, redact payloads and identifiers, minimize provider data, and prohibit secrets or unrestricted guest context in prompts and logs.",
+        "Fail closed on invalid/stale signatures, replays, unsafe destinations, expired decisions, wrong account/property/amount/currency, unavailable evidence, quota exhaustion, and unsupported provider state.",
+        "Apply rate/abuse controls, bounded retries, circuit breakers, cost caps, key rotation, raw-event protection, idempotency, retention/deletion, and auditable shutdown.",
+        "Keep booking, availability, price, tax, policy, payment, refund, permission, and inventory authority in deterministic backend services."
+      ],
+      "human_external_decisions": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:telephony-transfer",
+        "PROVIDER-D-ELIGIBILITY:streaming-stt",
+        "PROVIDER-D-ELIGIBILITY:exact-id-llm",
+        "PROVIDER-D-ELIGIBILITY:streaming-tts",
+        "PROVIDER-D-ELIGIBILITY:whatsapp",
+        "PROVIDER-D-ELIGIBILITY:property-payment"
+      ],
+      "quantitative_exit_gates": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-WEBHOOK-REAL-SLICE",
+        "QG-M12-LLM-ACTIVATION",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": [
+        "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+        "EVID-M12-LLM-PROVIDER-ACTIVATION"
+      ],
+      "rollback_disable_path": "Disable only the affected slice, revoke or rotate its credentials, stop new\nrequests and unsafe retries, preserve raw-event/usage/audit evidence, return to\nthe last accepted route or deterministic simulator, and route the guest to\nWhatsApp, callback, staff handoff, approved payment fallback, or a controlled\nclose without changing booking or payment truth.",
+      "owner": "Provider integration engineering owner",
+      "reviewers": [
+        "Project owner",
+        "security/privacy reviewer",
+        "voice reviewer",
+        "payments reviewer",
+        "messaging reviewer"
+      ],
+      "structured_tables": [
+        {
+          "section": "External and human gates",
+          "ordinal": 1,
+          "columns": [
+            "Decision instance",
+            "Status",
+            "Evidence state/reference",
+            "Expiry/revalidation",
+            "Rollback or disable consequence"
+          ],
+          "rows": [
+            [
+              "`PROVIDER-D-ELIGIBILITY`",
+              "`unresolved`",
+              "Planned common commercial/data/quota/region/support/exit record",
+              "Acceptance must set a dated expiry and material-change trigger",
+              "Keep every real slice disabled and use simulators."
+            ],
+            [
+              "`PROVIDER-D-ELIGIBILITY:telephony-transfer`",
+              "`unresolved`",
+              "Planned route, number, transfer, contract, and webhook evidence",
+              "Acceptance must set a dated expiry and route/terms trigger",
+              "Disable inbound route; use callback/WhatsApp/staff fallback."
+            ],
+            [
+              "`PROVIDER-D-ELIGIBILITY:streaming-stt`",
+              "`unresolved`",
+              "Planned exact model, streaming, data-term, quota, latency, and error evidence",
+              "Acceptance must set a dated expiry and model/terms trigger",
+              "Disable the STT route; use the last accepted route or callback."
+            ],
+            [
+              "`PROVIDER-D-ELIGIBILITY:exact-id-llm`",
+              "`unresolved`",
+              "Planned `EVID-M12-LLM-PROVIDER-ACTIVATION` and exact model-ID record",
+              "Acceptance must set a dated expiry and model/terms trigger",
+              "Disable the LLM route and side-effecting voice tools; use staff fallback."
+            ],
+            [
+              "`PROVIDER-D-ELIGIBILITY:streaming-tts`",
+              "`unresolved`",
+              "Planned exact voice/model, streaming, pronunciation, quota, and data-term evidence",
+              "Acceptance must set a dated expiry and voice/model/terms trigger",
+              "Disable the TTS route; use the last accepted route or callback."
+            ],
+            [
+              "`PROVIDER-D-ELIGIBILITY:whatsapp`",
+              "`unresolved`",
+              "Planned account, sender, template, webhook, consent, and delivery evidence",
+              "Acceptance must set a dated expiry and account/template/terms trigger",
+              "Disable real WhatsApp; use approved email/SMS/manual continuation."
+            ],
+            [
+              "`PROVIDER-D-ELIGIBILITY:property-payment`",
+              "`unresolved`",
+              "Planned merchant, settlement, payment-method, webhook, and reconciliation evidence",
+              "Acceptance must set a dated expiry and merchant/terms trigger",
+              "Disable new online payment intents; use approved staff/pay-at-property policy."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "stable_id": "M13",
+      "title": "Pilot-language telephone-quality release",
+      "stage": "D",
+      "status": "planned",
+      "type": "telephone_quality_language_release",
+      "critical_path": true,
+      "environment": "funded_telephone_evaluation",
+      "provider_mode": "funded_staging",
+      "spend_class": "customer_funded",
+      "funding_gate": "COM-D-FUNDS",
+      "required_dependencies": [
+        "M12"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Define separate `en-IN`, `hi-IN`, and approved Hinglish routing profiles, datasets, prompts, pronunciations, reviewers, thresholds, results, flags, and rollback versions.",
+        "Evaluate the real selected telephony route over 8 kHz audio with representative accents, code mixing, dates, times, prices, names, room terms, noise, interruption, silence, barge-in, weak networks, latency, packet impairment, and transfer behavior.",
+        "Apply the approved dataset and native-review minima independently to each enabled routing profile; do not pool samples, reviewers, failures, or scores across profiles.",
+        "Require, independently for every enabled profile, at least 500 utterances, at least 100 complete booking conversations, at least 20 valid native reviewers, a native-review score of at least 4.3/5, at least 99% critical-field correctness, zero incorrect confirmed bookings, median response-audio start no more than 1.2 seconds, and p95 no more than 2.5 seconds.",
+        "Re-run critical-field confirmation, unknown-policy, no-availability, payment-state, booking-state, prompt/tool, cross-tenant, fallback, and repeated-clarification safety cases per profile.",
+        "Require human-transfer success of at least 95% over at least 50 controlled attempts, zero silent loss, and an approved callback/WhatsApp/staff fallback for every failed transfer.",
+        "Record exact route, number, telephony encoding, STT model, LLM model, TTS model/voice, prompt, flow, dataset, flags, network boundary, hardware, date, costs, and reviewer identities for reproducibility.",
+        "Enable a profile only after its own current native-language and responsible-human release decision; leave every unpassed profile off.",
+        "Preserve property, language, provider-route, transfer, and global emergency-pause controls."
+      ],
+      "non_goals": [
+        "Selecting or replacing any provider or treating candidate reputation as telephone-quality evidence.",
+        "Pooling `en-IN`, `hi-IN`, and Hinglish samples or allowing one passing profile to activate another.",
+        "Enabling Telugu, Marathi, Malayalam, or any production language without its own approved path.",
+        "Claiming human-native quality, STT accuracy, TTS naturalness, latency, or transfer reliability before the funded 8 kHz evidence and native review exist.",
+        "Letting the voice model invent or decide availability, price, tax, policy, payment, booking, discount, cancellation, refund, or inventory truth.",
+        "Live guest traffic or Milestone 17 activation."
+      ],
+      "security_privacy_tenant_impact": [
+        "Use approved evaluation data and consent/recording boundaries; minimize and redact audio, transcripts, prompts, tool traces, provider payloads, and reviewer artifacts.",
+        "Authenticate and tenant/property-scope every tool call; preserve short-lived service audiences, permissions, idempotency, audit, and no direct database writes from voice workers.",
+        "Revalidate prompt/tool leakage, hidden-prompt extraction, repeated side effects, other-guest disclosure, quota abuse, and provider timeout/failure per profile.",
+        "Pin exact model and voice IDs and fail closed when a route, dataset, reviewer, threshold, provider decision, or evidence becomes stale."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M13-PROFILE-QUALITY",
+        "QG-M13-TRANSFER",
+        "QG-M13-TELEPHONE-ROUTE",
+        "QG-M13-DISABLED-BY-DEFAULT"
+      ],
+      "evidence_ids": [
+        "EVID-M13-TELEPHONE-PROFILES",
+        "EVID-M13-HUMAN-TRANSFER"
+      ],
+      "rollback_disable_path": "Disable the affected language/profile, route, model, voice, prompt, flow, or\ntransfer feature; return to the last accepted profile or simulator; route the\ncaller to clarification, WhatsApp, callback, or named staff; preserve\nevaluation evidence; and keep booking/payment truth unchanged.",
+      "owner": "Voice quality and localization owner",
+      "reviewers": [
+        "Project owner",
+        "voice safety reviewer",
+        "native-language reviewers",
+        "security reviewer",
+        "hotel-operations reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M14",
+      "title": "Insights, billing UI, and operational administration",
+      "stage": "D",
+      "status": "planned",
+      "type": "insights_billing_and_operations",
+      "critical_path": true,
+      "environment": "customer_funded_staging",
+      "provider_mode": "funded_staging",
+      "spend_class": "customer_funded",
+      "funding_gate": "COM-D-FUNDS",
+      "required_dependencies": [
+        "M06",
+        "M10",
+        "M13"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Provide tenant-scoped call, booking, continuation, conversion, quality, handoff, latency, complaint, and failure views with explicit definitions and source timestamps.",
+        "Provide immutable usage, remaining balance, 70%/85%/100% thresholds, cost, provider health, route/circuit state, tariff/version, quota, expiry, and reconciliation views.",
+        "Provide invoice, pilot/plan, commercial-offer, platform-billing, credit/refund-term, and contribution views while keeping property guest payments separate.",
+        "Provide essential internal operational administration for readiness review, evidence inspection, property/language/provider flags, incidents, support access, audit search, cost review, and change requests.",
+        "Preserve owner/manager/staff/internal-admin permission boundaries, masking, export controls, support-grant scope, reason, expiry, revocation, and audit.",
+        "Show planned, pending, verified, stale, blocked, degraded, and unavailable states without converting missing evidence into success.",
+        "Keep calculations in deterministic services and display source/version/measurement boundaries so UI aggregation cannot alter booking, payment, usage, or commercial truth.",
+        "Support accessible mobile/desktop behavior, low-cost Android, slow networks, pagination, bounded exports, loading/empty/denied/error/recovery states, and plain-language explanations.",
+        "Reconcile displayed totals to immutable source records and surface late, duplicate, corrected, missing, misattributed, or wrong-tariff events."
+      ],
+      "non_goals": [
+        "Recurring self-service checkout, automatic top-ups, complex upgrades/downgrades, or production suspension/reactivation before repeatability evidence.",
+        "Changing, hiding, or commercially approving existing public numeric pricing hypotheses.",
+        "Activating providers, languages, properties, n8n, production secrets, or live guest traffic from an administrative screen.",
+        "Giving dashboards, exports, n8n, the LLM, or internal admins direct authority over booking/payment truth outside authorized commands.",
+        "Publishing unsupported customer, revenue, accuracy, uptime, certification, security, or conversion claims."
+      ],
+      "security_privacy_tenant_impact": [
+        "Enforce tenant/property scope, explicit permissions, RLS where applicable, MFA-ready sensitive actions, support-grant limits, immutable audit, and export authorization on every view/action.",
+        "Minimize and mask guest, payment, transcript, provider, invoice, and staff data; redact browser logs, analytics, traces, errors, and exports.",
+        "Separate hotel guest-payment and StayZa platform-billing credentials, references, webhooks, invoices, permissions, and reconciliation contexts.",
+        "Prevent formula injection, unbounded export, cross-tenant filters, identifier enumeration, stale privileged sessions, and unauthorized flag or evidence changes.",
+        "Treat UI state as non-authoritative and fail closed when source versions, tenant context, permission, or evidence status is missing."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M14-INSIGHT-RECONCILIATION",
+        "QG-M14-PERMISSION-TENANCY",
+        "QG-M14-ACCESSIBLE-OPERATIONS",
+        "QG-M14-NO-UNAUTHORIZED-ACTIVATION"
+      ],
+      "evidence_ids": [
+        "EVID-M14-INSIGHTS-BILLING",
+        "EVID-M14-OPERATIONAL-ADMIN"
+      ],
+      "rollback_disable_path": "Disable the affected metric, export, administrative action, or route; fall back\nto immutable reviewed source records and approved manual operations; revoke\nunsafe support access or flags; preserve audit and billing/booking/payment\ntruth; and return to the last accepted UI/API version without activating any\nprovider or property.",
+      "owner": "Product operations and billing engineering owner",
+      "reviewers": [
+        "Project owner",
+        "finance/commercial reviewer",
+        "security reviewer",
+        "accessibility reviewer",
+        "support reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M15",
+      "title": "Minimal safe n8n automation",
+      "stage": "D",
+      "status": "planned",
+      "type": "non_authoritative_automation",
+      "critical_path": true,
+      "environment": "customer_funded_staging",
+      "provider_mode": "funded_staging",
+      "spend_class": "customer_funded",
+      "funding_gate": "COM-D-FUNDS",
+      "required_dependencies": [
+        "M05",
+        "M08",
+        "M11"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Identify a minimal catalog of communication or internal-operation workflows backed by measured demand and an explicit non-authoritative purpose.",
+        "Receive signed, versioned, sanitized events from StayZa through allowlisted endpoints; validate signature, timestamp/replay window, schema, tenant/property binding, idempotency, and source before execution.",
+        "Return execution status through authenticated, idempotent, non-authoritative callbacks or records without direct domain-table access.",
+        "Use approved StayZa-owned credentials, narrow roles, secret injection, encryption, redaction, rotation, expiry, audit, and environment separation.",
+        "Enforce workflow allowlists, versions, disabled state, timeouts, concurrency, rate limits, bounded retries, dead-letter visibility, input/output size limits, and safe expression/node use.",
+        "Keep booking, availability, quotation, payment verification, refund, room overlap, permission, and live-call decisions outside n8n.",
+        "Prohibit direct writes to authoritative booking/payment/inventory tables and prohibit n8n from converting a delivery/execution result into operational truth.",
+        "Back up and restore approved workflow definitions, settings, credential references, and execution metadata without exporting plaintext secrets or unnecessary PII.",
+        "Add queue mode only after measured need and then test worker identity, Redis non-authority, duplicate execution, recovery, poison jobs, backlog, and shutdown.",
+        "Produce and review `EVID-M15-N8N-HARDENING` before any workflow is enabled."
+      ],
+      "non_goals": [
+        "Making n8n required for lead intake, booking confirmation, payment verification, refunds, inventory, permission, room overlap, live-call behavior, or emergency operation.",
+        "Deploying the old mandatory pre-pilot main/worker Redis-queue topology without measured need.",
+        "Storing hotel-owned credentials without an approved commercial licensing path.",
+        "Allowing arbitrary community nodes, code execution, unrestricted URLs, dynamic credentials, unbounded retries, unsanitized guest data, or cross-tenant workflows.",
+        "Treating a workflow success, message, screenshot, or callback as booking/payment truth.",
+        "Production go-live, provider selection, public pricing change, or language activation."
+      ],
+      "security_privacy_tenant_impact": [
+        "Isolate n8n network, identity, database, webhook, storage, credentials, and admin access from authoritative application services and production audiences.",
+        "Minimize event fields, bind tenant/property/purpose, encrypt secrets, redact execution data, enforce retention/deletion, and prevent guest/payment/transcript content from broad workflow visibility.",
+        "Test tampering, forged/stale/replayed events, SSRF and unsafe redirects/DNS, credential exfiltration, expression/node abuse, cross-tenant execution, duplicate side effects, quota abuse, backup compromise, and disabled-workflow bypass.",
+        "Make scanner, dependency, secret, container, network, backup, and licence evidence fail closed; unavailable or stale required coverage keeps n8n disabled.",
+        "Preserve the transactional outbox and deterministic backend as the only source of operational commands and truth."
+      ],
+      "human_external_decisions": [
+        "LEGAL-M15-N8N-LICENSE"
+      ],
+      "quantitative_exit_gates": [
+        "QG-M15-NON-AUTHORITY",
+        "QG-M15-HARDENING",
+        "QG-M15-MANUAL-FALLBACK",
+        "QG-M15-QUEUE-BY-EVIDENCE"
+      ],
+      "evidence_ids": [
+        "EVID-M15-N8N-HARDENING"
+      ],
+      "rollback_disable_path": "Disable the affected workflow or all n8n ingress, revoke/rotate credentials,\nstop retries/workers, preserve redacted execution and audit evidence, replay\nonly from the authoritative outbox after review, and return operations to the\napproved backend/manual communication path without changing booking or payment\ntruth.",
+      "owner": "Automation and platform engineering owner",
+      "reviewers": [
+        "Project owner",
+        "security reviewer",
+        "legal/licensing reviewer",
+        "operations reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M16",
+      "title": "Integrated production-readiness review",
+      "stage": "E",
+      "status": "planned",
+      "type": "integrated_production_assurance",
+      "critical_path": true,
+      "environment": "production_like_assurance",
+      "provider_mode": "funded_staging",
+      "spend_class": "customer_funded",
+      "funding_gate": "COM-D-FUNDS",
+      "required_dependencies": [
+        "M11",
+        "M12",
+        "M13",
+        "M14",
+        "M15"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Rehearse forward and rollback migrations against the release candidate without losing tenant, booking, payment, usage, audit, or outbox truth.",
+        "Measure backup restore, RPO, and RTO against the approved targets and record actual results, data-loss boundary, responsible owner, and remediation.",
+        "Pass at least 20 concurrent synthetic voice sessions through the declared route/load harness with booking/payment authority, latency, transfer, quota, failure, and recovery evidence.",
+        "Revalidate tenant isolation, RBAC/RLS, service identity/audiences, support access, audit, idempotency, concurrency, booking overlap, payment verification, and provider-account/property binding.",
+        "Complete WCAG 2.2 AA target, keyboard, screen-reader, 200% zoom, reduced-motion, touch-target, long-label, color-independent status, low-cost Android, and slow-network checks.",
+        "Review current legal, privacy, recording, retention, identity/Aadhaar, provider, payment, GST/invoicing, contract, public-claim, support-hour, cancellation, and refund boundaries without changing policy here.",
+        "Drill property, language, provider, transfer, n8n, payment, and global rollback/emergency pause paths.",
+        "Drill staff manual operation for calls, callbacks, WhatsApp, inventory reconciliation, booking approval, payment pending/reconciliation, room state, support, and customer communication.",
+        "Drill detection, triage, escalation, containment, key rotation, provider outage, restore, customer communication, evidence preservation, and post-incident review.",
+        "Freeze every required M17 pilot threshold and scope before asking for either human decision.",
+        "Prepare `HUM-M16-SECURITY-ACCEPTANCE` as a distinct record naming the security owner, independent approver role, exact evidence IDs, accepted residual risks, compensating controls, expiry/revalidation trigger, blocked Milestone 17 scope, and rollback/disable consequence.",
+        "Prepare `HUM-M16-GO-LIVE` separately with its operational owner, responsible approver role, exact readiness evidence, approved property/language/provider/inventory scope, expiry/revalidation trigger, blocked Milestone 17 scope, and rollback/disable consequence.",
+        "Keep both decisions unaccepted until their responsible humans review them; neither decision may substitute for, imply, or approve the other."
+      ],
+      "non_goals": [
+        "Authorizing production deployment, live guest traffic, Milestone 17, or either responsible-human decision through this contract or an automated test result.",
+        "Recording missing, unfunded, unlicensed, undeployed, expired, or stale coverage as passed, not applicable without review, or accepted risk without the required record.",
+        "Selecting/replacing a provider, enabling a language, changing public pricing, changing retention/recording/identity policy, or rotating production secrets outside an approved drill.",
+        "Duplicating this assurance review inside every later hotel-cap milestone.",
+        "Allowing a security acceptance to stand in for go-live acceptance or vice versa."
+      ],
+      "security_privacy_tenant_impact": [
+        "Run the independent threat/abuse and assurance matrix against the exact release candidate, identities, topology, routes, provider slices, flags, policies, and data classes proposed for M17.",
+        "Preserve evidence integrity, provenance, checksum, access, redaction, reviewer independence, expiry, and immutable decision/audit history.",
+        "Fail closed on unresolved critical booking/payment/tenant/security findings, missing required evidence, stale decisions, unsafe data handling, or unavailable rollback/manual operation.",
+        "Restrict testing data and privileged tooling, protect findings and exploit details, and clean up test credentials, sessions, data, routes, and artifacts safely.",
+        "Keep deterministic backend and PostgreSQL controls authoritative throughout every failure and adversarial scenario."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-INHERITED-API-AVAILABILITY",
+        "QG-INHERITED-DASHBOARD-AVAILABILITY",
+        "QG-INHERITED-VOICE-ANSWERING-AVAILABILITY",
+        "QG-INHERITED-BACKUP-RPO",
+        "QG-INHERITED-RESTORE-RTO",
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "QG-M16-INTEGRATED-LOAD",
+        "QG-M16-RESTORE-OPERATIONS",
+        "QG-M16-ACCESSIBILITY-CLIENTS",
+        "QG-M16-DECISION-SEPARATION"
+      ],
+      "evidence_ids": [
+        "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-CI-TRUST-BOUNDARY",
+        "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "rollback_disable_path": "Block M17; disable the affected property, language, provider slice, workflow,\npayment, transfer, upload, release, or global path; revoke/rotate compromised\ncredentials; return to the last accepted artifact/route or simulators and\nstaff manual operation; restore trusted data when required; preserve evidence\nand booking/payment truth; and repeat the affected assurance before promotion.",
+      "owner": "Production-readiness and security owner",
+      "reviewers": [
+        "Project owner",
+        "independent security reviewer",
+        "reliability reviewer",
+        "legal/privacy reviewer",
+        "accessibility reviewer",
+        "hotel-operations reviewer"
+      ],
+      "structured_tables": [
+        {
+          "section": "Scope",
+          "ordinal": 1,
+          "columns": [
+            "Assurance row",
+            "Required planned proof and blocking behavior"
+          ],
+          "rows": [
+            [
+              "Dependency security",
+              "Locked dependency review, vulnerability and licence disposition, update ownership, and fail-closed release rule."
+            ],
+            [
+              "Secret security",
+              "Secret scan, runtime injection, audience/environment separation, rotation/revocation drill, and no-secret artifact/log proof."
+            ],
+            [
+              "SAST",
+              "Applicable backend, frontend, voice, worker, infrastructure, and automation findings with reviewed severity dispositions."
+            ],
+            [
+              "DAST",
+              "Authenticated and unauthenticated deployed-route coverage with tenant and state-changing negative paths."
+            ],
+            [
+              "API security",
+              "Authentication, authorization, object/function access, schema, size, rate, idempotency, tenant, and error-leakage tests."
+            ],
+            [
+              "Container security",
+              "Base-image provenance, non-root/least privilege, package findings, image configuration, and runtime restrictions."
+            ],
+            [
+              "IaC security",
+              "Network, identity, storage, database, backup, secret, encryption, logging, and public-exposure checks as applicable."
+            ],
+            [
+              "SBOM",
+              "A release-bound software bill of materials for every shipped artifact and relevant service image."
+            ],
+            [
+              "Dependency provenance",
+              "Reproducible lock/source records and verification of dependency origin and integrity."
+            ],
+            [
+              "Artifact checksum",
+              "Release artifact and image checksums verified before promotion."
+            ],
+            [
+              "Artifact signature",
+              "Approved artifact/image signature creation and verification where the release process requires it."
+            ],
+            [
+              "Artifact attestation",
+              "Build/provenance attestations bound to source, workflow, dependencies, and immutable artifact identity."
+            ],
+            [
+              "CI trust boundary",
+              "Fork/PR permissions, protected environments, token scope, secret access, artifact handoff, and approval-boundary tests."
+            ],
+            [
+              "CI cache poisoning",
+              "Cache key, restore scope, provenance, untrusted-write, dependency, and artifact contamination tests."
+            ],
+            [
+              "Controlled-import malware revalidation",
+              "Revalidate `QG-M03-IMPORT-MALWARE-SAFETY`, quarantine, scanning, archive/path, formula-injection, tenant binding, audit, and safe deletion."
+            ],
+            [
+              "Webhook security",
+              "Raw-body verification before parsing, signatures, replay windows, idempotency, tenant/property/account binding, rotation, size, and redaction."
+            ],
+            [
+              "SSRF security",
+              "Scheme/host allowlists, redirect and DNS revalidation, URL credential rejection, private/loopback/link-local/reserved/metadata blocking, and DNS-rebinding tests."
+            ],
+            [
+              "Replay abuse",
+              "Webhook, command, message, payment, transfer, and workflow replay/deduplication tests across scoped idempotency boundaries."
+            ],
+            [
+              "Prompt leakage",
+              "Direct/indirect prompt injection, hidden-prompt/tool-schema extraction, tenant-bound context, data minimization, and output redaction tests."
+            ],
+            [
+              "Quota abuse",
+              "Per-property/provider/route caps, concurrency/rate abuse, alerts, cost attribution, active-call protection, and shutoff tests."
+            ],
+            [
+              "Insider abuse",
+              "Privileged admin/support access, dual review, reason/expiry, exports, flags, evidence changes, secrets, and audit tests."
+            ],
+            [
+              "Supply-chain abuse",
+              "Compromised dependency, build runner, artifact, image, provider SDK, workflow/node, and update-channel scenarios."
+            ],
+            [
+              "n8n tampering",
+              "Workflow/version drift, forged events, unsafe nodes/expressions, credential access, disabled-state bypass, retries, and no-authority tests."
+            ],
+            [
+              "Telemetry compromise",
+              "Log/trace/metric spoofing, sensitive-data leakage, alert suppression, integrity, access, retention, and degraded-observability tests."
+            ],
+            [
+              "Backup compromise",
+              "Unauthorized access, deletion, ransomware/corruption, secret exposure, immutable/offline controls as applicable, and restoration from trusted recovery points."
+            ],
+            [
+              "Residual-risk acceptance",
+              "Time-bounded, evidence-linked risks, owners, compensating controls, expiry/revalidation, blocked scope, and disable consequence."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "stable_id": "M17",
+      "title": "One-hotel paid supervised pilot",
+      "stage": "E",
+      "status": "planned",
+      "type": "one_hotel_paid_supervised_pilot",
+      "critical_path": true,
+      "environment": "paid_supervised_pilot",
+      "provider_mode": "real_supervised",
+      "spend_class": "revenue_funded",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M16"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Verify the signed property-specific inventory-authority arrangement, reconciliation interval, responsible staff, stale-data rule, emergency stop, and staff training before any call.",
+        "Progress only from staff test calls to shadow/after-hours handling and then to supervised guest calls after the prior step remains green and the responsible pilot owner records progression.",
+        "Review every early call using the frozen review sample/process and disposition critical fields, hallucinations, latency, voice, transfers, fallbacks, complaints, cost, and staff feedback.",
+        "Permit automatic normal booking only for inventory-authority arrangements 1, 2, or 4 after all safety and property-specific gates stay green.",
+        "Keep arrangement 3 permanently staff-approved for every confirmation with named staff and audited external-inventory reconciliation; cohort performance cannot remove this rule.",
+        "Preserve explicit confirmation of all critical booking fields and deterministic availability, quote, hold, payment, and reservation authority.",
+        "Provide property, language, provider-route, transfer, WhatsApp, payment, automation, and global pause controls with named 24/7-or-declared-coverage owners.",
+        "Preserve callback, WhatsApp, staff handoff, payment-pending, manual booking, inventory reconciliation, and complete pause paths.",
+        "Track answer, critical-field, booking/continuation, transfer, voice, latency, complaint, cost, contribution, onboarding, support, quota, failure, and manual-intervention evidence without publishing unsupported claims."
+      ],
+      "non_goals": [
+        "Activating a second property, exceeding the approved minute cap, extending the 14-day window, or widening the wedge without a separate approved decision.",
+        "Treating M16 acceptance, security acceptance, or go-live acceptance as a substitute for either of the other distinct requirements.",
+        "Automatic confirmation under inventory-authority arrangement 3.",
+        "Changing public pricing, selecting/replacing a provider, adding a language, changing retention/recording/identity policy, or rotating production secrets outside approved operations.",
+        "Unsupervised scale, uncapped usage, silent failure, or continued traffic after a stop condition."
+      ],
+      "security_privacy_tenant_impact": [
+        "Limit live data, staff access, provider routes, recording/transcript behavior, retention, exports, and support grants to the accepted property and policy scope.",
+        "Revalidate tenant isolation, permissions, RLS where applicable, audit, idempotency, secret/provider account binding, webhook verification, cost caps, and emergency pause throughout the pilot.",
+        "Pause immediately for a wrong confirmed booking, overlap, unverified payment confirmation, tenant/security incident, repeated hallucination, stale inventory, silent transfer loss, unsafe latency/voice, provider outage without fallback, exceeded budget/quota, or support overload.",
+        "Preserve immutable call, tool, booking, payment, usage, decision, pause, complaint, and recovery evidence with redaction and reviewer access controls."
+      ],
+      "human_external_decisions": [
+        "HUM-M16-SECURITY-ACCEPTANCE",
+        "HUM-M16-GO-LIVE"
+      ],
+      "quantitative_exit_gates": [
+        "QG-M17-PILOT-BOUNDARY",
+        "QG-M17-SUPERVISED-PROGRESSION",
+        "QG-M17-INVENTORY-AUTHORITY",
+        "QG-M17-PAUSE-RECOVERY"
+      ],
+      "evidence_ids": [
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "rollback_disable_path": "Pause the affected property, language, provider, route, automation, payment, or\nglobal system; stop new AI sessions; preserve active booking/payment truth;\nroute guests to named staff, callback, WhatsApp, or approved manual operation;\nreconcile inventory and payments; retain evidence; and resume only after the\nfailed gate is revalidated and both decisions remain current.",
+      "owner": "Pilot operations owner",
+      "reviewers": [
+        "Project owner",
+        "security owner",
+        "hotel owner/manager",
+        "voice quality reviewer",
+        "support owner"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M18",
+      "title": "Two-to-three-hotel commercial validation",
+      "stage": "E",
+      "status": "planned",
+      "type": "same_wedge_commercial_validation",
+      "critical_path": true,
+      "environment": "paid_supervised_validation",
+      "provider_mode": "real_supervised",
+      "spend_class": "revenue_funded",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M17"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Onboard at most two-to-three properties matching the validated wedge, geography, language, buyer/champion, conventional inventory, and disqualifier boundary.",
+        "Preserve supervised progression, early-call review, property-specific inventory authority, arrangement 3 staff approval, payment verification, and all pause/fallback controls.",
+        "Accumulate and reconcile 500–1,000 funded live minutes across the cohort with property/provider/route cost attribution and no sample double counting.",
+        "Calculate non-negative per-property contribution at the approved expected-usage percentile using the canonical formula and reviewed revenue/cost recognition boundaries.",
+        "Require that at least two properties place a renewal, second paid cycle, or equivalent continuation order; intent, an LOI, free extension, or founder subsidy is not equivalent evidence.",
+        "Achieve average staff satisfaction of at least 4/5 using the frozen instrument/sample and disposition every material complaint.",
+        "Measure answer rate, critical-field correctness, booking/WhatsApp completion, handoff, voice, latency, failures, complaints, provider costs, contribution, onboarding time, support load, attribution, retention/continuation, and manual intervention.",
+        "Record explicit go, revise, or stop decisions for price/offer, provider route, inventory model, onboarding, support offer, language scope, and expansion readiness.",
+        "Stop expansion if any property's safety, contribution, support, complaint, inventory, provider, payment, security, or quality gate fails."
+      ],
+      "non_goals": [
+        "Expanding beyond three active properties or outside the same validated wedge.",
+        "Weakening safety, inventory, payment, tenant, voice, or support gates to obtain a commercial sample.",
+        "Treating 500–1,000 minutes, average satisfaction, or cohort contribution as a substitute for per-property evidence and complaint disposition.",
+        "Publishing retention, conversion, revenue, accuracy, uptime, security, or customer claims from incomplete or non-representative evidence.",
+        "Automatic rollout to five properties; M19 is a separate frozen-threshold decision."
+      ],
+      "security_privacy_tenant_impact": [
+        "Preserve strict organization/property isolation, provider-account and merchant binding, permissions, support grants, flags, audit, idempotency, and per-property emergency pause.",
+        "Minimize and redact cross-property reporting; broad cohort views expose only authorized aggregates and cannot reveal another property's guests, calls, payments, staff, or operational details.",
+        "Revalidate security, webhook, provider, recording/retention, inventory, payment, quota, and evidence expiry at each new property before its first supervised call.",
+        "Pause the affected property independently and pause the cohort/global route when a shared provider, security, capacity, or evidence failure makes isolation unsafe."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M18-COHORT-BOUNDARY",
+        "QG-M18-CONTRIBUTION",
+        "QG-M18-CONTINUATION",
+        "QG-M18-STAFF-SATISFACTION",
+        "QG-M18-GO-REVISE-STOP"
+      ],
+      "evidence_ids": [
+        "EVID-M18-COMMERCIAL-VALIDATION"
+      ],
+      "rollback_disable_path": "Stop adding properties, pause the affected property or shared route, return\ncalls to staff/WhatsApp/callback/manual operation, preserve and reconcile\nbooking/payment/usage evidence, revise the offer/provider/inventory/support\nmodel only through approval, and remain capped at the last accepted property\ncount until all failed gates are current.",
+      "owner": "Commercial validation and customer-success owner",
+      "reviewers": [
+        "Project owner",
+        "finance/commercial reviewer",
+        "security owner",
+        "hotel-operations reviewer",
+        "support owner"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M19",
+      "title": "Five-hotel readiness gate",
+      "stage": "E",
+      "status": "planned",
+      "type": "five_hotel_expansion_gate",
+      "critical_path": true,
+      "environment": "revenue_scale_five",
+      "provider_mode": "real_scaled",
+      "spend_class": "revenue_funded",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M18"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Require two consecutive green weeks across the frozen cohort measurement boundary before the expansion decision.",
+        "Require no unresolved critical security, booking, payment, tenant, inventory, voice, provider, legal, or support issue.",
+        "Require forecast voice utilization below 60% after adding the next property; the strict requirement is below 60%, not less than or equal to 60%.",
+        "Require documented staffed support coverage, escalation, provider/route fallback, manual operation, emergency pause, and customer communication.",
+        "Require projected cohort contribution strictly greater than zero (`> 0`) using the canonical formula, approved forecast assumptions, and explicit expected-usage percentile.",
+        "Freeze before acceptance the minimum sample and numeric safety, retention, contribution, onboarding-time, support-load, reliability, and capacity thresholds, including owners, sources, periods/strata, evidence, and revalidation triggers.",
+        "Treat any unset, unfunded, stale, rejected, or missed required threshold as a hard condition that blocks expansion.",
+        "Review each candidate property's wedge fit, inventory authority, language/profile, provider/account, staff readiness, cost cap, emergency pause, and support load before activation.",
+        "Preserve per-property isolation and pause while evaluating shared route, capacity, provider, and support risks at cohort level."
+      ],
+      "non_goals": [
+        "Activating more than five hotels, automatically activating a property after gate acceptance, or widening the selected wedge without discovery.",
+        "Weakening below 60% to an at-or-below comparison or substituting average/current utilization for the forecast after the next property.",
+        "Inventing threshold values in this roadmap contract; values must be frozen from current evidence in the M19 decision record.",
+        "Treating planned infrastructure, a second provider, revenue, or a quiet week as proof of readiness.",
+        "Duplicating the complete M16 assurance matrix; M19 consumes current assurance and revalidates exposure-specific changes."
+      ],
+      "security_privacy_tenant_impact": [
+        "Revalidate tenant/property isolation, access, RLS where applicable, provider/account/merchant binding, flags, audit, idempotency, booking overlap, payment verification, and emergency pause for each proposed property.",
+        "Review threat, capacity, quota/cost, support, backup/restore, telemetry, incident, provider, language, and shared-failure deltas caused by the next property.",
+        "Keep cohort analytics minimized and authorized; property and guest data cannot leak through metrics, support, exports, logs, or shared provider identifiers.",
+        "Stop expansion and pause affected/shared paths when any required evidence or threshold becomes stale or unsafe."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M19-GREEN-WEEKS",
+        "QG-M19-VOICE-UTILIZATION",
+        "QG-M19-CONTRIBUTION-SUPPORT",
+        "QG-M19-FROZEN-EXPANSION-THRESHOLDS",
+        "QG-M19-ACTIVATION-CAP"
+      ],
+      "evidence_ids": [
+        "EVID-M19-FIVE-HOTEL-READINESS"
+      ],
+      "rollback_disable_path": "Stop onboarding, retain the last accepted cap, pause the affected property or\nshared provider/language route, return guests to staff/WhatsApp/callback/manual\noperation, preserve and reconcile evidence, and lower active exposure when\nrequired until the failed threshold or control is revalidated.",
+      "owner": "Scale readiness and customer-success owner",
+      "reviewers": [
+        "Project owner",
+        "security/reliability reviewer",
+        "finance/commercial reviewer",
+        "support owner",
+        "hotel-operations reviewer"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M20",
+      "title": "Ten-hotel readiness gate",
+      "stage": "E",
+      "status": "planned",
+      "type": "ten_hotel_expansion_gate",
+      "critical_path": true,
+      "environment": "revenue_scale_ten",
+      "provider_mode": "real_scaled",
+      "spend_class": "revenue_funded",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M19"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Revalidate all current safety, contribution, retention, onboarding, support, reliability, capacity, inventory, provider, language, legal, and complaint evidence at the five-hotel boundary.",
+        "Freeze before acceptance the minimum sample and numeric safety, retention, contribution, onboarding-time, support-load, reliability, and capacity thresholds, including owners, sources, periods/strata, evidence, and revalidation triggers.",
+        "Treat any unset, unfunded, stale, rejected, or missed required threshold as a hard condition that blocks expansion.",
+        "Add multiple compatible web/API/worker instances only when measured utilization, concurrency, availability, deployment, or error-budget evidence requires them; preserve logical domain/audience/cookie/webhook/voice boundaries.",
+        "Add stronger database connection, pooling, replica, failover, backup, PITR, restore, or maintenance controls only when measured load/recovery evidence requires them.",
+        "Establish formal SLO, error-budget, incident, on-call/coverage, status communication, and customer-success processes at the evidence-supported level.",
+        "Add a secondary provider/route only when measured failure, contract, continuity, quality, or capacity evidence requires and funds it; accept it independently.",
+        "Maintain per-property flags, tenant isolation, inventory authority, staff coverage, support load, cost/contribution, and emergency pause before each activation.",
+        "Forecast the next-property impact and stop when reliability, support, cost, quality, capacity, or complaint thresholds would be exceeded."
+      ],
+      "non_goals": [
+        "Activating more than ten hotels or treating gate acceptance as automatic activation of hotels six through ten.",
+        "Requiring multi-instance infrastructure, database complexity, formal process breadth, or a second paid route merely because the cap increases.",
+        "Inventing numeric thresholds in this contract or weakening the frozen sample/metric definitions during the decision.",
+        "Sacrificing deterministic authority, quality, privacy, support, or contribution for utilization or growth.",
+        "Duplicating M16 assurance instead of revalidating current evidence and every topology/exposure delta."
+      ],
+      "security_privacy_tenant_impact": [
+        "Threat-model and test every new instance, database path, credential, service identity, load balancer, cache, provider route, operational role, status channel, and customer-success access boundary.",
+        "Preserve tenant/property isolation, RLS where applicable, idempotency, audit, booking overlap, payment verification, provider/account binding, secret separation, redaction, backup/PITR, and scoped pause.",
+        "Verify load distribution, session/cookie/audience isolation, webhook routing, worker/task scope, connection exhaustion, failover, stale reads, and telemetry integrity.",
+        "Keep expansion blocked when any new topology or shared dependency lacks current security, recovery, capacity, cost, support, or rollback evidence."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M20-FROZEN-EXPANSION-THRESHOLDS",
+        "QG-M20-CAPACITY-RELIABILITY",
+        "QG-M20-SUPPORT-CONTRIBUTION",
+        "QG-M20-ACTIVATION-CAP"
+      ],
+      "evidence_ids": [
+        "EVID-M20-TEN-HOTEL-READINESS"
+      ],
+      "rollback_disable_path": "Stop onboarding, retain or return to the last accepted cap/topology/route,\ndisable the affected instance/provider/property, route guests to the safe\naccepted/manual path, restore trusted data when required, preserve evidence\nand booking/payment truth, and repeat the affected threshold review before\nresuming.",
+      "owner": "Scale platform and operations owner",
+      "reviewers": [
+        "Project owner",
+        "security/reliability reviewer",
+        "database reviewer",
+        "finance/commercial reviewer",
+        "customer-success owner"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M21",
+      "title": "Twenty-hotel readiness gate",
+      "stage": "E",
+      "status": "planned",
+      "type": "twenty_hotel_expansion_gate",
+      "critical_path": true,
+      "environment": "revenue_scale_twenty",
+      "provider_mode": "real_scaled",
+      "spend_class": "revenue_funded",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M20"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Revalidate all current safety, quality, security, retention, contribution, onboarding, support, reliability, capacity, provider, inventory, legal, and complaint evidence at the ten-hotel boundary.",
+        "Freeze before acceptance the minimum sample and numeric safety, retention, contribution, onboarding-time, support-load, reliability, and capacity thresholds, including owners, sources, periods/strata, evidence, and revalidation triggers.",
+        "Treat any unset, unfunded, stale, rejected, or missed required threshold as a hard condition that blocks expansion.",
+        "Prove autoscaling and connection pooling behavior across expected/peak load, cold/warm changes, connection exhaustion, queue/backpressure, graceful degradation, failover, and scale-down without tenant/session leakage.",
+        "Strengthen disaster recovery with documented failure domains, protected backups, regular measured restore, RPO/RTO evidence, load rehearsal, recovery ownership, communications, and manual operations.",
+        "Run regular restore and load evidence at the frozen cadence, not only once at gate acceptance.",
+        "Implement cost-aware routing only among independently accepted routes and only when it preserves or improves safety, critical-field correctness, language quality, latency, transfer, privacy, support, and rollback.",
+        "Maintain formal status communication, incident/on-call coverage, support, onboarding, training, complaint handling, and customer-success capacity for the approved property count.",
+        "Require stable property/cohort retention, contribution, onboarding time, support load, reliability, capacity, provider cost, and manual-intervention evidence through the frozen sample.",
+        "Preserve per-property inventory authority, flags, emergency pause, provider/account/merchant binding, staff coverage, and activation review."
+      ],
+      "non_goals": [
+        "Activating more than twenty hotels or treating acceptance as automatic activation of hotels eleven through twenty.",
+        "Routing to a cheaper unaccepted provider/model/voice/language or weakening deterministic authority, safety, quality, privacy, or fallback to reduce cost.",
+        "Assuming autoscaling, pooling, DR, a status page, or customer-success staffing is sufficient without measured current evidence.",
+        "Inventing numeric thresholds in this contract or relaxing the frozen sample/metric definitions during expansion.",
+        "Beginning broad future modules; M22 selects one evidence-gated module at a time."
+      ],
+      "security_privacy_tenant_impact": [
+        "Threat-model autoscaling identities, images/artifacts, connection pools, caches, queues, load balancing, routing decisions, DR copies, restore access, status tooling, support roles, and cross-property analytics.",
+        "Preserve tenant/property isolation, RLS where applicable, booking/payment integrity, idempotency, audit, provider/account binding, secret separation, encryption, redaction, retention, and scoped pause through scale/failover.",
+        "Verify capacity and failover cannot cross audiences, cookies, tenants, properties, provider accounts, merchants, languages, or inventory authority.",
+        "Protect DR/backup and telemetry paths from unauthorized access, compromise, silent data loss, stale truth, or unsupported completion claims."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M21-FROZEN-EXPANSION-THRESHOLDS",
+        "QG-M21-SCALE-DR",
+        "QG-M21-SAFE-COST-ROUTING",
+        "QG-M21-STABLE-OPERATIONS",
+        "QG-M21-ACTIVATION-CAP"
+      ],
+      "evidence_ids": [
+        "EVID-M21-TWENTY-HOTEL-READINESS"
+      ],
+      "rollback_disable_path": "Stop onboarding, retain or return to the last accepted cap, topology, recovery\nmode, or provider route; disable unsafe scaling/routing or affected properties;\nrestore trusted data when required; route guests to accepted/manual fallback;\npreserve evidence and booking/payment truth; and revalidate before resuming.",
+      "owner": "Scale reliability and business-operations owner",
+      "reviewers": [
+        "Project owner",
+        "security/reliability reviewer",
+        "database/DR reviewer",
+        "finance/commercial reviewer",
+        "customer-success owner"
+      ],
+      "structured_tables": []
+    },
+    {
+      "stable_id": "M22",
+      "title": "Future-module portfolio gate",
+      "stage": "F",
+      "status": "planned",
+      "type": "future_module_portfolio_gate",
+      "critical_path": false,
+      "environment": "evidence_controlled_portfolio",
+      "provider_mode": "real_scaled",
+      "spend_class": "revenue_funded",
+      "funding_gate": null,
+      "required_dependencies": [
+        "M21"
+      ],
+      "optional_dependencies": [],
+      "scope": [
+        "Choose from evidence-backed future opportunities such as front-desk extensions, guest requests/housekeeping/maintenance/F&B/staff-task modules, or a narrowly necessary inventory integration; no list item is preselected.",
+        "Preserve shared organization, property, room, guest, reservation, staff, event, permission, and notification contracts through structured APIs/events rather than free-form agent-to-agent authority.",
+        "Record explicit continue, revise, pause, stop, or retire decisions at every cycle stage and release resources when a gate fails.",
+        "Keep the accepted StayZa brand, semantic themes, accessible mobile-first behavior, low-digital-literacy design, deterministic truth, provider adapters, audit, idempotency, tenant isolation, and human exception control."
+      ],
+      "non_goals": [
+        "Building multiple future modules simultaneously by default or treating the roadmap list as committed scope.",
+        "Starting a real integration/provider route, collecting live data, or incurring recurring spend before the module-specific gate passes.",
+        "Broad PMS/OTA/channel-manager marketplace work unless a narrowly scoped integration is required for truthful inventory in the selected wedge.",
+        "Allowing an LLM, agent, n8n, UI, provider adapter, or another module to invent or control availability, price, tax, policy, payment, booking, refund, discount, inventory, permission, or exception truth.",
+        "Reusing M16/M17/M18/M19–M21 evidence without revalidating the new module's changed exposure, users, data, authority, support, and costs.",
+        "Exceeding the currently accepted hotel cap through a module pilot or public claim."
+      ],
+      "security_privacy_tenant_impact": [
+        "Threat-model each module's new data, identities, roles, providers, webhooks, tools, files, events, exports, automations, operational authority, cross-module references, and failure/abuse paths before implementation.",
+        "Extend tenant/property scope, RLS where applicable, permissions, service audiences, idempotency, audit, encryption, redaction, retention/deletion, provider binding, and emergency pause to every new object/action.",
+        "Keep simulator, funded staging, paid pilot, and scaled data/secret boundaries distinct and fail closed when evidence, funding, provider eligibility, review, support, or rollback becomes stale.",
+        "Prevent free-form agent conversations from becoming operational integration; use versioned schemas, authenticated APIs/events, deterministic services, and reviewed human decisions."
+      ],
+      "human_external_decisions": [],
+      "quantitative_exit_gates": [
+        "QG-M22-ONE-MODULE",
+        "QG-M22-SIMULATOR-FIRST",
+        "QG-M22-FUNDED-PILOT",
+        "QG-M22-CONTROLLED-SCALE"
+      ],
+      "evidence_ids": [
+        "EVID-M22-FUTURE-MODULE-CYCLE"
+      ],
+      "rollback_disable_path": "Stop the active module at its current gate, disable its provider/routes/tools/\nflags, return to simulators or staff manual operation, preserve core booking/\npayment/inventory truth and evidence, revoke module-specific credentials and\nspend, retire unsafe data/queues per policy, and select or revise a module only\nthrough a new approved cycle.",
+      "owner": "Product portfolio owner",
+      "reviewers": [
+        "Project owner",
+        "product/commercial reviewer",
+        "architecture/security reviewer",
+        "operations/customer-success reviewer",
+        "finance reviewer"
+      ],
+      "structured_tables": []
+    }
+  ]
+}

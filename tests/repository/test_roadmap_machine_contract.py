@@ -4,6 +4,7 @@ import copy
 import hashlib
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import tempfile
@@ -20,6 +21,73 @@ from scripts.roadmap_contract import (
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SCHEMA_NAMES = ("roadmap", "quality-gates", "human-decisions", "evidence-index")
+EXPECTED_DECISION_IDS = {
+    "HUM-M1-ACCESSIBILITY",
+    "COM-M2-ICP",
+    "COM-M2-LOI",
+    "COM-D-FUNDS",
+    "LEGAL-D-ACTIVATION",
+    "PROVIDER-D-ELIGIBILITY",
+    "LEGAL-M15-N8N-LICENSE",
+    "HUM-M16-SECURITY-ACCEPTANCE",
+    "HUM-M16-GO-LIVE",
+}
+EXPECTED_PROVIDER_INSTANCE_IDS = {
+    "PROVIDER-D-ELIGIBILITY:telephony-transfer",
+    "PROVIDER-D-ELIGIBILITY:streaming-stt",
+    "PROVIDER-D-ELIGIBILITY:exact-id-llm",
+    "PROVIDER-D-ELIGIBILITY:streaming-tts",
+    "PROVIDER-D-ELIGIBILITY:whatsapp",
+    "PROVIDER-D-ELIGIBILITY:property-payment",
+}
+EXPECTED_RESERVATION_STATES = [
+    "ENQUIRY",
+    "QUOTED",
+    "HELD",
+    "PENDING_APPROVAL",
+    "PAYMENT_PENDING",
+    "CONFIRMED",
+    "CHECKED_IN",
+    "CHECKED_OUT",
+    "CANCELLED",
+    "NO_SHOW",
+    "EXPIRED",
+    "REJECTED",
+]
+EXPECTED_PAYMENT_STATES = [
+    "CREATED",
+    "PENDING",
+    "AUTHORIZED",
+    "CAPTURED",
+    "FAILED",
+    "EXPIRED",
+    "PARTIALLY_REFUNDED",
+    "REFUNDED",
+    "DISPUTED",
+]
+EXPECTED_CALL_STATES = [
+    "RINGING",
+    "CONNECTED",
+    "ACTIVE_AI",
+    "HANDOFF_REQUESTED",
+    "TRANSFERRED",
+    "COMPLETED",
+    "FAILED",
+    "ABANDONED",
+]
+EXPECTED_SECURITY_EVIDENCE_IDS = {
+    "EVID-M03-IMPORT-MALWARE-SAFETY",
+    "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+    "EVID-M09-PROMPT-TOOL-REGRESSION",
+    "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+    "EVID-M12-LLM-PROVIDER-ACTIVATION",
+    "EVID-M15-N8N-HARDENING",
+    "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+    "EVID-M16-DAST-API-SECURITY",
+    "EVID-M16-CI-TRUST-BOUNDARY",
+    "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+    "EVID-M16-RISK-ACCEPTANCE",
+}
 
 
 def load_schemas() -> dict[str, object]:
@@ -790,6 +858,346 @@ Disable.
                 "QG-INHERITED-RESTORE-RTO",
             ],
         )
+
+    def test_repository_machine_documents_are_consistent(self) -> None:
+        self.assertEqual(collect_roadmap_errors(ROOT), [])
+
+    def test_repository_catalogs_freeze_exact_boundaries_and_counts(self) -> None:
+        roadmap = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))
+        quality = json.loads((ROOT / "machine/quality-gates.json").read_text(encoding="utf-8"))
+        decisions = json.loads((ROOT / "machine/human-decisions.json").read_text(encoding="utf-8"))
+        evidence = json.loads((ROOT / "machine/evidence-index.json").read_text(encoding="utf-8"))
+        self.assertTrue(
+            all(
+                document["schema_version"] == "2.0.0"
+                for document in (roadmap, quality, decisions, evidence)
+            )
+        )
+        self.assertTrue(
+            all(
+                document["as_of_date"] == "2026-07-18"
+                for document in (roadmap, quality, decisions, evidence)
+            )
+        )
+        milestones = {record["stable_id"]: record for record in roadmap["milestones"]}
+        self.assertEqual(set(milestones), {f"M{number:02d}" for number in range(23)})
+        self.assertEqual(milestones["M00"]["status"], "accepted")
+        self.assertEqual(milestones["M01"]["status"], "awaiting_human_acceptance")
+        self.assertTrue(
+            all(milestones[f"M{number:02d}"]["status"] == "planned" for number in range(2, 23))
+        )
+        self.assertEqual(len(quality["gates"]), 94)
+        self.assertEqual(len({record["id"] for record in quality["gates"]}), 94)
+        self.assertEqual(len(evidence["evidence"]), 62)
+        self.assertEqual(len({record["id"] for record in evidence["evidence"]}), 62)
+
+    def test_human_and_machine_m02_m22_contracts_are_exactly_equal(self) -> None:
+        roadmap = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))
+        records = {record["stable_id"]: record for record in roadmap["milestones"]}
+        paths = [
+            path
+            for path in sorted((ROOT / "docs/08-roadmap/milestones").glob("MILESTONE_*.md"))
+            if 2 <= int(path.name.split("_")[1]) <= 22
+        ]
+        contracts = {
+            parsed["stable_id"]: parsed
+            for path in paths
+            for parsed in (parse_milestone_contract(path),)
+        }
+        comparable = (
+            "title",
+            "stage",
+            "status",
+            "type",
+            "critical_path",
+            "environment",
+            "provider_mode",
+            "spend_class",
+            "funding_gate",
+            "required_dependencies",
+            "optional_dependencies",
+            "scope",
+            "non_goals",
+            "security_privacy_tenant_impact",
+            "human_external_decisions",
+            "quantitative_exit_gates",
+            "evidence_ids",
+            "rollback_disable_path",
+            "owner",
+            "reviewers",
+            "structured_tables",
+        )
+        self.assertEqual(set(contracts), {f"M{number:02d}" for number in range(2, 23)})
+        for stable_id, contract in contracts.items():
+            for field in comparable:
+                with self.subTest(stable_id=stable_id, field=field):
+                    self.assertEqual(contract[field], records[stable_id][field])
+
+    def test_decisions_and_provider_instances_are_exact_and_unresolved(self) -> None:
+        document = json.loads((ROOT / "machine/human-decisions.json").read_text(encoding="utf-8"))
+        records = {record["id"]: record for record in document["decisions"]}
+        self.assertEqual(set(records), EXPECTED_DECISION_IDS)
+        provider = records["PROVIDER-D-ELIGIBILITY"]
+        instances = {record["id"]: record for record in provider["instances"]}
+        self.assertEqual(set(instances), EXPECTED_PROVIDER_INSTANCE_IDS)
+        for record in [*records.values(), *instances.values()]:
+            self.assertEqual(record["status"], "unresolved")
+            self.assertIsNone(record["expires_at"])
+            self.assertTrue(record["owner"])
+            self.assertTrue(record["approver_role"])
+            self.assertTrue(record["due_date"] or record["due_boundary"])
+            self.assertTrue(record["blocked_milestones"])
+            self.assertTrue(record["decision_wording"])
+            self.assertTrue(record["rollback_consequence"])
+            self.assertTrue(record["revalidation_triggers"])
+
+    def test_evidence_statuses_match_actual_m00_m01_and_planned_future(self) -> None:
+        document = json.loads((ROOT / "machine/evidence-index.json").read_text(encoding="utf-8"))
+        records = {record["id"]: record for record in document["evidence"]}
+        m00 = [record for record in records.values() if record["milestone_ids"] == ["M00"]]
+        m01 = [record for record in records.values() if record["milestone_ids"] == ["M01"]]
+        future = [
+            record
+            for record in records.values()
+            if record["milestone_ids"] and int(record["milestone_ids"][0][1:]) >= 2
+        ]
+        self.assertEqual(len(m00), 2)
+        self.assertTrue(all(record["status"] == "verified" for record in m00))
+        self.assertEqual(len(m01), 7)
+        self.assertEqual(sum(record["status"] == "verified" for record in m01), 6)
+        self.assertEqual(sum(record["status"] == "pending_human" for record in m01), 1)
+        self.assertEqual(len(future), 53)
+        self.assertTrue(all(record["status"] == "planned" for record in future))
+        for record in records.values():
+            if record["path"] is not None:
+                path = ROOT / record["path"]
+                self.assertTrue(path.is_file())
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), record["sha256"])
+            if record["status"] == "planned":
+                self.assertIsNone(record["path"])
+                self.assertIsNone(record["sha256"])
+
+        git_executable = shutil.which("git")
+        self.assertIsNotNone(git_executable)
+        tracked = subprocess.run(  # noqa: S603 -- resolved git executable, fixed argv
+            [
+                str(git_executable),
+                "ls-files",
+                "docs/implementation/evidence/milestone-00/*",
+                "docs/implementation/evidence/milestone-01/*",
+            ],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        substantive_paths = {
+            line for line in tracked.stdout.splitlines() if line and not line.endswith("/.gitkeep")
+        }
+        indexed_paths = {record["path"] for record in [*m00, *m01] if record["path"] is not None}
+        self.assertEqual(indexed_paths, substantive_paths)
+
+    def test_required_evidence_quality_gates_are_fail_closed(self) -> None:
+        quality = json.loads((ROOT / "machine/quality-gates.json").read_text(encoding="utf-8"))
+        gates = {record["id"]: record for record in quality["gates"]}
+        expected = {
+            "QG-M03-IMPORT-MALWARE-SAFETY": ["EVID-M03-IMPORT-MALWARE-SAFETY"],
+            "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE": [
+                "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+                "EVID-M16-DAST-API-SECURITY",
+                "EVID-M16-CI-TRUST-BOUNDARY",
+                "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+                "EVID-M16-RISK-ACCEPTANCE",
+            ],
+        }
+        for gate_id, evidence_ids in expected.items():
+            gate = gates[gate_id]
+            self.assertEqual(gate["comparator"], "all")
+            self.assertEqual(gate["threshold"]["required_evidence_ids"], evidence_ids)
+
+    def test_accepted_quality_matrix_is_mirrored_without_threshold_drift(self) -> None:
+        quality = json.loads((ROOT / "machine/quality-gates.json").read_text(encoding="utf-8"))
+        gates = {record["id"]: record for record in quality["gates"]}
+        comparator_map = {
+            "all": "all",
+            "equal": "eq",
+            "at-least": "gte",
+            "at-most": "lte",
+            "below": "lt",
+            "range": "range",
+        }
+        rows = []
+        matrix = (ROOT / "QUALITY_GATE_MATRIX.md").read_text(encoding="utf-8")
+        for line in matrix.split("## Gate governance", maxsplit=1)[0].splitlines():
+            if line.startswith("| `QG-"):
+                rows.append([cell.strip() for cell in line.strip("|").split("|")])
+        self.assertEqual(len(rows), 50)
+        for row in rows:
+            gate_id = row[0].strip("`")
+            with self.subTest(gate_id=gate_id):
+                gate = gates[gate_id]
+                self.assertEqual(gate["comparator"], comparator_map[row[1]])
+                self.assertEqual(gate["metric"], row[2])
+                self.assertEqual(
+                    gate["evidence_ids"],
+                    re.findall(r"EVID-[A-Z0-9]+(?:-[A-Z0-9]+)*", row[4]),
+                )
+                self.assertEqual(gate["source"], row[5])
+                self.assertEqual(gate["owner"], row[6])
+                self.assertIn(row[7], gate["strata"])
+                self.assertTrue(gate["minimum_sample"])
+                self.assertEqual(gate["revalidation_trigger"], row[8])
+                self.assertEqual(gate["blocking_behavior"], row[9])
+
+    def test_numeric_quality_thresholds_preserve_strict_comparators(self) -> None:
+        quality = json.loads((ROOT / "machine/quality-gates.json").read_text(encoding="utf-8"))
+        gates = {record["id"]: record for record in quality["gates"]}
+        expected = {
+            "QG-INHERITED-API-AVAILABILITY": ("gte", 99.9, "percent monthly availability"),
+            "QG-INHERITED-DASHBOARD-AVAILABILITY": (
+                "gte",
+                99.5,
+                "percent monthly availability",
+            ),
+            "QG-INHERITED-VOICE-ANSWERING-AVAILABILITY": (
+                "gte",
+                99.5,
+                "percent monthly availability",
+            ),
+            "QG-INHERITED-BACKUP-RPO": ("lte", 15, "minutes"),
+            "QG-INHERITED-RESTORE-RTO": ("lte", 4, "hours"),
+            "QG-M19-VOICE-UTILIZATION": ("lt", 60, "percent forecast utilization"),
+            "QG-M19-ACTIVATION-CAP": ("lte", 5, "active properties"),
+            "QG-M20-ACTIVATION-CAP": ("lte", 10, "active properties"),
+            "QG-M21-ACTIVATION-CAP": ("lte", 20, "active properties"),
+        }
+        for gate_id, (comparator, value, unit) in expected.items():
+            with self.subTest(gate_id=gate_id):
+                self.assertEqual(gates[gate_id]["comparator"], comparator)
+                self.assertEqual(gates[gate_id]["threshold"], {"value": value, "unit": unit})
+        self.assertIn("average at least 4.3/5", gates["QG-M13-PROFILE-QUALITY"]["metric"])
+        self.assertIn(
+            "At least 99% confirmed critical-field correctness",
+            gates["QG-M09-CRITICAL-FIELD-CORRECTNESS"]["metric"],
+        )
+        self.assertIn("70% / 85% / 100%", gates["QG-M10-USAGE-ALERTS"]["metric"])
+        profile_samples = gates["QG-M13-PROFILE-QUALITY"]["minimum_sample"]
+        self.assertEqual([sample["value"] for sample in profile_samples], [500, 100, 20])
+        transfer_samples = gates["QG-M13-TRANSFER"]["minimum_sample"]
+        self.assertEqual(transfer_samples[0]["value"], 50)
+        load_samples = gates["QG-M16-INTEGRATED-LOAD"]["minimum_sample"]
+        self.assertEqual(load_samples[0]["value"], 20)
+        self.assertEqual(
+            gates["QG-M18-COHORT-BOUNDARY"]["threshold"],
+            {
+                "minimum": 2,
+                "maximum": 3,
+                "minimum_inclusive": True,
+                "maximum_inclusive": True,
+                "unit": "same-wedge properties",
+            },
+        )
+        self.assertIn("every property", gates["QG-M18-CONTRIBUTION"]["strata"])
+
+    def test_traceability_preserves_requirements_and_exact_security_evidence(self) -> None:
+        traceability = json.loads(
+            (ROOT / "machine/requirements-traceability.json").read_text(encoding="utf-8")
+        )
+        requirement_ids = {record["id"] for record in traceability["requirements"]}
+        self.assertEqual(requirement_ids, {f"REQ-{number:03d}" for number in range(1, 22)})
+        roadmap_ids = {
+            record["milestone_id"] for record in traceability["roadmap_contract_traceability"]
+        }
+        self.assertEqual(roadmap_ids, {f"M{number:02d}" for number in range(23)})
+        security_ids = {
+            record["evidence_id"] for record in traceability["security_evidence_traceability"]
+        }
+        self.assertEqual(security_ids, EXPECTED_SECURITY_EVIDENCE_IDS)
+
+        quality = json.loads((ROOT / "machine/quality-gates.json").read_text(encoding="utf-8"))
+        decisions = json.loads((ROOT / "machine/human-decisions.json").read_text(encoding="utf-8"))
+        evidence = json.loads((ROOT / "machine/evidence-index.json").read_text(encoding="utf-8"))
+        gate_ids = {record["id"] for record in quality["gates"]}
+        decision_ids = {record["id"] for record in decisions["decisions"]}
+        decision_ids.update(
+            instance["id"] for record in decisions["decisions"] for instance in record["instances"]
+        )
+        evidence_ids = {record["id"] for record in evidence["evidence"]}
+        for family in (
+            traceability["requirements"],
+            traceability["roadmap_contract_traceability"],
+            traceability["security_evidence_traceability"],
+        ):
+            for record in family:
+                self.assertLessEqual(set(record.get("gate_ids", [])), gate_ids)
+                self.assertLessEqual(set(record.get("decision_ids", [])), decision_ids)
+                self.assertLessEqual(set(record.get("evidence_ids", [])), evidence_ids)
+
+    def test_provider_catalog_is_candidate_only_and_slice_references_resolve(self) -> None:
+        providers = json.loads((ROOT / "machine/provider-matrix.json").read_text(encoding="utf-8"))
+        self.assertEqual(providers["schema_version"], "2.0.0")
+        self.assertEqual(providers["as_of_date"], "2026-07-18")
+        self.assertEqual(providers["selection_status"], "no_production_provider_selected")
+        self.assertEqual(len(providers["providers"]), 20)
+
+        quality = json.loads((ROOT / "machine/quality-gates.json").read_text(encoding="utf-8"))
+        decisions = json.loads((ROOT / "machine/human-decisions.json").read_text(encoding="utf-8"))
+        evidence = json.loads((ROOT / "machine/evidence-index.json").read_text(encoding="utf-8"))
+        gate_ids = {record["id"] for record in quality["gates"]}
+        decision_ids = {record["id"] for record in decisions["decisions"]}
+        decision_ids.update(
+            instance["id"] for record in decisions["decisions"] for instance in record["instances"]
+        )
+        evidence_ids = {record["id"] for record in evidence["evidence"]}
+        activation_fields = (
+            "activation_owner",
+            "inr_cap",
+            "activation_expiry",
+            "quota_alert",
+            "shutoff_fallback",
+        )
+        for provider in providers["providers"]:
+            with self.subTest(provider=provider["id"]):
+                self.assertEqual(provider["lifecycle_status"], "candidate")
+                self.assertEqual(provider["selection_state"], "not_selected")
+                self.assertEqual(provider["checked_at"], "2026-07-18")
+                self.assertTrue(provider["official_sources"])
+                self.assertTrue(
+                    all(source.startswith("https://") for source in provider["official_sources"])
+                )
+                self.assertTrue(all(provider[field] for field in activation_fields))
+                self.assertLessEqual(set(provider["quality_gate_ids"]), gate_ids)
+                self.assertLessEqual(set(provider["decision_ids"]), decision_ids)
+                self.assertLessEqual(set(provider["evidence_ids"]), evidence_ids)
+        sarvam = [record for record in providers["providers"] if record["provider"] == "Sarvam"]
+        self.assertEqual(len(sarvam), 1)
+        self.assertEqual(sarvam[0]["role"], "optional_challenger")
+
+    def test_real_provider_language_and_booking_flags_default_off(self) -> None:
+        import yaml
+
+        flags = yaml.safe_load((ROOT / "machine/feature-flags.yaml").read_text(encoding="utf-8"))[
+            "flags"
+        ]
+        governed = [
+            name
+            for name in flags
+            if name.startswith("provider.")
+            or name.startswith("voice.language.")
+            or name.startswith("booking.auto_confirm")
+        ]
+        self.assertTrue(governed)
+        self.assertTrue(all(flags[name]["default"] is False for name in governed))
+        self.assertFalse(flags["voice.property.enabled"]["default"])
+
+    def test_state_lists_are_unchanged_while_guards_are_added(self) -> None:
+        states = json.loads((ROOT / "machine/state-machines.json").read_text(encoding="utf-8"))
+        self.assertEqual(states["reservation"]["states"], EXPECTED_RESERVATION_STATES)
+        self.assertEqual(states["payment"]["states"], EXPECTED_PAYMENT_STATES)
+        self.assertEqual(states["call"]["states"], EXPECTED_CALL_STATES)
+        for machine in ("reservation", "payment", "call"):
+            self.assertTrue(states[machine]["guards"])
 
 
 if __name__ == "__main__":

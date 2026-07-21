@@ -1,31 +1,212 @@
+schema_version: 2.0.0
+as_of_date: 2026-07-18
 flags:
+  voice.emergency_pause.global:
+    default: false
+    class: operational_kill_switch
+    scope: global
+    missing_behavior: pause_active
+    invalid_behavior: pause_active
+    stale_behavior: pause_active
+    effect: deny_new_ai_sessions_and_use_approved_manual_fallback
+  voice.property.enabled:
+    default: false
+    class: commercial_entitlement
+    scope: property
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    effect: false_pauses_new_ai_sessions_for_the_property
   voice.language.en_in:
     default: false
-    class: release
+    class: language_activation
+    scope: property_and_route
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    profile: en-IN
   voice.language.hi_in:
     default: false
-    class: release
+    class: language_activation
+    scope: property_and_route
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    profile: hi-IN
+  voice.language.hinglish_en_hi:
+    default: false
+    class: language_activation
+    scope: property_and_route
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    profile: hinglish-en-hi
   voice.language.te_in:
     default: false
-    class: release
+    class: language_activation
+    scope: property_and_route
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    profile: te-IN
   voice.language.mr_in:
     default: false
-    class: release
+    class: language_activation
+    scope: property_and_route
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    profile: mr-IN
   voice.language.ml_in:
     default: false
+    class: language_activation
+    scope: property_and_route
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    profile: ml-IN
+  voice.provider_route.telephony_transfer:
+    default: false
+    class: provider_route
+    scope: property_and_route
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    decision_id: PROVIDER-D-ELIGIBILITY:telephony-transfer
+  voice.provider_route.streaming_stt:
+    default: false
+    class: provider_route
+    scope: property_and_route
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    decision_id: PROVIDER-D-ELIGIBILITY:streaming-stt
+  voice.provider_route.exact_id_text_llm:
+    default: false
+    class: provider_route
+    scope: property_and_route
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    decision_id: PROVIDER-D-ELIGIBILITY:exact-id-llm
+  voice.provider_route.streaming_tts:
+    default: false
+    class: provider_route
+    scope: property_and_route
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    decision_id: PROVIDER-D-ELIGIBILITY:streaming-tts
+  voice.transfer.enabled:
+    default: false
     class: release
+    scope: property_and_staffed_destination
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    prerequisite: staffed_destination_and_fallback_verified
+  messaging.whatsapp.real_enabled:
+    default: false
+    class: provider_route
+    scope: property_and_provider_connection
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    decision_id: PROVIDER-D-ELIGIBILITY:whatsapp
+  payments.property.real_enabled:
+    default: false
+    class: provider_route
+    scope: property_and_merchant_connection
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    decision_id: PROVIDER-D-ELIGIBILITY:property-payment
+  booking.auto_confirmation.enabled:
+    default: false
+    class: release
+    scope: property_and_inventory_authority_mode
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    prerequisite: deterministic_backend_and_signed_inventory_authority
+  messaging.email.real_enabled:
+    default: false
+    class: provider_route
+    scope: property_and_provider_connection
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    note: not_an_m12_slice
+  messaging.sms.real_enabled:
+    default: false
+    class: provider_route
+    scope: property_and_provider_connection
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+    note: not_an_m12_slice
   voice.recording:
     default: false
     class: safety
+    scope: property
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
   documents.upload:
     default: false
     class: release
+    scope: property
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+  documents.ocr:
+    default: false
+    class: release
+    scope: property
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
   precheckin:
     default: false
     class: release
+    scope: property
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
   group_booking:
     default: false
     class: release
+    scope: property
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+  guest_memory:
+    default: false
+    class: release
+    scope: property
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+  pms_integration.real_enabled:
+    default: false
+    class: provider_route
+    scope: property_and_provider_connection
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
+  automation.workflow.real_enabled:
+    default: false
+    class: release
+    scope: property_and_workflow
+    missing_behavior: disabled
+    invalid_behavior: disabled
+    stale_behavior: disabled
   ai.pause:
     default: false
-    class: kill_switch
+    class: legacy_alias
+    scope: global
+    missing_behavior: no_legacy_override
+    invalid_behavior: no_legacy_override
+    stale_behavior: no_legacy_override
+    canonical_flag: voice.emergency_pause.global
+    writes_allowed: false

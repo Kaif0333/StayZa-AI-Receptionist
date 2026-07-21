@@ -1,0 +1,1400 @@
+{
+  "schema_version": "2.0.0",
+  "as_of_date": "2026-07-18",
+  "evidence": [
+    {
+      "id": "EVID-M00-ACCEPTANCE",
+      "status": "verified",
+      "path": "docs/implementation/evidence/milestone-00/ACCEPTANCE_REPORT.md",
+      "sha256": "dd0ca27c917c07ac014321d0ce1b6d21efcb71a623d45730391d29fc45f5a4a2",
+      "source": "M00 accepted responsible-human record.",
+      "verified_at": "2026-07-14",
+      "verified_by": "Responsible human / project owner",
+      "owner": "Responsible milestone evidence owner",
+      "expires_at": null,
+      "current_as_of": "2026-07-14",
+      "revalidation_triggers": [
+        "Evidence file, implementation scope, reviewed commit, or milestone status changes"
+      ],
+      "rollback_disable_consequence": "Reopen or block M00 and invoke its documented rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M00"],
+      "gate_ids": [],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M00-TESTS",
+      "status": "verified",
+      "path": "docs/implementation/evidence/milestone-00/TEST_REPORT.md",
+      "sha256": "a3fd0091e39de578ada8ca601a4d24c9626621583a857ef8908e46a7e2e272d5",
+      "source": "M00 local and exact-commit CI verification report.",
+      "verified_at": "2026-07-14",
+      "verified_by": "Platform engineering and CI reviewers",
+      "owner": "Responsible milestone evidence owner",
+      "expires_at": null,
+      "current_as_of": "2026-07-14",
+      "revalidation_triggers": [
+        "Evidence file, implementation scope, reviewed commit, or milestone status changes"
+      ],
+      "rollback_disable_consequence": "Reopen or block M00 and invoke its documented rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M00"],
+      "gate_ids": [],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M01-ACCEPTANCE",
+      "status": "pending_human",
+      "path": "docs/implementation/evidence/milestone-01/ACCEPTANCE_REPORT.md",
+      "sha256": "7f3d96651f9defe8c716f3031dc86fed71d1da87031c067bc1298e68611219de",
+      "source": "M01 acceptance request with manual accessibility and owner review still pending.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Responsible milestone evidence owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Evidence file, implementation scope, reviewed commit, or milestone status changes"
+      ],
+      "rollback_disable_consequence": "Reopen or block M01 and invoke its documented rollback/disable path.",
+      "status_reason": "Responsible-human accessibility and explicit M01 acceptance remain pending.",
+      "superseded_by": null,
+      "milestone_ids": ["M01"],
+      "gate_ids": [],
+      "decision_ids": ["HUM-M1-ACCESSIBILITY"]
+    },
+    {
+      "id": "EVID-M01-TASK-10-TESTS",
+      "status": "verified",
+      "path": "docs/implementation/evidence/milestone-01/TASK_10_TEST_REPORT.md",
+      "sha256": "10a6917a409f486008fb8eda6fc1ffb379f68a4a5a9cbf2ff65624ce18ebd177",
+      "source": "M01 authentication UI and accessibility automation report.",
+      "verified_at": "2026-07-15",
+      "verified_by": "Identity, UI, security, and CI reviewers",
+      "owner": "Responsible milestone evidence owner",
+      "expires_at": null,
+      "current_as_of": "2026-07-15",
+      "revalidation_triggers": [
+        "Evidence file, implementation scope, reviewed commit, or milestone status changes"
+      ],
+      "rollback_disable_consequence": "Reopen or block M01 and invoke its documented rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M01"],
+      "gate_ids": [],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M01-TESTS",
+      "status": "verified",
+      "path": "docs/implementation/evidence/milestone-01/TEST_REPORT.md",
+      "sha256": "70ad3c49891ca1e5658e1c3ac61e1882a0bef5e600b61533d244b065a67f3143",
+      "source": "M01 implementation, migration, security, integration, browser, and CI test report.",
+      "verified_at": "2026-07-15",
+      "verified_by": "Identity, tenancy, security, and CI reviewers",
+      "owner": "Responsible milestone evidence owner",
+      "expires_at": null,
+      "current_as_of": "2026-07-15",
+      "revalidation_triggers": [
+        "Evidence file, implementation scope, reviewed commit, or milestone status changes"
+      ],
+      "rollback_disable_consequence": "Reopen or block M01 and invoke its documented rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M01"],
+      "gate_ids": [],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M01-API-EXAMPLES",
+      "status": "verified",
+      "path": "docs/implementation/evidence/milestone-01/api-examples.md",
+      "sha256": "2f6b9b0d9bcc07b7011a3fea2c39119fba59d0dc033561e96c246dd87a8f381b",
+      "source": "Redacted M01 API behavior examples.",
+      "verified_at": "2026-07-15",
+      "verified_by": "API and security reviewers",
+      "owner": "Responsible milestone evidence owner",
+      "expires_at": null,
+      "current_as_of": "2026-07-15",
+      "revalidation_triggers": [
+        "Evidence file, implementation scope, reviewed commit, or milestone status changes"
+      ],
+      "rollback_disable_consequence": "Reopen or block M01 and invoke its documented rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M01"],
+      "gate_ids": [],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M01-DATA-MODEL",
+      "status": "verified",
+      "path": "docs/implementation/evidence/milestone-01/auth-tenancy.dbml",
+      "sha256": "4866c052c1f0583e8d5a3284b12e5a07c46c3bb57d4b9a5e2718ee2bebc7f669",
+      "source": "M01 authentication, tenant, membership, support, and audit data model.",
+      "verified_at": "2026-07-15",
+      "verified_by": "Database and tenancy reviewers",
+      "owner": "Responsible milestone evidence owner",
+      "expires_at": null,
+      "current_as_of": "2026-07-15",
+      "revalidation_triggers": [
+        "Evidence file, implementation scope, reviewed commit, or milestone status changes"
+      ],
+      "rollback_disable_consequence": "Reopen or block M01 and invoke its documented rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M01"],
+      "gate_ids": [],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M01-ROLLBACK",
+      "status": "verified",
+      "path": "docs/implementation/evidence/milestone-01/rollback-report.md",
+      "sha256": "988407247b213425fc55d836c5f666887bb05fad0bcb4bd81608b1c9e9f88377",
+      "source": "M01 local migration rollback and reapply evidence.",
+      "verified_at": "2026-07-15",
+      "verified_by": "Database and operations reviewers",
+      "owner": "Responsible milestone evidence owner",
+      "expires_at": null,
+      "current_as_of": "2026-07-15",
+      "revalidation_triggers": [
+        "Evidence file, implementation scope, reviewed commit, or milestone status changes"
+      ],
+      "rollback_disable_consequence": "Reopen or block M01 and invoke its documented rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M01"],
+      "gate_ids": [],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M01-SECURITY-MATRIX",
+      "status": "verified",
+      "path": "docs/implementation/evidence/milestone-01/security-matrix.md",
+      "sha256": "c82e6c66ffe48c5500a449e578bbdeb94939e201f032c8d7a01278e2d4d170d3",
+      "source": "M01 security and tenant-boundary verification matrix.",
+      "verified_at": "2026-07-15",
+      "verified_by": "Security reviewer",
+      "owner": "Responsible milestone evidence owner",
+      "expires_at": null,
+      "current_as_of": "2026-07-15",
+      "revalidation_triggers": [
+        "Evidence file, implementation scope, reviewed commit, or milestone status changes"
+      ],
+      "rollback_disable_consequence": "Reopen or block M01 and invoke its documented rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M01"],
+      "gate_ids": [],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M02-DISCOVERY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M02 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and commercial owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M02 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M02"],
+      "gate_ids": ["QG-M02-DISCOVERY-SAMPLE"],
+      "decision_ids": ["COM-M2-ICP"]
+    },
+    {
+      "id": "EVID-M02-LOI",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M02 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and commercial owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M02 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M02"],
+      "gate_ids": ["QG-M02-LOI-SAMPLE"],
+      "decision_ids": ["COM-M2-LOI"]
+    },
+    {
+      "id": "EVID-M02-PUBLIC-EXPERIENCE",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M02 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and commercial owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M02 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M02"],
+      "gate_ids": ["QG-M02-WEB-PERFORMANCE"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M02-LEAD-SECURITY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M02 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and commercial owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M02 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M02"],
+      "gate_ids": ["QG-M02-LEAD-CONTROL"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M02-BRAND-ACCESSIBILITY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M02 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and commercial owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M02 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M02"],
+      "gate_ids": ["QG-M02-ACCESSIBILITY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M03-CONFIGURATION",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M03 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and backend engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M03 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M03"],
+      "gate_ids": ["QG-M03-CONFIGURATION-INTEGRITY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M03-IMPORT-MALWARE-SAFETY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M03 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and backend engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M03 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M03"],
+      "gate_ids": ["QG-M03-IMPORT-MALWARE-SAFETY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M03-RECOVERY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M03 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and backend engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M03 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M03"],
+      "gate_ids": ["QG-M03-CROSS-TENANT-DENIAL"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M04-AVAILABILITY-QUOTATION",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M04 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Booking-domain engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M04 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M04"],
+      "gate_ids": ["QG-M04-AVAILABILITY-TRUTH", "QG-M04-QUOTE-TRUTH"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M04-INVENTORY-AUTHORITY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M04 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Booking-domain engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M04 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M04"],
+      "gate_ids": [],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M04-TENANT-TIMEZONE",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M04 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Booking-domain engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M04 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M04"],
+      "gate_ids": ["QG-M04-TIMEZONE-TENANCY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M05-BOOKING-INTEGRITY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M05 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Booking-domain engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M05 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M05"],
+      "gate_ids": ["QG-M05-ZERO-ALLOCATION-OVERLAP"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M05-IDEMPOTENCY-OUTBOX",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M05 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Booking-domain engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M05 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M05"],
+      "gate_ids": [
+        "QG-M05-IDEMPOTENT-STATE-TRANSITIONS",
+        "QG-M05-OUTBOX-RECOVERY"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M05-TENANT-RECOVERY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M05 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Booking-domain engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M05 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M05"],
+      "gate_ids": ["QG-M05-TENANT-DEGRADED-OPERATION"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M06-USABILITY-WORKSPACE",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M06 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and frontend engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M06 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M06"],
+      "gate_ids": ["QG-M06-PRIMARY-ROOM-VIEW"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M06-ACCESSIBILITY-THEMES",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M06 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and frontend engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M06 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M06"],
+      "gate_ids": ["QG-M06-ACCESSIBILITY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M06-MOBILE-DEGRADED",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M06 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and frontend engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M06 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M06"],
+      "gate_ids": ["QG-M06-MOBILE-RECOVERY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M06-PERMISSION-ADMIN",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M06 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and frontend engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M06 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M06"],
+      "gate_ids": ["QG-M06-PERMISSION-TENANCY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M07 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Payments and guest-experience engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M07 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M07"],
+      "gate_ids": [
+        "QG-M07-TENANT-IDEMPOTENCY",
+        "QG-M07-WEBHOOK-SAFETY",
+        "QG-M07-ZERO-UNVERIFIED-CONFIRMATION"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M07-PAYMENT-BOOKING-INTEGRITY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M07 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Payments and guest-experience engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M07 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M07"],
+      "gate_ids": [
+        "QG-M07-TENANT-IDEMPOTENCY",
+        "QG-M07-ZERO-UNVERIFIED-CONFIRMATION"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M07-MOBILE-BOOKING",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M07 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Payments and guest-experience engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M07 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M07"],
+      "gate_ids": ["QG-M07-MOBILE-BOOKING-RECOVERY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M08-MESSAGING-CONTRACT",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M08 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Messaging engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M08 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M08"],
+      "gate_ids": ["QG-M08-DELIVERY-IDEMPOTENCY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M08-CONSENT-DELIVERY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M08 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Messaging engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M08 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M08"],
+      "gate_ids": ["QG-M08-CONSENT-OPTOUT", "QG-M08-FALLBACK-RECOVERY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M08-PRIVACY-TENANCY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M08 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Messaging engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M08 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M08"],
+      "gate_ids": ["QG-M08-TENANT-RETENTION"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M09-PROMPT-TOOL-REGRESSION",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M09 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Voice AI engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M09 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M09"],
+      "gate_ids": [
+        "QG-M09-PROMPT-TOOL-SAFETY",
+        "QG-M09-ZERO-UNAUTHORIZED-TRUTH"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M09-VOICE-RUNTIME",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M09 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Voice AI engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M09 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M09"],
+      "gate_ids": [
+        "QG-M09-CRITICAL-FIELD-CORRECTNESS",
+        "QG-M09-ZERO-UNAUTHORIZED-TRUTH"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M09-EVALUATION-HARNESS",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M09 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Voice AI engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M09 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M09"],
+      "gate_ids": [
+        "QG-M09-CRITICAL-FIELD-CORRECTNESS",
+        "QG-M09-SYNTHETIC-LATENCY"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M09-PROVIDER-FAILURE-SIMULATION",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M09 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Voice AI engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M09 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M09"],
+      "gate_ids": ["QG-M09-FALLBACK-INTEGRITY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M10-USAGE-COST",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M10 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Billing and FinOps engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M10 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M10"],
+      "gate_ids": ["QG-M10-USAGE-IMMUTABILITY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M10-QUOTA-ACTIVE-CALL",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M10 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Billing and FinOps engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M10 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M10"],
+      "gate_ids": ["QG-M10-ACTIVE-CALL-PROTECTION", "QG-M10-USAGE-ALERTS"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M10-PLANS-PLATFORM-BILLING",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M10 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Billing and FinOps engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M10 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M10"],
+      "gate_ids": ["QG-M10-BILLING-SEPARATION"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M10-CONTRIBUTION-RECONCILIATION",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M10 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Billing and FinOps engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M10 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M10"],
+      "gate_ids": ["QG-M10-CONTRIBUTION-RECONCILIATION"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M11-STAGING-ENTRY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M11 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Platform and reliability engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M11 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M11"],
+      "gate_ids": ["QG-M11-STAGE-D-ENTRY", "QG-M11-ZERO-LIVE-DATA"],
+      "decision_ids": ["COM-D-FUNDS", "LEGAL-D-ACTIVATION"]
+    },
+    {
+      "id": "EVID-M11-DEPLOYMENT-RECOVERY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M11 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Platform and reliability engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M11 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M11"],
+      "gate_ids": ["QG-M11-RECOVERY"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M11-CAPACITY-OBSERVABILITY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M11 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Platform and reliability engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M11 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M11"],
+      "gate_ids": ["QG-M11-CAPACITY-COST"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M12 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Provider integration engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M12 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M12"],
+      "gate_ids": [
+        "QG-M12-BOUNDED-PRIMARY-ROUTE",
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-WEBHOOK-REAL-SLICE"
+      ],
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:property-payment",
+        "PROVIDER-D-ELIGIBILITY:telephony-transfer",
+        "PROVIDER-D-ELIGIBILITY:whatsapp"
+      ]
+    },
+    {
+      "id": "EVID-M12-LLM-PROVIDER-ACTIVATION",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M12 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Provider integration engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M12 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M12"],
+      "gate_ids": [
+        "QG-M12-BOUNDED-PRIMARY-ROUTE",
+        "QG-M12-LLM-ACTIVATION",
+        "QG-M12-SLICE-INDEPENDENCE"
+      ],
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:exact-id-llm"
+      ]
+    },
+    {
+      "id": "EVID-M13-TELEPHONE-PROFILES",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M13 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Voice quality and localization owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M13 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M13"],
+      "gate_ids": [
+        "QG-M13-DISABLED-BY-DEFAULT",
+        "QG-M13-PROFILE-QUALITY",
+        "QG-M13-TELEPHONE-ROUTE"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M13-HUMAN-TRANSFER",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M13 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Voice quality and localization owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M13 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M13"],
+      "gate_ids": ["QG-M13-TRANSFER"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M14-INSIGHTS-BILLING",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M14 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product operations and billing engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M14 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M14"],
+      "gate_ids": ["QG-M14-INSIGHT-RECONCILIATION"],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M14-OPERATIONAL-ADMIN",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M14 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product operations and billing engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M14 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M14"],
+      "gate_ids": [
+        "QG-M14-ACCESSIBLE-OPERATIONS",
+        "QG-M14-NO-UNAUTHORIZED-ACTIVATION",
+        "QG-M14-PERMISSION-TENANCY"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M15-N8N-HARDENING",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M15 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Automation and platform engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M15 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M15"],
+      "gate_ids": [
+        "QG-M15-HARDENING",
+        "QG-M15-MANUAL-FALLBACK",
+        "QG-M15-NON-AUTHORITY",
+        "QG-M15-QUEUE-BY-EVIDENCE"
+      ],
+      "decision_ids": ["LEGAL-M15-N8N-LICENSE"]
+    },
+    {
+      "id": "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M16 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Production-readiness and security owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M16 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M16"],
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"]
+    },
+    {
+      "id": "EVID-M16-DAST-API-SECURITY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M16 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Production-readiness and security owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M16 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M16"],
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"]
+    },
+    {
+      "id": "EVID-M16-CI-TRUST-BOUNDARY",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M16 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Production-readiness and security owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M16 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M16"],
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"]
+    },
+    {
+      "id": "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M16 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Production-readiness and security owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M16 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M16"],
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"]
+    },
+    {
+      "id": "EVID-M16-RISK-ACCEPTANCE",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M16 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Production-readiness and security owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M16 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M16"],
+      "gate_ids": [
+        "QG-INHERITED-API-AVAILABILITY",
+        "QG-INHERITED-BACKUP-RPO",
+        "QG-INHERITED-DASHBOARD-AVAILABILITY",
+        "QG-INHERITED-RESTORE-RTO",
+        "QG-INHERITED-VOICE-ANSWERING-AVAILABILITY",
+        "QG-M16-ACCESSIBILITY-CLIENTS",
+        "QG-M16-DECISION-SEPARATION",
+        "QG-M16-INTEGRATED-LOAD",
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "QG-M16-RESTORE-OPERATIONS"
+      ],
+      "decision_ids": ["HUM-M16-GO-LIVE", "HUM-M16-SECURITY-ACCEPTANCE"]
+    },
+    {
+      "id": "EVID-M17-PAID-SUPERVISED-PILOT",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M17 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Pilot operations owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M17 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M17"],
+      "gate_ids": [
+        "QG-M17-INVENTORY-AUTHORITY",
+        "QG-M17-PAUSE-RECOVERY",
+        "QG-M17-PILOT-BOUNDARY",
+        "QG-M17-SUPERVISED-PROGRESSION"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M18-COMMERCIAL-VALIDATION",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M18 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Commercial validation and customer-success owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M18 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M18"],
+      "gate_ids": [
+        "QG-M18-COHORT-BOUNDARY",
+        "QG-M18-CONTINUATION",
+        "QG-M18-CONTRIBUTION",
+        "QG-M18-GO-REVISE-STOP",
+        "QG-M18-STAFF-SATISFACTION"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M19-FIVE-HOTEL-READINESS",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M19 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Scale readiness and customer-success owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M19 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M19"],
+      "gate_ids": [
+        "QG-M19-ACTIVATION-CAP",
+        "QG-M19-CONTRIBUTION-SUPPORT",
+        "QG-M19-FROZEN-EXPANSION-THRESHOLDS",
+        "QG-M19-GREEN-WEEKS",
+        "QG-M19-VOICE-UTILIZATION"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M20-TEN-HOTEL-READINESS",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M20 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Scale platform and operations owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M20 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M20"],
+      "gate_ids": [
+        "QG-M20-ACTIVATION-CAP",
+        "QG-M20-CAPACITY-RELIABILITY",
+        "QG-M20-FROZEN-EXPANSION-THRESHOLDS",
+        "QG-M20-SUPPORT-CONTRIBUTION"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M21-TWENTY-HOTEL-READINESS",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M21 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Scale reliability and business-operations owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M21 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M21"],
+      "gate_ids": [
+        "QG-M21-ACTIVATION-CAP",
+        "QG-M21-FROZEN-EXPANSION-THRESHOLDS",
+        "QG-M21-SAFE-COST-ROUTING",
+        "QG-M21-SCALE-DR",
+        "QG-M21-STABLE-OPERATIONS"
+      ],
+      "decision_ids": []
+    },
+    {
+      "id": "EVID-M22-FUTURE-MODULE-CYCLE",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned evidence required by M22 contract; no completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product portfolio owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Milestone scope, gate, decision, evidence method, implementation, or authoritative contract changes"
+      ],
+      "rollback_disable_consequence": "Keep M22 planned or blocked and invoke its rollback/disable path.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M22"],
+      "gate_ids": [
+        "QG-M22-CONTROLLED-SCALE",
+        "QG-M22-FUNDED-PILOT",
+        "QG-M22-ONE-MODULE",
+        "QG-M22-SIMULATOR-FIRST"
+      ],
+      "decision_ids": []
+    }
+  ]
+}

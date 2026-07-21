@@ -1,149 +1,969 @@
-[
-  {
-    "id": "REQ-001",
-    "requirement": "Tenant isolation",
-    "milestone": "Milestone 1",
-    "area": "services/backend",
-    "verification": "Security tenant tests"
-  },
-  {
-    "id": "REQ-002",
-    "requirement": "Ten rooms create ten cards",
-    "milestone": "Milestone 3",
-    "area": "onboarding/rooms",
-    "verification": "Bulk room integration + UI test"
-  },
-  {
-    "id": "REQ-003",
-    "requirement": "No overlapping allocations",
-    "milestone": "Milestone 5",
-    "area": "bookings/database",
-    "verification": "Concurrency/exclusion tests"
-  },
-  {
-    "id": "REQ-004",
-    "requirement": "Verified online payment only",
-    "milestone": "Milestone 6",
-    "area": "payments",
-    "verification": "Webhook/signature/idempotency tests"
-  },
-  {
-    "id": "REQ-005",
-    "requirement": "Separate platform billing",
-    "milestone": "Milestone 6",
-    "area": "billing/payments",
-    "verification": "Merchant-context tests"
-  },
-  {
-    "id": "REQ-006",
-    "requirement": "Three modes",
-    "milestone": "Milestone 7",
-    "area": "apps/packages/ui",
-    "verification": "Visual/accessibility tests"
-  },
-  {
-    "id": "REQ-007",
-    "requirement": "Typed voice tools",
-    "milestone": "Milestone 8",
-    "area": "voice-agent/backend",
-    "verification": "Contract tests"
-  },
-  {
-    "id": "REQ-008",
-    "requirement": "Critical field confirmation",
-    "milestone": "Milestone 9",
-    "area": "voice flows/evals",
-    "verification": "Audio conversation tests"
-  },
-  {
-    "id": "REQ-009",
-    "requirement": "Human fallback",
-    "milestone": "Milestone 10",
-    "area": "telephony/handoffs",
-    "verification": "Transfer/fallback e2e"
-  },
-  {
-    "id": "REQ-010",
-    "requirement": "Minimal WhatsApp booking",
-    "milestone": "Milestone 11",
-    "area": "messaging/guest web",
-    "verification": "Mobile e2e"
-  },
-  {
-    "id": "REQ-011",
-    "requirement": "n8n safety boundary",
-    "milestone": "Milestone 12",
-    "area": "automation",
-    "verification": "No DB credential/write tests"
-  },
-  {
-    "id": "REQ-012",
-    "requirement": "Usage not cutting active calls",
-    "milestone": "Milestone 13",
-    "area": "billing/voice",
-    "verification": "Threshold integration test"
-  },
-  {
-    "id": "REQ-013",
-    "requirement": "20 concurrent calls",
-    "milestone": "Milestone 14",
-    "area": "voice/infra",
-    "verification": "Load test"
-  },
-  {
-    "id": "REQ-014",
-    "requirement": "Backup restore",
-    "milestone": "Milestone 14",
-    "area": "infra/database",
-    "verification": "Restore evidence"
-  },
-  {
-    "id": "REQ-015",
-    "requirement": "Native voice approval",
-    "milestone": "Milestone 15",
-    "area": "voice eval",
-    "verification": "Human benchmark report"
-  },
-  {
-    "id": "REQ-016",
-    "requirement": "Secure authentication and revocable sessions",
-    "milestone": "Milestone 1",
-    "area": "services/backend/auth",
-    "verification": "Unit, Redis/PostgreSQL integration, replay, recovery, and expiry tests"
-  },
-  {
-    "id": "REQ-017",
-    "requirement": "MFA and application/admin audience separation",
-    "milestone": "Milestone 1",
-    "area": "services/backend/auth/mfa",
-    "verification": "Encrypted MFA, recovery-code, audience, and internal-session tests"
-  },
-  {
-    "id": "REQ-018",
-    "requirement": "Permission-based tenant RBAC",
-    "milestone": "Milestone 1",
-    "area": "services/backend/tenancy",
-    "verification": "Permission catalog, property scope, escalation, and cross-tenant tests"
-  },
-  {
-    "id": "REQ-019",
-    "requirement": "Time-bounded support access",
-    "milestone": "Milestone 1",
-    "area": "services/backend/support",
-    "verification": "No/future/expired/revoked/wrong-scope and concurrent idempotency tests"
-  },
-  {
-    "id": "REQ-020",
-    "requirement": "Append-only redacted audit evidence",
-    "milestone": "Milestone 1",
-    "area": "services/backend/audit",
-    "verification": "Redaction, tenant visibility, direct SQL mutation, and migration tests"
-  },
-  {
-    "id": "REQ-021",
-    "requirement": "Deterministic OpenAPI and typed cookie client",
-    "milestone": "Milestone 1",
-    "area": "docs/api and packages/api-client",
-    "verification": "Regeneration, schema/catalog drift, credentials, CSRF, ID, abort, and storage tests"
-  }
-]
+{
+  "schema_version": "2.0.0",
+  "as_of_date": "2026-07-18",
+  "authority": "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "requirement": "Tenant isolation",
+      "milestone_ids": ["M01", "M16", "M17"],
+      "area": "services/backend",
+      "verification": "Security tenant tests",
+      "gate_ids": [
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "QG-M17-PILOT-BOUNDARY"
+      ],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE", "HUM-M16-GO-LIVE"],
+      "evidence_ids": [
+        "EVID-M01-SECURITY-MATRIX",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-RISK-ACCEPTANCE",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "implemented",
+      "evidence_state": "pending_human"
+    },
+    {
+      "id": "REQ-002",
+      "requirement": "Ten rooms create ten cards",
+      "milestone_ids": ["M03", "M06"],
+      "area": "onboarding/rooms",
+      "verification": "Bulk room integration + UI test",
+      "gate_ids": [
+        "QG-M03-CONFIGURATION-INTEGRITY",
+        "QG-M06-PRIMARY-ROOM-VIEW"
+      ],
+      "decision_ids": [],
+      "evidence_ids": [
+        "EVID-M03-CONFIGURATION",
+        "EVID-M06-USABILITY-WORKSPACE"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-003",
+      "requirement": "No overlapping allocations",
+      "milestone_ids": ["M05", "M16", "M17"],
+      "area": "bookings/database",
+      "verification": "Concurrency/exclusion tests",
+      "gate_ids": [
+        "QG-M05-ZERO-ALLOCATION-OVERLAP",
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "QG-M17-INVENTORY-AUTHORITY"
+      ],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE", "HUM-M16-GO-LIVE"],
+      "evidence_ids": [
+        "EVID-M05-BOOKING-INTEGRITY",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-RISK-ACCEPTANCE",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-004",
+      "requirement": "Verified online payment only",
+      "milestone_ids": ["M07", "M12", "M16", "M17"],
+      "area": "payments",
+      "verification": "Webhook/signature/idempotency tests",
+      "gate_ids": [
+        "QG-M07-WEBHOOK-SAFETY",
+        "QG-M07-ZERO-UNVERIFIED-CONFIRMATION",
+        "QG-M12-WEBHOOK-REAL-SLICE",
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "QG-M17-SUPERVISED-PROGRESSION"
+      ],
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:property-payment",
+        "HUM-M16-SECURITY-ACCEPTANCE",
+        "HUM-M16-GO-LIVE"
+      ],
+      "evidence_ids": [
+        "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+        "EVID-M07-PAYMENT-BOOKING-INTEGRITY",
+        "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-RISK-ACCEPTANCE",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-005",
+      "requirement": "Separate platform billing",
+      "milestone_ids": ["M10", "M16", "M17"],
+      "area": "billing/payments",
+      "verification": "Merchant-context tests",
+      "gate_ids": [
+        "QG-M10-BILLING-SEPARATION",
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "QG-M17-PILOT-BOUNDARY"
+      ],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE", "HUM-M16-GO-LIVE"],
+      "evidence_ids": [
+        "EVID-M10-PLANS-PLATFORM-BILLING",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-RISK-ACCEPTANCE",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-006",
+      "requirement": "Three modes",
+      "milestone_ids": ["M02", "M06", "M16"],
+      "area": "apps/packages/ui",
+      "verification": "Visual/accessibility tests",
+      "gate_ids": [
+        "QG-M02-ACCESSIBILITY",
+        "QG-M06-ACCESSIBILITY",
+        "QG-M16-ACCESSIBILITY-CLIENTS"
+      ],
+      "decision_ids": ["HUM-M1-ACCESSIBILITY", "HUM-M16-SECURITY-ACCEPTANCE"],
+      "evidence_ids": [
+        "EVID-M02-BRAND-ACCESSIBILITY",
+        "EVID-M06-ACCESSIBILITY-THEMES",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-007",
+      "requirement": "Typed voice tools",
+      "milestone_ids": ["M09", "M12", "M13"],
+      "area": "voice-agent/backend",
+      "verification": "Contract tests",
+      "gate_ids": [
+        "QG-M09-PROMPT-TOOL-SAFETY",
+        "QG-M12-LLM-ACTIVATION",
+        "QG-M13-PROFILE-QUALITY",
+        "QG-M13-TELEPHONE-ROUTE"
+      ],
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:exact-id-llm"
+      ],
+      "evidence_ids": [
+        "EVID-M09-PROMPT-TOOL-REGRESSION",
+        "EVID-M12-LLM-PROVIDER-ACTIVATION",
+        "EVID-M13-TELEPHONE-PROFILES"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-008",
+      "requirement": "Critical field confirmation",
+      "milestone_ids": ["M09", "M13", "M17"],
+      "area": "voice flows/evals",
+      "verification": "Audio conversation tests",
+      "gate_ids": [
+        "QG-M09-CRITICAL-FIELD-CORRECTNESS",
+        "QG-M13-PROFILE-QUALITY",
+        "QG-M17-SUPERVISED-PROGRESSION"
+      ],
+      "decision_ids": ["HUM-M16-GO-LIVE"],
+      "evidence_ids": [
+        "EVID-M09-EVALUATION-HARNESS",
+        "EVID-M13-TELEPHONE-PROFILES",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-009",
+      "requirement": "Human fallback",
+      "milestone_ids": ["M09", "M12", "M13", "M17"],
+      "area": "telephony/handoffs",
+      "verification": "Transfer/fallback e2e",
+      "gate_ids": [
+        "QG-M09-FALLBACK-INTEGRITY",
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M13-TRANSFER",
+        "QG-M17-PAUSE-RECOVERY"
+      ],
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:telephony-transfer",
+        "HUM-M16-SECURITY-ACCEPTANCE",
+        "HUM-M16-GO-LIVE"
+      ],
+      "evidence_ids": [
+        "EVID-M09-PROVIDER-FAILURE-SIMULATION",
+        "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+        "EVID-M13-HUMAN-TRANSFER",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-010",
+      "requirement": "Minimal WhatsApp booking",
+      "milestone_ids": ["M08", "M12", "M17"],
+      "area": "messaging/guest web",
+      "verification": "Mobile e2e",
+      "gate_ids": [
+        "QG-M08-DELIVERY-IDEMPOTENCY",
+        "QG-M08-CONSENT-OPTOUT",
+        "QG-M08-FALLBACK-RECOVERY",
+        "QG-M12-WEBHOOK-REAL-SLICE",
+        "QG-M17-PAUSE-RECOVERY"
+      ],
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:whatsapp",
+        "HUM-M16-GO-LIVE"
+      ],
+      "evidence_ids": [
+        "EVID-M08-MESSAGING-CONTRACT",
+        "EVID-M08-CONSENT-DELIVERY",
+        "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-011",
+      "requirement": "n8n safety boundary",
+      "milestone_ids": ["M15", "M16"],
+      "area": "automation",
+      "verification": "No DB credential/write tests",
+      "gate_ids": [
+        "QG-M15-NON-AUTHORITY",
+        "QG-M15-HARDENING",
+        "QG-M15-MANUAL-FALLBACK",
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"
+      ],
+      "decision_ids": ["LEGAL-M15-N8N-LICENSE", "HUM-M16-SECURITY-ACCEPTANCE"],
+      "evidence_ids": [
+        "EVID-M15-N8N-HARDENING",
+        "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "EVID-M16-CI-TRUST-BOUNDARY",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-012",
+      "requirement": "Usage not cutting active calls",
+      "milestone_ids": ["M10", "M17"],
+      "area": "billing/voice",
+      "verification": "Threshold integration test",
+      "gate_ids": [
+        "QG-M10-USAGE-ALERTS",
+        "QG-M10-ACTIVE-CALL-PROTECTION",
+        "QG-M17-PILOT-BOUNDARY"
+      ],
+      "decision_ids": ["HUM-M16-GO-LIVE"],
+      "evidence_ids": [
+        "EVID-M10-QUOTA-ACTIVE-CALL",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-013",
+      "requirement": "20 concurrent calls",
+      "milestone_ids": ["M16"],
+      "area": "voice/infra",
+      "verification": "Load test",
+      "gate_ids": [
+        "QG-M16-INTEGRATED-LOAD",
+        "QG-INHERITED-VOICE-ANSWERING-AVAILABILITY"
+      ],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "evidence_ids": [
+        "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-014",
+      "requirement": "Backup restore",
+      "milestone_ids": ["M11", "M16"],
+      "area": "infra/database",
+      "verification": "Restore evidence",
+      "gate_ids": [
+        "QG-M11-RECOVERY",
+        "QG-INHERITED-BACKUP-RPO",
+        "QG-INHERITED-RESTORE-RTO",
+        "QG-M16-RESTORE-OPERATIONS"
+      ],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "evidence_ids": [
+        "EVID-M11-DEPLOYMENT-RECOVERY",
+        "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-015",
+      "requirement": "Native voice approval",
+      "milestone_ids": ["M13", "M16", "M17"],
+      "area": "voice eval",
+      "verification": "Human benchmark report",
+      "gate_ids": [
+        "QG-M13-PROFILE-QUALITY",
+        "QG-M13-DISABLED-BY-DEFAULT",
+        "QG-INHERITED-VOICE-ANSWERING-AVAILABILITY",
+        "QG-M17-SUPERVISED-PROGRESSION"
+      ],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE", "HUM-M16-GO-LIVE"],
+      "evidence_ids": [
+        "EVID-M13-TELEPHONE-PROFILES",
+        "EVID-M16-RISK-ACCEPTANCE",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "id": "REQ-016",
+      "requirement": "Secure authentication and revocable sessions",
+      "milestone_ids": ["M01", "M16"],
+      "area": "services/backend/auth",
+      "verification": "Unit, Redis/PostgreSQL integration, replay, recovery, and expiry tests",
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "evidence_ids": [
+        "EVID-M01-TESTS",
+        "EVID-M01-SECURITY-MATRIX",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "implementation_state": "implemented",
+      "evidence_state": "pending_human"
+    },
+    {
+      "id": "REQ-017",
+      "requirement": "MFA and application/admin audience separation",
+      "milestone_ids": ["M01", "M16"],
+      "area": "services/backend/auth/mfa",
+      "verification": "Encrypted MFA, recovery-code, audience, and internal-session tests",
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "evidence_ids": [
+        "EVID-M01-TESTS",
+        "EVID-M01-DATA-MODEL",
+        "EVID-M01-SECURITY-MATRIX",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "implementation_state": "implemented",
+      "evidence_state": "pending_human"
+    },
+    {
+      "id": "REQ-018",
+      "requirement": "Permission-based tenant RBAC",
+      "milestone_ids": ["M01", "M16", "M17"],
+      "area": "services/backend/tenancy",
+      "verification": "Permission catalog, property scope, escalation, and cross-tenant tests",
+      "gate_ids": [
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "QG-M17-PILOT-BOUNDARY"
+      ],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE", "HUM-M16-GO-LIVE"],
+      "evidence_ids": [
+        "EVID-M01-TESTS",
+        "EVID-M01-SECURITY-MATRIX",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-RISK-ACCEPTANCE",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "implemented",
+      "evidence_state": "pending_human"
+    },
+    {
+      "id": "REQ-019",
+      "requirement": "Time-bounded support access",
+      "milestone_ids": ["M01", "M16", "M17"],
+      "area": "services/backend/support",
+      "verification": "No/future/expired/revoked/wrong-scope and concurrent idempotency tests",
+      "gate_ids": [
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "QG-M17-PILOT-BOUNDARY"
+      ],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE", "HUM-M16-GO-LIVE"],
+      "evidence_ids": [
+        "EVID-M01-TESTS",
+        "EVID-M01-SECURITY-MATRIX",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-RISK-ACCEPTANCE",
+        "EVID-M17-PAID-SUPERVISED-PILOT"
+      ],
+      "implementation_state": "implemented",
+      "evidence_state": "pending_human"
+    },
+    {
+      "id": "REQ-020",
+      "requirement": "Append-only redacted audit evidence",
+      "milestone_ids": ["M01", "M16"],
+      "area": "services/backend/audit",
+      "verification": "Redaction, tenant visibility, direct SQL mutation, and migration tests",
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "evidence_ids": [
+        "EVID-M01-TASK-10-TESTS",
+        "EVID-M01-TESTS",
+        "EVID-M01-DATA-MODEL",
+        "EVID-M01-SECURITY-MATRIX",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "implementation_state": "implemented",
+      "evidence_state": "pending_human",
+      "revalidation_scope": "Every applicable milestone and material audit-boundary change."
+    },
+    {
+      "id": "REQ-021",
+      "requirement": "Deterministic OpenAPI and typed cookie client",
+      "milestone_ids": ["M01", "M16"],
+      "area": "docs/api and packages/api-client",
+      "verification": "Regeneration, schema/catalog drift, credentials, CSRF, ID, abort, and storage tests",
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "evidence_ids": [
+        "EVID-M01-API-EXAMPLES",
+        "EVID-M01-TASK-10-TESTS",
+        "EVID-M01-TESTS",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "implementation_state": "implemented",
+      "evidence_state": "pending_human"
+    }
+  ],
+  "roadmap_contract_traceability": [
+    {
+      "milestone_id": "M00",
+      "decision_ids": [],
+      "gate_ids": [],
+      "evidence_ids": ["EVID-M00-ACCEPTANCE", "EVID-M00-TESTS"],
+      "implementation_state": "implemented",
+      "evidence_state": "verified"
+    },
+    {
+      "milestone_id": "M01",
+      "decision_ids": ["HUM-M1-ACCESSIBILITY"],
+      "gate_ids": [],
+      "evidence_ids": [
+        "EVID-M01-ACCEPTANCE",
+        "EVID-M01-TASK-10-TESTS",
+        "EVID-M01-TESTS",
+        "EVID-M01-API-EXAMPLES",
+        "EVID-M01-DATA-MODEL",
+        "EVID-M01-ROLLBACK",
+        "EVID-M01-SECURITY-MATRIX"
+      ],
+      "implementation_state": "implemented",
+      "evidence_state": "pending_human"
+    },
+    {
+      "milestone_id": "M02",
+      "decision_ids": ["HUM-M1-ACCESSIBILITY", "COM-M2-ICP", "COM-M2-LOI"],
+      "gate_ids": [
+        "QG-M02-DISCOVERY-SAMPLE",
+        "QG-M02-LOI-SAMPLE",
+        "QG-M02-WEB-PERFORMANCE",
+        "QG-M02-ACCESSIBILITY",
+        "QG-M02-LEAD-CONTROL"
+      ],
+      "evidence_ids": [
+        "EVID-M02-DISCOVERY",
+        "EVID-M02-LOI",
+        "EVID-M02-PUBLIC-EXPERIENCE",
+        "EVID-M02-LEAD-SECURITY",
+        "EVID-M02-BRAND-ACCESSIBILITY"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M03",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M03-CONFIGURATION-INTEGRITY",
+        "QG-M03-IMPORT-MALWARE-SAFETY",
+        "QG-M03-CROSS-TENANT-DENIAL"
+      ],
+      "evidence_ids": [
+        "EVID-M03-CONFIGURATION",
+        "EVID-M03-IMPORT-MALWARE-SAFETY",
+        "EVID-M03-RECOVERY"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M04",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M04-AVAILABILITY-TRUTH",
+        "QG-M04-QUOTE-TRUTH",
+        "QG-M04-TIMEZONE-TENANCY"
+      ],
+      "evidence_ids": [
+        "EVID-M04-AVAILABILITY-QUOTATION",
+        "EVID-M04-INVENTORY-AUTHORITY",
+        "EVID-M04-TENANT-TIMEZONE"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M05",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M05-ZERO-ALLOCATION-OVERLAP",
+        "QG-M05-IDEMPOTENT-STATE-TRANSITIONS",
+        "QG-M05-OUTBOX-RECOVERY",
+        "QG-M05-TENANT-DEGRADED-OPERATION"
+      ],
+      "evidence_ids": [
+        "EVID-M05-BOOKING-INTEGRITY",
+        "EVID-M05-IDEMPOTENCY-OUTBOX",
+        "EVID-M05-TENANT-RECOVERY"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M06",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M06-PRIMARY-ROOM-VIEW",
+        "QG-M06-ACCESSIBILITY",
+        "QG-M06-MOBILE-RECOVERY",
+        "QG-M06-PERMISSION-TENANCY"
+      ],
+      "evidence_ids": [
+        "EVID-M06-USABILITY-WORKSPACE",
+        "EVID-M06-ACCESSIBILITY-THEMES",
+        "EVID-M06-MOBILE-DEGRADED",
+        "EVID-M06-PERMISSION-ADMIN"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M07",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M07-WEBHOOK-SAFETY",
+        "QG-M07-ZERO-UNVERIFIED-CONFIRMATION",
+        "QG-M07-MOBILE-BOOKING-RECOVERY",
+        "QG-M07-TENANT-IDEMPOTENCY"
+      ],
+      "evidence_ids": [
+        "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+        "EVID-M07-PAYMENT-BOOKING-INTEGRITY",
+        "EVID-M07-MOBILE-BOOKING"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M08",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M08-DELIVERY-IDEMPOTENCY",
+        "QG-M08-CONSENT-OPTOUT",
+        "QG-M08-FALLBACK-RECOVERY",
+        "QG-M08-TENANT-RETENTION"
+      ],
+      "evidence_ids": [
+        "EVID-M08-MESSAGING-CONTRACT",
+        "EVID-M08-CONSENT-DELIVERY",
+        "EVID-M08-PRIVACY-TENANCY"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M09",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M09-CRITICAL-FIELD-CORRECTNESS",
+        "QG-M09-ZERO-UNAUTHORIZED-TRUTH",
+        "QG-M09-SYNTHETIC-LATENCY",
+        "QG-M09-FALLBACK-INTEGRITY",
+        "QG-M09-PROMPT-TOOL-SAFETY"
+      ],
+      "evidence_ids": [
+        "EVID-M09-PROMPT-TOOL-REGRESSION",
+        "EVID-M09-VOICE-RUNTIME",
+        "EVID-M09-EVALUATION-HARNESS",
+        "EVID-M09-PROVIDER-FAILURE-SIMULATION"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M10",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M10-USAGE-IMMUTABILITY",
+        "QG-M10-USAGE-ALERTS",
+        "QG-M10-ACTIVE-CALL-PROTECTION",
+        "QG-M10-BILLING-SEPARATION",
+        "QG-M10-CONTRIBUTION-RECONCILIATION"
+      ],
+      "evidence_ids": [
+        "EVID-M10-USAGE-COST",
+        "EVID-M10-QUOTA-ACTIVE-CALL",
+        "EVID-M10-PLANS-PLATFORM-BILLING",
+        "EVID-M10-CONTRIBUTION-RECONCILIATION"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M11",
+      "decision_ids": ["COM-D-FUNDS", "LEGAL-D-ACTIVATION"],
+      "gate_ids": [
+        "QG-M11-STAGE-D-ENTRY",
+        "QG-M11-RECOVERY",
+        "QG-M11-CAPACITY-COST",
+        "QG-M11-ZERO-LIVE-DATA"
+      ],
+      "evidence_ids": [
+        "EVID-M11-STAGING-ENTRY",
+        "EVID-M11-DEPLOYMENT-RECOVERY",
+        "EVID-M11-CAPACITY-OBSERVABILITY"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M12",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:telephony-transfer",
+        "PROVIDER-D-ELIGIBILITY:streaming-stt",
+        "PROVIDER-D-ELIGIBILITY:exact-id-llm",
+        "PROVIDER-D-ELIGIBILITY:streaming-tts",
+        "PROVIDER-D-ELIGIBILITY:whatsapp",
+        "PROVIDER-D-ELIGIBILITY:property-payment"
+      ],
+      "gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-WEBHOOK-REAL-SLICE",
+        "QG-M12-LLM-ACTIVATION",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": [
+        "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+        "EVID-M12-LLM-PROVIDER-ACTIVATION"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M13",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M13-PROFILE-QUALITY",
+        "QG-M13-TRANSFER",
+        "QG-M13-TELEPHONE-ROUTE",
+        "QG-M13-DISABLED-BY-DEFAULT"
+      ],
+      "evidence_ids": [
+        "EVID-M13-TELEPHONE-PROFILES",
+        "EVID-M13-HUMAN-TRANSFER"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M14",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M14-INSIGHT-RECONCILIATION",
+        "QG-M14-PERMISSION-TENANCY",
+        "QG-M14-ACCESSIBLE-OPERATIONS",
+        "QG-M14-NO-UNAUTHORIZED-ACTIVATION"
+      ],
+      "evidence_ids": [
+        "EVID-M14-INSIGHTS-BILLING",
+        "EVID-M14-OPERATIONAL-ADMIN"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M15",
+      "decision_ids": ["LEGAL-M15-N8N-LICENSE"],
+      "gate_ids": [
+        "QG-M15-NON-AUTHORITY",
+        "QG-M15-HARDENING",
+        "QG-M15-MANUAL-FALLBACK",
+        "QG-M15-QUEUE-BY-EVIDENCE"
+      ],
+      "evidence_ids": ["EVID-M15-N8N-HARDENING"],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M16",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-INHERITED-API-AVAILABILITY",
+        "QG-INHERITED-DASHBOARD-AVAILABILITY",
+        "QG-INHERITED-VOICE-ANSWERING-AVAILABILITY",
+        "QG-INHERITED-BACKUP-RPO",
+        "QG-INHERITED-RESTORE-RTO",
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "QG-M16-INTEGRATED-LOAD",
+        "QG-M16-RESTORE-OPERATIONS",
+        "QG-M16-ACCESSIBILITY-CLIENTS",
+        "QG-M16-DECISION-SEPARATION"
+      ],
+      "evidence_ids": [
+        "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-CI-TRUST-BOUNDARY",
+        "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M17",
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE", "HUM-M16-GO-LIVE"],
+      "gate_ids": [
+        "QG-M17-PILOT-BOUNDARY",
+        "QG-M17-SUPERVISED-PROGRESSION",
+        "QG-M17-INVENTORY-AUTHORITY",
+        "QG-M17-PAUSE-RECOVERY"
+      ],
+      "evidence_ids": ["EVID-M17-PAID-SUPERVISED-PILOT"],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M18",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M18-COHORT-BOUNDARY",
+        "QG-M18-CONTRIBUTION",
+        "QG-M18-CONTINUATION",
+        "QG-M18-STAFF-SATISFACTION",
+        "QG-M18-GO-REVISE-STOP"
+      ],
+      "evidence_ids": ["EVID-M18-COMMERCIAL-VALIDATION"],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M19",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M19-GREEN-WEEKS",
+        "QG-M19-VOICE-UTILIZATION",
+        "QG-M19-CONTRIBUTION-SUPPORT",
+        "QG-M19-FROZEN-EXPANSION-THRESHOLDS",
+        "QG-M19-ACTIVATION-CAP"
+      ],
+      "evidence_ids": ["EVID-M19-FIVE-HOTEL-READINESS"],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M20",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M20-FROZEN-EXPANSION-THRESHOLDS",
+        "QG-M20-CAPACITY-RELIABILITY",
+        "QG-M20-SUPPORT-CONTRIBUTION",
+        "QG-M20-ACTIVATION-CAP"
+      ],
+      "evidence_ids": ["EVID-M20-TEN-HOTEL-READINESS"],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M21",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M21-FROZEN-EXPANSION-THRESHOLDS",
+        "QG-M21-SCALE-DR",
+        "QG-M21-SAFE-COST-ROUTING",
+        "QG-M21-STABLE-OPERATIONS",
+        "QG-M21-ACTIVATION-CAP"
+      ],
+      "evidence_ids": ["EVID-M21-TWENTY-HOTEL-READINESS"],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "milestone_id": "M22",
+      "decision_ids": [],
+      "gate_ids": [
+        "QG-M22-ONE-MODULE",
+        "QG-M22-SIMULATOR-FIRST",
+        "QG-M22-FUNDED-PILOT",
+        "QG-M22-CONTROLLED-SCALE"
+      ],
+      "evidence_ids": ["EVID-M22-FUTURE-MODULE-CYCLE"],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    }
+  ],
+  "security_evidence_traceability": [
+    {
+      "evidence_id": "EVID-M03-IMPORT-MALWARE-SAFETY",
+      "milestone_id": "M03",
+      "gate_ids": ["QG-M03-IMPORT-MALWARE-SAFETY"],
+      "decision_ids": [],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#incremental-suites",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#milestone-3--property-and-commercial-configuration"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "evidence_id": "EVID-M07-WEBHOOK-SECURITY-SIMULATOR",
+      "milestone_id": "M07",
+      "gate_ids": ["QG-M07-WEBHOOK-SAFETY"],
+      "decision_ids": [],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#incremental-suites",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#16-reservation-hold-room-and-payment-state-machines"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "evidence_id": "EVID-M09-PROMPT-TOOL-REGRESSION",
+      "milestone_id": "M09",
+      "gate_ids": ["QG-M09-PROMPT-TOOL-SAFETY"],
+      "decision_ids": [],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#incremental-suites",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#225-llm-responsibilities"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "evidence_id": "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+      "milestone_id": "M12",
+      "gate_ids": ["QG-M12-WEBHOOK-REAL-SLICE"],
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY:telephony-transfer",
+        "PROVIDER-D-ELIGIBILITY:whatsapp",
+        "PROVIDER-D-ELIGIBILITY:property-payment"
+      ],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#incremental-suites",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#milestone-12--one-real-provider-vertical-slice"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "evidence_id": "EVID-M12-LLM-PROVIDER-ACTIVATION",
+      "milestone_id": "M12",
+      "gate_ids": ["QG-M12-LLM-ACTIVATION"],
+      "decision_ids": ["PROVIDER-D-ELIGIBILITY:exact-id-llm"],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#incremental-suites",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#milestone-12--one-real-provider-vertical-slice"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "evidence_id": "EVID-M15-N8N-HARDENING",
+      "milestone_id": "M15",
+      "gate_ids": ["QG-M15-HARDENING"],
+      "decision_ids": ["LEGAL-M15-N8N-LICENSE"],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#incremental-suites",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#milestone-15--minimal-safe-n8n-automation"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "evidence_id": "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+      "milestone_id": "M16",
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#m16-complete-assurance-test-matrix",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#milestone-16--integrated-production-readiness-review"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "evidence_id": "EVID-M16-DAST-API-SECURITY",
+      "milestone_id": "M16",
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#m16-complete-assurance-test-matrix",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#milestone-16--integrated-production-readiness-review"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "evidence_id": "EVID-M16-CI-TRUST-BOUNDARY",
+      "milestone_id": "M16",
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#m16-complete-assurance-test-matrix",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#milestone-16--integrated-production-readiness-review"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "evidence_id": "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+      "milestone_id": "M16",
+      "gate_ids": [
+        "QG-M03-IMPORT-MALWARE-SAFETY",
+        "QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"
+      ],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#controlled-import-test-corpus-and-assertions",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#milestone-16--integrated-production-readiness-review"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    },
+    {
+      "evidence_id": "EVID-M16-RISK-ACCEPTANCE",
+      "milestone_id": "M16",
+      "gate_ids": ["QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE"],
+      "decision_ids": ["HUM-M16-SECURITY-ACCEPTANCE"],
+      "authority_refs": [
+        "docs/06-security/SECURITY_TEST_PLAN.md#m16-complete-assurance-test-matrix",
+        "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md#milestone-16--integrated-production-readiness-review"
+      ],
+      "implementation_state": "planned",
+      "evidence_state": "planned"
+    }
+  ]
+}

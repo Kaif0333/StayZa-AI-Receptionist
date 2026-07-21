@@ -1,31 +1,787 @@
 {
-  "telephony": {
-    "primary_candidate": "Exotel AgentStream",
-    "production_gate": "technical test and commercial quotation"
-  },
-  "stt": {
-    "candidates": [
-      "Google Cloud Speech-to-Text V2",
-      "ElevenLabs Scribe Realtime",
-      "Azure Speech"
-    ],
-    "selection": "per-language benchmark"
-  },
-  "tts": {
-    "candidates": [
-      "Google Cloud Chirp 3 HD",
-      "ElevenLabs TTS",
-      "Azure Neural TTS"
-    ],
-    "selection": "per-language blind native-speaker test"
-  },
-  "llm": {
-    "live_baseline": "gemini-3.5-flash",
-    "background_baseline": "gemini-3.1-flash-lite",
-    "rule": "pin exact stable model IDs and revalidate before production"
-  },
-  "automation": {
+  "schema_version": "2.0.0",
+  "as_of_date": "2026-07-18",
+  "selection_status": "no_production_provider_selected",
+  "unknown_value": "unknown_pending_revalidation",
+  "providers": [
+    {
+      "id": "exotel-agentstream",
+      "provider": "Exotel",
+      "candidate": "AgentStream",
+      "category": "telephony",
+      "slice": "telephony-transfer",
+      "role": "reference_candidate",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://developer.exotel.com/docs/agentstream/developer-guide"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the telephony-transfer slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the inbound real route and use the accepted callback, WhatsApp, staffed, or simulator path.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:telephony-transfer"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-WEBHOOK-REAL-SLICE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": ["EVID-M12-WEBHOOK-SECURITY-REAL-SLICE"]
+    },
+    {
+      "id": "exotel-sip",
+      "provider": "Exotel",
+      "candidate": "SIP capability",
+      "category": "telephony",
+      "slice": "telephony-transfer",
+      "role": "optional_route",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://developer.exotel.com/docs/sip-trunking/overview"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page_alpha_documentation",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the telephony-transfer slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Keep SIP disabled and use the last accepted telephony route or staffed fallback.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:telephony-transfer"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-WEBHOOK-REAL-SLICE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": ["EVID-M12-WEBHOOK-SECURITY-REAL-SLICE"]
+    },
+    {
+      "id": "google-cloud-stt-v2",
+      "provider": "Google Cloud",
+      "candidate": "Speech-to-Text V2",
+      "category": "stt",
+      "slice": "streaming-stt",
+      "role": "reference_candidate",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": ["https://cloud.google.com/speech-to-text/v2/docs"],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-stt slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real STT route and use licensed recorded fixtures, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-stt"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "elevenlabs-scribe-v2-realtime",
+      "provider": "ElevenLabs",
+      "candidate": "Scribe v2 Realtime",
+      "category": "stt",
+      "slice": "streaming-stt",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": ["scribe_v2_realtime"],
+      "official_sources": [
+        "https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-stt slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real STT route and use licensed recorded fixtures, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-stt"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "azure-speech-stt",
+      "provider": "Microsoft Azure",
+      "candidate": "Azure Speech STT",
+      "category": "stt",
+      "slice": "streaming-stt",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-stt slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real STT route and use licensed recorded fixtures, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-stt"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "assemblyai-universal-3-5-pro-realtime",
+      "provider": "AssemblyAI",
+      "candidate": "Universal-3.5 Pro Realtime",
+      "category": "stt",
+      "slice": "streaming-stt",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://www.assemblyai.com/docs/streaming/api-spec/streaming-websocket",
+        "https://www.assemblyai.com/docs/faq/language-support-for-real-time-transcription",
+        "https://www.assemblyai.com/docs/data-retention-and-model-training"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_pages",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-stt slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real STT route and use licensed recorded fixtures, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-stt"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "deepgram-flux-nova3",
+      "provider": "Deepgram",
+      "candidate": "Flux multilingual and Nova-3",
+      "category": "stt",
+      "slice": "streaming-stt",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://developers.deepgram.com/docs/flux/configuration",
+        "https://developers.deepgram.com/docs/flux/language-prompting",
+        "https://developers.deepgram.com/docs/the-deepgram-model-improvement-partnership-program"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_pages",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-stt slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real STT route and use licensed recorded fixtures, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-stt"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "google-chirp-3-hd",
+      "provider": "Google Cloud",
+      "candidate": "Chirp 3 HD",
+      "category": "tts",
+      "slice": "streaming-tts",
+      "role": "reference_candidate",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://docs.cloud.google.com/text-to-speech/docs/chirp3-hd",
+        "https://cloud.google.com/text-to-speech/pricing"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_pages",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-tts slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real TTS route and use licensed control audio, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-tts"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "elevenlabs-tts",
+      "provider": "ElevenLabs",
+      "candidate": "Current TTS models",
+      "category": "tts",
+      "slice": "streaming-tts",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": ["https://elevenlabs.io/docs/overview/models"],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-tts slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real TTS route and use licensed control audio, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-tts"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "azure-speech-tts",
+      "provider": "Microsoft Azure",
+      "candidate": "Locale voices and Dragon HD",
+      "category": "tts",
+      "slice": "streaming-tts",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support",
+        "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/high-definition-voices"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-tts slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real TTS route and use licensed control audio, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-tts"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "google-gemini-2-5-flash-tts",
+      "provider": "Google Cloud",
+      "candidate": "Gemini 2.5 Flash TTS",
+      "category": "tts",
+      "slice": "streaming-tts",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://docs.cloud.google.com/text-to-speech/docs/gemini-tts",
+        "https://cloud.google.com/text-to-speech/pricing"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_pages",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-tts slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real TTS route and use licensed control audio, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-tts"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "cartesia-current-tts",
+      "provider": "Cartesia",
+      "candidate": "Current TTS models",
+      "category": "tts",
+      "slice": "streaming-tts",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://docs.cartesia.ai/build-with-cartesia/tts-models/latest"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-tts slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real TTS route and use licensed control audio, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-tts"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "smallest-lightning-3-1-pro",
+      "provider": "Smallest AI",
+      "candidate": "Lightning 3.1 Pro",
+      "category": "tts",
+      "slice": "streaming-tts",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://docs.smallest.ai/waves/model-cards/text-to-speech/lightning-v-3-1-pro"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the streaming-tts slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real TTS route and use licensed control audio, the last accepted route, callback, or staffed handling.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-tts"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    },
+    {
+      "id": "google-gemini-conversation",
+      "provider": "Google",
+      "candidate": "Gemini conversation candidates",
+      "category": "text_llm",
+      "slice": "exact-id-llm",
+      "role": "reference_candidate",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://ai.google.dev/gemini-api/docs/models",
+        "https://ai.google.dev/gemini-api/docs/function-calling",
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://ai.google.dev/gemini-api/terms"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page_exact_stable_ids_unresolved",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the exact-id-llm slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real LLM route and side-effecting voice tools; use the deterministic simulator or staffed fallback.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:exact-id-llm"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-LLM-ACTIVATION",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": ["EVID-M12-LLM-PROVIDER-ACTIVATION"]
+    },
+    {
+      "id": "openai-text-llm",
+      "provider": "OpenAI",
+      "candidate": "Current stable text LLM",
+      "category": "text_llm",
+      "slice": "exact-id-llm",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://developers.openai.com/api/docs/guides/function-calling#strict-mode",
+        "https://developers.openai.com/api/docs/guides/your-data"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page_exact_stable_ids_unresolved",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the exact-id-llm slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real LLM route and side-effecting voice tools; use the deterministic simulator or staffed fallback.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:exact-id-llm"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-LLM-ACTIVATION",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": ["EVID-M12-LLM-PROVIDER-ACTIVATION"]
+    },
+    {
+      "id": "anthropic-text-llm",
+      "provider": "Anthropic",
+      "candidate": "Current stable Claude text LLM",
+      "category": "text_llm",
+      "slice": "exact-id-llm",
+      "role": "challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://platform.claude.com/docs/en/about-claude/models/overview",
+        "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page_exact_stable_ids_unresolved",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for the exact-id-llm slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable the real LLM route and side-effecting voice tools; use the deterministic simulator or staffed fallback.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:exact-id-llm"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-LLM-ACTIVATION",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": ["EVID-M12-LLM-PROVIDER-ACTIVATION"]
+    },
+    {
+      "id": "meta-whatsapp-business-platform",
+      "provider": "Meta",
+      "candidate": "WhatsApp Business Platform",
+      "category": "messaging",
+      "slice": "whatsapp",
+      "role": "reference_candidate",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": ["https://developers.facebook.com/docs/whatsapp/"],
+      "checked_at": "2026-07-18",
+      "source_check_status": "rate_limited_unresolved",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Messaging integration owner for the WhatsApp slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable real WhatsApp and use the deterministic simulator or an explicitly approved manual continuation; no email or SMS fallback is assumed.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:whatsapp"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-WEBHOOK-REAL-SLICE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": ["EVID-M12-WEBHOOK-SECURITY-REAL-SLICE"]
+    },
+    {
+      "id": "razorpay-property-payment",
+      "provider": "Razorpay",
+      "candidate": "Property-owned merchant gateway",
+      "category": "payments",
+      "slice": "property-payment",
+      "role": "candidate",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": ["https://razorpay.com/docs/webhooks/"],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Payments integration owner for the property-payment slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable new real payment intents and use the property-payment simulator or approved staff/pay-at-property policy without changing verified payment truth.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:property-payment"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-WEBHOOK-REAL-SLICE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": ["EVID-M12-WEBHOOK-SECURITY-REAL-SLICE"]
+    },
+    {
+      "id": "cashfree-property-payment",
+      "provider": "Cashfree",
+      "candidate": "Property-owned merchant gateway",
+      "category": "payments",
+      "slice": "property-payment",
+      "role": "candidate",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://www.cashfree.com/docs/payments/online/webhooks/overview"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "verified_official_page",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Payments integration owner for the property-payment slice",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Disable new real payment intents and use the property-payment simulator or approved staff/pay-at-property policy without changing verified payment truth.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:property-payment"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-WEBHOOK-REAL-SLICE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": ["EVID-M12-WEBHOOK-SECURITY-REAL-SLICE"]
+    },
+    {
+      "id": "sarvam-india-challenger",
+      "provider": "Sarvam",
+      "candidate": "Saaras and Bulbul candidates",
+      "category": "stt_tts",
+      "slice": "streaming-stt_or_streaming-tts",
+      "role": "optional_challenger",
+      "lifecycle_status": "candidate",
+      "selection_state": "not_selected",
+      "exact_ids": "unknown_pending_revalidation",
+      "official_sources": [
+        "https://docs.sarvam.ai/api/getting-started/models/bulbul"
+      ],
+      "checked_at": "2026-07-18",
+      "source_check_status": "official_source_unavailable_unresolved",
+      "eligibility": "unknown_pending_revalidation",
+      "commercial_terms": "unknown_pending_revalidation",
+      "data_terms": "unknown_pending_revalidation",
+      "quota": "unknown_pending_revalidation",
+      "region": "unknown_pending_revalidation",
+      "support": "unknown_pending_revalidation",
+      "payment_method": "unknown_pending_revalidation",
+      "exit_terms": "unknown_pending_revalidation",
+      "activation_owner": "Provider integration engineering owner for any separately approved Sarvam benchmark",
+      "inr_cap": "unknown_pending_revalidation",
+      "activation_expiry": "unknown_pending_revalidation",
+      "quota_alert": "unknown_pending_revalidation",
+      "shutoff_fallback": "Do not activate; retain the accepted STT/TTS route or deterministic simulator unless a separately funded blinded benchmark and slice decision pass.",
+      "decision_ids": [
+        "PROVIDER-D-ELIGIBILITY",
+        "PROVIDER-D-ELIGIBILITY:streaming-stt",
+        "PROVIDER-D-ELIGIBILITY:streaming-tts"
+      ],
+      "quality_gate_ids": [
+        "QG-M12-SLICE-INDEPENDENCE",
+        "QG-M12-BOUNDED-PRIMARY-ROUTE"
+      ],
+      "evidence_ids": []
+    }
+  ],
+  "automation_boundary": {
     "engine": "self-hosted n8n",
-    "restriction": "no core business truth; customer credential use requires approved license path"
+    "decision_id": "LEGAL-M15-N8N-LICENSE",
+    "selection_state": "architecture_constraint_not_provider_selection",
+    "restriction": "No availability, booking, payment, refund, permission, inventory, or live-call authority; hotel-owned third-party credentials require an approved licensing path."
   }
 }

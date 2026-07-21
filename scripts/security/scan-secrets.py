@@ -92,11 +92,8 @@ def _entropy(value: str) -> float:
 
 
 def _looks_like_high_entropy_secret(value: str) -> bool:
-    if re.search(
-        r"(?i)(?:example|fixture|placeholder|dummy|sample|unit|test|local|excluded)",
-        value,
-    ):
-        return False
+    # Fixture/example words never suppress detection; exceptions use the exact
+    # rule/path/fingerprint allowlist after findings are collected.
     character_classes = sum(
         bool(re.search(pattern, value)) for pattern in (r"[a-z]", r"[A-Z]", r"[0-9]", r"[_./+=:-]")
     )
@@ -104,18 +101,17 @@ def _looks_like_high_entropy_secret(value: str) -> bool:
         len(value) >= 24
         and bool(re.search(r"[0-9]", value))
         and character_classes >= 3
-        and _entropy(value) >= 3.5
+        and _entropy(value) >= 4.0
     )
 
 
 def scan_text(path: pathlib.Path, content: str) -> list[Finding]:
     findings: list[Finding] = []
     for line_number, line in enumerate(content.splitlines(), start=1):
-        specialized = False
+        specialized_spans: list[tuple[int, int]] = []
         for pattern_name, pattern in PATTERNS:
-            match = pattern.search(line)
-            if match:
-                specialized = True
+            for match in pattern.finditer(line):
+                specialized_spans.append(match.span())
                 findings.append(
                     Finding(
                         path=path,
@@ -124,8 +120,13 @@ def scan_text(path: pathlib.Path, content: str) -> list[Finding]:
                         fingerprint=_fingerprint(match.group(0)),
                     )
                 )
-        generic = ASSIGNED_SECRET.search(line)
-        if not specialized and generic:
+        for generic in ASSIGNED_SECRET.finditer(line):
+            value_span = generic.span("value")
+            if any(
+                value_span[0] < specialized_end and specialized_start < value_span[1]
+                for specialized_start, specialized_end in specialized_spans
+            ):
+                continue
             value = generic.group("value")
             if _looks_like_high_entropy_secret(value):
                 findings.append(

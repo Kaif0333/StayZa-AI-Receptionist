@@ -1,0 +1,341 @@
+{
+  "schema_version": "2.0.0",
+  "as_of_date": "2026-07-18",
+  "decisions": [
+    {
+      "id": "HUM-M1-ACCESSIBILITY",
+      "scope": "Manual accessibility evidence and explicit Milestone 1 acceptance.",
+      "status": "unresolved",
+      "owner": "Project owner / responsible human",
+      "approver_role": "Responsible human / project owner",
+      "evidence_ids": ["EVID-M01-ACCEPTANCE"],
+      "blocked_milestones": ["M01", "M02"],
+      "decision_wording": "Accept Milestone 1 only after keyboard order, visible focus, 200% zoom, screen-reader review, and owner acceptance are recorded; automated checks do not substitute.",
+      "rollback_consequence": "Keep M01 awaiting human acceptance and M02 blocked; do not rewrite M01 evidence history.",
+      "revalidation_triggers": [
+        "Evidence expiry or withdrawal",
+        "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+      ],
+      "expires_at": null,
+      "due_date": null,
+      "due_boundary": "Before M02 entry",
+      "security_review": null,
+      "instances": []
+    },
+    {
+      "id": "COM-M2-ICP",
+      "scope": "Founding-hotel wedge, geography, language pair, buyer, champion, disqualifiers, alternatives, and baseline.",
+      "status": "unresolved",
+      "owner": "Product/commercial owner",
+      "approver_role": "Responsible human / project owner",
+      "evidence_ids": ["EVID-M02-DISCOVERY"],
+      "blocked_milestones": ["M02"],
+      "decision_wording": "Accept the ICP only after the complete discovery sample and sanitized baseline evidence support the selected wedge; public claims remain hypotheses until acceptance.",
+      "rollback_consequence": "Keep M02 unaccepted and revert ICP claims to hypothesis language.",
+      "revalidation_triggers": [
+        "Evidence expiry or withdrawal",
+        "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+      ],
+      "expires_at": null,
+      "due_date": null,
+      "due_boundary": "Before M02 acceptance",
+      "security_review": null,
+      "instances": []
+    },
+    {
+      "id": "COM-M2-LOI",
+      "scope": "Three signed same-wedge LOIs including two technically pilotable properties.",
+      "status": "unresolved",
+      "owner": "Product/commercial owner",
+      "approver_role": "Responsible human / project owner",
+      "evidence_ids": ["EVID-M02-LOI"],
+      "blocked_milestones": ["M02"],
+      "decision_wording": "Accept only after three current signed same-wedge LOIs and two technically pilotable properties are verified.",
+      "rollback_consequence": "Keep M02 unaccepted; M03 remains blocked by the M02 dependency.",
+      "revalidation_triggers": [
+        "Evidence expiry or withdrawal",
+        "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+      ],
+      "expires_at": null,
+      "due_date": null,
+      "due_boundary": "Before M02 acceptance",
+      "security_review": null,
+      "instances": []
+    },
+    {
+      "id": "COM-D-FUNDS",
+      "scope": "Eligible customer funding for customer-funded staging and paid resources.",
+      "status": "unresolved",
+      "owner": "Finance/commercial owner",
+      "approver_role": "Responsible human and finance approver",
+      "evidence_ids": ["EVID-M11-STAGING-ENTRY"],
+      "blocked_milestones": ["M11", "M12", "M13", "M14", "M15", "M16"],
+      "decision_wording": "Accept only after an executed paid-pilot order, cleared eligible funds, setup charges, a hard minute cap, and 125% of the P90 30-day incremental-cost forecast are evidenced and reconciled.",
+      "rollback_consequence": "Keep customer-funded staging and paid capacity disabled or return to simulator-only operation.",
+      "revalidation_triggers": [
+        "Evidence expiry or withdrawal",
+        "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+      ],
+      "expires_at": null,
+      "due_date": null,
+      "due_boundary": "Before M11 entry and each funded activation",
+      "security_review": null,
+      "instances": []
+    },
+    {
+      "id": "LEGAL-D-ACTIVATION",
+      "scope": "Privacy, recording, terms, data processing, invoicing/GST, support, cancellation, refund, and test-data approval.",
+      "status": "unresolved",
+      "owner": "Legal/privacy owner",
+      "approver_role": "Responsible human and legal approver",
+      "evidence_ids": ["EVID-M11-STAGING-ENTRY"],
+      "blocked_milestones": ["M11"],
+      "decision_wording": "Accept only after the exact Stage D data flows, offer, recording, invoicing, support, cancellation, refund, and legal obligations have current written review.",
+      "rollback_consequence": "Block M11 and live-data use; return to synthetic test data.",
+      "revalidation_triggers": [
+        "Evidence expiry or withdrawal",
+        "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+      ],
+      "expires_at": null,
+      "due_date": null,
+      "due_boundary": "Before M11 entry",
+      "security_review": null,
+      "instances": []
+    },
+    {
+      "id": "PROVIDER-D-ELIGIBILITY",
+      "scope": "Common commercial, data, quota, region, support, payment-method, exit, cap, and rollback policy for real provider slices.",
+      "status": "unresolved",
+      "owner": "Provider/commercial/security owners",
+      "approver_role": "Responsible human and provider activation reviewer",
+      "evidence_ids": [
+        "EVID-M12-WEBHOOK-SECURITY-REAL-SLICE",
+        "EVID-M12-LLM-PROVIDER-ACTIVATION"
+      ],
+      "blocked_milestones": ["M12"],
+      "decision_wording": "Accept the parent policy only after common dated evidence is verified; each nested slice still requires independent acceptance and no provider selection is inferred.",
+      "rollback_consequence": "Keep every real provider slice disabled and use simulators.",
+      "revalidation_triggers": [
+        "Evidence expiry or withdrawal",
+        "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+      ],
+      "expires_at": null,
+      "due_date": null,
+      "due_boundary": "Before any M12 real-provider slice activation",
+      "security_review": null,
+      "instances": [
+        {
+          "id": "PROVIDER-D-ELIGIBILITY:telephony-transfer",
+          "scope": "Telephony number, routing, streaming, status, staffed-transfer, contract, and webhook eligibility.",
+          "status": "unresolved",
+          "owner": "Provider/commercial/security owners",
+          "approver_role": "Responsible human and provider activation reviewer",
+          "evidence_ids": ["EVID-M12-WEBHOOK-SECURITY-REAL-SLICE"],
+          "blocked_milestones": ["M12"],
+          "decision_wording": "Accept PROVIDER-D-ELIGIBILITY:telephony-transfer only after its exact dated eligibility, commercial, data, quota, region, support, payment-method, contract-test, evidence, expiry, cap, and rollback record is verified; no provider approval is inferred before acceptance.",
+          "rollback_consequence": "Disable inbound real telephony; use callback, WhatsApp, or staff fallback.",
+          "revalidation_triggers": [
+            "Evidence expiry or withdrawal",
+            "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+          ],
+          "expires_at": null,
+          "due_date": null,
+          "due_boundary": "Before activating the applicable M12 provider slice",
+          "security_review": null
+        },
+        {
+          "id": "PROVIDER-D-ELIGIBILITY:streaming-stt",
+          "scope": "Exact streaming STT model, data terms, quota, latency, quality, and error eligibility.",
+          "status": "unresolved",
+          "owner": "Provider/commercial/security owners",
+          "approver_role": "Responsible human and provider activation reviewer",
+          "evidence_ids": [],
+          "blocked_milestones": ["M12"],
+          "decision_wording": "Accept PROVIDER-D-ELIGIBILITY:streaming-stt only after its exact dated eligibility, commercial, data, quota, region, support, payment-method, contract-test, evidence, expiry, cap, and rollback record is verified; no provider approval is inferred before acceptance.",
+          "rollback_consequence": "Disable the real STT route; use the last accepted route or callback.",
+          "revalidation_triggers": [
+            "Evidence expiry or withdrawal",
+            "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+          ],
+          "expires_at": null,
+          "due_date": null,
+          "due_boundary": "Before activating the applicable M12 provider slice",
+          "security_review": null
+        },
+        {
+          "id": "PROVIDER-D-ELIGIBILITY:exact-id-llm",
+          "scope": "Exact model-ID LLM commercial, privacy, prompt/tool, quota, output, and rollback eligibility.",
+          "status": "unresolved",
+          "owner": "Provider/commercial/security owners",
+          "approver_role": "Responsible human and provider activation reviewer",
+          "evidence_ids": ["EVID-M12-LLM-PROVIDER-ACTIVATION"],
+          "blocked_milestones": ["M12"],
+          "decision_wording": "Accept PROVIDER-D-ELIGIBILITY:exact-id-llm only after its exact dated eligibility, commercial, data, quota, region, support, payment-method, contract-test, evidence, expiry, cap, and rollback record is verified; no provider approval is inferred before acceptance.",
+          "rollback_consequence": "Disable the LLM route and side-effecting voice tools; use staff fallback.",
+          "revalidation_triggers": [
+            "Evidence expiry or withdrawal",
+            "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+          ],
+          "expires_at": null,
+          "due_date": null,
+          "due_boundary": "Before activating the applicable M12 provider slice",
+          "security_review": null
+        },
+        {
+          "id": "PROVIDER-D-ELIGIBILITY:streaming-tts",
+          "scope": "Exact streaming TTS model and voice ID, pronunciation, data terms, quota, quality, and rollback eligibility.",
+          "status": "unresolved",
+          "owner": "Provider/commercial/security owners",
+          "approver_role": "Responsible human and provider activation reviewer",
+          "evidence_ids": [],
+          "blocked_milestones": ["M12"],
+          "decision_wording": "Accept PROVIDER-D-ELIGIBILITY:streaming-tts only after its exact dated eligibility, commercial, data, quota, region, support, payment-method, contract-test, evidence, expiry, cap, and rollback record is verified; no provider approval is inferred before acceptance.",
+          "rollback_consequence": "Disable the real TTS route; use the last accepted route or callback.",
+          "revalidation_triggers": [
+            "Evidence expiry or withdrawal",
+            "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+          ],
+          "expires_at": null,
+          "due_date": null,
+          "due_boundary": "Before activating the applicable M12 provider slice",
+          "security_review": null
+        },
+        {
+          "id": "PROVIDER-D-ELIGIBILITY:whatsapp",
+          "scope": "WhatsApp account, sender, template, webhook, consent, delivery, quota, and exit eligibility.",
+          "status": "unresolved",
+          "owner": "Provider/commercial/security owners",
+          "approver_role": "Responsible human and provider activation reviewer",
+          "evidence_ids": ["EVID-M12-WEBHOOK-SECURITY-REAL-SLICE"],
+          "blocked_milestones": ["M12"],
+          "decision_wording": "Accept PROVIDER-D-ELIGIBILITY:whatsapp only after its exact dated eligibility, commercial, data, quota, region, support, payment-method, contract-test, evidence, expiry, cap, and rollback record is verified; no provider approval is inferred before acceptance.",
+          "rollback_consequence": "Disable real WhatsApp; use an approved email, SMS, or manual continuation.",
+          "revalidation_triggers": [
+            "Evidence expiry or withdrawal",
+            "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+          ],
+          "expires_at": null,
+          "due_date": null,
+          "due_boundary": "Before activating the applicable M12 provider slice",
+          "security_review": null
+        },
+        {
+          "id": "PROVIDER-D-ELIGIBILITY:property-payment",
+          "scope": "Property-owned merchant, payment method, webhook, settlement, reconciliation, and exit eligibility.",
+          "status": "unresolved",
+          "owner": "Provider/commercial/security owners",
+          "approver_role": "Responsible human and provider activation reviewer",
+          "evidence_ids": ["EVID-M12-WEBHOOK-SECURITY-REAL-SLICE"],
+          "blocked_milestones": ["M12"],
+          "decision_wording": "Accept PROVIDER-D-ELIGIBILITY:property-payment only after its exact dated eligibility, commercial, data, quota, region, support, payment-method, contract-test, evidence, expiry, cap, and rollback record is verified; no provider approval is inferred before acceptance.",
+          "rollback_consequence": "Disable new online payment intents; use approved staff or pay-at-property policy.",
+          "revalidation_triggers": [
+            "Evidence expiry or withdrawal",
+            "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+          ],
+          "expires_at": null,
+          "due_date": null,
+          "due_boundary": "Before activating the applicable M12 provider slice",
+          "security_review": null
+        }
+      ]
+    },
+    {
+      "id": "LEGAL-M15-N8N-LICENSE",
+      "scope": "Exact n8n commercial use, hosting topology, credential ownership, permitted workflows, support, and redistribution model.",
+      "status": "unresolved",
+      "owner": "Legal/licensing owner",
+      "approver_role": "Responsible human and legal/licensing approver",
+      "evidence_ids": ["EVID-M15-N8N-HARDENING"],
+      "blocked_milestones": ["M15"],
+      "decision_wording": "Accept only after written licensing approval covers the exact intended topology and workflows; technical readiness does not substitute for licensing.",
+      "rollback_consequence": "Keep n8n undeployed and disabled; continue core booking operation without it.",
+      "revalidation_triggers": [
+        "Evidence expiry or withdrawal",
+        "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+      ],
+      "expires_at": null,
+      "due_date": null,
+      "due_boundary": "Before M15 n8n deployment",
+      "security_review": null,
+      "instances": []
+    },
+    {
+      "id": "HUM-M16-SECURITY-ACCEPTANCE",
+      "scope": "Independent, evidence-linked, time-bounded security acceptance for the exact release candidate and pilot scope.",
+      "status": "unresolved",
+      "owner": "Security owner",
+      "approver_role": "Independent security reviewer and responsible human",
+      "evidence_ids": [
+        "EVID-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE",
+        "EVID-M16-DAST-API-SECURITY",
+        "EVID-M16-CI-TRUST-BOUNDARY",
+        "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
+        "EVID-M16-RISK-ACCEPTANCE"
+      ],
+      "blocked_milestones": ["M17"],
+      "decision_wording": "Accept only after all required M03/M07/M09/M12/M15/M16 security evidence is verified and current, residual risks and controls are explicitly dispositioned, and no blocking risk remains.",
+      "rollback_consequence": "Keep M17 blocked and pause the affected property, language, provider, or global system.",
+      "revalidation_triggers": [
+        "Evidence expiry or withdrawal",
+        "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+      ],
+      "expires_at": null,
+      "due_date": null,
+      "due_boundary": "Before M17 entry",
+      "security_review": {
+        "residual_risks": [
+          {
+            "id": "RISK-M16-UNREVIEWED-RESIDUALS",
+            "severity": "critical",
+            "description": "Residual risks are not yet independently reviewed or accepted for a release candidate.",
+            "owner": "Security owner",
+            "disposition": "block",
+            "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+            "expires_at": null,
+            "revalidation_triggers": [
+              "Every release candidate or material exposure change"
+            ],
+            "disable_consequence": "Keep M17 blocked and pause the affected property, provider, language, or global route."
+          }
+        ],
+        "compensating_controls": [
+          {
+            "id": "CTRL-M16-FAIL-CLOSED-ACTIVATION",
+            "description": "All real provider, language, property, automatic-confirmation, and global activation flags remain disabled until independent acceptance.",
+            "owner": "Security and release owners",
+            "status": "planned",
+            "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+            "expires_at": null,
+            "revalidation_triggers": [
+              "Feature-flag, release, provider, or infrastructure change"
+            ],
+            "disable_consequence": "Disable the affected activation path and return to simulator or supervised manual operation."
+          }
+        ],
+        "exceptions": []
+      },
+      "instances": []
+    },
+    {
+      "id": "HUM-M16-GO-LIVE",
+      "scope": "Separate operational go-live approval for the exact property, language, provider, inventory, staff, support, pause, and rollback scope.",
+      "status": "unresolved",
+      "owner": "Pilot operations owner",
+      "approver_role": "Responsible human / project owner",
+      "evidence_ids": ["EVID-M16-RISK-ACCEPTANCE"],
+      "blocked_milestones": ["M17"],
+      "decision_wording": "Accept only after the complete operational readiness package is current; security acceptance does not substitute for this separate go-live decision.",
+      "rollback_consequence": "Block the paid pilot or return to staff test, shadow, or supervised manual mode.",
+      "revalidation_triggers": [
+        "Evidence expiry or withdrawal",
+        "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
+      ],
+      "expires_at": null,
+      "due_date": null,
+      "due_boundary": "Before M17 entry",
+      "security_review": null,
+      "instances": []
+    }
+  ]
+}

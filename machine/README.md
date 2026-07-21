@@ -1,27 +1,106 @@
-# Machine-Readable Specification Aids
+# Machine-readable specification aids
 
-The files in this directory help agents and future tooling locate structured decisions. They are derived aids, not an independent source of product truth.
+The files in this directory are validated derivatives that help repository
+tools and agents locate structured product, roadmap, security, and operational
+contracts. They are not an independent source of product truth and cannot
+silently override the Master Bible.
 
-## Authority
+## Authority and conflict handling
 
-When a machine-readable file is incomplete or conflicts with the Master Bible, an accepted ADR, or an approved focused specification, apply the precedence in `docs/00-governance/SOURCE_OF_TRUTH.md`. Do not silently choose the easier machine value.
+Apply the precedence in
+`docs/00-governance/SOURCE_OF_TRUTH.md`: the current Master Bible, accepted
+milestone contracts, and applicable approved focused specifications remain the
+authority. If a machine value is incomplete, stale, or conflicting, stop the
+affected action, report the mismatch, and correct the derivative and its human
+mirror together. Never choose a machine value merely because it is easier to
+execute.
 
-## Current coverage boundary
+## Versioned roadmap catalogs
 
-The JSON and YAML files are syntactically valid. The following files currently encode subsets of their narrative specifications and must not yet be treated as complete code-generation contracts:
+The Task 12 roadmap catalog family is frozen at schema version `2.0.0` and
+candidate date `2026-07-18`:
 
-- `notification-matrix.yaml` omits documented events, recipients, and delivery rules.
-- `feature-flags.yaml` omits required wildcard flag families and some named flags.
-- `state-machines.json` lists primary states but does not encode all approved transitions, guards, allocation behavior, or handoff rules.
-- `design-tokens.json` contains core colors and theme surfaces but not the full semantic token system, responsive behavior, motion, typography, or accessibility requirements.
+- `roadmap.json`, validated by `roadmap.schema.json`;
+- `quality-gates.json`, validated by `quality-gates.schema.json`;
+- `human-decisions.json`, validated by `human-decisions.schema.json`; and
+- `evidence-index.json`, validated by `evidence-index.schema.json`.
 
-A milestone may expand one of these files only by tracing every structured value to the governing specification, adding schema validation and contract tests, and updating all derived documentation together.
+The auxiliary Task 12 documents `requirements-traceability.json`,
+`provider-matrix.json`, `feature-flags.yaml`, and `state-machines.json` also
+declare document version `2.0.0`. Their focused repository tests enforce the
+preserved requirement IDs and text, provider candidate-only boundary,
+fail-closed flags, exact state arrays, guards, and cross-catalog references.
+Other JSON/YAML files retain their existing focused coverage and should not be
+treated as complete code-generation contracts unless their governing task says
+otherwise.
 
-Milestone 1 reconciled `api-error-catalog.yaml` with the human catalog and
-runtime error registry. Each entry now includes its safe message and an explicit
-`implemented` or `reserved` status; reserved future codes are not claimed as
-reachable runtime behavior.
+## Evidence and decision semantics
 
-## Inventory manifest
+Evidence states are exactly:
 
-`documentation-manifest.json` inventories every physically present repository file except itself. `known_missing_artifacts` retains recovery metadata for files referenced by the received v3.1 manifest but unavailable in the workspace.
+- `verified`: the current artifact, path, digest, scope, and review support the
+  claim recorded in the index;
+- `pending_human`: machine-verifiable work exists but the named human review or
+  acceptance remains outstanding;
+- `planned`: the evidence is required but has not yet been produced and
+  accepted;
+- `stale`: a once-usable record no longer satisfies currentness or
+  revalidation; and
+- `rejected`: the evidence was reviewed and not accepted.
+
+`not-run` and `blocked` are report-execution states, not evidence states.
+Missing, unavailable, unfunded, stale, rejected, or expired required evidence
+fails its gate. A human decision remains unresolved until its responsible
+approver accepts the complete current evidence within the exact scope; no child
+provider decision inherits acceptance from its parent or sibling.
+
+## Stable identifiers and currentness
+
+`M00` through `M22`, `REQ-001` through `REQ-021`, `QG-*`, `EVID-*`, and the
+published human/external decision IDs are stable public repository identifiers.
+Do not renumber, reuse, silently delete, or invent replacements. Additive IDs
+require an accepted authority change and synchronized human/machine updates.
+Dates record actual candidate, check, review, or expiry dates; they must not be
+backdated to a design or plan date.
+
+Provider entries are research inputs only: every row is `candidate` and
+`not_selected`. Unsupported commercial, model, account, quota, region, privacy,
+support, payment-method, or exit facts remain
+`unknown_pending_revalidation`. An official-source check does not establish
+quality, eligibility, funding, privacy acceptance, or production selection.
+
+Activation flags are server-enforced and disabled by default. Missing, invalid,
+or stale property, language, provider, transfer, continuation, or automatic-
+confirmation state evaluates disabled. `voice.emergency_pause.global` is the
+sole negative-polarity containment flag: its stored healthy default is `false`,
+but a missing, invalid, or stale evaluation is treated as pause active.
+
+## Maintenance and validation
+
+The M02-M22 roadmap records are curated from the strict milestone Markdown
+contracts through `scripts/roadmap_contract.py`; no generated record may be
+edited independently of its human contract. Evidence paths and SHA-256 values
+must describe tracked files that exist. Planned future evidence uses a null path
+and null digest. Provider facts require a new dated official-source check before
+their value changes.
+
+Run from the repository root:
+
+```powershell
+$env:Path = "$((Resolve-Path .tools/uv).Path);$env:Path"
+.\.tools\uv\uv.exe run python -m unittest tests.repository.test_roadmap_machine_contract tests.repository.test_roadmap_milestone_contract tests.repository.test_roadmap_document_contract -v
+.\.tools\uv\uv.exe run python scripts/validate-repository.py
+corepack pnpm validate:repository
+```
+
+Refresh and verify the repository inventory only when the owning task includes
+the manifest:
+
+```powershell
+.\.tools\uv\uv.exe run python scripts/refresh_documentation_manifest.py
+.\.tools\uv\uv.exe run python scripts/refresh_documentation_manifest.py --check
+```
+
+Do not use a manifest refresh to conceal an unreviewed file or authority
+change. Record focused test output and evidence before claiming milestone,
+provider, language, payment, booking, security, or production completion.
