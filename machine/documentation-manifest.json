@@ -5,7 +5,7 @@
   "last_verified": "2026-07-21",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 572,
+  "file_count_excluding_manifest": 573,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -220,8 +220,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "size_bytes": 6276,
-      "sha256": "0cba7576bdfe90b5eda7b1840591eb18291ce225207da863d2c1962a0cca8fc3"
+      "size_bytes": 7816,
+      "sha256": "b05df78397bba8116a7787a51ba581c72f5454107b8efa8a4ad5a9a681e58a0b"
     },
     {
       "path": "CLAUDE.md",
@@ -240,8 +240,8 @@
     },
     {
       "path": "DOCUMENTATION_INDEX.md",
-      "size_bytes": 3531,
-      "sha256": "75cc2606f328af1e53f9bd93bee0db707073ec00bd7ec81684b6641339491d79"
+      "size_bytes": 4616,
+      "sha256": "f75904025276f55cfbefa5ebecad7ea08d3a7d84da075957c25014bec4f501f9"
     },
     {
       "path": "GOALS.md",
@@ -265,8 +265,8 @@
     },
     {
       "path": "PRODUCTION_EVIDENCE_INDEX.md",
-      "size_bytes": 711,
-      "sha256": "e389c0f8228e3c36a942e404d621c6a5e1aabc4a6802d72819f67cefe0d1d936"
+      "size_bytes": 2283,
+      "sha256": "99fe43b7090852f3f5538dd403c3afaf1d1742966f85b563085f2df3ab9a8cda"
     },
     {
       "path": "PRODUCTION_READINESS.md",
@@ -285,8 +285,8 @@
     },
     {
       "path": "README.md",
-      "size_bytes": 3930,
-      "sha256": "84de08738d276916a67f8262e2a0035849fc1e8d2749b9410ba92332a582e35b"
+      "size_bytes": 4551,
+      "sha256": "e5b0bf5e90fc7a80f5dadf9fb32c98dfe6ca2f85c83d3f1b60165a3961ea9c96"
     },
     {
       "path": "ROADMAP.md",
@@ -300,8 +300,8 @@
     },
     {
       "path": "SPECIFICATIONS.md",
-      "size_bytes": 3310,
-      "sha256": "345d92f633f560f52e73398428d706dd3005ce3c81eff7df1877a4b66333e97a"
+      "size_bytes": 4425,
+      "sha256": "72ad70d6a2acb291714727c95b8502057ec59c10495a8b739d0c497314e7f951"
     },
     {
       "path": "SRS.md",
@@ -690,8 +690,8 @@
     },
     {
       "path": "docs/00-governance/EXECUTION_BASELINE.md",
-      "size_bytes": 4528,
-      "sha256": "01f8ff3fcb42d90d45ef8cc844134d5bdc9083ec51981b562d3726c1de07711f"
+      "size_bytes": 6113,
+      "sha256": "4652cd03ff3dc86504b8163491314aa2df281b9bed5e2e4fe1ef0ddcdf22f3ed"
     },
     {
       "path": "docs/00-governance/GLOSSARY.md",
@@ -1709,6 +1709,11 @@
       "sha256": "c82e6c66ffe48c5500a449e578bbdeb94939e201f032c8d7a01278e2d4d170d3"
     },
     {
+      "path": "docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md",
+      "size_bytes": 9845,
+      "sha256": "fbd66bba617abe18c95b26cbacf42340684356b4e099c96df5bb5138029ea5c2"
+    },
+    {
       "path": "docs/implementation/plans/MILESTONE_00_REPOSITORY_SOURCE_OF_TRUTH_AND_LOCAL_PLATFORM_IMPLEMENTATION_PLAN.md",
       "size_bytes": 77222,
       "sha256": "93d96baa127978d5127ef0bea885d5930ee55b136b7cb6565846b70f0fae9053"
@@ -1725,8 +1730,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 29955,
-      "sha256": "3ed14d472845e12f2d4578fa971ba1d264cd531a1911e4dfa5d2fcbf803d4a6c"
+      "size_bytes": 30802,
+      "sha256": "953ab3e815793dde957bfae28e5533db0af75d704cfa0fef5287c3bcce345356"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -1795,8 +1800,8 @@
     },
     {
       "path": "machine/evidence-index.json",
-      "size_bytes": 53392,
-      "sha256": "7bd8b85d43b55dd1f9f50d36c7f9c00c746badd1c309d6405be3cbf088cf33b6"
+      "size_bytes": 54621,
+      "sha256": "458dabd53fe04af5ccebef0754abc93d5a8e2dd42ad6fd93a344aaa0a1e0824b"
     },
     {
       "path": "machine/evidence-index.schema.json",
@@ -1871,7 +1876,7 @@
     {
       "path": "machine/validation-allowlist.json",
       "size_bytes": 8420,
-      "sha256": "0eba4c81f44974b0958a9b95d1404baf4a4fb007cc8136760ab1fd48438cfbdd"
+      "sha256": "32c43af4835b42e6033d22208a3b77addbdf3da4653df3959f262d0e34c30fc8"
     },
     {
       "path": "n8n/AGENTS.md",
@@ -2155,8 +2160,8 @@
     },
     {
       "path": "pyproject.toml",
-      "size_bytes": 1455,
-      "sha256": "7fa1c4f876cc047dca5a2760dc83edc8d43fbe85ba43302c9089d3c1521fd6bd"
+      "size_bytes": 1474,
+      "sha256": "002d7e6b27693f897c61dd12fad2a060463b11aa61e37fab33eb7f12b265feb4"
     },
     {
       "path": "scripts/bootstrap-uv.ps1",
@@ -2765,8 +2770,8 @@
     },
     {
       "path": "services/backend/tests/unit/test_openapi_contract.py",
-      "size_bytes": 4720,
-      "sha256": "748ceb68a1a7c8c59f40e61b3f038373fc1c7cbc960dc99b0166feb42343fee5"
+      "size_bytes": 4928,
+      "sha256": "0081b3dcbf525f0ed920708450f728f56bb7ac8e06e7cbf8ccc637b111e091a6"
     },
     {
       "path": "services/backend/tests/unit/test_provider_health_api.py",
@@ -2885,8 +2890,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_document_contract.py",
-      "size_bytes": 60245,
-      "sha256": "bde3d85d0faa59cb8906bd841f73d369e2d2a99cd54f702b2c27e5bb8b35fa4f"
+      "size_bytes": 61542,
+      "sha256": "7704679c2186b526795afcf3a365035599116efa0a559ac7af7928273b5ef00d"
     },
     {
       "path": "tests/repository/test_roadmap_governance_contract.py",

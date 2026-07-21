@@ -9,9 +9,25 @@ This repository-ready documentation pack is designed for Codex, Claude Code, and
 
 ## Current repository state
 
-This repository is in the **pre-implementation documentation baseline**. The accidental nested packaging directories have been removed, the approved documentation now lives at the repository root, and no StayZa product code has been started.
+**Milestone 0** is implemented and accepted (branch
+`codex/milestone-00-local-platform`). **Milestone 1** implementation is
+complete (branch `codex/milestone-01-auth-tenancy-rbac`); manual
+accessibility review (`HUM-M1-ACCESSIBILITY`) is the outstanding gate before
+acceptance. **Milestone 2 product implementation is blocked** until M1 is
+explicitly accepted.
 
-Begin with `START_HERE.md`. The current execution gate, known package gaps, and compatibility-path decisions are recorded in `docs/00-governance/EXECUTION_BASELINE.md`.
+The **revenue-gated roadmap documentation redesign** (CR-0001 / ADR-0012) is
+a candidate on `codex/revenue-gated-roadmap-redesign`, commit `16d32e1`. It
+awaits final responsible-human acceptance. The evidence report is at
+`docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`.
+
+**No production deployment is authorized.** The Master Bible SHA-256 after the
+redesign is `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`.
+
+Begin with `START_HERE.md`. The live execution state is in
+`docs/00-governance/EXECUTION_BASELINE.md`. The machine-readable roadmap and
+dependency-gate catalog are in `machine/roadmap.json` and
+`machine/quality-gates.json`.
 
 ## Important limitation
 

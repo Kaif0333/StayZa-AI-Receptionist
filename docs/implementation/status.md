@@ -1,5 +1,20 @@
 # Implementation Status
 
+## Revenue-gated roadmap documentation redesign
+
+Revenue-gated roadmap baseline: awaiting final responsible-human acceptance.
+Milestone 1 acceptance is pending (manual accessibility review outstanding).
+Milestone 2 product implementation is blocked until Milestone 1 is explicitly
+accepted. No production deployment is authorized by this documentation program.
+
+The candidate commit on `codex/revenue-gated-roadmap-redesign` is
+`16d32e1` (Task 12: publish machine-readable revenue-gated roadmap). All 182
+Python repository tests pass. The full redesign evidence report is at
+`docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md` and remains
+pending final responsible-human acceptance. CR-0001 is `Accepted`;
+ADR-0012 is `Accepted`; neither may be marked `Implemented` before the
+responsible human reviews and accepts the candidate diff.
+
 ## Current milestone
 
 Milestone 0 is implemented and accepted on

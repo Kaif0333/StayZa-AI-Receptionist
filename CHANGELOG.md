@@ -1,5 +1,29 @@
 # Documentation Pack Changelog
 
+## Revenue-gated roadmap redesign candidate — 21 July 2026
+
+- Accepted CR-0001 (revenue-gated roadmap and launch sequencing) and ADR-0012
+  (revenue-gated environment and provider promotion). Both remain at their
+  current statuses (`Accepted`); CR-0001 may be marked `Implemented` only after
+  the responsible human accepts the final synchronized candidate diff.
+- Rewrote the Master Bible's roadmap narrative, delivery sequencing, milestone
+  descriptions, and provider notes to reflect the revenue-gated M0–M22 model.
+  The Bible's SHA-256 changed; the previous hash is recorded in
+  `machine/master-bible-hash-inventory.json` as a historical checkpoint.
+- Aligned all 17 focused milestone contracts, product, design, architecture,
+  voice, security, engineering, automation, and future-module documents to the
+  approved revenue-gated model. Milestone 0 and Milestone 1 plans/evidence are
+  preserved byte-identical as immutable historical records.
+- Created four machine-readable catalogs: `machine/quality-gates.json`,
+  `machine/human-decisions.json`, `machine/evidence-index.json`, and a
+  rewritten `machine/roadmap.json`. Added four JSON Schema Draft 2020-12
+  schemas and a validation-allowlist. Wired semantic roadmap validation into
+  `scripts/validate-repository.py`.
+- Added 182-test Python governance regression suite; all tests green.
+- No product code, database schema, API behavior, provider credentials,
+  production infrastructure, or official brand assets were changed. No
+  production deployment was authorized.
+
 ## Milestone 1 implementation in progress - 14 July 2026
 
 - Accepted the authentication/session/RLS architecture and locked the approved

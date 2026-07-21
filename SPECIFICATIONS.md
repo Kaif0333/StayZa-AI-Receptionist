@@ -4,13 +4,38 @@ This file is the entry point for implementation specifications.
 
 ## Authority
 
-1. `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md`
-2. `docs/00-governance/APPROVED_SUPPLEMENTS.md`
-3. Approved ADRs
-4. Active milestone plan
-5. Focused specifications
+Repository precedence (highest to lowest):
 
-The Master Bible wins in every conflict. Approved supplements may elaborate areas that the Bible intentionally leaves high-level, especially future modules and repository-specific execution.
+1. Safety, legal, privacy, tenant isolation, booking integrity, and payment integrity rules
+2. `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md` — product and engineering source of truth
+3. Accepted ADRs in `docs/11-adrs/` (includes ADR-0012 `Accepted`)
+4. Approved supplements (`docs/00-governance/APPROVED_SUPPLEMENTS.md`)
+5. Accepted change requests (CR-0001 `Accepted`; not yet `Implemented`)
+6. Active milestone implementation plan
+7. Focused specification documents
+8. Implemented tests and code
+9. Mockups and exploratory notes
+
+No source at a lower priority may silently override a higher-priority source.
+No derivative index, machine catalog, or evidence document may be elevated above
+its governing human-authority specification.
+
+The Master Bible wins in every conflict. Approved supplements may elaborate
+areas the Bible intentionally leaves high-level, especially future modules and
+repository-specific execution.
+
+## Roadmap redesign
+
+The revenue-gated M0–M22 roadmap is accepted under CR-0001 / ADR-0012. Key
+artifacts:
+
+- Roadmap: `docs/08-roadmap/ROADMAP.md`
+- Machine contract: `machine/roadmap.json`
+- CR: `docs/00-governance/change-requests/CR-0001-revenue-gated-roadmap-and-launch-sequencing.md`
+- ADR: `docs/11-adrs/ADR-0012-revenue-gated-environment-and-provider-promotion.md`
+- Evidence: `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`
+  (candidate, pending responsible-human acceptance)
+
 
 ## Core product specifications
 

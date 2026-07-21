@@ -54,7 +54,35 @@ The expected filenames, sizes, and checksums are retained in the manifests for l
 
 The machine-readable files parse successfully, but several are partial mirrors rather than complete executable contracts. In particular, the current API error, notification, feature-flag, state-machine, and design-token files do not encode every detail in their focused Markdown specifications. Follow `machine/README.md`; the higher-authority narrative specifications govern until a milestone explicitly reconciles and tests a machine contract.
 
-## Current execution gate
+## Current implementation and authorization state
+
+**As of 21 July 2026:**
+
+- **Milestone 0** is implemented and accepted. Monorepo, local platform, health
+  API, migrations, simulators, brand import, and three Next.js shells are
+  complete and CI-green on `codex/milestone-00-local-platform`.
+- **Milestone 1** implementation is complete on the stacked branch
+  `codex/milestone-01-auth-tenancy-rbac`. Automated accessibility gates are
+  green. Manual keyboard navigation, 200% zoom, and screen-reader review by the
+  responsible human (`HUM-M1-ACCESSIBILITY`) remains outstanding. Milestone 1
+  acceptance is pending and must not be inferred from any prior approval.
+- **Milestone 2 product implementation is blocked** until Milestone 1 is
+  explicitly accepted by the responsible human.
+- **Revenue-gated roadmap documentation redesign** is on
+  `codex/revenue-gated-roadmap-redesign`, candidate commit `16d32e1`.
+  CR-0001 and ADR-0012 are both `Accepted`; the final synchronized candidate
+  diff awaits responsible-human acceptance before CR-0001 may be marked
+  `Implemented`.
+- **No production deployment is authorized** by this baseline or by any
+  milestone implementation completed to date. Production deployment requires
+  the explicit `HUM-M16-GO-LIVE` decision gate.
+- Founder-funded recurring software/provider spend remains ₹0 before revenue
+  authorization. No real provider credentials, production secrets, or live
+  telephony activations are in use.
+
+## Original execution gate (documentation baseline reference)
+
+The following gate applied at initial documentation baseline (14 July 2026):
 
 1. Read the required sources in `START_HERE.md`.
 2. Inspect the live repository again for changes.

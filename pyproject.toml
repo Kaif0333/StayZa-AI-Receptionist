@@ -42,6 +42,7 @@ packages = ["services/backend/src/stayza"]
 addopts = "-ra --strict-config --strict-markers"
 asyncio_mode = "auto"
 testpaths = ["services/backend/tests", "tests"]
+pythonpath = ["."]
 markers = [
   "unit: isolated tests without network or containers",
   "integration: tests requiring local dependencies"

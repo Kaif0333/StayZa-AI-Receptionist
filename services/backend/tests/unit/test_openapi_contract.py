@@ -97,11 +97,14 @@ def test_machine_error_and_permission_catalogs_match_runtime_contracts() -> None
 
 
 def test_milestone_one_machine_traceability_covers_contract_boundaries() -> None:
-    traceability = json.loads(
+    raw = json.loads(
         (ROOT / "machine" / "requirements-traceability.json").read_text(encoding="utf-8")
     )
+    # Schema v2: wrapped object with a "requirements" array; each entry has
+    # "requirement" (str) and "milestone_ids" (list of milestone ID strings).
+    items = raw["requirements"] if isinstance(raw, dict) else raw
     milestone_one_requirements = {
-        item["requirement"] for item in traceability if item["milestone"] == "Milestone 1"
+        item["requirement"] for item in items if "M01" in item.get("milestone_ids", [])
     }
 
     assert {

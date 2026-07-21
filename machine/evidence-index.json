@@ -1395,6 +1395,28 @@
         "QG-M22-SIMULATOR-FIRST"
       ],
       "decision_ids": []
+    },
+    {
+      "id": "EVID-ROADMAP-REDESIGN-CANDIDATE",
+      "status": "pending_human",
+      "path": "docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md",
+      "sha256": "fbd66bba617abe18c95b26cbacf42340684356b4e099c96df5bb5138029ea5c2",
+      "source": "Task 13 Step 5 validation — 184 Python tests, 291 pytest tests, format/lint/type/build pass. Pre-existing shell-quote vuln noted. Pending responsible-human acceptance.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Responsible milestone evidence owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "Evidence file, validation results, or candidate commit changes",
+        "Responsible human accepts or rejects the candidate diff"
+      ],
+      "rollback_disable_consequence": "Retain branch codex/revenue-gated-roadmap-redesign; revert CR-0001 and ADR-0012 to Proposed; remove candidate machine catalogs.",
+      "status_reason": "Awaiting final responsible-human acceptance of CR-0001 and ADR-0012 synchronized candidate diff. 184 Python tests and 291 pytest tests pass.",
+      "superseded_by": null,
+      "milestone_ids": [],
+      "gate_ids": [],
+      "decision_ids": []
     }
   ]
 }

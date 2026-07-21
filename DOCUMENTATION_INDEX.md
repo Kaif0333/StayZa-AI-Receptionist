@@ -6,15 +6,36 @@
 |---:|---|---|
 | 1 | Safety, legal, privacy, tenant, booking, and payment integrity rules | Non-negotiable protection boundary |
 | 2 | Master Bible | Product and engineering source of truth |
-| 3 | Approved ADRs | Locked architecture decisions |
+| 3 | Approved ADRs | Locked architecture decisions (includes ADR-0012) |
 | 4 | Approved supplements | Controlled specification additions |
-| 5 | Approved change requests | Controlled amendments and clarifications |
+| 5 | Approved change requests | Accepted amendments (includes CR-0001, `Accepted`; not yet `Implemented`) |
 | 6 | Active milestone implementation plan | Exact repository-specific execution plan |
 | 7 | Focused specification documents | Task-specific views of the Bible |
 | 8 | Code and automated tests | Implemented behavior and evidence |
 | 9 | Mockups and exploratory notes | Non-authoritative inspiration |
 
-A lower-priority source cannot silently override a higher-priority source.
+A lower-priority source cannot silently override a higher-priority source. No
+derivative index, machine catalog, or evidence summary may be elevated above its
+governing human-authority document.
+
+## Current implementation state
+
+| Component | Status |
+|---|---|
+| Milestone 0 | Implemented and accepted |
+| Milestone 1 | Implementation complete; `HUM-M1-ACCESSIBILITY` pending acceptance |
+| Milestone 2 | **Blocked** — awaits M1 acceptance |
+| Roadmap redesign (CR-0001 / ADR-0012) | Candidate `16d32e1`; awaiting final responsible-human acceptance |
+| Production deployment | **Not authorized** |
+
+Key redesign artifacts:
+- `docs/00-governance/change-requests/CR-0001-revenue-gated-roadmap-and-launch-sequencing.md`
+- `docs/11-adrs/ADR-0012-revenue-gated-environment-and-provider-promotion.md`
+- `docs/08-roadmap/ROADMAP.md` — revised M0–M22 dependency-driven roadmap
+- `machine/roadmap.json` — machine-readable stage/dependency catalog
+- `machine/quality-gates.json`, `machine/human-decisions.json`, `machine/evidence-index.json`
+- `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`
+
 
 ## Directory map
 
