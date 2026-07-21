@@ -5,7 +5,7 @@
   "last_verified": "2026-07-21",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 586,
+  "file_count_excluding_manifest": 592,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -2359,6 +2359,11 @@
       "sha256": "62659658468c342d8efa1ca147104a3e912d1c02b8795c895811be205c35fe31"
     },
     {
+      "path": "services/backend/alembic/versions/0006_business_leads.py",
+      "size_bytes": 3284,
+      "sha256": "5291c0e50a5b8ea1a5a6fbe200a193ff4a51488c1b4fa887582e817632617f4a"
+    },
+    {
       "path": "services/backend/scripts/assert_local_auth_tooling_targets.py",
       "size_bytes": 529,
       "sha256": "efe7041df48a18662771cd192fb66e526555ed4d43c75e3c1f8e1412e869a33d"
@@ -2410,8 +2415,8 @@
     },
     {
       "path": "services/backend/src/stayza/api/router.py",
-      "size_bytes": 1671,
-      "sha256": "025e0f7a38ee08a01f02a7204987ec927ee8b595a6626bd201006acdf4126c13"
+      "size_bytes": 1762,
+      "sha256": "46706d543b8c51393454e714bb013e119dd2dbe89d6b45e30a0438266d724d4c"
     },
     {
       "path": "services/backend/src/stayza/audit/__init__.py",
@@ -2602,6 +2607,26 @@
       "path": "services/backend/src/stayza/infrastructure/tenant_context.py",
       "size_bytes": 1899,
       "sha256": "39e7d1802e4a5b125fb0c34bcb25a4183f4281126f84599d4002e022f8a80da2"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/models.py",
+      "size_bytes": 1491,
+      "sha256": "84d6e9c0ecded85cd2c06ec9961b4be55feb964c00fbf1c1da13abf506b6ab35"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/router.py",
+      "size_bytes": 1410,
+      "sha256": "88c64e4c7c437d2c0a2fa15125858ac7ede53b109347098d452925a2d4337e1c"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/schemas.py",
+      "size_bytes": 2114,
+      "sha256": "9e27554b23ed208dd91da2fbad15f4987110cb360ee2823766a4fb6a65d50b6f"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/service.py",
+      "size_bytes": 1845,
+      "sha256": "bb27836492e81d2e6154240c492e04580c5d6a5172c8d6f4338c183fc9f6d646"
     },
     {
       "path": "services/backend/src/stayza/main.py",
@@ -2832,6 +2857,11 @@
       "path": "services/backend/tests/unit/test_health_service.py",
       "size_bytes": 1097,
       "sha256": "65cc2d86128d9eb177e023fc69c60152083b83cffa3c4d8febbc35df91e92804"
+    },
+    {
+      "path": "services/backend/tests/unit/test_lead_intake.py",
+      "size_bytes": 1708,
+      "sha256": "02dceb301a854e01f873f21461475c3b0318174d068370e64deb4354ba2d98fd"
     },
     {
       "path": "services/backend/tests/unit/test_openapi_contract.py",
