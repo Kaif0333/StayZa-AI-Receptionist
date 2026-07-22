@@ -24,7 +24,7 @@ workflow refs remain release-blocking until verified.
 | REC-SEC-004 | Unknown/external | GitHub branch rules, secret inventory, protected environments, secret-scanning settings, and historical Actions exposure are server-side state. | Release blocker until dated GitHub evidence is recorded. Do not call `main` protected. |
 | REC-SEC-005 | High | `concurrently` resolved `shell-quote 1.8.4`, affected by GHSA-395f-4hp3-45gv. | Workspace override pins the current compatible patched release `1.10.0`; lockfile and frozen install verified. |
 | REC-SEC-006 | High | The SBOM toolchain resolved `fast-uri 3.1.3`, affected by GHSA-v2hh-gcrm-f6hx. | Workspace override pins `3.1.4`; lockfile and frozen install verified. |
-| REC-SEC-007 | High | Next.js image processing resolved `sharp 0.34.5`, below the advisory's `0.35.0` patched boundary for inherited libvips findings. | Workspace override pins `sharp 0.35.3`/libvips `1.3.2`; Node 24 satisfies the package's Node 20.9+ engine and all three Next.js production builds must remain green. |
+| REC-SEC-007 | High | Next.js image processing resolved `sharp 0.34.5`, below the advisory's `0.35.0` patched boundary for inherited libvips findings. | Workspace override pins `sharp 0.35.3`/libvips `1.3.2`; Node 24 satisfies the package's Node 20.9+ engine. Forced production builds passed and all three production `/_next/image` endpoints transformed the temporary JPEG to WebP successfully. |
 | REC-SEC-008 | Informational false positive | GitGuardian's 15 July "Authentication Tuple" incident points to `services/backend/src/stayza/api/openapi_contract.py` line 52 in commit `e78012b`. That line is a Python tuple containing two public API error-code identifiers; it contains no username, password, token, endpoint, or provider credential. | No credential exists to rotate or purge. Commit `8bafd38` renamed the misleading internal tuple and is already in `main`; mark the GitGuardian incident false positive with this evidence. |
 | REC-SEC-009 | Unknown; provisional synthetic-fixture match | GitGuardian's 21 July high-entropy alert names commit `16d32e1` but the email omits the occurrence path/fingerprint. Repository forensics found deliberately synthetic values in `tests/repository/test_secret_scanner_contract.py`, where they test that the local scanner detects and redacts suspected secrets, but commit-level correlation cannot exclude a different occurrence. | The known fixture is non-functional and is now assembled from short fragments at runtime. Keep the incident release-blocking until the private GitGuardian dashboard confirms its exact path/fingerprint. If it names the test fixture, record a false-positive disposition; otherwise reopen credential triage immediately. |
 | REC-SEC-010 | High; external containment pending | The retired tracker remains present on 17 real remote heads and the backfill workflow on 16. A push evaluates the workflow at the pushed ref, so deleting the files only in the recovery candidate does not make those stale refs safe to update. | Freeze pushes to `main`, both automation refs, the roadmap-redesign ref, Milestone 2, Milestone 3, and all 11 Dependabot refs until GitHub confirms the workflows are disabled and their Airtable/Chat secret inventory is reviewed. Then refresh or retire refs through reviewed forward changes; do not rewrite unmerged history. |
@@ -62,6 +62,14 @@ that resolves an equal-or-newer patched version, then remove the override only
 after frozen install, application builds, image rendering, audit, license, and
 SBOM gates pass. Production redistribution and notices remain a later legal
 release gate.
+
+Next.js 16.2.10 declares Sharp through optional range `^0.34.5`, while the
+security override resolves `0.35.3`. The clean-tree compatibility exception was
+therefore tested through real production `next start` instances, not inferred
+from package import alone. Marketing, hotel, and admin each returned 200 for
+their root and `/_next/image`, producing `image/webp` output. The exact results
+are recorded in `TEST_REPORT.md`; this exception must be revalidated whenever
+Next.js, Sharp, Node, the lockfile, or image configuration changes.
 
 ## GitHub failure reconciliation
 

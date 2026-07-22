@@ -38,7 +38,7 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "line_number": 176,
+      "line_number": 185,
       "line_sha256": "bca81d081f65b67270f0bf2f8c8904cc712933f6e41c2c9b2463bc72dbe6e8f0",
       "rule_ids": ["UNSUPPORTED-COMPLETION"],
       "rationale": "Status explicitly records that production readiness has not been claimed.",

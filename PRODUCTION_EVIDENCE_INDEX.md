@@ -74,3 +74,7 @@ The recovery evidence under
 `docs/implementation/evidence/repository-recovery/` records the branch,
 security, dependency, worktree, and frontend findings. It is corrective
 candidate evidence, not production evidence or Milestone 1 self-acceptance.
+
+| Evidence ID | Status | Commit | Date | Artifact |
+|---|---|---|---|---|
+| `EVID-REPOSITORY-RECOVERY-CANDIDATE` | `candidate; externally blocked` | `a8501f0` | 22 Jul 2026 | `docs/implementation/evidence/repository-recovery/TEST_REPORT.md` |

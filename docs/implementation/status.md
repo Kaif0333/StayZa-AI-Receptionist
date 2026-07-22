@@ -66,6 +66,15 @@ governs the next actions and merge path. Merge to `main` remains deferred until
 recovery evidence, exact acceptance, and GitHub server-side protections are
 verified.
 
+Clean detached validation of implementation commit `a8501f0` passes the
+repository, forced no-cache quality/build, migration, 33-test integration,
+15-journey browser, bounded authentication, 250-request health-load,
+current/history secret-scan, production image-optimizer, and SBOM gates. The
+exact results and the local Python advisory-service network failure are recorded
+in `docs/implementation/evidence/repository-recovery/TEST_REPORT.md`. Exact-head
+hosted CI and every external/human blocker remain pending; these local results
+do not authorize merge or Milestone 2.
+
 ## Completed
 
 - Documentation handoff pack generated.

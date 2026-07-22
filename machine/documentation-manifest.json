@@ -5,7 +5,7 @@
   "last_verified": "2026-07-22",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 590,
+  "file_count_excluding_manifest": 591,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -240,8 +240,8 @@
     },
     {
       "path": "DOCUMENTATION_INDEX.md",
-      "size_bytes": 5019,
-      "sha256": "5af4f050adf4d71f4ccfd20aa6a613a55717021aa65b19404cfe16e812c692e9"
+      "size_bytes": 5106,
+      "sha256": "8767c6695eff870aa3dfec287465ef4f84e808de3354d131540d06ea7832e54c"
     },
     {
       "path": "GOALS.md",
@@ -265,8 +265,8 @@
     },
     {
       "path": "PRODUCTION_EVIDENCE_INDEX.md",
-      "size_bytes": 2555,
-      "sha256": "72caaa30375a211dc47716dc9920c206161678a5710a5421287f4b04717e6eee"
+      "size_bytes": 2799,
+      "sha256": "6f5269fb60cc1c2bc1f20edc6496ebb21633d1bf8fe7e4cf0252c01d8766d00f"
     },
     {
       "path": "PRODUCTION_READINESS.md",
@@ -1780,8 +1780,13 @@
     },
     {
       "path": "docs/implementation/evidence/repository-recovery/SECURITY_REVIEW.md",
-      "size_bytes": 10071,
-      "sha256": "4d2a7f2322099e1aa4ec0cee89f00724fa2f4c0f167ef17eaf1a7194569b27b4"
+      "size_bytes": 10685,
+      "sha256": "0177d958c85b60510cc902430e2f208fa06331b438a96fd4035a2e37d3d17b72"
+    },
+    {
+      "path": "docs/implementation/evidence/repository-recovery/TEST_REPORT.md",
+      "size_bytes": 6901,
+      "sha256": "ae72ae0c4918e9b258df08b917c7b34a63fa50a2dacd6aa56b361fde876d7ef6"
     },
     {
       "path": "docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md",
@@ -1815,8 +1820,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 33663,
-      "sha256": "c5fea65bf91c6c4bd3b29918f8c8e6e0664ec9159e0697e25214651561cfa733"
+      "size_bytes": 34237,
+      "sha256": "76b481dbd4d621644d77495ffbc56291cdb50a061a4baecb1ece08919c5e8ad3"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -1961,7 +1966,7 @@
     {
       "path": "machine/validation-allowlist.json",
       "size_bytes": 8420,
-      "sha256": "4276a7861f804c484cd51f695eb91974700cd24cd463fcbf8c6bd48241d879d0"
+      "sha256": "087d5ebd67eeeebe5dd5fae2aeb0faf7773da88cca344453daf6ba9044edffac"
     },
     {
       "path": "n8n/AGENTS.md",
