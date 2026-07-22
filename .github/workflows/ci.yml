@@ -10,7 +10,6 @@ permissions:
 
 concurrency:
   group: ci-stayza-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  # M00 used `cancel-in-progress: false`; Task 9 supersedes it for per-ref PR safety.
   cancel-in-progress: true
 
 env:

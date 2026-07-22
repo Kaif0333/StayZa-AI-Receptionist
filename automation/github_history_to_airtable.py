@@ -16,13 +16,12 @@ from typing import Any
 
 from automation.github_to_airtable import (
     GITHUB_API,
-    airtable_headers,
-    airtable_url,
     create_airtable_record,
     escape_formula,
     github_headers,
     list_airtable_records,
     notify_google_chat,
+    redact_sensitive_text,
     request_json,
     update_airtable_record,
     utc_now,
@@ -44,6 +43,7 @@ def github_pages(url: str, token: str) -> Iterable[dict[str, Any]]:
             "GET",
             f"{url}{separator}per_page=100&page={page}",
             headers=github_headers(token),
+            endpoint_label="GitHub API",
         )
         if not isinstance(payload, list):
             raise RuntimeError(f"Expected a GitHub list response for {url}")
@@ -91,9 +91,8 @@ def collect_history(
         branch_name = str(branch.get("name") or "").strip()
         if not branch_name:
             continue
-        commits_url = (
-            f"{GITHUB_API}/repos/{repository}/commits?"
-            + urllib.parse.urlencode({"sha": branch_name})
+        commits_url = f"{GITHUB_API}/repos/{repository}/commits?" + urllib.parse.urlencode(
+            {"sha": branch_name}
         )
         for commit in github_pages(commits_url, github_token):
             accumulate_commit(history, branch_name, commit, max_unique_commits)
@@ -184,9 +183,7 @@ def commit_fields(
     login = str(github_author.get("login") or "").strip()
     email = str(author_data.get("email") or "").strip().lower()
     message = str(commit_data.get("message") or "Commit").splitlines()[0][:240]
-    occurred_at = str(
-        author_data.get("date") or committer_data.get("date") or utc_now()
-    )
+    occurred_at = str(author_data.get("date") or committer_data.get("date") or utc_now())
     branch_text = merge_branch_text("", branches)
     stats = details.get("stats") or {}
     files = details.get("files") or []
@@ -198,9 +195,7 @@ def commit_fields(
         "Project / Task": branch_text,
         "Repository / Workspace": repository,
         "Branch / File": branch_text,
-        "Summary": (
-            f"Historical commit found on branch(es): {branch_text}. {message}"
-        )[:9000],
+        "Summary": (f"Historical commit found on branch(es): {branch_text}. {message}")[:9000],
         "Evidence Link": str(details.get("html_url") or ""),
         "External Event ID": f"github:commit:{repository}:{sha}",
         "Additions": stats.get("additions"),
@@ -254,7 +249,7 @@ def update_named_health(
         fields = {
             "Enabled": False,
             "Readiness": "Error",
-            "Last Error": error[:9000],
+            "Last Error": redact_sensitive_text(error, token)[:9000],
         }
     update_airtable_record(
         token,
@@ -282,9 +277,7 @@ def main() -> int:
     max_commits = int(os.getenv("HISTORY_MAX_COMMITS", "2000"))
 
     try:
-        by_username, by_email = load_identity_maps(
-            airtable_token, base_id, team_table
-        )
+        by_username, by_email = load_identity_maps(airtable_token, base_id, team_table)
         history = collect_history(repository, github_token, max_commits)
         created = 0
         branch_metadata_updated = 0
@@ -295,6 +288,7 @@ def main() -> int:
                 "GET",
                 f"{GITHUB_API}/repos/{repository}/commits/{sha}",
                 headers=github_headers(github_token),
+                endpoint_label="GitHub API",
             )
             fields = commit_fields(
                 repository,
@@ -330,14 +324,10 @@ def main() -> int:
                     skipped += 1
                 continue
 
-            create_airtable_record(
-                airtable_token, base_id, contributions_table, fields
-            )
+            create_airtable_record(airtable_token, base_id, contributions_table, fields)
             created += 1
 
-        update_named_health(
-            airtable_token, base_id, health_table, success=True
-        )
+        update_named_health(airtable_token, base_id, health_table, success=True)
         message = (
             "StayZa GitHub history backfill complete: "
             f"{created} historical contributions created, "
@@ -348,15 +338,24 @@ def main() -> int:
         notify_google_chat(chat_webhook, message)
         return 0
     except Exception as exc:  # noqa: BLE001
-        error = f"{type(exc).__name__}: {exc}"
+        error = redact_sensitive_text(
+            f"{type(exc).__name__}: {exc}",
+            airtable_token,
+            github_token,
+            chat_webhook,
+        )
         print(error, file=sys.stderr)
         try:
-            update_named_health(
-                airtable_token, base_id, health_table, success=False, error=error
-            )
+            update_named_health(airtable_token, base_id, health_table, success=False, error=error)
             notify_google_chat(chat_webhook, f"StayZa history backfill failed: {error}")
         except Exception as reporting_exc:  # noqa: BLE001
-            print(f"Failed to report integration error: {reporting_exc}", file=sys.stderr)
+            reporting_error = redact_sensitive_text(
+                f"Failed to report integration error: {reporting_exc}",
+                airtable_token,
+                github_token,
+                chat_webhook,
+            )
+            print(reporting_error, file=sys.stderr)
         return 1
 
 
