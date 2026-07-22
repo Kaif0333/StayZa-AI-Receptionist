@@ -5,7 +5,7 @@
   "last_verified": "2026-07-22",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 591,
+  "file_count_excluding_manifest": 592,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -1807,6 +1807,11 @@
       "path": "docs/implementation/plans/MILESTONE_01_AUTHENTICATION_TENANCY_AND_RBAC_IMPLEMENTATION_PLAN.md",
       "size_bytes": 43635,
       "sha256": "2ca351685c2132dc8d8c258596618089db3181cc4d3039b1ff5564c230f230e7"
+    },
+    {
+      "path": "docs/implementation/plans/MILESTONE_02_PUBLIC_MARKETING_WEBSITE_IMPLEMENTATION_PLAN.md",
+      "size_bytes": 15346,
+      "sha256": "bcccced37dae5f974e622ac9295b198236f29830a0d73c2ac7c261967f626304"
     },
     {
       "path": "docs/implementation/plans/README.md",
