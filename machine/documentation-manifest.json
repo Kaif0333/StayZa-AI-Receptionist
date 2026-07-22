@@ -5,7 +5,7 @@
   "last_verified": "2026-07-22",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 592,
+  "file_count_excluding_manifest": 595,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -1767,6 +1767,21 @@
       "path": "docs/implementation/evidence/milestone-01/security-matrix.md",
       "size_bytes": 8246,
       "sha256": "c82e6c66ffe48c5500a449e578bbdeb94939e201f032c8d7a01278e2d4d170d3"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/BASELINE_AUDIT.md",
+      "size_bytes": 6180,
+      "sha256": "9c5c93f74f089648c537b40fc86a6d783f0140fc3ed1922af09fd740ddf5b954"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/baseline-home-desktop.png",
+      "size_bytes": 148325,
+      "sha256": "46a20789285e619da39cd81720f37af131698f948d4ca5b678bca3be955e6c2d"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/baseline-home-mobile.png",
+      "size_bytes": 85595,
+      "sha256": "985a56b1f1f4786f221098aab58f7da7ebd07ed673ab910459a620be9950a0af"
     },
     {
       "path": "docs/implementation/evidence/repository-recovery/BRANCH_AND_WORKTREE_AUDIT.md",
