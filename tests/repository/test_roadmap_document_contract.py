@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import unittest
@@ -1372,7 +1373,7 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         status = (ROOT / "docs/implementation/status.md").read_text(encoding="utf-8")
         baseline = (ROOT / "docs/00-governance/EXECUTION_BASELINE.md").read_text(encoding="utf-8")
         self.assertIn(
-            "Revenue-gated roadmap baseline: accepted and implemented",
+            "Revenue-gated roadmap baseline: awaiting final responsible-human acceptance",
             status,
         )
         self.assertIn("Milestone 1 acceptance is pending", status)
@@ -1382,11 +1383,33 @@ class RoadmapDocumentContractTest(unittest.TestCase):
     def test_redesign_candidate_report_has_required_sections_and_pending_decision(
         self,
     ) -> None:
-        report = (
-            ROOT / "docs/implementation/evidence/roadmap-redesign/FINAL_ACCEPTANCE.md"
-        ).read_text(encoding="utf-8")
-        self.assertIn("Revenue-Gated Roadmap Redesign — Final Acceptance Record", report)
-        self.assertIn("**Status:** Implemented", report)
+        report = (ROOT / "docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md").read_text(
+            encoding="utf-8"
+        )
+        for heading in (
+            "## Scope",
+            "## Authority and approvals",
+            "## Commands and outcomes",
+            "## M0/M1 preservation",
+            "## Known pending gates",
+            "## Rollback set",
+            "## Reviewer decision",
+        ):
+            self.assertIn(heading, report)
+        self.assertIn("Pending final responsible-human acceptance", report)
+
+    def test_milestone_two_runtime_is_absent_while_milestone_one_is_pending(self) -> None:
+        roadmap = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))
+        milestones = {item["stable_id"]: item for item in roadmap["milestones"]}
+        self.assertEqual(milestones["M01"]["status"], "awaiting_human_acceptance")
+
+        pre_gate_product_paths = (
+            ROOT / "services/backend/src/stayza/leads",
+            ROOT / "services/backend/alembic/versions/0006_business_leads.py",
+        )
+        for path in pre_gate_product_paths:
+            with self.subTest(path=path.relative_to(ROOT).as_posix()):
+                self.assertFalse(path.exists())
 
 
 if __name__ == "__main__":

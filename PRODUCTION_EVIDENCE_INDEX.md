@@ -1,6 +1,6 @@
 # Production Evidence Index
 
-This file indexes real evidence generated during implementation. Planned M2â€“M22
+This file indexes real evidence generated during implementation. Planned M2–M22
 evidence is listed in `machine/evidence-index.json` with status `planned` and
 must not be listed here as production evidence until it actually exists.
 
@@ -38,7 +38,7 @@ must not be listed here as production evidence until it actually exists.
 
 Screenshots alone are never sufficient evidence for transactional correctness.
 
-## Accepted evidence â€” Milestone 0
+## Accepted evidence — Milestone 0
 
 | Evidence ID | Milestone | Commit | Date | Artifact |
 |---|---|---|---|---|
@@ -48,22 +48,29 @@ Milestone 0 is implemented and accepted. Repository integrity, toolchain,
 Docker platform, FastAPI health, migrations, simulators, brand import, three
 Next.js shells, CI, and security gates all pass.
 
-## Implemented evidence â€” Milestone 1 (pending acceptance)
+## Implemented evidence — Milestone 1 (pending acceptance)
 
 | Evidence ID | Milestone | Commit | Date | Artifact |
 |---|---|---|---|---|
-| `EVID-M01-AUTH-TENANCY` | M1 Tasks 1â€“12 | `codex/milestone-01-auth-tenancy-rbac` | Jul 2026 | `docs/implementation/evidence/milestone-01/` |
+| `EVID-M01-AUTH-TENANCY` | M1 Tasks 1–12 | `codex/milestone-01-auth-tenancy-rbac` | Jul 2026 | `docs/implementation/evidence/milestone-01/` |
 
 Milestone 1 implementation is complete. Manual accessibility review
 (`HUM-M1-ACCESSIBILITY`) is the outstanding responsible-human gate; acceptance
 is pending.
 
-## Candidate evidence â€” Revenue-gated roadmap redesign
+## Candidate evidence — Revenue-gated roadmap redesign
 
 | Evidence ID | Status | Commit | Date | Artifact |
 |---|---|---|---|---|
-| `EVID-ROADMAP-REDESIGN-CANDIDATE` | `pending_human` | `16d32e1` | 21 Jul 2026 | `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md` |
+| `EVID-ROADMAP-REDESIGN-CANDIDATE` | `pending_human` | `83e4e87` | 22 Jul 2026 | `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md` |
 
 The roadmap redesign documentation candidate awaits final responsible-human
 acceptance. CR-0001 and ADR-0012 are `Accepted`; neither is `Implemented` yet.
 No production deployment or provider activation was authorized.
+
+## Corrective evidence — repository recovery
+
+The recovery evidence under
+`docs/implementation/evidence/repository-recovery/` records the branch,
+security, dependency, worktree, and frontend findings. It is corrective
+candidate evidence, not production evidence or Milestone 1 self-acceptance.

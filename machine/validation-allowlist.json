@@ -11,7 +11,7 @@
     },
     {
       "path": "START_HERE.md",
-      "line_number": 41,
+      "line_number": 51,
       "line_sha256": "9220d5b335f0ee3cb7c7b9c8c3012d54d695ae90537e1e10dab0bccd0a2972fa",
       "rule_ids": ["UNSUPPORTED-COMPLETION"],
       "rationale": "Orientation text explains that the repository is not production-ready.",
@@ -38,7 +38,7 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "line_number": 157,
+      "line_number": 176,
       "line_sha256": "bca81d081f65b67270f0bf2f8c8904cc712933f6e41c2c9b2463bc72dbe6e8f0",
       "rule_ids": ["UNSUPPORTED-COMPLETION"],
       "rationale": "Status explicitly records that production readiness has not been claimed.",

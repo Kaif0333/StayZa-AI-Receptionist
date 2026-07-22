@@ -12,7 +12,14 @@ It is **not** a promise that one unattended AI run can produce a flawless produc
 
 ## Current gate
 
-The repository is documentation-only. Repository normalization is complete, product implementation has not started, and no milestone is approved for coding. Read `docs/00-governance/EXECUTION_BASELINE.md` for the live repository baseline and declared artifact gaps.
+Milestone 0 is accepted. Milestone 1 is implemented but not accepted: its
+responsible-human keyboard, visible-focus, 200% zoom, screen-reader review, and
+explicit decision are pending. A repository recovery is active on
+`codex/repository-recovery-and-m1-closure` because Milestone 2 code and unsafe
+secret-backed workflows entered `main` before the documented gates were
+reconciled. Milestone 2 coding remains blocked. Read
+`docs/00-governance/EXECUTION_BASELINE.md`, then the active recovery plan, for
+the exact live state.
 
 ## First-time execution
 
@@ -21,10 +28,13 @@ The repository is documentation-only. Repository normalization is complete, prod
 3. Read `docs/00-governance/SOURCE_OF_TRUTH.md`.
 4. Read `docs/00-governance/EXECUTION_BASELINE.md`.
 5. Read the Master Bible.
-6. Read the active milestone contract only.
-7. Inspect the actual repository.
-8. Create a repository-specific implementation plan for one milestone.
-9. Stop for review before coding.
+6. Read the active milestone contract and
+   `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`.
+7. Inspect the actual repository and current branch before trusting a status
+   statement.
+8. Execute only the accepted recovery/Milestone 1 closure scope.
+9. Do not begin Milestone 2 until explicit Milestone 1 acceptance and approval
+   of its exact implementation plan.
 
 ## Never do this
 

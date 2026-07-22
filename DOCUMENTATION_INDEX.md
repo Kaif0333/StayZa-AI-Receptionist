@@ -25,7 +25,8 @@ governing human-authority document.
 | Milestone 0 | Implemented and accepted |
 | Milestone 1 | Implementation complete; `HUM-M1-ACCESSIBILITY` pending acceptance |
 | Milestone 2 | **Blocked** — awaits M1 acceptance |
-| Roadmap redesign (CR-0001 / ADR-0012) | Candidate `16d32e1`; awaiting final responsible-human acceptance |
+| Repository recovery | Active on `codex/repository-recovery-and-m1-closure`; forward correction pending exact-head validation and review |
+| Roadmap redesign (CR-0001 / ADR-0012) | Preserved head `83e4e87`; awaiting distinct final responsible-human candidate acceptance |
 | Production deployment | **Not authorized** |
 
 Key redesign artifacts:
@@ -35,6 +36,12 @@ Key redesign artifacts:
 - `machine/roadmap.json` — machine-readable stage/dependency catalog
 - `machine/quality-gates.json`, `machine/human-decisions.json`, `machine/evidence-index.json`
 - `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`
+
+Active delivery artifacts:
+
+- `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
+- `docs/implementation/evidence/repository-recovery/`
+- `docs/implementation/evidence/milestone-01/ACCEPTANCE_REPORT.md`
 
 
 ## Directory map

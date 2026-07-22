@@ -1,12 +1,12 @@
 # StayZa Revenue-Gated Roadmap Documentation Implementation Plan
 
-> **Execution approach:** `superpowers:subagent-driven-development` is selected
-> under the project owner's delegated authority to choose the execution
-> approach. Execute this plan task-by-task; steps use checkbox (`- [ ]`) syntax
-> for tracking.
+> **Recovery status:** Tasks 1-13 produced the preserved roadmap candidate.
+> Task 14 exact responsible-human acceptance is pending; do not execute it yet.
+> Execution is paused under the active 22 July 2026 repository-recovery plan.
+> Historical task content remains below as evidence, not as a second work queue.
 
-**Status:** Approved for execution by the project owner on 16 July 2026;
-`superpowers:subagent-driven-development` is the selected execution approach.
+**Historical approval:** Approved for execution by the project owner on 16 July 2026.
+Execution is now paused; the recovery plan is the sole active delivery plan.
 
 **Approved input:** `docs/superpowers/specs/2026-07-16-stayza-revenue-gated-roadmap-design.md`, approved by the project owner on 16 July 2026.
 
