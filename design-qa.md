@@ -3,7 +3,8 @@
 **Review date:** 26 July 2026
 **Candidate branch:** `codex/milestone-02-public-marketing`
 **Visual state:** Cloud Light for the matched comparison; Warm Horizon Sunset,
-Midnight Stay Dark, and 390 px mobile were reviewed separately.
+Midnight Stay Dark, and 414, 390, and 320 px compact layouts were reviewed
+separately.
 **Final result:** passed — implementation visual QA; Milestone 2 acceptance
 remains pending responsible-human review.
 
@@ -62,11 +63,14 @@ fidelity defects.
   signal miniatures, a workspace grid, a call-to-review connector, hospitality
   key rack, telephone-audio benchmark field, authority rail, human-control
   relay, plan horizon, editorial FAQ field, and connection-horizon CTA/footer.
-- Inner routes now use five claim-free visual narratives instead of one
-  repeated page treatment: product signal fields, hospitality key racks,
-  commercial horizons, trust shields, and editorial learning fields. Shared
-  cards vary their miniature signal language while preserving one coherent
-  system.
+- Every inner route now receives a claim-free, route-specific product frame
+  instead of a repeated disclosure-only treatment. Eighteen route variants use
+  six coherent mini-scene layouts—workspace, tiles, steps, conversation,
+  documents, and support—while product, hospitality, commercial, trust/legal,
+  and learning/support families retain one visual grammar.
+- The solutions, voice-quality, and human-control regions now use three
+  optimized editorial images with explicit generated-artwork disclosures.
+  Product UI, labels, workflows, and controls remain code-native.
 
 ## Iteration history and findings
 
@@ -88,15 +92,18 @@ relationship to the supplied board.
   so no unapproved vector/logo recreation was introduced. Responsible-human
   approval of any future official logo derivative remains a separate gate.
 
-Two automated regressions found during final browser QA were corrected:
+Automated regressions found during final browser QA were corrected:
 
 1. the existing-customer sign-in remained available as a low-emphasis desktop
-   utility while staying out of the public conversion hierarchy; and
-2. the mobile theme selector remained keyboard and screen-reader available.
-
-The final dark-theme pass also increased two compact blue labels from
-`--primary` to `--primary-hover`, clearing the WCAG AA contrast threshold
-without changing the composition.
+   utility while staying out of the public conversion hierarchy;
+2. the mobile theme selector remained keyboard and screen-reader available;
+3. the 390 px guest card, voice preview, and boundary note now use the same
+   normal-flow compact stack as 414 and 320 px, eliminating two intersections;
+4. the human-control eyebrow was lightened after axe measured a 4.28:1
+   contrast ratio, clearing the WCAG AA threshold; and
+5. compact route frames now size to their content, while browser geometry
+   guards keep all six scene layouts above their captions and disclosures. The
+   mobile call ledger also exposes a visible horizontal-scroll cue.
 
 ## Interaction, accessibility, and performance review
 
@@ -124,10 +131,12 @@ without changing the composition.
   Motion, remote font, tracker, or continuous JavaScript animation loop.
 - The hero uses local generated media through `next/image`; Manrope and Inter
   remain self-hosted.
-- Browser interaction QA covered sticky geometry at 1440 and 390 CSS pixels,
-  compact navigation at 320 x 568, reduced motion, all three themes, zero
-  horizontal overflow throughout a complete mobile scroll, no console error,
-  and zero observed layout shift in the local 390 x 844 session.
+- Browser interaction QA covered sticky geometry at 1440 and 390 CSS pixels;
+  collision-free hero composition at 414, 390, and 320; six representative
+  compact route layouts at 414 and 320; compact navigation at 320 x 568;
+  reduced motion; all three themes; zero horizontal overflow throughout a
+  complete mobile scroll; no console error; and zero observed layout shift in
+  the local 390 x 844 session.
 
 ## Generated asset provenance
 
@@ -155,6 +164,13 @@ The decorative voice trace uses
 It is synthetic campaign artwork, not a recording or speech-quality result.
 Exact prompts, processing details, and restrictions are recorded in
 `apps/marketing-web/public/images/marketing/README.md`.
+
+The below-fold voice-quality, human-control, and property-context editorials
+use optimized WebP deliveries of 43,038, 60,124, and 154,322 bytes
+respectively. They depict no customer, employee, live call, production
+workflow, or deployed property. Their exact prompts, dimensions, hashes,
+processing details, and restrictions are recorded in the same asset README.
+An unused 2.25 MB earlier hero generation was removed.
 
 ## Scope of this pass
 

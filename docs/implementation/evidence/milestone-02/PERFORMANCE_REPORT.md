@@ -12,17 +12,23 @@ pass; approved preview/field Core Web Vitals remain open.
 - The supporting dashboard portrait is a 320 x 320, 7,844-byte WebP. The
   decorative 512 x 160 waveform is reused across preview surfaces instead of
   adding a JavaScript audio visualization runtime.
+- Three new below-fold editorial images are optimized WebP assets with explicit
+  dimensions and responsive `sizes`: 43,038 bytes for voice quality, 60,124
+  bytes for human handoff, and 154,322 bytes for the seven-context property
+  rail. Next.js keeps them lazy by default. An unused 2.25 MB earlier hero
+  generation was removed.
 - Variable Manrope and Inter are self-hosted with `font-display: swap` and
   unicode ranges. No runtime font provider is contacted.
-- Below-fold sections use `content-visibility: auto` with an intrinsic-size
-  estimate to defer unnecessary rendering work.
+- Sections remain in normal document flow so the page length, scroll progress,
+  focus targets, and evidence captures do not change as offscreen content
+  approaches the viewport.
 - Scroll progress and hero depth retain CSS scroll-driven enhancement where
   supported. One shared `IntersectionObserver` controls the transform-only
   finite surface entries and pauses ambient decorative motion offscreen. The
-  same controller supplies a route presentation hook; route art remains CSS
-  only and adds no route-specific JavaScript observer or animation loop. One passive
-  scroll listener schedules at most one paint-aligned boolean header-state
-  update; it is not a requestAnimationFrame loop.
+  same controller supplies a route presentation hook; route frames are
+  code-native React and CSS and add no route-specific observer or animation
+  loop. One passive scroll listener schedules at most one paint-aligned boolean
+  header-state update; it is not a requestAnimationFrame loop.
 - Reduced-motion disables smooth scrolling and animation. Increased-contrast
   preferences replace translucent presentation with solid semantic surfaces.
 - Dense below-fold links avoid unnecessary automatic prefetching.
@@ -43,18 +49,20 @@ web.dev's transform-oriented animation guidance.
 | Production build | PASS - 14/14 workspace tasks |
 | Marketing static generation | PASS - 35/35 |
 | Public route loop | PASS - 24/24 |
-| Focused public marketing browser journeys | PASS - 8/8 |
-| Horizontal overflow | PASS on all 24 routes at tested desktop; mobile representative paths pass at 390px |
+| Focused public marketing browser journeys | PASS - 9/9 |
+| Horizontal overflow | PASS on all 24 routes at tested desktop; mobile representative paths pass at 414, 390, and 320px |
 | Complete mobile scroll overflow sample | PASS at 390 x 844; sticky header remained at 8px |
 | Compact menu bounds | PASS at 320 x 568 |
 | Reduced motion | PASS on covered public/auth/theme paths |
 | Slow-update and print motion fallback | Implemented by exact cascade contract; representative device/print review remains a human gate |
 | Console/page errors | none in covered public journeys |
 
-The final visual pass also covered 1440 x 1000 desktop and 390 x 844 mobile
-viewports across Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark. No
-horizontal overflow or browser-console error was observed in those local
-captures.
+The final visual pass also covered 1440 x 1000 desktop and 414, 390, and 320
+CSS-pixel compact layouts across Cloud Light, Warm Horizon Sunset, and Midnight
+Stay Dark. No horizontal overflow or browser-console error was observed in
+those local captures. Route frames use content-driven compact heights, and
+browser geometry checks confirm that all six route-scene layouts remain above
+their captions and disclosures.
 
 The current interaction-pass diagnostic observed CLS `0` while exercising the
 390 x 844 homepage, sticky header, menu, and complete scroll path. It was a

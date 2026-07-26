@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -49,6 +50,12 @@ const featureIcons = [
   ClipboardCheck,
   UserRoundCheck,
 ] as const;
+
+function getSolutionLinkLabel(title: string) {
+  const label = title.replace(/^A |^Clear |^Grounded |^Policy-aware /, "");
+
+  return `${label.charAt(0).toUpperCase()}${label.slice(1)}`;
+}
 
 export default function HomePage() {
   return (
@@ -156,6 +163,24 @@ export default function HomePage() {
             title="See how the same careful boundaries apply across hospitality"
             description="Property pages use factual examples only. They do not invent a specialised module, integration, provider, or automatic pilot fit."
           />
+          <figure
+            className="marketing-property-rail"
+            data-motion="media"
+            data-motion-loop
+          >
+            <Image
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 1280px"
+              src="/images/marketing/property-contexts/india-hospitality-property-rail-v1.webp"
+            />
+            <figcaption>
+              <strong>Illustrative Indian hospitality contexts</strong>
+              <span>
+                Generated campaign artwork · no customer property or deployment
+              </span>
+            </figcaption>
+          </figure>
           <div className="marketing-solution-links">
             {solutions.map((solution) => (
               <Link
@@ -165,12 +190,7 @@ export default function HomePage() {
                 key={solution.slug}
                 prefetch={false}
               >
-                <span>
-                  {solution.title.replace(
-                    /^A |^Clear |^Grounded |^Policy-aware /,
-                    "",
-                  )}
-                </span>
+                <span>{getSolutionLinkLabel(solution.title)}</span>
                 <ArrowRight aria-hidden="true" size={16} />
               </Link>
             ))}
@@ -188,32 +208,40 @@ export default function HomePage() {
         aria-labelledby="language-title"
         data-visual="voice-benchmark"
       >
-        <div className="marketing-container marketing-language-panel">
-          <div data-motion="slide-inline">
-            <p className="marketing-eyebrow">India-first voice quality</p>
-            <h2 id="language-title">
-              Language quality before language quantity
-            </h2>
-            <p>
-              StayZa&apos;s voice goal is clear, natural Indian hospitality
-              speech. Each language and accent profile must pass separate
-              recognition, pronunciation, critical-field, interruption, latency,
-              and telephone-audio benchmarks before it can be enabled for a live
-              property.
-            </p>
-            <Link
-              className="marketing-inline-link"
-              href="/faq"
-              prefetch={false}
+        <div className="marketing-container">
+          <div className="marketing-language-stage" data-motion="media">
+            <Image
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 1280px"
+              src="/images/marketing/voice/india-first-front-desk-listening-v1.webp"
+            />
+            <div
+              className="marketing-language-stage__copy"
+              data-motion="slide-inline"
             >
-              Read the current language answer
-              <ArrowRight aria-hidden="true" size={16} />
-            </Link>
+              <p className="marketing-eyebrow">India-first voice quality</p>
+              <h2 id="language-title">
+                Language quality before language quantity
+              </h2>
+              <p>
+                StayZa&apos;s voice goal is clear, natural Indian hospitality
+                speech. Each language and accent profile must pass separate
+                recognition, pronunciation, critical-field, interruption,
+                latency, and telephone-audio benchmarks before it can be enabled
+                for a live property.
+              </p>
+              <Link
+                className="marketing-inline-link"
+                href="/faq"
+                prefetch={false}
+              >
+                Read the current language answer
+                <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+            </div>
           </div>
-          <div
-            className="marketing-language-panel__principles"
-            data-motion="surface"
-          >
+          <div className="marketing-language-benchmarks" data-motion="surface">
             <div
               aria-hidden="true"
               className="marketing-language-signal"
@@ -226,10 +254,18 @@ export default function HomePage() {
                 ))}
               </span>
             </div>
-            <span>
-              <Languages aria-hidden="true" size={23} />
-            </span>
-            <h3>No language badge before evidence</h3>
+            <div className="marketing-language-benchmarks__intro">
+              <span>
+                <Languages aria-hidden="true" size={23} />
+              </span>
+              <div>
+                <h3>No language badge before evidence</h3>
+                <small>
+                  No production language or voice provider is claimed by this
+                  public preview.
+                </small>
+              </div>
+            </div>
             <ul>
               <li>Indian names, cities, dates, room types, and amounts</li>
               <li>Clean and 8 kHz telephone audio</li>
@@ -238,10 +274,6 @@ export default function HomePage() {
                 Clarification or human handoff when confidence is insufficient
               </li>
             </ul>
-            <small>
-              No production language or voice provider is claimed by this public
-              preview.
-            </small>
           </div>
         </div>
       </section>
@@ -295,60 +327,77 @@ export default function HomePage() {
         aria-labelledby="control-title"
         data-visual="human-control"
       >
-        <div className="marketing-container marketing-safety-grid">
-          <div>
-            <SectionHeading
-              id="control-title"
-              eyebrow="Human control is a feature"
-              title="Helpful automation without handing judgement to a model"
-              description="StayZa is being designed around explicit facts, permissions, provider verification, audit, and recoverable human paths."
+        <div className="marketing-container">
+          <div className="marketing-safety-story" data-motion="media">
+            <Image
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 1280px"
+              src="/images/marketing/human-control/hotel-team-handoff-v1.webp"
             />
-            <Link
-              className="marketing-inline-link"
-              href="/security"
-              prefetch={false}
-            >
-              Read the required control model
-              <ArrowRight aria-hidden="true" size={17} />
-            </Link>
-          </div>
-          <div className="marketing-safety-stack">
-            <article className="marketing-safety-card" data-motion="surface">
-              <span>
-                <Bot aria-hidden="true" size={22} />
-              </span>
-              <div>
-                <h3>AI communicates</h3>
-                <p>
-                  It asks, explains, clarifies, and hands off. It does not
-                  create hotel truth.
-                </p>
+            <div className="marketing-safety-story__content">
+              <SectionHeading
+                id="control-title"
+                eyebrow="Human control is a feature"
+                title="Helpful automation without handing judgement to a model"
+                description="StayZa is being designed around explicit facts, permissions, provider verification, audit, and recoverable human paths."
+              />
+              <Link
+                className="marketing-inline-link"
+                href="/security"
+                prefetch={false}
+              >
+                Read the required control model
+                <ArrowRight aria-hidden="true" size={17} />
+              </Link>
+              <div className="marketing-safety-stack">
+                <article
+                  className="marketing-safety-card"
+                  data-motion="surface"
+                >
+                  <span>
+                    <Bot aria-hidden="true" size={22} />
+                  </span>
+                  <div>
+                    <h3>AI communicates</h3>
+                    <p>
+                      It asks, explains, clarifies, and hands off. It does not
+                      create hotel truth.
+                    </p>
+                  </div>
+                </article>
+                <article
+                  className="marketing-safety-card"
+                  data-motion="surface"
+                >
+                  <span>
+                    <ShieldCheck aria-hidden="true" size={22} />
+                  </span>
+                  <div>
+                    <h3>Verified systems decide</h3>
+                    <p>
+                      Backend services validate room, rate, tax, policy,
+                      payment, and booking state.
+                    </p>
+                  </div>
+                </article>
+                <article
+                  className="marketing-safety-card"
+                  data-motion="surface"
+                >
+                  <span>
+                    <Handshake aria-hidden="true" size={22} />
+                  </span>
+                  <div>
+                    <h3>People own exceptions</h3>
+                    <p>
+                      Uncertainty leads to clarification, callback, messaging
+                      continuation, or hotel staff.
+                    </p>
+                  </div>
+                </article>
               </div>
-            </article>
-            <article className="marketing-safety-card" data-motion="surface">
-              <span>
-                <ShieldCheck aria-hidden="true" size={22} />
-              </span>
-              <div>
-                <h3>Verified systems decide</h3>
-                <p>
-                  Backend services validate room, rate, tax, policy, payment,
-                  and booking state.
-                </p>
-              </div>
-            </article>
-            <article className="marketing-safety-card" data-motion="surface">
-              <span>
-                <Handshake aria-hidden="true" size={22} />
-              </span>
-              <div>
-                <h3>People own exceptions</h3>
-                <p>
-                  Uncertainty leads to clarification, callback, messaging
-                  continuation, or hotel staff.
-                </p>
-              </div>
-            </article>
+            </div>
           </div>
         </div>
       </section>

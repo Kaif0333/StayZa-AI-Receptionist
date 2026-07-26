@@ -562,8 +562,6 @@ a {
 
 .marketing-section {
   padding-block: clamp(3.5rem, 8vw, 7rem);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 48rem;
 }
 
 .marketing-section--soft {

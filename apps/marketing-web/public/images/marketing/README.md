@@ -4,28 +4,6 @@ Only delivery assets used by the current marketing experience are retained in
 this directory. Superseded image-generation iterations are intentionally not
 tracked.
 
-## `stayza-resort-assistant-hero-v1.png`
-
-- Generated on 22 July 2026 with the built-in OpenAI image-generation tool.
-- Intended use: original StayZa public-site campaign artwork.
-- Dimensions: 1672 x 941 pixels.
-- This is supporting campaign artwork, not an official StayZa logo, product
-  screenshot, customer property, deployed robot, or production claim.
-- It contains no real guest, hotel, call, payment, booking, or provider data.
-- The official StayZa logo remains sourced unchanged from `packages/brand`.
-
-Generation prompt:
-
-> Use case: stylized-concept. Asset type: premium SaaS landing-page hero image
-> for an Indian hospitality AI receptionist product. Create an original
-> cinematic 3D scene of a modern boutique resort at warm sunset, with a friendly
-> compact futuristic hospitality assistant robot near the reception terrace.
-> Use elegant Indian resort architecture, a quiet pool, deep navy, cloud white,
-> violet, cobalt, peach, and restrained teal. Compose a wide 16:9 scene with
-> generous negative space on the left and the focal subject on the right. No
-> text, logo, trademark, UI, people, payment symbol, dashboard, watermark, or
-> visual claim of a live call or booking.
-
 ## `stayza-resort-assistant-hero-v5.png`
 
 - Edited on 26 July 2026 with the built-in OpenAI image-generation tool.
@@ -120,3 +98,97 @@ Generation prompt:
 > background with crisp antialiased edges and generous padding. Do not use
 > #00FF00 in the waveform. No card, circle, icon, text, logo, typography,
 > watermark, glow haze, cast shadow, or other object.
+
+## `voice/india-first-front-desk-listening-v1.webp`
+
+- Generated on 26 July 2026 with the built-in OpenAI image-generation tool,
+  then optimized locally with the repository-installed Sharp `0.35.3`
+  pipeline.
+- Intended use: image-led India-first voice-quality section on the public
+  homepage.
+- Dimensions: 1536 x 640 pixels.
+- Encoding: WebP, quality 82, effort 6, sRGB, no alpha channel.
+- File size: 43,038 bytes.
+- SHA-256:
+  `bf935b7fcb45acd6a25f363253b66a908742954eb92710f73265b947cc3fee11`.
+- This is generated campaign artwork, not an employee, customer property,
+  enabled voice provider, live call, accent-quality result, recognition score,
+  production language, or deployment claim.
+- It contains no guest data, booking data, payment data, provider data, logo,
+  signage, embedded interface, or recorded audio.
+
+Generation prompt:
+
+> Create a polished editorial hero photograph for a premium Indian
+> hospitality technology website section about India-first voice quality. Wide
+> landscape composition with a confident young Indian woman hotel front-desk
+> professional in a refined modern boutique-hotel reception, wearing a
+> discreet single-ear hospitality headset and listening attentively. Use
+> authentic Indian features, natural daylight, a navy uniform with a subtle
+> violet accent, restrained purple-blue practical reflections, and clean
+> negative space on the left for code-native copy. Coordinate with StayZa
+> cloud white, pale lavender, violet, cyan, green, and deep navy. Photorealistic
+> premium campaign photography; no robot, screen text, logo, signage, fake UI,
+> watermark, bokeh orbs, excessive glow, or color overlay.
+
+## `human-control/hotel-team-handoff-v1.webp`
+
+- Generated on 26 July 2026 with the built-in OpenAI image-generation tool,
+  then optimized locally with the repository-installed Sharp `0.35.3`
+  pipeline.
+- Intended use: human-control and recoverable-handoff story on the public
+  homepage.
+- Dimensions: 1536 x 1024 pixels.
+- Encoding: WebP, quality 82, effort 6, sRGB, no alpha channel.
+- File size: 60,124 bytes.
+- SHA-256:
+  `13ef3b0f0069eb061625caf1dc375a54069b187001fafa9eab3cd5c9257b50aa`.
+- This is generated campaign artwork, not a customer property, employee,
+  guest, live support event, production workflow, or operational result.
+- It contains no personal data, screen data, logo, signage, embedded
+  interface, booking state, payment state, or deployment evidence.
+
+Generation prompt:
+
+> Create a polished premium editorial photograph for a StayZa
+> hospitality technology website section about human control and handoff. Show
+> an authentic Indian boutique-hotel front desk at early evening where a hotel
+> manager and front-desk colleague calmly resolve a guest request together,
+> with one reviewing a tablet and the other speaking attentively. Communicate
+> judgement, care, teamwork, recoverability, and human ownership. Use modern
+> Indian hospitality interiors, navy uniforms with restrained violet accents,
+> warm practical lighting, cool-white balance, and clean dark negative space
+> on the right for code-native copy. No robots, text, logos, visible personal
+> data, fake UI, signage, watermark, stock handshake, or excessive glow.
+
+## `property-contexts/india-hospitality-property-rail-v1.webp`
+
+- Generated on 26 July 2026 with the built-in OpenAI image-generation tool,
+  then optimized locally with the repository-installed Sharp `0.35.3`
+  pipeline.
+- Intended use: contextual visual rail for the public homepage solutions
+  section.
+- Dimensions: 1915 x 821 pixels.
+- Encoding: WebP, quality 82, effort 6, sRGB, no alpha channel.
+- File size: 154,322 bytes.
+- SHA-256:
+  `5af50aae21c4a4b6835da5156e38de1cc1ffee983bceca0f390fd947adfe6a65`.
+- This is generated campaign artwork, not a customer portfolio, deployed
+  property set, supported-property guarantee, integration claim, or pilot
+  evidence.
+- It contains no customer logo, signage, guest data, booking data, payment
+  data, provider data, embedded interface, or identifiable close-up person.
+
+Generation prompt:
+
+> Create a polished panoramic hospitality property-context artwork for
+> the StayZa solutions section. Use one coordinated extra-wide composition with
+> seven architectural vignettes: an Indian city hotel entrance, private villa
+> courtyard, mountain lodge reception, social hostel common area, professional
+> PG residence lobby, coastal resort front desk, and service-apartment
+> living/reception space. Use authentic contemporary Indian hospitality
+> design, cohesive editorial lighting, cloud white, pale lavender, deep navy,
+> warm sandstone, and restrained violet, cyan, green, and amber accents. Keep
+> the lower edge uncluttered for code-native labels. No close identifiable
+> people, logos, signage, text, robots, fake UI, watermark, neon, excessive
+> glow, or impossible architecture.

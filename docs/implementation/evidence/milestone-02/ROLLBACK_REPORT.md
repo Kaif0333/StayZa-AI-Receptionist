@@ -22,7 +22,7 @@ Milestone 1, and teammate work must not be reset or rewritten.
 | Business lead intake | Set `PUBLIC_LEAD_INTAKE_ENABLED=false`, `PUBLIC_LEAD_OPERATIONAL_READY=false`, and `NEXT_PUBLIC_STAYZA_LEAD_INTAKE_ENABLED=false`; rebuild the web app. | New forms and writes fail closed. Existing encrypted records remain governed by export/deletion/retention policy. |
 | Public analytics | Set `PUBLIC_ANALYTICS_ENABLED=false`, `PUBLIC_ANALYTICS_OPERATIONAL_READY=false`, and `NEXT_PUBLIC_STAYZA_ANALYTICS_ENABLED=false`; rebuild. | New consent UI/events stop. Existing aggregate rows remain until approved purge/retention. |
 | Synthetic demo | Remove its navigation/route in a focused forward revert or replace it with a factual unavailable notice. | Browser-only state disappears; no provider/server state needs reconciliation. |
-| Hero/media/design tokens | Forward-revert the v5 hero, optimized listening portrait, waveform, `vision-board.css`, `motion.css`, semantic token source, regenerated UI tokens, and their source references/provenance as one reviewed unit; rebuild. | No official logo or customer data changes. |
+| Hero/media/design tokens | Forward-revert the v5 hero, optimized listening portrait, waveform, three optimized editorial assets, route product frames, `vision-board.css`, `motion.css`, semantic token source, regenerated UI tokens, and their source references/provenance as one reviewed unit; rebuild. | No official logo or customer data changes. |
 | Whole candidate | Forward-revert coherent Milestone 2 commits or promote the validated recovery parent. | Migrations remain forward-history artifacts unless a reviewed local-only downgrade is explicitly required. |
 
 The default-disabled lead and analytics paths are browser- and unit-tested.
@@ -34,7 +34,12 @@ The coherent visual rollback unit is:
 - `apps/marketing-web/public/images/marketing/stayza-resort-assistant-hero-v5.png`;
 - `apps/marketing-web/public/images/marketing/stayza-assistant-listening-v1-320.webp`;
 - `apps/marketing-web/public/images/marketing/stayza-voice-waveform-v1.webp`;
+- `apps/marketing-web/public/images/marketing/voice/india-first-front-desk-listening-v1.webp`;
+- `apps/marketing-web/public/images/marketing/human-control/hotel-team-handoff-v1.webp`;
+- `apps/marketing-web/public/images/marketing/property-contexts/india-hospitality-property-rail-v1.webp`;
+- `apps/marketing-web/src/components/public-site/route-hero-visual.tsx`;
 - `apps/marketing-web/src/app/vision-board.css`;
+- `apps/marketing-web/src/app/motion.css`;
 - `machine/design-tokens.json`; and
 - regenerated `packages/ui/src/styles/tokens.css`.
 

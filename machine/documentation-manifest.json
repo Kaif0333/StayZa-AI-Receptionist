@@ -5,7 +5,7 @@
   "last_verified": "2026-07-26",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 721,
+  "file_count_excluding_manifest": 725,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -565,18 +565,23 @@
     },
     {
       "path": "apps/marketing-web/public/images/marketing/README.md",
-      "size_bytes": 6501,
-      "sha256": "28a07883020118eae2fa2fdfb934df98ef97a7af93741d463f16ee71825d1192"
+      "size_bytes": 10157,
+      "sha256": "2a5a456169204284290369c4b3438b7b03aa89008483bacc65dbef154b08b648"
+    },
+    {
+      "path": "apps/marketing-web/public/images/marketing/human-control/hotel-team-handoff-v1.webp",
+      "size_bytes": 60124,
+      "sha256": "13ef3b0f0069eb061625caf1dc375a54069b187001fafa9eab3cd5c9257b50aa"
+    },
+    {
+      "path": "apps/marketing-web/public/images/marketing/property-contexts/india-hospitality-property-rail-v1.webp",
+      "size_bytes": 154322,
+      "sha256": "5af50aae21c4a4b6835da5156e38de1cc1ffee983bceca0f390fd947adfe6a65"
     },
     {
       "path": "apps/marketing-web/public/images/marketing/stayza-assistant-listening-v1-320.webp",
       "size_bytes": 7844,
       "sha256": "b2788f6370287544e9c1dfa01ea7a539054c26ed410634e4b89563bdc9f2220d"
-    },
-    {
-      "path": "apps/marketing-web/public/images/marketing/stayza-resort-assistant-hero-v1.png",
-      "size_bytes": 2249262,
-      "sha256": "37673ce083b2517f2b3ecb64959301c8e2856e1ffb97eabcd3adad0948c155b9"
     },
     {
       "path": "apps/marketing-web/public/images/marketing/stayza-resort-assistant-hero-v5.png",
@@ -587,6 +592,11 @@
       "path": "apps/marketing-web/public/images/marketing/stayza-voice-waveform-v1.webp",
       "size_bytes": 41906,
       "sha256": "0803ff88bb2007ffc1a63cf033a9ebb4842342d4789bc763ff8b2ae2311bd6e8"
+    },
+    {
+      "path": "apps/marketing-web/public/images/marketing/voice/india-first-front-desk-listening-v1.webp",
+      "size_bytes": 43038,
+      "sha256": "bf935b7fcb45acd6a25f363253b66a908742954eb92710f73265b947cc3fee11"
     },
     {
       "path": "apps/marketing-web/src/app/(auth)/forgot-password/page.tsx",
@@ -660,8 +670,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/globals.css",
-      "size_bytes": 60013,
-      "sha256": "7f5569bb827a34791ede0e02a0d7117e5dcc767e6f2a27bdcd795356979ddb6e"
+      "size_bytes": 59947,
+      "sha256": "6161174df7f673e1752efe26ff57bf98cc5419bd1543f5381d412741bd678c48"
     },
     {
       "path": "apps/marketing-web/src/app/help/page.tsx",
@@ -685,8 +695,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/motion.css",
-      "size_bytes": 45729,
-      "sha256": "3bf113a6f875596b14f5ce215ac2257f05dda4855bdb15e53bea183d61ec5ae0"
+      "size_bytes": 72688,
+      "sha256": "c8701eda5710d0ccd9a3eb6fa5b03cbc3b36aa5a510988228f3f87d737ecf755"
     },
     {
       "path": "apps/marketing-web/src/app/not-found.tsx",
@@ -695,8 +705,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/page.tsx",
-      "size_bytes": 17031,
-      "sha256": "7298b0bffb06bb186ec894f13470a3488324382907ec8989ba27aef2142069bc"
+      "size_bytes": 18932,
+      "sha256": "a41e0eae62f61146e5080eba2f7c7676a1d015430e2698949086052d0ddcfadd"
     },
     {
       "path": "apps/marketing-web/src/app/pilot/page.tsx",
@@ -770,8 +780,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/vision-board.css",
-      "size_bytes": 37602,
-      "sha256": "0b5d54c6a5c2a436226335df573d093ecf4f3ef133c94ad9bb090d3ce1506101"
+      "size_bytes": 38299,
+      "sha256": "94cf1ccfb9fc9ff50c5ac531fe546be905c2dd34e36dae298b8181d0a4723830"
     },
     {
       "path": "apps/marketing-web/src/components/home/guest-journey-preview.tsx",
@@ -780,13 +790,13 @@
     },
     {
       "path": "apps/marketing-web/src/components/home/hero.tsx",
-      "size_bytes": 5038,
-      "sha256": "163ee4b49cc5c4f6ac22db502e9bc4cb32cdddddbdcbd340b10b5101ad28b0c2"
+      "size_bytes": 5092,
+      "sha256": "89b761e084559c97466345d33494f81672a391436eafb51dea9792deb67a5ab5"
     },
     {
       "path": "apps/marketing-web/src/components/home/product-console-preview.tsx",
-      "size_bytes": 16902,
-      "sha256": "95da6621adf4d712bb1c01634db951bc1910b2a8aa17691aa09d162f1a180130"
+      "size_bytes": 17155,
+      "sha256": "2c1917711138460ec6071a8ad7e6d3014794ce58363e61d2bb6ede898ec43cf5"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/contact-boundary.tsx",
@@ -820,8 +830,18 @@
     },
     {
       "path": "apps/marketing-web/src/components/public-site/page-shell.tsx",
-      "size_bytes": 4964,
-      "sha256": "8b5195dd43c9328f8b7504db9406a193fb159fa9428b19be3316f3a0905203ad"
+      "size_bytes": 5167,
+      "sha256": "55446934c916427020aa41b346a9250d64250275a0ebdbeb12810e726b22e032"
+    },
+    {
+      "path": "apps/marketing-web/src/components/public-site/route-hero-visual.test.tsx",
+      "size_bytes": 3856,
+      "sha256": "a82ceec90427a5b111e6a75b9b34dd5dea927b22473f6f6e55fb9b0bc245e78f"
+    },
+    {
+      "path": "apps/marketing-web/src/components/public-site/route-hero-visual.tsx",
+      "size_bytes": 21292,
+      "sha256": "5debbea551f8996df4c1fe4257347a48996a299e5ffe58a168beb0abd171c09f"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/site-layout.tsx",
@@ -1015,8 +1035,8 @@
     },
     {
       "path": "design-qa.md",
-      "size_bytes": 8972,
-      "sha256": "6358100353095a375d92719e9a8171ee8aa0cd8d8d8bde7c882c78d5b91dda2d"
+      "size_bytes": 10120,
+      "sha256": "a87f6e7a7daf5636cc0bc34550010873604a351a292c5f58fdb3a335f04943cb"
     },
     {
       "path": "docs/00-governance/AI_AGENT_GOVERNANCE.md",
@@ -2095,8 +2115,8 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-02/ACCEPTANCE_REPORT.md",
-      "size_bytes": 3969,
-      "sha256": "766c86a1041fa2c3058c9b5c40fe1211e2961d663a33921fed9ee8955ab5f9a3"
+      "size_bytes": 4088,
+      "sha256": "cb8a7c990d452faf12c9dfee5036353c7cd306e4493a08c4bd7956a09d637e55"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/BASELINE_AUDIT.md",
@@ -2105,13 +2125,13 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-02/BRAND_ACCESSIBILITY_REPORT.md",
-      "size_bytes": 5326,
-      "sha256": "336c3a7633bae2cc0bbf373c99550ce63592145c4b7842149ae62982d056fe0b"
+      "size_bytes": 5940,
+      "sha256": "c28ebe0a0bb930dc3b7a32e88cf29c5f848c826672af17e16874e9f6e3b9d046"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/LEAD_SECURITY_REPORT.md",
       "size_bytes": 5574,
-      "sha256": "c2387ebd5d9d1a556838f6795aaf0abb10b66be95f92b38bd3c1fba84779e46c"
+      "sha256": "d7e306ba6f91d52d3a2a224eea4d7b961de29c3b7621e100e626934096dfe812"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/LEGACY_BRANCH_RECONCILIATION.md",
@@ -2120,18 +2140,18 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-02/PERFORMANCE_REPORT.md",
-      "size_bytes": 4540,
-      "sha256": "82e26fb27e034e59a1199a207ceb41eb9baaa81cdeaaabe1148934c25eba75c9"
+      "size_bytes": 5127,
+      "sha256": "ad4fcd124e0443746475124a728c90fe495edd9dce69f83909dc23cf02417b6c"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/PUBLIC_EXPERIENCE_REPORT.md",
-      "size_bytes": 5995,
-      "sha256": "c2fa264cba85b11829c6311b9df6fb42ffd9c11ed780f95d5c3f27ad49e6c816"
+      "size_bytes": 6343,
+      "sha256": "25d5bfa99c42fb8acb491a06f416f1ab0612b6a44d87849e6ca599136773dead"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/ROLLBACK_REPORT.md",
-      "size_bytes": 3746,
-      "sha256": "78a2ee82d14dd2d051610fadfdd66d791a35830548cdd2e6e8af6c6f2bebbaa2"
+      "size_bytes": 4208,
+      "sha256": "4f3ac71203d03052124ebb679ed6cec43db93195a312e2b575533d930a9ad6de"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/baseline-home-desktop.png",
@@ -2165,13 +2185,13 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-contact-mobile.png",
-      "size_bytes": 421388,
-      "sha256": "9f1068026d3b36ee1a946bbc2f242fb2d4dad379460eb747b3a24a6c87175413"
+      "size_bytes": 600855,
+      "sha256": "41d6579a1461e23bb3eba450d685fc52ecc22aad87d1c0125c5852f33ad84751"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-demo-desktop-light-final.png",
-      "size_bytes": 313183,
-      "sha256": "814c489f2cab6f8829676b69a9c33993afc19b234b4df3fd6ed59957bf176ada"
+      "size_bytes": 360684,
+      "sha256": "ba86ab9dfae1b5e33c36c5901f5b0d02c4ed07029fce4d922e970a1b906b06a4"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-faq-desktop.jpg",
@@ -2195,28 +2215,28 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-dark-final.png",
-      "size_bytes": 1004145,
-      "sha256": "bf22f711c7e67f367c0183a9e7a94c91cf9152915e18402066ab3262a044b19e"
+      "size_bytes": 1104283,
+      "sha256": "218c1a4e5b37d0db7f6167d0feb647fee78124b064b13e3c9d5c5c08a49574fb"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-dark-full-final.jpg",
-      "size_bytes": 619870,
-      "sha256": "f9107c56383328d16de9b4d944b30ea2bb6488542dd7891958dd0d042b3130b9"
+      "size_bytes": 1112519,
+      "sha256": "a7776aa235dd3c459dcf9a10a6b4b8549841b61d2d17f596468589245012d5e6"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-sunset-final.png",
-      "size_bytes": 1020192,
-      "sha256": "d352e3bfef42598f1bfb56fbf4017e0078c329710a3bf1eb95ca6eac97ce9c9c"
+      "size_bytes": 1131483,
+      "sha256": "9faf87e658a82dd89e9f7a7001b1db1572447bc0f74f12fdbd86474f45ead8ea"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-viewport-final.png",
-      "size_bytes": 2643179,
-      "sha256": "425715d3978b587e802428d3dcc79b774ba7af5d503ce9364e035538e2723de8"
+      "size_bytes": 1071949,
+      "sha256": "6e4765b9137df00626e57261992461774b20674e4b1342004cdaea98bc8b2893"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-mobile-viewport-final.png",
-      "size_bytes": 269496,
-      "sha256": "910f295f134a7fb4a9cbe54a9b1d36178b4b1606fe43e6af908724046a42ee61"
+      "size_bytes": 258857,
+      "sha256": "13da5c43377969629e158a35a04a60bcc4286c36a33a631e9f9a20cff7935091"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-vision-board-desktop-final.png",
@@ -2310,8 +2330,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 38312,
-      "sha256": "56d9f6662237c3e7554200964e8f8caaaed8f1eaa5035818955583fdfb4cf264"
+      "size_bytes": 38470,
+      "sha256": "57d06f3ec76cb78dc2b560aeb3c51c522b9efac212af705c24e34d868ff8efed"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -2670,8 +2690,8 @@
     },
     {
       "path": "packages/ui/src/styles/foundation.css",
-      "size_bytes": 15989,
-      "sha256": "0f6afc169caf39e664b96901a2230b1ff501a48ce92c7e344cd00930e21370d0"
+      "size_bytes": 16227,
+      "sha256": "9c2a5c0333352dd088dc803063ab7ea253a653b98600ccb4060942eeb30dab9c"
     },
     {
       "path": "packages/ui/src/styles/shell.css",
@@ -3560,8 +3580,8 @@
     },
     {
       "path": "tests/e2e/public-marketing.spec.ts",
-      "size_bytes": 15645,
-      "sha256": "651e9917e98e57ca1089b1f2ee026ddf8db8a8ff1a4fee50e3e0421ba85bad9c"
+      "size_bytes": 20295,
+      "sha256": "2e47c1a8ad4a9de96669b76641e78116ee94d2367d2d3cb94afb9b62d0cdac65"
     },
     {
       "path": "tests/e2e/theme-shells.spec.ts",

@@ -1478,8 +1478,15 @@
   font-weight: 740;
 }
 
+.marketing-console-list__scroll-hint {
+  display: none;
+}
+
 .marketing-console-list__table-wrap {
   overflow-x: auto;
+  scrollbar-color: color-mix(in srgb, var(--primary) 45%, var(--border))
+    transparent;
+  scrollbar-width: thin;
 }
 
 .marketing-console-list__table-wrap:focus-visible {
@@ -1613,6 +1620,28 @@
 
   .marketing-operations-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .marketing-console-list__heading > span {
+    display: none;
+  }
+
+  .marketing-console-list__scroll-hint {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    margin: 0;
+    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--primary) 4%, var(--surface));
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .marketing-console-list__scroll-hint svg {
+    color: var(--primary);
   }
 
   .marketing-header[data-home="true"],

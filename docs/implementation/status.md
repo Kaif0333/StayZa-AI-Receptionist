@@ -33,7 +33,7 @@ SEO/system routes, self-hosted variable typography, a default-disabled
 encrypted business-lead boundary, and default-disabled aggregate first-party
 analytics. The final local matrix passes formatting, lint, strict type
 checking across 120 Python source/test files, 13/13 JavaScript workspace test
-  tasks, 42/42 marketing tests, 351 non-integration tests with 41 deselected, 41 live
+tasks, 54/54 marketing tests, 351 non-integration tests with 41 deselected, 41 live
 integration tests, 20/20 executed normal Chromium journeys plus 2/2 enabled
 conversion journeys, all 24 public-route serious/critical axe and overflow
 checks, all three production web builds (including 35 marketing route/page
@@ -45,25 +45,28 @@ recovery/Milestone 1 gates.
 
 The refreshed public homepage now matches the approved visual board through the
 v5 resort-assistant hero composition, compact capability grid, and dense
-synthetic hotel-console preview. The optimized listening portrait and
-decorative waveform have recorded provenance, and all three themes were
-  reviewed locally at 1440 x 1000 desktop and 390 x 844 mobile with no horizontal
-  overflow or browser-console error. Equal-density visual comparisons leave no
-  unresolved P0, P1, or P2 implementation design defect. This closes local visual
-  QA only; responsible-human brand, accessibility, field-performance, legal,
-  hosted-check, deployment, and Milestone acceptance gates remain open.
+synthetic hotel-console preview. The optimized listening portrait, decorative
+waveform, India-first voice editorial, human-handoff editorial, and
+seven-context hospitality rail have recorded provenance. All three themes were
+reviewed locally at 1440 x 1000 desktop, with compact layout coverage at 414,
+390, and 320 CSS pixels and no horizontal overflow or browser-console error.
+Equal-density visual comparisons leave no unresolved P0, P1, or P2
+implementation design defect. This closes local visual QA only;
+responsible-human brand, accessibility, field-performance, legal, hosted-check,
+deployment, and Milestone acceptance gates remain open.
 
 The interaction pass keeps the floating navigation sticky without changing its
 desktop or mobile dimensions, restores focus safely when compact navigation
 crosses the desktop breakpoint, and gives every homepage region a distinct
-code-native visual and motion treatment. Inner routes share five factual
-visual narratives for product, hospitality, commercial, trust/legal, and
-learning/support content. One shared observer controls finite transform-only
-entry states and offscreen ambient-motion pauses without replacing card hover
-transitions; reduced-motion, slow-update, print, increased-contrast, 320 x 568
-compact-menu, 390 x 844 complete-scroll overflow, and all-theme axe checks pass
-locally. The focused public browser suite passes 8/8, including all 24 approved
-routes. This remains candidate evidence, not acceptance or release.
+code-native visual and motion treatment. Every inner route now receives a
+claim-safe product frame through 18 route variants and six compact scene
+layouts. One shared observer controls finite transform-only entry states and
+offscreen ambient-motion pauses without replacing card hover transitions;
+reduced-motion, slow-update, print, increased-contrast, 320 x 568 compact-menu,
+414/390/320 hero collision, six-layout compact-route geometry, 390 x 844
+complete-scroll overflow, and all-theme axe checks pass locally. The focused
+public browser suite passes 9/9, including all 24 approved routes. This remains
+candidate evidence, not acceptance or release.
 
 The recovery live dependency audit originally found three high-severity
 transitive resolutions (`shell-quote 1.8.4`, `fast-uri 3.1.3`, and

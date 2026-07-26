@@ -162,6 +162,25 @@ test("public homepage matches the approved product boundary in all themes", asyn
     }
   }
 
+  for (const asset of [
+    "india-hospitality-property-rail-v1",
+    "india-first-front-desk-listening-v1",
+    "hotel-team-handoff-v1",
+  ]) {
+    const image = page.locator(`img[src*="${asset}"]`);
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toBeVisible();
+    await expect
+      .poll(() =>
+        image.evaluate(
+          (element: HTMLImageElement) =>
+            element.complete && element.naturalWidth > 0,
+        ),
+      )
+      .toBe(true);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+
   const dimensions = await page.evaluate(() => ({
     clientWidth: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
@@ -185,6 +204,19 @@ test("every approved public route renders without an account gate or forbidden c
       "data-route",
       route,
     );
+    if (route === "/") {
+      await expect(page.locator(".marketing-route-visual"), route).toHaveCount(
+        0,
+      );
+    } else {
+      const routeVisual = page.locator(".marketing-route-visual");
+      await expect(routeVisual, route).toHaveCount(1);
+      await expect(routeVisual, route).toBeVisible();
+      await expect(routeVisual, route).toHaveAttribute(
+        "data-variant",
+        /^(?!generic$).+/,
+      );
+    }
     expect(page.url(), route).not.toContain("/login");
     const body = (await page.locator("body").innerText()).toLocaleLowerCase(
       "en-IN",
@@ -411,8 +443,41 @@ test("motion preferences preserve static content and compact navigation remains 
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 320, height: 568 });
-  await page.goto(origin);
+
+  for (const viewport of [
+    { height: 896, width: 414 },
+    { height: 844, width: 390 },
+    { height: 568, width: 320 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto(origin);
+    const secondChat = await page
+      .locator('.marketing-hero-chat[data-sequence="two"]')
+      .boundingBox();
+    const voicePreview = await page
+      .locator(".marketing-hero-voice")
+      .boundingBox();
+    const heroNote = await page.locator(".marketing-hero-note").boundingBox();
+    expect(secondChat, `${viewport.width}px guest chat`).not.toBeNull();
+    expect(voicePreview, `${viewport.width}px voice preview`).not.toBeNull();
+    expect(heroNote, `${viewport.width}px hero note`).not.toBeNull();
+    expect(
+      (secondChat?.y ?? 0) + (secondChat?.height ?? 0),
+      `${viewport.width}px guest chat and voice preview overlap`,
+    ).toBeLessThanOrEqual(voicePreview?.y ?? 0);
+    expect(
+      (voicePreview?.y ?? 0) + (voicePreview?.height ?? 0),
+      `${viewport.width}px voice preview and hero note overlap`,
+    ).toBeLessThanOrEqual(heroNote?.y ?? 0);
+  }
+
+  const tableScrollHint = page.getByText(
+    "Swipe sideways to review each outcome",
+    { exact: true },
+  );
+  await tableScrollHint.scrollIntoViewIfNeeded();
+  await expect(tableScrollHint).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 0));
 
   const motionState = await page.evaluate(() => {
     const chat = document.querySelector(".marketing-hero-chat");
@@ -448,6 +513,83 @@ test("motion preferences preserve static content and compact navigation remains 
   }));
   expect(dimensions.scrollWidth).toBe(dimensions.clientWidth);
   await expectNoBlockingAccessibilityViolations(page);
+});
+
+test("compact route visuals keep every scene above its disclosure", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+
+  for (const viewport of [
+    { height: 896, width: 414 },
+    { height: 800, width: 320 },
+  ]) {
+    await page.setViewportSize(viewport);
+
+    for (const route of [
+      "/product",
+      "/features",
+      "/how-it-works",
+      "/demo",
+      "/terms",
+      "/faq",
+    ]) {
+      await page.goto(`${origin}${route}`);
+      const visual = page.locator(".marketing-route-visual");
+      const layout = await visual.evaluate((element) => {
+        const scene = element.querySelector(
+          ".marketing-route-visual__canvas > :last-child",
+        );
+        const caption = element.querySelector(
+          ".marketing-route-visual__caption",
+        );
+        const aside = element.nextElementSibling;
+        const sceneBox = scene?.getBoundingClientRect();
+        const captionBox = caption?.getBoundingClientRect();
+        const visualBox = element.getBoundingClientRect();
+        const asideBox = aside?.getBoundingClientRect();
+
+        return {
+          asideTop: asideBox?.top ?? null,
+          captionTop: captionBox?.top ?? null,
+          sceneBottom: sceneBox ? sceneBox.bottom : null,
+          visualBottom: visualBox.bottom,
+          visualTop: visualBox.top,
+        };
+      });
+
+      expect(layout.sceneBottom, `${route} ${viewport.width}px scene`).not.toBe(
+        null,
+      );
+      expect(
+        layout.captionTop,
+        `${route} ${viewport.width}px caption`,
+      ).not.toBe(null);
+      expect(
+        layout.sceneBottom ?? 0,
+        `${route} ${viewport.width}px scene overlaps its caption`,
+      ).toBeLessThanOrEqual(layout.captionTop ?? 0);
+
+      if (layout.asideTop !== null) {
+        expect(
+          layout.visualBottom,
+          `${route} ${viewport.width}px visual overlaps its disclosure`,
+        ).toBeLessThanOrEqual(layout.asideTop);
+        expect(
+          layout.visualTop,
+          `${route} ${viewport.width}px visual top`,
+        ).toBeGreaterThanOrEqual(0);
+      }
+
+      const dimensions = await page.evaluate(() => ({
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+      }));
+      expect(dimensions.scrollWidth, `${route} horizontal overflow`).toBe(
+        dimensions.clientWidth,
+      );
+    }
+  }
 });
 
 test("demo and Founding Hotel forms fail closed without an enabled intake", async ({

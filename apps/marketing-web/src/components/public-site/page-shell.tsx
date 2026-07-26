@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 
+import { RouteHeroVisual } from "./route-hero-visual";
+
 export interface PageHeroAction {
   href: string;
   label: string;
@@ -30,7 +32,8 @@ export function PublicPage({
       <section className="marketing-page-hero">
         <div
           className="marketing-container marketing-page-hero__grid"
-          data-has-aside={Boolean(aside)}
+          data-has-aside="true"
+          data-has-disclosure={Boolean(aside)}
           data-motion="page-hero"
         >
           <div>
@@ -59,9 +62,12 @@ export function PublicPage({
               </div>
             ) : null}
           </div>
-          {aside ? (
-            <div className="marketing-page-hero__aside">{aside}</div>
-          ) : null}
+          <div className="marketing-page-hero__media">
+            <RouteHeroVisual />
+            {aside ? (
+              <div className="marketing-page-hero__aside">{aside}</div>
+            ) : null}
+          </div>
         </div>
       </section>
       {children}

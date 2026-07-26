@@ -64,14 +64,14 @@ no visitor identifier, form content, IP address, user agent, referrer, or query.
 | Check | Result |
 |---|---:|
 | Formatting, lint, strict typing | PASS |
-| Marketing unit/component suite | PASS - 42/42 |
+| Marketing unit/component suite | PASS - 54/54 |
 | Selected Python/repository/security tests | PASS - 351 passed, 41 deselected |
 | Live PostgreSQL/Redis integration suite | PASS - 41/41 |
 | Normal Chromium matrix | PASS - 20 executed, 2 explicit-profile skips |
 | Enabled lead/analytics browser profile | PASS - 2/2 |
 | Public route HTTP/claim/layout/axe matrix | PASS - 24/24 |
-| Focused public marketing browser suite | PASS - 8/8 |
-| Sticky/motion/mobile browser regression suite | PASS - desktop and 390px sticky geometry, initial no-shift geometry, breakpoint focus recovery, 320 x 568 menu, normal/offscreen motion, preserved hover transitions, and reduced motion |
+| Focused public marketing browser suite | PASS - 9/9 |
+| Sticky/motion/mobile browser regression suite | PASS - desktop and 390px sticky geometry, initial no-shift geometry, breakpoint focus recovery, 320 x 568 menu, normal/offscreen motion, preserved hover transitions, reduced motion, 414/390/320 hero collision checks, and six representative compact route-scene layouts |
 | Production build | PASS - 14/14 tasks; 35/35 marketing entries |
 | Migration lifecycle | PASS - 2/2 |
 | OpenAPI/client drift | PASS — SHA-256 `7b37ff899de1d59fa16120c026f91a51ed797589f447b2bfa1a70f670352b144` |
@@ -84,7 +84,9 @@ defect. The refreshed evidence inventory includes:
 - the final Cloud Light hero composition and dashboard preview;
 - desktop and mobile viewport captures;
 - Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark captures;
-- the compact capability grid and representative product page; and
+- the compact capability grid, route-specific product frames, India-first
+  voice-quality editorial, human-handoff editorial, and hospitality property
+  rail; and
 - equal-density vision-board/implementation and focused-dashboard comparison
   artifacts.
 
@@ -92,9 +94,11 @@ The interaction pass also verifies an invariant-size sticky navigation capsule,
 an animated but inert-when-closed mobile disclosure, and distinct code-native
 visual/motion treatments for every homepage region. Product, hospitality,
 commercial, trust/legal, and learning/support routes also receive distinct
-semantic hero and section motifs through a shared route-aware CSS system. No
-new product, provider, customer, certification, accuracy, uptime, or production
-claim was introduced.
+semantic hero and section motifs through a shared route-aware product-frame
+system. Its six compact scene layouts are geometry-tested at 414 and 320 CSS
+pixels, while the homepage conversation stack is separately checked at 414,
+390, and 320. No new product, provider, customer, certification, accuracy,
+uptime, or production claim was introduced.
 
 The evidence directory also retains baseline, mobile contact, deterministic
 demo, and representative page-system captures. `design-qa.md` records the local

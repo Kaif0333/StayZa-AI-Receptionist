@@ -16,9 +16,12 @@ responsible-human brand and assistive-technology acceptance remains pending.
   suite verifies that both faces load and that body text resolves to Inter.
 - Resort artwork is supporting campaign media, not a customer property,
   product screenshot, live robot, official mark, or deployment claim.
-- The final campaign delivery set is the v5 resort-assistant hero, optimized
-  320 px listening portrait, and decorative waveform. Their prompts, hashes,
-  processing, and non-product disclosures are recorded beside the assets.
+- The final campaign delivery set includes the v5 resort-assistant hero,
+  optimized 320 px listening portrait, decorative waveform, India-first
+  voice-quality editorial, human-handoff editorial, and seven-context Indian
+  hospitality rail. Their prompts, hashes, processing, and non-product
+  disclosures are recorded beside the assets. An unused 2.25 MB earlier hero
+  generation was removed.
 - `apps/marketing-web/src/app/vision-board.css` owns the reference-matched
   composition layer. Shared `secondary` and `info` semantic colors are sourced
   from `machine/design-tokens.json` and its regenerated UI token output rather
@@ -35,13 +38,13 @@ responsible-human brand and assistive-technology acceptance remains pending.
 | Enabled conversion profile | PASS - 2/2 |
 | Approved public-route axe matrix | PASS - 24/24 |
 | Three public themes | PASS |
-| Mobile overflow/reflow at 390px | PASS |
+| Mobile overflow/reflow at 414, 390, and 320px | PASS |
 | Compact mobile navigation at 320 x 568 | PASS |
 | Reduced-motion representative paths | PASS |
 | Keyboard mobile navigation and demo controls | PASS |
 | Sticky navigation geometry at desktop and mobile | PASS |
-| Marketing component tests | PASS - 42/42 |
-| Focused public marketing browser journeys | PASS - 8/8 |
+| Marketing component tests | PASS - 54/54 |
+| Focused public marketing browser journeys | PASS - 9/9 |
 
 Every public route has one H1, a visible main landmark, no account redirect,
 equal document client/scroll widths at the tested desktop viewport, and no
@@ -72,12 +75,19 @@ learning/support routes receive distinct semantic accents and claim-free
 code-native hero/section motifs. Route identity is exposed only as a local
 `data-route` presentation hook and has lifecycle cleanup coverage.
 
-The final local visual pass covered 1440 x 1000 desktop and 390 x 844 mobile
-views across Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark. It found
-no horizontal overflow or browser-console error. The dense synthetic dashboard
-keeps a 12 px minimum visible type size in the inspected state, its room cards
-remain within their grid, and the assistant face remains clear of the hero
-conversation cards.
+The final local visual pass covered 1440 x 1000 desktop and 414, 390, and 320
+CSS-pixel compact layouts across Cloud Light, Warm Horizon Sunset, and Midnight
+Stay Dark. It found no horizontal overflow or browser-console error. The dense
+synthetic dashboard and route-scene metadata keep a 12 px minimum visible type
+size in the inspected states, room cards remain within their grid, the mobile
+call ledger exposes its horizontal-scroll affordance, and the assistant face,
+conversation cards, voice preview, and boundary note do not overlap.
+
+All non-home public heroes now contain a route-specific, claim-safe product
+frame. Browser geometry checks cover the workspace, tiles, steps,
+conversation, documents, and support layouts at 414 and 320 CSS pixels and
+verify that scene content remains above its synthetic-data caption and
+disclosure.
 
 ## Human/device checks still required
 

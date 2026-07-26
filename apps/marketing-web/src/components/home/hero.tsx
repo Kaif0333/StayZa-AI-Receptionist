@@ -124,6 +124,7 @@ export function HomeHero() {
                 alt=""
                 className="marketing-hero-voice__waveform-image"
                 height={160}
+                sizes="(max-width: 768px) 44px, 56px"
                 src="/images/marketing/stayza-voice-waveform-v1.webp"
                 width={512}
               />

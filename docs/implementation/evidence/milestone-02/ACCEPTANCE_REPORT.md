@@ -17,13 +17,13 @@ Milestone 3.
 |---|---|
 | Public routes and truthful claim boundary | Local implementation checks pass for 24 approved public routes |
 | Vision-board implementation QA | PASS locally; no unresolved P0, P1, or P2 implementation design defect |
-| Themes and responsive layout | Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark reviewed at 1440 x 1000 desktop and 390 x 844 mobile |
-| Marketing component suite | PASS - 42/42 |
+| Themes and responsive layout | Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark reviewed at 1440 x 1000 desktop, with compact layout coverage at 414, 390, and 320 CSS pixels |
+| Marketing component suite | PASS - 54/54 |
 | Python non-integration suite | PASS - 351 passed, 41 deselected |
 | Live integration suite | PASS - 41/41 |
 | Browser matrix | PASS - 20 executed with 2 intentional conversion-profile skips; enabled profile PASS - 2/2 |
-| Public marketing browser regression | PASS - 8/8 journeys, including all 24 approved routes |
-| Sticky/motion/mobile regression | PASS locally at 1440, 390, and compact 320 x 568 viewports; initial hero geometry, breakpoint focus recovery, offscreen motion pausing, and preserved hover transitions are covered |
+| Public marketing browser regression | PASS - 9/9 journeys, including all 24 approved routes |
+| Sticky/motion/mobile regression | PASS locally at 1440, 414, 390, and compact 320 CSS-pixel viewports; initial hero geometry, breakpoint focus recovery, offscreen motion pausing, preserved hover transitions, non-overlapping conversation cards, and six compact route-scene layouts are covered |
 | Production build | PASS - 14/14 workspace tasks and 35/35 marketing entries |
 | Migration lifecycle | PASS - 2/2 |
 | OpenAPI/client drift | PASS - SHA-256 `7b37ff899de1d59fa16120c026f91a51ed797589f447b2bfa1a70f670352b144` |

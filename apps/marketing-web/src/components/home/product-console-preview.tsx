@@ -8,6 +8,7 @@ import {
   Building2,
   CalendarCheck2,
   ChevronDown,
+  ChevronRight,
   CircleDollarSign,
   ClipboardCheck,
   DoorOpen,
@@ -286,6 +287,7 @@ export function ProductConsolePreview() {
               alt=""
               className="marketing-product-console__agent-wave"
               height={160}
+              sizes="83px"
               src="/images/marketing/stayza-voice-waveform-v1.webp"
               width={512}
             />
@@ -467,6 +469,11 @@ export function ProductConsolePreview() {
                 </span>
               </span>
             </div>
+
+            <p className="marketing-console-list__scroll-hint">
+              Swipe sideways to review each outcome
+              <ChevronRight aria-hidden="true" size={14} strokeWidth={2} />
+            </p>
 
             <div
               aria-label="Scrollable synthetic call simulation table"
