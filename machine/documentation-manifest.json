@@ -2115,8 +2115,8 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-02/ACCEPTANCE_REPORT.md",
-      "size_bytes": 4088,
-      "sha256": "cb8a7c990d452faf12c9dfee5036353c7cd306e4493a08c4bd7956a09d637e55"
+      "size_bytes": 4161,
+      "sha256": "25e87c56dbddc2768b496ee0e815fa6e205d55384dccff810f0bc508b64c4e65"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/BASELINE_AUDIT.md",
@@ -2125,8 +2125,8 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-02/BRAND_ACCESSIBILITY_REPORT.md",
-      "size_bytes": 5940,
-      "sha256": "c28ebe0a0bb930dc3b7a32e88cf29c5f848c826672af17e16874e9f6e3b9d046"
+      "size_bytes": 5969,
+      "sha256": "f5bc84cda740866af56def385af3b1f8feaf6c3ea3a8b352c7ae20d92c31f7ad"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/LEAD_SECURITY_REPORT.md",
@@ -2140,13 +2140,13 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-02/PERFORMANCE_REPORT.md",
-      "size_bytes": 5127,
-      "sha256": "ad4fcd124e0443746475124a728c90fe495edd9dce69f83909dc23cf02417b6c"
+      "size_bytes": 5156,
+      "sha256": "b7e7331b50dae2fff04268aeadad51f8c9cf5ead852b662291a7de1c2c4e02d9"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/PUBLIC_EXPERIENCE_REPORT.md",
-      "size_bytes": 6343,
-      "sha256": "25d5bfa99c42fb8acb491a06f416f1ab0612b6a44d87849e6ca599136773dead"
+      "size_bytes": 6372,
+      "sha256": "697b0ff943c1b7d79bc2282c857f1c766fbda20ea594f05e9b5165f8a4d0aa45"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/ROLLBACK_REPORT.md",
@@ -2330,8 +2330,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 38470,
-      "sha256": "57d06f3ec76cb78dc2b560aeb3c51c522b9efac212af705c24e34d868ff8efed"
+      "size_bytes": 38552,
+      "sha256": "7c8bbbf4f7f7fda753db795ee3cf1a073ceedc451b976d8ca974cdbde0f75ebe"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -3580,8 +3580,8 @@
     },
     {
       "path": "tests/e2e/public-marketing.spec.ts",
-      "size_bytes": 20295,
-      "sha256": "2e47c1a8ad4a9de96669b76641e78116ee94d2367d2d3cb94afb9b62d0cdac65"
+      "size_bytes": 20447,
+      "sha256": "20ee546f0486aff4bc30807d8e66044f6bb7a7db50dfedeb2f93b03df7fed7df"
     },
     {
       "path": "tests/e2e/theme-shells.spec.ts",

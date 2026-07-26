@@ -34,7 +34,7 @@ responsible-human brand and assistive-technology acceptance remains pending.
 
 | Check | Result |
 |---|---:|
-| Normal Chromium matrix | PASS - 20 executed, 2 explicit-profile skips |
+| Normal Chromium matrix | PASS - 47 executed, 2 explicit-profile skips |
 | Enabled conversion profile | PASS - 2/2 |
 | Approved public-route axe matrix | PASS - 24/24 |
 | Three public themes | PASS |
@@ -44,7 +44,7 @@ responsible-human brand and assistive-technology acceptance remains pending.
 | Keyboard mobile navigation and demo controls | PASS |
 | Sticky navigation geometry at desktop and mobile | PASS |
 | Marketing component tests | PASS - 54/54 |
-| Focused public marketing browser journeys | PASS - 9/9 |
+| Focused public marketing browser journeys | PASS - 32/32 isolated journey contracts |
 
 Every public route has one H1, a visible main landmark, no account redirect,
 equal document client/scroll widths at the tested desktop viewport, and no

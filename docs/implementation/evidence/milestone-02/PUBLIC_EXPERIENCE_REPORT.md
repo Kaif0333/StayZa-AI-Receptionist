@@ -67,10 +67,10 @@ no visitor identifier, form content, IP address, user agent, referrer, or query.
 | Marketing unit/component suite | PASS - 54/54 |
 | Selected Python/repository/security tests | PASS - 351 passed, 41 deselected |
 | Live PostgreSQL/Redis integration suite | PASS - 41/41 |
-| Normal Chromium matrix | PASS - 20 executed, 2 explicit-profile skips |
+| Normal Chromium matrix | PASS - 47 executed, 2 explicit-profile skips |
 | Enabled lead/analytics browser profile | PASS - 2/2 |
 | Public route HTTP/claim/layout/axe matrix | PASS - 24/24 |
-| Focused public marketing browser suite | PASS - 9/9 |
+| Focused public marketing browser suite | PASS - 32/32 isolated journey contracts |
 | Sticky/motion/mobile browser regression suite | PASS - desktop and 390px sticky geometry, initial no-shift geometry, breakpoint focus recovery, 320 x 568 menu, normal/offscreen motion, preserved hover transitions, reduced motion, 414/390/320 hero collision checks, and six representative compact route-scene layouts |
 | Production build | PASS - 14/14 tasks; 35/35 marketing entries |
 | Migration lifecycle | PASS - 2/2 |

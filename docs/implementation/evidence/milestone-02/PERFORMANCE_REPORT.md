@@ -49,7 +49,7 @@ web.dev's transform-oriented animation guidance.
 | Production build | PASS - 14/14 workspace tasks |
 | Marketing static generation | PASS - 35/35 |
 | Public route loop | PASS - 24/24 |
-| Focused public marketing browser journeys | PASS - 9/9 |
+| Focused public marketing browser journeys | PASS - 32/32 isolated journey contracts |
 | Horizontal overflow | PASS on all 24 routes at tested desktop; mobile representative paths pass at 414, 390, and 320px |
 | Complete mobile scroll overflow sample | PASS at 390 x 844; sticky header remained at 8px |
 | Compact menu bounds | PASS at 320 x 568 |

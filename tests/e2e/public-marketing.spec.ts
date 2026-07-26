@@ -190,54 +190,56 @@ test("public homepage matches the approved product boundary in all themes", asyn
   expect(consoleProblems).toEqual([]);
 });
 
-test("every approved public route renders without an account gate or forbidden claim", async ({
-  page,
-}) => {
-  const consoleProblems = collectConsoleProblems(page);
-
+test.describe("approved public route contract", () => {
   for (const route of publicRoutes) {
-    const response = await page.goto(`${origin}${route}`);
-    expect(response?.status(), route).toBe(200);
-    await expect(page.locator("h1"), route).toHaveCount(1);
-    await expect(page.locator("main#main-content"), route).toBeVisible();
-    await expect(page.locator(".marketing-site"), route).toHaveAttribute(
-      "data-route",
-      route,
-    );
-    if (route === "/") {
-      await expect(page.locator(".marketing-route-visual"), route).toHaveCount(
-        0,
-      );
-    } else {
-      const routeVisual = page.locator(".marketing-route-visual");
-      await expect(routeVisual, route).toHaveCount(1);
-      await expect(routeVisual, route).toBeVisible();
-      await expect(routeVisual, route).toHaveAttribute(
-        "data-variant",
-        /^(?!generic$).+/,
-      );
-    }
-    expect(page.url(), route).not.toContain("/login");
-    const body = (await page.locator("body").innerText()).toLocaleLowerCase(
-      "en-IN",
-    );
-    for (const claim of forbiddenClaims) {
-      expect(
-        body.includes(claim.toLocaleLowerCase("en-IN")),
-        `${route} contains forbidden claim: ${claim}`,
-      ).toBe(false);
-    }
-    const dimensions = await page.evaluate(() => ({
-      clientWidth: document.documentElement.clientWidth,
-      scrollWidth: document.documentElement.scrollWidth,
-    }));
-    expect(dimensions.scrollWidth, `${route} horizontal overflow`).toBe(
-      dimensions.clientWidth,
-    );
-    await expectNoBlockingAccessibilityViolations(page);
-  }
+    test(`${route} renders without an account gate or forbidden claim`, async ({
+      page,
+    }) => {
+      const consoleProblems = collectConsoleProblems(page);
+      const response = await page.goto(`${origin}${route}`);
 
-  expect(consoleProblems).toEqual([]);
+      expect(response?.status(), route).toBe(200);
+      await expect(page.locator("h1"), route).toHaveCount(1);
+      await expect(page.locator("main#main-content"), route).toBeVisible();
+      await expect(page.locator(".marketing-site"), route).toHaveAttribute(
+        "data-route",
+        route,
+      );
+      if (route === "/") {
+        await expect(
+          page.locator(".marketing-route-visual"),
+          route,
+        ).toHaveCount(0);
+      } else {
+        const routeVisual = page.locator(".marketing-route-visual");
+        await expect(routeVisual, route).toHaveCount(1);
+        await expect(routeVisual, route).toBeVisible();
+        await expect(routeVisual, route).toHaveAttribute(
+          "data-variant",
+          /^(?!generic$).+/,
+        );
+      }
+      expect(page.url(), route).not.toContain("/login");
+      const body = (await page.locator("body").innerText()).toLocaleLowerCase(
+        "en-IN",
+      );
+      for (const claim of forbiddenClaims) {
+        expect(
+          body.includes(claim.toLocaleLowerCase("en-IN")),
+          `${route} contains forbidden claim: ${claim}`,
+        ).toBe(false);
+      }
+      const dimensions = await page.evaluate(() => ({
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+      }));
+      expect(dimensions.scrollWidth, `${route} horizontal overflow`).toBe(
+        dimensions.clientWidth,
+      );
+      await expectNoBlockingAccessibilityViolations(page);
+      expect(consoleProblems).toEqual([]);
+    });
+  }
 });
 
 test("synthetic demo is deterministic, keyboard-operable, and explicit about limits", async ({

@@ -34,7 +34,7 @@ encrypted business-lead boundary, and default-disabled aggregate first-party
 analytics. The final local matrix passes formatting, lint, strict type
 checking across 120 Python source/test files, 13/13 JavaScript workspace test
 tasks, 54/54 marketing tests, 351 non-integration tests with 41 deselected, 41 live
-integration tests, 20/20 executed normal Chromium journeys plus 2/2 enabled
+integration tests, 47/47 executed normal Chromium journeys plus 2/2 enabled
 conversion journeys, all 24 public-route serious/critical axe and overflow
 checks, all three production web builds (including 35 marketing route/page
 entries), two migration lifecycle tests, and deterministic OpenAPI/client
@@ -65,7 +65,8 @@ offscreen ambient-motion pauses without replacing card hover transitions;
 reduced-motion, slow-update, print, increased-contrast, 320 x 568 compact-menu,
 414/390/320 hero collision, six-layout compact-route geometry, 390 x 844
 complete-scroll overflow, and all-theme axe checks pass locally. The focused
-public browser suite passes 9/9, including all 24 approved routes. This remains
+public browser suite passes 32/32 isolated journey contracts, including full
+Axe, claim, layout, and route-visual checks for all 24 approved routes. This remains
 candidate evidence, not acceptance or release.
 
 The recovery live dependency audit originally found three high-severity

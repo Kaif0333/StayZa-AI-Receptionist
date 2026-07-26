@@ -21,8 +21,8 @@ Milestone 3.
 | Marketing component suite | PASS - 54/54 |
 | Python non-integration suite | PASS - 351 passed, 41 deselected |
 | Live integration suite | PASS - 41/41 |
-| Browser matrix | PASS - 20 executed with 2 intentional conversion-profile skips; enabled profile PASS - 2/2 |
-| Public marketing browser regression | PASS - 9/9 journeys, including all 24 approved routes |
+| Browser matrix | PASS - 47 executed with 2 intentional conversion-profile skips; enabled profile PASS - 2/2 |
+| Public marketing browser regression | PASS - 32/32 isolated journey contracts, including full Axe, claim, layout, and route-visual checks for all 24 approved routes |
 | Sticky/motion/mobile regression | PASS locally at 1440, 414, 390, and compact 320 CSS-pixel viewports; initial hero geometry, breakpoint focus recovery, offscreen motion pausing, preserved hover transitions, non-overlapping conversation cards, and six compact route-scene layouts are covered |
 | Production build | PASS - 14/14 workspace tasks and 35/35 marketing entries |
 | Migration lifecycle | PASS - 2/2 |
