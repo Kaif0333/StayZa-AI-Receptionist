@@ -1398,18 +1398,31 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             self.assertIn(heading, report)
         self.assertIn("Pending final responsible-human acceptance", report)
 
-    def test_milestone_two_runtime_is_absent_while_milestone_one_is_pending(self) -> None:
+    def test_milestone_two_candidate_runtime_fails_closed_while_milestone_one_is_pending(
+        self,
+    ) -> None:
         roadmap = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))
         milestones = {item["stable_id"]: item for item in roadmap["milestones"]}
         self.assertEqual(milestones["M01"]["status"], "awaiting_human_acceptance")
 
-        pre_gate_product_paths = (
+        candidate_paths = (
             ROOT / "services/backend/src/stayza/leads",
             ROOT / "services/backend/alembic/versions/0006_business_leads.py",
         )
-        for path in pre_gate_product_paths:
+        for path in candidate_paths:
             with self.subTest(path=path.relative_to(ROOT).as_posix()):
-                self.assertFalse(path.exists())
+                self.assertTrue(path.exists())
+
+        config = (ROOT / "services/backend/src/stayza/config.py").read_text(encoding="utf-8")
+        service = (ROOT / "services/backend/src/stayza/leads/service.py").read_text(
+            encoding="utf-8"
+        )
+        router = (ROOT / "services/backend/src/stayza/leads/router.py").read_text(encoding="utf-8")
+        self.assertIn("public_lead_intake_enabled: bool = False", config)
+        self.assertIn("public_lead_operational_ready: bool = False", config)
+        self.assertIn("not self._settings.public_lead_intake_ready", service)
+        self.assertNotIn("n8n", service.casefold())
+        self.assertNotIn("n8n", router.casefold())
 
 
 if __name__ == "__main__":

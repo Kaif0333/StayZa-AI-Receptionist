@@ -11,6 +11,7 @@ from starlette.middleware.cors import CORSMiddleware
 from starlette.types import ASGIApp
 
 import stayza.models  # noqa: F401 - register the complete runtime mapper graph
+from stayza.analytics.rate_limit import RedisPublicAnalyticsRateLimiter
 from stayza.api.openapi_contract import build_openapi_schema
 from stayza.api.router import router as api_router
 from stayza.auth.csrf import CSRFMiddleware
@@ -27,6 +28,13 @@ from stayza.health.router import router as health_router
 from stayza.health.service import HealthService
 from stayza.infrastructure.database import DatabaseProbe, create_database_engine
 from stayza.infrastructure.redis import RedisProbe, create_redis_client
+from stayza.leads.body_limit import PublicLeadBodyLimitMiddleware
+from stayza.leads.crypto import (
+    LeadCipher,
+    LeadLookupHasher,
+    generate_lead_key_file,
+)
+from stayza.leads.rate_limit import RedisLeadRateLimiter
 
 
 class StayZaFastAPI(FastAPI):
@@ -39,6 +47,7 @@ class StayZaFastAPI(FastAPI):
 
     def build_middleware_stack(self) -> ASGIApp:
         stack = super().build_middleware_stack()
+        stack = PublicLeadBodyLimitMiddleware(stack, self.stayza_settings)
         stack = CSRFMiddleware(stack, self.stayza_settings)
         stack = SafeExceptionBoundaryMiddleware(stack)
         stack = CORSMiddleware(
@@ -102,6 +111,44 @@ def create_app(
         ttl_seconds=active.mfa_challenge_ttl_seconds,
         max_attempts=active.mfa_max_attempts,
     )
+    business_lead_cipher: LeadCipher | None = None
+    business_lead_lookup_hasher: LeadLookupHasher | None = None
+    business_lead_rate_limiter: RedisLeadRateLimiter | None = None
+    public_analytics_rate_limiter: RedisPublicAnalyticsRateLimiter | None = None
+    if active.public_lead_intake_ready:
+        if active.app_env in {"local", "test"}:
+            for key_path in active.public_lead_key_paths.values():
+                generate_lead_key_file(key_path)
+            generate_lead_key_file(active.public_lead_lookup_key_path)
+        business_lead_cipher = LeadCipher.from_key_paths(
+            key_paths=active.public_lead_key_paths,
+            active_key_id=active.public_lead_active_key_id,
+        )
+        business_lead_lookup_hasher = LeadLookupHasher.from_key_path(
+            active.public_lead_lookup_key_path
+        )
+        monthly_cap = active.public_lead_monthly_submission_cap
+        if monthly_cap is None:
+            raise ValueError("Ready lead intake requires a monthly submission cap")
+        business_lead_rate_limiter = RedisLeadRateLimiter(
+            redis_client,
+            pepper=active.rate_limit_pepper.get_secret_value(),
+            ip_limit=active.public_lead_rate_limit_ip_requests,
+            contact_limit=active.public_lead_rate_limit_contact_requests,
+            window_seconds=active.public_lead_rate_limit_window_seconds,
+            monthly_cap=monthly_cap,
+        )
+    if active.public_analytics_ready:
+        analytics_monthly_cap = active.public_analytics_monthly_event_cap
+        if analytics_monthly_cap is None:
+            raise ValueError("Ready public analytics requires a monthly event cap")
+        public_analytics_rate_limiter = RedisPublicAnalyticsRateLimiter(
+            redis_client,
+            pepper=active.rate_limit_pepper.get_secret_value(),
+            request_limit=active.public_analytics_rate_limit_requests,
+            window_seconds=active.public_analytics_rate_limit_window_seconds,
+            monthly_cap=analytics_monthly_cap,
+        )
 
     @asynccontextmanager
     async def lifespan(_application: FastAPI) -> AsyncIterator[None]:
@@ -140,6 +187,10 @@ def create_app(
     app.state.redis_probe = redis_probe
     app.state.redis_client = redis_client
     app.state.health = HealthService(database_probe, redis_probe)
+    app.state.business_lead_cipher = business_lead_cipher
+    app.state.business_lead_lookup_hasher = business_lead_lookup_hasher
+    app.state.business_lead_rate_limiter = business_lead_rate_limiter
+    app.state.public_analytics_rate_limiter = public_analytics_rate_limiter
     app.include_router(api_router)
     app.include_router(health_router)
     return app

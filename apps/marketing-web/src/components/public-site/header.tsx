@@ -1,0 +1,151 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { appIcon } from "@stayza/brand";
+import { ThemeSelector } from "@stayza/ui/theme/selector";
+
+import { primaryNavigation } from "../../content/site-content";
+
+function isCurrentPath(pathname: string, href: string) {
+  if (href === "/") {
+    return pathname === href;
+  }
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function PublicHeader() {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return;
+    }
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        window.requestAnimationFrame(() => menuButtonRef.current?.focus());
+      }
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 62.001rem)");
+    const closeAtDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setMenuOpen(false);
+      }
+    };
+    desktop.addEventListener("change", closeAtDesktop);
+    return () => desktop.removeEventListener("change", closeAtDesktop);
+  }, []);
+
+  return (
+    <>
+      <a className="marketing-skip-link" href="#main-content">
+        Skip to main content
+      </a>
+      <header className="marketing-header">
+        <div className="marketing-container marketing-header__inner">
+          <Link className="marketing-brand" href="/" aria-label="StayZa home">
+            <Image
+              alt=""
+              className="marketing-brand__icon"
+              height={42}
+              priority
+              src={appIcon}
+              width={42}
+            />
+            <span className="marketing-brand__wordmark">StayZa</span>
+            <span className="marketing-brand__descriptor">
+              AI front desk for hotels
+            </span>
+          </Link>
+
+          <nav aria-label="Primary navigation" className="marketing-nav">
+            {primaryNavigation.map((item) => (
+              <Link
+                aria-current={
+                  isCurrentPath(pathname, item.href) ? "page" : undefined
+                }
+                href={item.href}
+                key={item.href}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="marketing-header__actions">
+            <div className="marketing-theme-control">
+              <ThemeSelector />
+            </div>
+            <Link className="marketing-header__signin" href="/login">
+              Existing customer sign in
+            </Link>
+            <Link className="marketing-header__cta" href="/demo">
+              Explore demo
+              <ArrowUpRight aria-hidden="true" size={16} strokeWidth={2.2} />
+            </Link>
+            <button
+              aria-controls="marketing-mobile-menu"
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              className="marketing-menu-button"
+              onClick={() => setMenuOpen((open) => !open)}
+              ref={menuButtonRef}
+              type="button"
+            >
+              {menuOpen ? (
+                <X aria-hidden="true" size={22} />
+              ) : (
+                <Menu aria-hidden="true" size={22} />
+              )}
+            </button>
+          </div>
+        </div>
+
+        <div
+          className="marketing-mobile-menu"
+          data-open={menuOpen}
+          hidden={!menuOpen}
+          id="marketing-mobile-menu"
+        >
+          <nav aria-label="Mobile navigation" className="marketing-container">
+            {primaryNavigation.map((item) => (
+              <Link
+                aria-current={
+                  isCurrentPath(pathname, item.href) ? "page" : undefined
+                }
+                href={item.href}
+                key={item.href}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+                <ArrowUpRight aria-hidden="true" size={17} />
+              </Link>
+            ))}
+            <Link
+              className="marketing-mobile-menu__cta"
+              href="/demo"
+              onClick={() => setMenuOpen(false)}
+            >
+              Explore demo
+            </Link>
+            <Link href="/login" onClick={() => setMenuOpen(false)}>
+              Existing hotel sign-in
+            </Link>
+          </nav>
+        </div>
+      </header>
+    </>
+  );
+}

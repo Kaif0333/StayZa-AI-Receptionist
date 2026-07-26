@@ -68,6 +68,12 @@ Copy-Manifest "pnpm-workspace.yaml"
 foreach ($manifest in Get-ChildItem -LiteralPath (Join-Path $repositoryRoot "apps"), (Join-Path $repositoryRoot "packages") -Filter "package.json" -Depth 1) {
     Copy-Manifest $manifest.FullName.Substring($repositoryRoot.Length + 1)
 }
+$patchesDirectory = Join-Path $repositoryRoot "patches"
+if (Test-Path -LiteralPath $patchesDirectory -PathType Container) {
+    foreach ($patch in Get-ChildItem -LiteralPath $patchesDirectory -Filter "*.patch" -File) {
+        Copy-Manifest $patch.FullName.Substring($repositoryRoot.Length + 1)
+    }
+}
 
 try {
     # cyclonedx-npm is npm-specific. A temporary hoisted install, resolved from

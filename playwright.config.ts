@@ -8,17 +8,17 @@ const webServers = [
     url: "http://localhost:8000/health/live",
   },
   {
-    command: "pnpm --filter @stayza/marketing-web dev",
+    command: "corepack pnpm --filter @stayza/marketing-web dev",
     name: "marketing-web",
     url: "http://localhost:3000",
   },
   {
-    command: "pnpm --filter @stayza/hotel-web dev",
+    command: "corepack pnpm --filter @stayza/hotel-web dev",
     name: "hotel-web",
     url: "http://localhost:3001",
   },
   {
-    command: "pnpm --filter @stayza/admin-web dev",
+    command: "corepack pnpm --filter @stayza/admin-web dev",
     name: "admin-web",
     url: "http://localhost:3002",
   },

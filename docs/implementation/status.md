@@ -4,8 +4,10 @@
 
 Revenue-gated roadmap baseline: awaiting final responsible-human acceptance.
 Milestone 1 acceptance is pending (manual accessibility review outstanding).
-Milestone 2 product implementation is blocked until Milestone 1 is explicitly
-accepted. No production deployment is authorized by this documentation program.
+A stacked Milestone 2 public-marketing implementation candidate is under local
+verification, but it may not be accepted, merged through the recovery stack, or
+released until Milestone 1 is explicitly accepted. No production deployment is
+authorized by this documentation program.
 
 The synchronized candidate is recorded in
 `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`. CR-0001 and
@@ -22,14 +24,39 @@ The recovery candidate removes that slice, restores truthful roadmap lifecycle
 state, retires unsafe secret-bearing workflows, and revalidates Milestone 1
 before any new product work or merge.
 
-The recovery live dependency audit found three high-severity transitive
-resolutions (`shell-quote 1.8.4`, `fast-uri 3.1.3`, and `sharp 0.34.5`). Exact
-workspace overrides now pin `shell-quote 1.10.0`, `fast-uri 3.1.4`, and
-`sharp 0.35.3`; the corrected live npm/Python audits report no known resolved
-external-package vulnerabilities, all three production web builds pass, a
-Sharp/libvips image smoke passes, and regenerated SBOMs contain 577 JavaScript
-and 100 Python components. The local StayZa project remains correctly excluded
-from PyPI advisory lookup because it is unpublished repository source.
+The public-marketing candidate is isolated on
+`codex/milestone-02-public-marketing`, stacked on the recovery head rather than
+the unsafe `main` tree. It replaces the placeholder with 24 approved public
+routes, seven property contexts, three semantic themes, a deterministic
+synthetic demo, truthful pricing hypotheses, explicit authority boundaries,
+SEO/system routes, self-hosted variable typography, a default-disabled
+encrypted business-lead boundary, and default-disabled aggregate first-party
+analytics. The final local matrix passes formatting, lint, strict type
+checking across 120 Python source/test files, 13/13 JavaScript workspace test
+tasks, 38/38 marketing tests, 350 selected non-integration tests, 41 live
+integration tests, 20/20 executed normal Chromium journeys plus 2/2 enabled
+conversion journeys, all 24 public-route serious/critical axe and overflow
+checks, all three production web builds (including 35 marketing route/page
+entries), two migration lifecycle tests, and deterministic OpenAPI/client
+drift checks. Evidence is recorded under
+`docs/implementation/evidence/milestone-02/`. This is implementation evidence,
+not Milestone 2 acceptance, a production claim, or permission to bypass the
+recovery/Milestone 1 gates.
+
+The recovery live dependency audit originally found three high-severity
+transitive resolutions (`shell-quote 1.8.4`, `fast-uri 3.1.3`, and
+`sharp 0.34.5`). Exact workspace overrides pin `shell-quote 1.10.0`,
+`fast-uri 3.1.4`, and `sharp 0.35.3`. A 26 July re-audit then detected newly
+published advisories affecting Next.js `16.2.10`, brace-expansion `<=5.0.7`,
+and tar `<=7.5.20`. The candidate now pins Next.js and `eslint-config-next`
+`16.2.12`, brace-expansion `5.0.8`, and tar `7.5.22`; two reviewable pnpm
+compatibility patches adapt legacy minimatch imports to the secure
+brace-expansion API. The fail-closed live npm audit covers 674 package names and
+717 locked versions with no known findings, the Python audit reports no
+known external-package vulnerabilities, all three production web builds pass,
+and regenerated SBOMs contain 578 JavaScript and 100 Python components. The
+local StayZa project remains correctly excluded from PyPI advisory lookup
+because it is unpublished repository source.
 
 Milestone 0 is implemented and accepted. Local gates and GitHub CI previously
 passed. The responsible human approved the Milestone 1 implementation plan and
@@ -60,7 +87,8 @@ fixtures, fail-closed local-target guards, migration rehearsal, real browser
 journeys, bounded authentication acceptance, and expanded CI/security gates
 pass locally and in exact-product-commit GitHub CI. Task 12's evidence package
 is prepared for responsible-human review. Milestone 1 acceptance is pending.
-Milestone 2 must not begin before explicit acceptance. The recovery plan at
+The stacked Milestone 2 candidate must not be accepted or merged before that
+explicit acceptance. The recovery plan at
 `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
 governs the next actions and merge path. Merge to `main` remains deferred until
 recovery evidence, exact acceptance, and GitHub server-side protections are
@@ -182,7 +210,7 @@ do not authorize merge or Milestone 2.
   safe 500s rather than being hidden as duplicates.
 - Tests use a capturing notifier and local runtime uses an explicitly labelled
   in-memory non-delivery simulator. Staging/production app creation fails closed
-  unless an explicitly configured production-ready notifier is supplied; no
+  unless an explicitly configured production-capable notifier is supplied; no
   real email/SMS delivery is claimed in Milestone 1 yet.
 - Task 4 local gates pass: formatting, lint, strict typing across 56 Python
   files, 78 non-integration tests, 11 live integration tests, all JavaScript
@@ -463,9 +491,21 @@ do not authorize merge or Milestone 2.
 
 The responsible human must review the Milestone 1 evidence, perform or record
 the outstanding manual accessibility checks, and explicitly accept or reject
-Milestone 1. Milestone 1 acceptance is pending. Milestone 2 must not begin
-before explicit acceptance. The recovery pull request must pass its exact-head
-validation and external GitHub-protection review before any merge.
+Milestone 1. Milestone 1 acceptance is pending. The recovery pull request must
+remain the first merge candidate and pass its exact-head validation and
+external GitHub-protection review. The stacked Milestone 2 marketing candidate
+then requires exact-head hosted CI, responsible-human brand/accessibility
+review, verified public contact ownership, legal/privacy approval, production
+lead-key/monitoring/backup/deletion/incident ownership, and the contractual
+discovery, LOI, and performance evidence before acceptance or production
+release.
+
+Milestone 2 product implementation is blocked as an accepted milestone while
+Milestone 1 acceptance and the listed Milestone 2 release gates remain open.
+The current branch is only the explicitly directed, stacked implementation
+candidate for review. Milestone 2 must not begin as an accepted delivery phase,
+merge to `main`, or production release before the required responsible-human
+decisions and evidence are recorded.
 
 For the separate internal automation workstream, review
 `docs/implementation/plans/STAYZA_AUTOMATED_WORK_TRACKING_IMPLEMENTATION.md`.
@@ -475,14 +515,14 @@ tracking until the trust-boundary requirements are satisfied.
 ## Blockers
 
 - `HUM-M1-ACCESSIBILITY` and explicit Milestone 1 acceptance are outstanding.
+- Milestone 2 public brand/accessibility, legal/privacy, owned-contact,
+  production lead operations, field-performance, discovery, and signed-LOI
+  gates remain open.
 - GitHub-hosted `main` protection, required checks, secret inventory, security
   settings, and protected environments need dated external verification.
-- The active OneDrive checkout is not an approved runtime/secrets boundary;
-  credentialed and destructive validation must use the guarded local targets
-  and an unsynchronized runtime or clean validation clone.
-- External dependency-advisory coverage that needs registry access remains
-  unverified whenever the network boundary blocks it; a lockfile alone is not
-  vulnerability evidence.
+- Active development moved to `C:\StayZa-AI-Receptionist` on 26 July 2026. The
+  OneDrive checkout is retained only as a temporary migration backup and must
+  not be used for runtime secrets or parallel edits.
 - Five approved brand derivatives referenced by the received v3.1 manifest are
   unavailable. Do not fabricate or claim them; obtain approved replacements
   when an active visual requirement needs them.

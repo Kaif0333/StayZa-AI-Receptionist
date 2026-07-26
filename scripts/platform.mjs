@@ -449,7 +449,7 @@ function createMigration(args) {
 
 function securityScan() {
   run(uv, ["run", "python", "scripts/security/scan-secrets.py"]);
-  runPnpm(["audit", "--audit-level", "high"]);
+  run(process.execPath, ["scripts/security/audit-javascript.mjs", "high"]);
   run(uv, ["run", "pip-audit"]);
   if (process.platform === "win32") {
     const systemRoot = process.env.SystemRoot ?? "C:\\Windows";

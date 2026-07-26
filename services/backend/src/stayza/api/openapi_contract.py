@@ -54,6 +54,58 @@ _AUTH_FLOW_ERRORS = ("AUTH_RATE_LIMITED", "PROVIDER_TEMPORARILY_UNAVAILABLE")
 OPERATION_CONTRACTS: dict[tuple[str, str], OperationContract] = {
     ("GET", "/api/v1"): _contract("public"),
     ("GET", "/api/v1/security/csrf"): _contract("public", errors=_CSRF),
+    ("POST", "/api/v1/public/leads"): _contract(
+        "public",
+        errors=(
+            *_CSRF,
+            "REQUEST_REJECTED",
+            "IDEMPOTENCY_CONFLICT",
+            "RATE_LIMITED",
+            "PROVIDER_TEMPORARILY_UNAVAILABLE",
+        ),
+        idempotency_key=True,
+    ),
+    ("POST", "/api/v1/public/analytics"): _contract(
+        "public",
+        errors=(
+            *_CSRF,
+            "REQUEST_REJECTED",
+            "RATE_LIMITED",
+            "PROVIDER_TEMPORARILY_UNAVAILABLE",
+        ),
+    ),
+    ("POST", "/api/v1/admin/business-leads/{lead_id}/export"): _contract(
+        "session-cookie",
+        permissions=(PermissionCode.PLATFORM_USER_ADMIN,),
+        errors=(
+            *_CSRF,
+            *_SESSION,
+            "PERMISSION_DENIED",
+            "RESOURCE_NOT_FOUND",
+            "PROVIDER_TEMPORARILY_UNAVAILABLE",
+        ),
+    ),
+    ("DELETE", "/api/v1/admin/business-leads/{lead_id}"): _contract(
+        "session-cookie",
+        permissions=(PermissionCode.PLATFORM_USER_ADMIN,),
+        errors=(
+            *_CSRF,
+            *_SESSION,
+            "PERMISSION_DENIED",
+            "RESOURCE_NOT_FOUND",
+            "PROVIDER_TEMPORARILY_UNAVAILABLE",
+        ),
+    ),
+    ("POST", "/api/v1/admin/business-leads/retention/purge"): _contract(
+        "session-cookie",
+        permissions=(PermissionCode.PLATFORM_USER_ADMIN,),
+        errors=(
+            *_CSRF,
+            *_SESSION,
+            "PERMISSION_DENIED",
+            "PROVIDER_TEMPORARILY_UNAVAILABLE",
+        ),
+    ),
     ("POST", "/api/v1/auth/register"): _contract("public", errors=(*_CSRF, *_AUTH_FLOW_ERRORS)),
     ("POST", "/api/v1/auth/verify"): _contract(
         "public", errors=(*_CSRF, "AUTH_VERIFICATION_INVALID")
@@ -255,7 +307,7 @@ def build_openapi_schema(app: FastAPI) -> dict[str, Any]:
     )
     components = schema.setdefault("components", {})
     components.setdefault("securitySchemes", {}).update(_SECURITY_SCHEMES)
-    schema["x-stayza-contract-version"] = "milestone-1"
+    schema["x-stayza-contract-version"] = "milestone-2-candidate"
     schema["x-stayza-client-tenant-ids-authoritative"] = False
     schema["x-stayza-implemented-error-codes"] = sorted(
         spec.code for spec in IMPLEMENTED_ERROR_SPECS

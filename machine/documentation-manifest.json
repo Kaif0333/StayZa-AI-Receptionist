@@ -2,10 +2,10 @@
   "pack": "StayZa Complete Development Documentation Pack",
   "version": "3.1",
   "generated": "2026-07-14",
-  "last_verified": "2026-07-22",
+  "last_verified": "2026-07-26",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 595,
+  "file_count_excluding_manifest": 706,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -150,13 +150,13 @@
     },
     {
       "path": ".env.example",
-      "size_bytes": 2625,
-      "sha256": "a32335deb652dd70728665a03f27ddd081d0c5c176c9599ee139294ddde355d3"
+      "size_bytes": 3681,
+      "sha256": "7db951a5a77f52563ed1c2225318a29620473ffe538f3d0fc3f675ddaf9980f0"
     },
     {
       "path": ".gitattributes",
-      "size_bytes": 346,
-      "sha256": "2ebe5adab1b906727d3f9b34f768195acaabf8075806d11e77226a0d722a374b"
+      "size_bytes": 481,
+      "sha256": "e5f346afdfc669219a322c8b54e57f35ee9454701d95664b1a50ebff8ef3ff30"
     },
     {
       "path": ".github/CODEOWNERS",
@@ -550,13 +550,13 @@
     },
     {
       "path": "apps/marketing-web/next.config.ts",
-      "size_bytes": 224,
-      "sha256": "0c1f5a1c19be9dc7d51431412b09691a79a512cc327fd7aa6d7004417c65f900"
+      "size_bytes": 435,
+      "sha256": "f9bf349517ed47c015392efd9a9fffafbdb009a63b7ec84a6dc0a5082366f7ab"
     },
     {
       "path": "apps/marketing-web/package.json",
-      "size_bytes": 810,
-      "sha256": "43180560d6dfcda1ba342cdfeec2c505c7fa54354765c77eb53de1dbb90836ff"
+      "size_bytes": 1141,
+      "sha256": "2eed60c840d0147c938a456f3441c7478458f12b1107e426e4e5d57ec461c142"
     },
     {
       "path": "apps/marketing-web/postcss.config.mjs",
@@ -564,9 +564,24 @@
       "sha256": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde"
     },
     {
+      "path": "apps/marketing-web/public/images/marketing/README.md",
+      "size_bytes": 1230,
+      "sha256": "ecfff6a66308d62f3e7931bc23df16bc00d60fe8c57ffc82b017e821006c14e6"
+    },
+    {
+      "path": "apps/marketing-web/public/images/marketing/stayza-resort-assistant-hero-v1.png",
+      "size_bytes": 2249262,
+      "sha256": "37673ce083b2517f2b3ecb64959301c8e2856e1ffb97eabcd3adad0948c155b9"
+    },
+    {
       "path": "apps/marketing-web/src/app/(auth)/forgot-password/page.tsx",
       "size_bytes": 534,
       "sha256": "670d8a5aff7a4ccc26e86a7f93aae31c14189141e49f0bad2277c8d7280511de"
+    },
+    {
+      "path": "apps/marketing-web/src/app/(auth)/layout.tsx",
+      "size_bytes": 329,
+      "sha256": "1d581646a075ab56aa2e942927b09b933967080950a29886b0c57f9ab6a3bc17"
     },
     {
       "path": "apps/marketing-web/src/app/(auth)/login/page.tsx",
@@ -589,24 +604,229 @@
       "sha256": "093d4fcf68bb0f2d932984a700be321dc74a0170d08fdef348db18fb927a3973"
     },
     {
+      "path": "apps/marketing-web/src/app/contact/layout.tsx",
+      "size_bytes": 447,
+      "sha256": "bfea79a0a816431600543f4642cc655ebf9b0f3af9b8211bca4dd63c414519cb"
+    },
+    {
+      "path": "apps/marketing-web/src/app/contact/page.tsx",
+      "size_bytes": 3070,
+      "sha256": "896ddb9e72d8a7e31f0d5d691a36dedf4a16c78c1cca990a3564d99631ae530b"
+    },
+    {
+      "path": "apps/marketing-web/src/app/demo/page.tsx",
+      "size_bytes": 5721,
+      "sha256": "9f4311404070f1cc162eb4717f06d3c88a4e9dd143caa83b2b60df8e4ab873e2"
+    },
+    {
+      "path": "apps/marketing-web/src/app/faq/page.tsx",
+      "size_bytes": 2388,
+      "sha256": "11f6ec03bfd6b267dd50bc806c9c3dd18680c130d097cb7dd528baaf0b2e417b"
+    },
+    {
+      "path": "apps/marketing-web/src/app/features/page.tsx",
+      "size_bytes": 5575,
+      "sha256": "89fc8f64e16fa019621d3be851cacca1b41b95dece59278f18264ced7c48057e"
+    },
+    {
+      "path": "apps/marketing-web/src/app/founding-hotels/layout.tsx",
+      "size_bytes": 449,
+      "sha256": "b272a19d46ee7bedd09498250730dce799573d3e1a3fc59c322b405124be33e8"
+    },
+    {
+      "path": "apps/marketing-web/src/app/founding-hotels/page.tsx",
+      "size_bytes": 6871,
+      "sha256": "0001395a62d9f50e40a6718855d45b0564a5aec09a8e519e89d63aa1f3ee5c3f"
+    },
+    {
+      "path": "apps/marketing-web/src/app/get-started/page.tsx",
+      "size_bytes": 3203,
+      "sha256": "cbc34fa2ce4123bc3731223b339ee7f757fb86e745b29f44e5a2315871188994"
+    },
+    {
       "path": "apps/marketing-web/src/app/globals.css",
-      "size_bytes": 858,
-      "sha256": "c7792040bab5f6c7488889f42854f9bb23bc951eb401929d3f1eca532598cd32"
+      "size_bytes": 64947,
+      "sha256": "29362b0a79dbb00cefaf974cc1f891d946c13858f30b27705a78d84332ddc69b"
+    },
+    {
+      "path": "apps/marketing-web/src/app/help/page.tsx",
+      "size_bytes": 1967,
+      "sha256": "af2cc20c4b46a4a264f486e2390c52dca07a9b19c159aa5355fa25f765eb577b"
+    },
+    {
+      "path": "apps/marketing-web/src/app/how-it-works/page.tsx",
+      "size_bytes": 5896,
+      "sha256": "9e1c356f6495249c93db13802410653e8210940d93fe9d50cf3da6af53a0e6f3"
     },
     {
       "path": "apps/marketing-web/src/app/layout.tsx",
-      "size_bytes": 702,
-      "sha256": "39dd645c56a70d8c3f1c1f8f1c0458860de66849c69e5a046102a7a84c4892d2"
+      "size_bytes": 1323,
+      "sha256": "4623e8a9081a9c883844143a42cbd4157b45f0d522765fb8c3d5a974fb87e57d"
+    },
+    {
+      "path": "apps/marketing-web/src/app/manifest.ts",
+      "size_bytes": 760,
+      "sha256": "95e86e586feee63a4380b11638f8ea42479ff5f7b10a37be28e86b8cbd744b8b"
+    },
+    {
+      "path": "apps/marketing-web/src/app/not-found.tsx",
+      "size_bytes": 1420,
+      "sha256": "7ec6859e4e033c32362bf9e47368b21017770c7c899a58ab5073fb86a4f2c467"
     },
     {
       "path": "apps/marketing-web/src/app/page.tsx",
-      "size_bytes": 642,
-      "sha256": "de3dd73870d4566f15585f5d6f91c48828f008e3ed7b878bab05fd76c18d5f80"
+      "size_bytes": 15255,
+      "sha256": "96f901534b59c9976991f3bfeb05259365c7cf65680cc4abd521fdfed1258752"
+    },
+    {
+      "path": "apps/marketing-web/src/app/pilot/page.tsx",
+      "size_bytes": 6022,
+      "sha256": "fbad163e6cb9e97a0d172c057e28230ef64fbfe852d8969254e1a2e19b00b966"
+    },
+    {
+      "path": "apps/marketing-web/src/app/pricing/page.tsx",
+      "size_bytes": 8295,
+      "sha256": "5570d5b7c44b4a848526a5ea74115a9970e1fe16be895e184c9de1849d11288f"
+    },
+    {
+      "path": "apps/marketing-web/src/app/privacy/page.tsx",
+      "size_bytes": 4824,
+      "sha256": "94e8a257a9d13dabfd77266585761e21897c92b4be27e17dbbb935ce406e253d"
+    },
+    {
+      "path": "apps/marketing-web/src/app/product/page.tsx",
+      "size_bytes": 6760,
+      "sha256": "25a5c068ce09bdb54b6a8a67b24c0857f134d72793d8600b66f61cbfa3a7de5e"
+    },
+    {
+      "path": "apps/marketing-web/src/app/resources/page.tsx",
+      "size_bytes": 3748,
+      "sha256": "37e50408ba37f15f132668cf522e45df688be583d59b757a0db3b8c84387038c"
+    },
+    {
+      "path": "apps/marketing-web/src/app/robots.ts",
+      "size_bytes": 204,
+      "sha256": "58aa4eaea1a9ff8b58c90a895a8dcaf8abc8eeef4b360a460858f77d9767aaec"
+    },
+    {
+      "path": "apps/marketing-web/src/app/security/page.tsx",
+      "size_bytes": 6289,
+      "sha256": "047c65d54cb884860fe2774f46f4118bda0b14b0d78579fb27de228b59134fd2"
+    },
+    {
+      "path": "apps/marketing-web/src/app/sitemap.ts",
+      "size_bytes": 737,
+      "sha256": "99868a10b48131db6a9c38165be49264242b589bdb891ad014ea10a3e9047c6b"
+    },
+    {
+      "path": "apps/marketing-web/src/app/solutions/[property-type]/page.test.tsx",
+      "size_bytes": 1584,
+      "sha256": "6b403b46954b1ea3799a99a19a82007345f515133fd448bd60d8cf8ce7b5d307"
+    },
+    {
+      "path": "apps/marketing-web/src/app/solutions/[property-type]/page.tsx",
+      "size_bytes": 5846,
+      "sha256": "27c23a9587e94c545434ec802cdd3aff15f62beb3565c110775899d36ba2481c"
+    },
+    {
+      "path": "apps/marketing-web/src/app/solutions/page.tsx",
+      "size_bytes": 2749,
+      "sha256": "a0d2385d87856300c48ca022ab00d754595a92e54d5c34ae27072bd33d261abf"
+    },
+    {
+      "path": "apps/marketing-web/src/app/terms/page.tsx",
+      "size_bytes": 3879,
+      "sha256": "549ef4c2bdd982447a260e5caf452fb4b857ed52a28849c66a87b120648322ad"
+    },
+    {
+      "path": "apps/marketing-web/src/app/theme-preview/layout.tsx",
+      "size_bytes": 327,
+      "sha256": "12e496b7302fa0fb77f87130ac6ea3cb04bab1a45152b7cb0b8745c1db21ffb7"
     },
     {
       "path": "apps/marketing-web/src/app/theme-preview/page.tsx",
-      "size_bytes": 118,
-      "sha256": "1e193269c4cb1517390550ae02764e0a6f63a03f6792056ae7fb3ae9566e6da2"
+      "size_bytes": 132,
+      "sha256": "c161056f38af6c7b3838e804d2f4ab4b5bddb2a4ad1eb6f06947275c49643447"
+    },
+    {
+      "path": "apps/marketing-web/src/components/home/guest-journey-preview.tsx",
+      "size_bytes": 4046,
+      "sha256": "28c0710188642b50f1ebc5a1b160d43d8f8158beb3bca3424899bcb31f5b0df5"
+    },
+    {
+      "path": "apps/marketing-web/src/components/home/hero.tsx",
+      "size_bytes": 2622,
+      "sha256": "a7dbbe6b6f1d1bf4f83cafc55dd22e3489a465a5651e2e9b87a39450acdda709"
+    },
+    {
+      "path": "apps/marketing-web/src/components/home/product-console-preview.tsx",
+      "size_bytes": 4802,
+      "sha256": "45f7049ba981f9daaa428b935fda71da535f8f329ac35c0fa4ae62fa9f13b73e"
+    },
+    {
+      "path": "apps/marketing-web/src/components/public-site/contact-boundary.tsx",
+      "size_bytes": 2540,
+      "sha256": "6c23f469f3efbb76c6dd37749a792928bcf8bda2cfdce702d92074c05882fbf0"
+    },
+    {
+      "path": "apps/marketing-web/src/components/public-site/footer.tsx",
+      "size_bytes": 2231,
+      "sha256": "45503d65f78c3b4f318e9f02076accdd26bf56d59a610e6b6bf7bb1f0aa6b7da"
+    },
+    {
+      "path": "apps/marketing-web/src/components/public-site/header.test.tsx",
+      "size_bytes": 1817,
+      "sha256": "446e2583ba176e137a036c9960fa042c6469536f49ff8bc97bd556a5e4770814"
+    },
+    {
+      "path": "apps/marketing-web/src/components/public-site/header.tsx",
+      "size_bytes": 4899,
+      "sha256": "680a88e3b2c3066fc5054bcdf9783c5c74d6c5b7d1ca0489fa5afa29c7cf06f9"
+    },
+    {
+      "path": "apps/marketing-web/src/components/public-site/page-shell.tsx",
+      "size_bytes": 4462,
+      "sha256": "5c3eaf7363acd0ddc64c80d2165544fc89bc456d1e679aecba972450be1bc01c"
+    },
+    {
+      "path": "apps/marketing-web/src/components/public-site/site-layout.tsx",
+      "size_bytes": 740,
+      "sha256": "1bb028f7e36cf52ae16f2977720bc7e868c9b778069e1f41604208fd7f858308"
+    },
+    {
+      "path": "apps/marketing-web/src/content/site-content.test.ts",
+      "size_bytes": 7149,
+      "sha256": "b5d129494b67db8698812368b6780ecded4a681f9fd54e374f6f0c2d759e0fd0"
+    },
+    {
+      "path": "apps/marketing-web/src/content/site-content.ts",
+      "size_bytes": 38354,
+      "sha256": "ea003cd24fdd7d9c98634a33713f1cacd840985dce6177fda250879b1bf9af72"
+    },
+    {
+      "path": "apps/marketing-web/src/features/analytics/analytics-config.ts",
+      "size_bytes": 890,
+      "sha256": "611495ff2dbe31a0c64421ee51dc92c548c306e098e53d2bee222df1bd27edd0"
+    },
+    {
+      "path": "apps/marketing-web/src/features/analytics/analytics-events.ts",
+      "size_bytes": 722,
+      "sha256": "4c5ba49b8a2f8ccf49c488a53c8f549684c5ed7dd298d7f65be7c82eab0e5c9e"
+    },
+    {
+      "path": "apps/marketing-web/src/features/analytics/analytics-settings-button.tsx",
+      "size_bytes": 495,
+      "sha256": "f9637f3f32b96e061c64f3f527498da0178001828603be6f21fbbe19124bdaf6"
+    },
+    {
+      "path": "apps/marketing-web/src/features/analytics/public-analytics.test.tsx",
+      "size_bytes": 3195,
+      "sha256": "ee1828557aa710b3c2174b52dbb52711fb02cc54d99f0ae1fde4fadb7067f435"
+    },
+    {
+      "path": "apps/marketing-web/src/features/analytics/public-analytics.tsx",
+      "size_bytes": 6922,
+      "sha256": "9166f1c66484c66c4822113de10f7a8cd97947c2cd6b3f29a5638ed822561cc9"
     },
     {
       "path": "apps/marketing-web/src/features/auth/api.ts",
@@ -644,9 +864,74 @@
       "sha256": "a5ca06b36f448f5473d703a7d92c0b9496ec6ace01c5d834226cb279907d2d5b"
     },
     {
+      "path": "apps/marketing-web/src/features/demo/synthetic-call-demo.test.tsx",
+      "size_bytes": 1713,
+      "sha256": "a35a402d14798fa97ce1bebeb72e164a52d5993fa632d9d92925dd0d634d38ca"
+    },
+    {
+      "path": "apps/marketing-web/src/features/demo/synthetic-call-demo.tsx",
+      "size_bytes": 6958,
+      "sha256": "9d4ef995a1dcf891b8fec951a3d3a0ce005088d8d89338d1443c7d699a3a77aa"
+    },
+    {
+      "path": "apps/marketing-web/src/features/demo/synthetic-call-scenario.ts",
+      "size_bytes": 3066,
+      "sha256": "af8e128c79dc8b80bd6ffb99ea45c507e0a9ba20f13fa1bbd405df16c2ee0e8e"
+    },
+    {
+      "path": "apps/marketing-web/src/features/leads/business-lead-form.test.tsx",
+      "size_bytes": 7567,
+      "sha256": "1691fd0cc0920ce091f9525910469f92c2087bed2c8581f8de21508f724d9b09"
+    },
+    {
+      "path": "apps/marketing-web/src/features/leads/business-lead-form.tsx",
+      "size_bytes": 18772,
+      "sha256": "22d46bdc0438e11da8b192008ffed723850901d53ff1b766f8d70e4e8bdbcaf9"
+    },
+    {
+      "path": "apps/marketing-web/src/features/leads/lead-intake-config.ts",
+      "size_bytes": 1265,
+      "sha256": "652af45c712240233a99f0b87d2ae3fd409d98b11ee562cb2e60d1adb91fabd4"
+    },
+    {
+      "path": "apps/marketing-web/src/features/leads/lead-intake-surface.tsx",
+      "size_bytes": 351,
+      "sha256": "1a7554b04c09d581566cb0f55b3dec195ea9b9dcfb2e46e137f73711809c5b0a"
+    },
+    {
+      "path": "apps/marketing-web/src/lib/security-headers.test.ts",
+      "size_bytes": 5075,
+      "sha256": "f1b42b67ca774fa332ce2e77f1816e4417ae355271b6dc317bd7c3d88869f762"
+    },
+    {
+      "path": "apps/marketing-web/src/lib/security-headers.ts",
+      "size_bytes": 3175,
+      "sha256": "ef5b513e1c8356e47b2994c3e7fd16eaacd8817e2c4259797da9878b8a9161f4"
+    },
+    {
+      "path": "apps/marketing-web/src/lib/site-metadata.test.ts",
+      "size_bytes": 3975,
+      "sha256": "39beda0364a75bd706a7a407fccd39a7267d69e59e34d58d4928c3459154f131"
+    },
+    {
+      "path": "apps/marketing-web/src/lib/site-metadata.ts",
+      "size_bytes": 6759,
+      "sha256": "55a06def091a0554c9e539a81a8a8d8816788209fad6daaf6f1896fefeb82dd5"
+    },
+    {
+      "path": "apps/marketing-web/src/test/setup.ts",
+      "size_bytes": 542,
+      "sha256": "5b35a188c45dd3a23e8a27ed47870e94f2a03106878405de1ac10cffb0b1cd94"
+    },
+    {
       "path": "apps/marketing-web/tsconfig.json",
       "size_bytes": 670,
       "sha256": "5c51df4c59f4510d8c7dadf07a5c32132228826a3b331da5e286207b4df7ef9c"
+    },
+    {
+      "path": "apps/marketing-web/vitest.config.ts",
+      "size_bytes": 163,
+      "sha256": "c54a43905f7b0d6f7163f82bb9da18b46a34c10fd35eb4efdf96c092d9d6c5eb"
     },
     {
       "path": "automation/README.md",
@@ -692,6 +977,11 @@
       "path": "compose.yaml",
       "size_bytes": 2272,
       "sha256": "9c05c2d7a35a1144f20a1b0da142ae3d5f4dd35de198c8be30a31ad7282b1822"
+    },
+    {
+      "path": "design-qa.md",
+      "size_bytes": 5132,
+      "sha256": "0718310df2cbc885b9af70074f6ba7ff0d67f21715e300359eae276df77afdef"
     },
     {
       "path": "docs/00-governance/AI_AGENT_GOVERNANCE.md",
@@ -1660,8 +1950,8 @@
     },
     {
       "path": "docs/api/openapi.json",
-      "size_bytes": 201492,
-      "sha256": "c78f31170e314da18c6627166393f687c60429cf3bf55c63fe0515a1d1728a4c"
+      "size_bytes": 232793,
+      "sha256": "7b37ff899de1d59fa16120c026f91a51ed797589f447b2bfa1a70f670352b144"
     },
     {
       "path": "docs/decisions/ADR-0001-modular-monolith.md",
@@ -1774,6 +2064,36 @@
       "sha256": "9c5c93f74f089648c537b40fc86a6d783f0140fc3ed1922af09fd740ddf5b954"
     },
     {
+      "path": "docs/implementation/evidence/milestone-02/BRAND_ACCESSIBILITY_REPORT.md",
+      "size_bytes": 3138,
+      "sha256": "daba35ba095dcf290f5b852f46988dded2d33854050dada1ef5aa6ab84612015"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/LEAD_SECURITY_REPORT.md",
+      "size_bytes": 5045,
+      "sha256": "994e389f5b0dd083dfdb90775bd8680cdb305c11f92389747e0490306129dadb"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/LEGACY_BRANCH_RECONCILIATION.md",
+      "size_bytes": 12018,
+      "sha256": "4ac330c1ec695591c06edfc416f6daa850c0308594151af8b0ad96a35b48ebfd"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/PERFORMANCE_REPORT.md",
+      "size_bytes": 3248,
+      "sha256": "45490c536f1f2dfbf04a16a2a18f7c74a5cce6680450bfab24659e13f462e4ba"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/PUBLIC_EXPERIENCE_REPORT.md",
+      "size_bytes": 4762,
+      "sha256": "2ded806b432552a32f45a288cabb5971d259b395cf1b5dd95f15d6433621a3f5"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/ROLLBACK_REPORT.md",
+      "size_bytes": 2975,
+      "sha256": "3ab056112e51f1bbb6063510edb5a536ba32ffbd33c1ae3beeafb5c2ae72a7b0"
+    },
+    {
       "path": "docs/implementation/evidence/milestone-02/screenshots/baseline-home-desktop.png",
       "size_bytes": 148325,
       "sha256": "46a20789285e619da39cd81720f37af131698f948d4ca5b678bca3be955e6c2d"
@@ -1782,6 +2102,81 @@
       "path": "docs/implementation/evidence/milestone-02/screenshots/baseline-home-mobile.png",
       "size_bytes": 85595,
       "sha256": "985a56b1f1f4786f221098aab58f7da7ebd07ed673ab910459a620be9950a0af"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/design-qa-public-page-system.jpg",
+      "size_bytes": 148873,
+      "sha256": "d3988729a9b884e83edd1f8e9df0894050eb70bb0f956d61c68946726453a73e"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/design-qa-reference-vs-current.png",
+      "size_bytes": 1245749,
+      "sha256": "c52f452f11f6fdd42932752a3354679d7bece4729dab74ac3d6234f0d4ca8208"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-contact-mobile.png",
+      "size_bytes": 421388,
+      "sha256": "9f1068026d3b36ee1a946bbc2f242fb2d4dad379460eb747b3a24a6c87175413"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-demo-desktop-light-final.png",
+      "size_bytes": 313183,
+      "sha256": "814c489f2cab6f8829676b69a9c33993afc19b234b4df3fd6ed59957bf176ada"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-faq-desktop.jpg",
+      "size_bytes": 81994,
+      "sha256": "38528d49bdea987c9de051694817d3dc5e9fb438a54a00001a3d5c9396c73aaf"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-founding-hotels-desktop.jpg",
+      "size_bytes": 108302,
+      "sha256": "2e1e26fd97438575438a3fea3a07bf512ab45e0227b5dc5b51adae37609837ea"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-dark-final.png",
+      "size_bytes": 1030983,
+      "sha256": "a5dbcf034ff9946f274f7ddcf956af8485012366ce1dd60f65ae025a3ff21892"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-dark-full-final.jpg",
+      "size_bytes": 619870,
+      "sha256": "f9107c56383328d16de9b4d944b30ea2bb6488542dd7891958dd0d042b3130b9"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-sunset-final.png",
+      "size_bytes": 1053779,
+      "sha256": "d729ae4d33efa4c7fce20a065979cf4d6b09f17aa3a30c198405e3a3439b90fa"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-viewport-final.png",
+      "size_bytes": 990289,
+      "sha256": "6ea3e154bdbca6199b586eb577a6357f760a4a8603cf3f71535cbb5383798499"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-mobile-viewport-final.png",
+      "size_bytes": 195422,
+      "sha256": "e9ea9978b1c7bb387220989ae6d81f022d3cb1a094ffe0e03619dc96b0b8530f"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-pricing-desktop.jpg",
+      "size_bytes": 104777,
+      "sha256": "8f4f50b16ee4a4eee3a681b9b8e18d63530429dc3197837419602f64269970f8"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-product-desktop.jpg",
+      "size_bytes": 114901,
+      "sha256": "7c5e60a9acd144601d9e8377939ebd56d31c574252b8b8e44da999ca916c3fc5"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-security-desktop.jpg",
+      "size_bytes": 106003,
+      "sha256": "603e2173923856d1497695c83b51c79fa8f8e97974d95c96a290f52aee37ad1f"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-solutions-desktop.jpg",
+      "size_bytes": 96193,
+      "sha256": "38758d7b2b842bff96dc5d606fcd096c4bee0360be3df199ebc0c0fa8fee5ee4"
     },
     {
       "path": "docs/implementation/evidence/repository-recovery/BRANCH_AND_WORKTREE_AUDIT.md",
@@ -1840,8 +2235,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 34237,
-      "sha256": "76b481dbd4d621644d77495ffbc56291cdb50a061a4baecb1ece08919c5e8ad3"
+      "size_bytes": 36781,
+      "sha256": "47c3d9166d798bbee6f669d21bb28792765ca2f02f81f490a50acf13b6cb70c7"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -1985,8 +2380,8 @@
     },
     {
       "path": "machine/validation-allowlist.json",
-      "size_bytes": 8420,
-      "sha256": "087d5ebd67eeeebe5dd5fae2aeb0faf7773da88cca344453daf6ba9044edffac"
+      "size_bytes": 7992,
+      "sha256": "38f4f707224550e0076b54d06e65ca9fd912d4d18884135733973ce6161e8fb8"
     },
     {
       "path": "n8n/AGENTS.md",
@@ -2015,8 +2410,8 @@
     },
     {
       "path": "packages/api-client/src/contracts.generated.ts",
-      "size_bytes": 34412,
-      "sha256": "3f8f1b6a2e97a15926dfa826bf06266dbea640152386303922c3aff40e1b1a55"
+      "size_bytes": 39247,
+      "sha256": "cd04713c7003ee45d232ef7170a9fc6d624d741d7c40ef9a8e4f9920c51380b8"
     },
     {
       "path": "packages/api-client/src/index.ts",
@@ -2145,8 +2540,8 @@
     },
     {
       "path": "packages/ui/package.json",
-      "size_bytes": 1231,
-      "sha256": "c6b749b4ed027086a9829a76fbd80ec839ad5e3cf46a428e9a286c6931b63d4d"
+      "size_bytes": 1403,
+      "sha256": "90fc70e3ea0faf0b3fdc1d071482658930d0a091e6bcd92031a90c8e7b4050fd"
     },
     {
       "path": "packages/ui/scripts/generate-tokens.mjs",
@@ -2254,19 +2649,29 @@
       "sha256": "93eb63463d18258d3fec7912a31e07f2a7ce2cb3ec362efd3461940b12aa808b"
     },
     {
+      "path": "patches/minimatch@3.1.5.patch",
+      "size_bytes": 572,
+      "sha256": "eccb9ecd4c288fb40991dd0c1a03b94699748424d4a15ace8b25facb539e27dc"
+    },
+    {
+      "path": "patches/minimatch@9.0.9.patch",
+      "size_bytes": 1652,
+      "sha256": "e858d53834256fa09cd319ae298aee40b25c966169dcdd7c429a122e033ffd27"
+    },
+    {
       "path": "playwright.config.ts",
-      "size_bytes": 1302,
-      "sha256": "00950a86173c527d8e3ba393baadd041ab22fa6fea3c305d3a8841b01972fee5"
+      "size_bytes": 1329,
+      "sha256": "7490445d9b382e2048f63571480065e484bae72d6592069023fdc1bfeb655aa4"
     },
     {
       "path": "pnpm-lock.yaml",
-      "size_bytes": 236390,
-      "sha256": "18e9d862b9afd7b5a7c6f502dde27dc01b000c554100363822c5e5ddeb4391b7"
+      "size_bytes": 237793,
+      "sha256": "9aa388e91deb4418359d96e25f237fbbc9306b3895645cc6f0661dff6b7fb314"
     },
     {
       "path": "pnpm-workspace.yaml",
-      "size_bytes": 1161,
-      "sha256": "77803897b328b611c1f0d464c1cc517f36ba3a7373b93f73140a6fff3f51dbf7"
+      "size_bytes": 1741,
+      "sha256": "123884d5b738d9e0fa23c60b2cdfb284aea94e9a0e75fde177e118e3192eca52"
     },
     {
       "path": "pyproject.toml",
@@ -2300,8 +2705,8 @@
     },
     {
       "path": "scripts/platform.mjs",
-      "size_bytes": 12923,
-      "sha256": "50b514b435b559e0598578740eb601e1432a83d7bc3a34671f6329319f7447a3"
+      "size_bytes": 12952,
+      "sha256": "b770fffb44082fdd493ec107968601b83fd158c121c646507216873c9293cc44"
     },
     {
       "path": "scripts/postgres/bootstrap-local-app-role.sql",
@@ -2339,14 +2744,19 @@
       "sha256": "b8e39fabf99b219989138b34262721b822d17f03a0aee9ee00abbe47c59fe36d"
     },
     {
+      "path": "scripts/security/audit-javascript.mjs",
+      "size_bytes": 5416,
+      "sha256": "65eea5a5b4c40717b0112ee6501be310adb6926a9dd9343945be1b52d417be77"
+    },
+    {
       "path": "scripts/security/generate-sbom.ps1",
-      "size_bytes": 4308,
-      "sha256": "bf574a650936fc88d9e3fcb8db0995faed2279f4e75ff185168de1c8ade202e2"
+      "size_bytes": 4611,
+      "sha256": "ad739f656f966ecb4313a839a56bd3b3192f0008b56e2aaa5d9b278b2cf171f9"
     },
     {
       "path": "scripts/security/generate-sbom.sh",
-      "size_bytes": 1995,
-      "sha256": "7e48125cd72d8f0ed6946c80985a354da268fb39f0c01c2c16b7d2bcda65f8a6"
+      "size_bytes": 2295,
+      "sha256": "a28a6d6885918a2e29e6f5423787c58bec12f93d078b8baf68cfc29a9a4673e6"
     },
     {
       "path": "scripts/security/run-cyclonedx-npm.mjs",
@@ -2404,6 +2814,16 @@
       "sha256": "62659658468c342d8efa1ca147104a3e912d1c02b8795c895811be205c35fe31"
     },
     {
+      "path": "services/backend/alembic/versions/0006_business_leads.py",
+      "size_bytes": 11910,
+      "sha256": "3adeb0ee533573c4f0ca50d2a585db7b6f35ddd70b54902406a766ba5da94efa"
+    },
+    {
+      "path": "services/backend/alembic/versions/0007_public_marketing_analytics.py",
+      "size_bytes": 2412,
+      "sha256": "b72539d5c4e9cf41171750d09ccf72706920847f1247d795b20182ab8c8b1835"
+    },
+    {
       "path": "services/backend/scripts/assert_local_auth_tooling_targets.py",
       "size_bytes": 529,
       "sha256": "efe7041df48a18662771cd192fb66e526555ed4d43c75e3c1f8e1412e869a33d"
@@ -2439,6 +2859,41 @@
       "sha256": "33e99bdbc40894a48426e648c22e758442f19f94fa009a7183e85bcc489f2136"
     },
     {
+      "path": "services/backend/src/stayza/analytics/__init__.py",
+      "size_bytes": 53,
+      "sha256": "e7c4c558d01be2fb55c3e2e19069f7fc636a15a43f695af6f1e72fc692efe608"
+    },
+    {
+      "path": "services/backend/src/stayza/analytics/models.py",
+      "size_bytes": 1349,
+      "sha256": "9615430d812fb5ab1201087d451bc90c81f89541f6a7acf9e769abde59c3d4c7"
+    },
+    {
+      "path": "services/backend/src/stayza/analytics/rate_limit.py",
+      "size_bytes": 2656,
+      "sha256": "1e874a1bd0b91d6b4e4d34b0592a9a8bb821ca1e76e4434187d3d72455f67397"
+    },
+    {
+      "path": "services/backend/src/stayza/analytics/repository.py",
+      "size_bytes": 1358,
+      "sha256": "3fed96137e02289e9be331bd34afee103bed3b30456093a638daf6f6fa9ab82c"
+    },
+    {
+      "path": "services/backend/src/stayza/analytics/router.py",
+      "size_bytes": 2093,
+      "sha256": "cf1eaa74393cb182eef66ea728ee7fe30c4e3a84e953eb5266ee94dd11d34ebe"
+    },
+    {
+      "path": "services/backend/src/stayza/analytics/schemas.py",
+      "size_bytes": 1534,
+      "sha256": "6aa212b9a30605bee06c2996ed1313b9649e9a03c585568c43811889c3d02f2c"
+    },
+    {
+      "path": "services/backend/src/stayza/analytics/service.py",
+      "size_bytes": 2504,
+      "sha256": "46369d05b3e04d8fbff3092940661736a40928cb6fe5e9f97a02a64c3ba1fb7b"
+    },
+    {
       "path": "services/backend/src/stayza/api/__init__.py",
       "size_bytes": 33,
       "sha256": "1b2f28e24e136a5701edac635bfc69a0e87fcd21e9b4e078d643eb40c011ee06"
@@ -2450,13 +2905,13 @@
     },
     {
       "path": "services/backend/src/stayza/api/openapi_contract.py",
-      "size_bytes": 12470,
-      "sha256": "caa73d6b2d630ae0aeda0a246547ff76bfc1a7aafb9cb1d99a0f6d7f6a2b7692"
+      "size_bytes": 14026,
+      "sha256": "6e7c358c6eb8e8a3eb5173a38c8279d2ab18bcc0e06c0e40ae460e52b8afd34c"
     },
     {
       "path": "services/backend/src/stayza/api/router.py",
-      "size_bytes": 1671,
-      "sha256": "025e0f7a38ee08a01f02a7204987ec927ee8b595a6626bd201006acdf4126c13"
+      "size_bytes": 1865,
+      "sha256": "ea7ade345345cdbf46f7604cc14cddb57dd28438b4bc5a26a3189f0310ae39e4"
     },
     {
       "path": "services/backend/src/stayza/audit/__init__.py",
@@ -2600,8 +3055,8 @@
     },
     {
       "path": "services/backend/src/stayza/config.py",
-      "size_bytes": 10382,
-      "sha256": "8aefb5332f1c3f80bac76cf1964df362f83d43db7f326ed3407274a1222c1e6b"
+      "size_bytes": 16130,
+      "sha256": "5c3074130b0488cc47d7c3528690aee906378bac5c256030161d7bad9330d06b"
     },
     {
       "path": "services/backend/src/stayza/health/__init__.py",
@@ -2649,14 +3104,59 @@
       "sha256": "39e7d1802e4a5b125fb0c34bcb25a4183f4281126f84599d4002e022f8a80da2"
     },
     {
+      "path": "services/backend/src/stayza/leads/__init__.py",
+      "size_bytes": 58,
+      "sha256": "5a55d71aa52230b5389a4ed42a9ece644c1194991de3c24c41f8cc8556af7e0f"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/body_limit.py",
+      "size_bytes": 2654,
+      "sha256": "809e158b566098cc44c60eecbfd3d8d519c11039ca52030f7891d194484592c4"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/crypto.py",
+      "size_bytes": 5770,
+      "sha256": "7e8cc4cf58823508aea87f5c4823866bc5257f329f075eb5b73cb1761a2d75dc"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/models.py",
+      "size_bytes": 5417,
+      "sha256": "0b61cd50fea07703bbec562536bf983ece9114bda1d9557190c4586f3eadf824"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/rate_limit.py",
+      "size_bytes": 2926,
+      "sha256": "fcef2a1a9f125d019b9d57b4ecceb341f8b4042adc599ff083cf2519c5774e51"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/repository.py",
+      "size_bytes": 3337,
+      "sha256": "e07c7ab72dc8ebea584e4bb2fb4eecf05d446e2532e24a91e4243bea29d39e08"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/router.py",
+      "size_bytes": 3642,
+      "sha256": "d313557cd30b2752fe128ce53b773d05fa3c19308db41da767cbda32775c2698"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/schemas.py",
+      "size_bytes": 7030,
+      "sha256": "6ef95164a84330a7683383b4271c11cc7fb2df476f67077f260c0c2143ad8bc2"
+    },
+    {
+      "path": "services/backend/src/stayza/leads/service.py",
+      "size_bytes": 13894,
+      "sha256": "9e8b84b0e24832e8ea8ff9479150dedfe3932f99f2b31179a4b7525df39cddfd"
+    },
+    {
       "path": "services/backend/src/stayza/main.py",
-      "size_bytes": 5960,
-      "sha256": "e88910ea8e8656aaff0b3b4a2010e70b84bd7aad388981a32ffc4efac103b9b0"
+      "size_bytes": 8647,
+      "sha256": "7999be2cc37bdb9cd576d4220f7f90d3410406cbf54fa57b1b8fc6649fd498a1"
     },
     {
       "path": "services/backend/src/stayza/models.py",
-      "size_bytes": 844,
-      "sha256": "2bc34655deec371fa7131aca47e6ac725c927419dc3e7eb2752c92ff921bc3e4"
+      "size_bytes": 1116,
+      "sha256": "c90efb959ea95809b9d39d1d34188831f0b610c51cb52224f42c23d6fbd0cb0d"
     },
     {
       "path": "services/backend/src/stayza/payments/AGENTS.override.md",
@@ -2799,6 +3299,16 @@
       "sha256": "74ba64a7324d9570288ddc260818ca5aa69263edf6cf74093cdd470b5cf9ba3d"
     },
     {
+      "path": "services/backend/tests/integration/test_business_lead_migration.py",
+      "size_bytes": 5040,
+      "sha256": "a8e7563e61134160ddaf2e86f66cc3d3c389984a9e77aab09046855668a83230"
+    },
+    {
+      "path": "services/backend/tests/integration/test_business_leads_integration.py",
+      "size_bytes": 19073,
+      "sha256": "259abc8d04f7aa2bbd587ee25da088037f95fe465b717e5b93417cee5ed93deb"
+    },
+    {
       "path": "services/backend/tests/integration/test_health_dependencies.py",
       "size_bytes": 551,
       "sha256": "1f23ed8fc273db97c8499a1c3ecbc2b0ade9fcf4a5c9e21ba3bdf62bc4db6dde"
@@ -2812,6 +3322,11 @@
       "path": "services/backend/tests/integration/test_migration_lifecycle.py",
       "size_bytes": 8242,
       "sha256": "f2dd1a07a12e187e2cd1bbe2ed1004206be6093f64fd71bf8ef2dee1203b002f"
+    },
+    {
+      "path": "services/backend/tests/integration/test_public_analytics_integration.py",
+      "size_bytes": 7116,
+      "sha256": "bea49a38113897419bb259282b066a04eda3593e246ba228d45e685d98288631"
     },
     {
       "path": "services/backend/tests/integration/test_support_audit_integration.py",
@@ -2859,6 +3374,31 @@
       "sha256": "e0cce146a60ddfe8863c85b54604da535f2a700df905a74f54774e68e94f6bc7"
     },
     {
+      "path": "services/backend/tests/unit/test_business_lead_api.py",
+      "size_bytes": 3643,
+      "sha256": "274580809943620c0028183b6ebd6b33b010b9a510e4836145dbc04ee25eb7e0"
+    },
+    {
+      "path": "services/backend/tests/unit/test_business_lead_body_limit.py",
+      "size_bytes": 1018,
+      "sha256": "572399e9e21061a11ad0fd9d99b69e899c6da0cbd5583ac07b1a80121f11e21e"
+    },
+    {
+      "path": "services/backend/tests/unit/test_business_lead_crypto.py",
+      "size_bytes": 2304,
+      "sha256": "3852e8d08c40af2597ce5d55da33e4a570fd47500fba3deb8c6326fa5cd5caab"
+    },
+    {
+      "path": "services/backend/tests/unit/test_business_lead_rate_limit.py",
+      "size_bytes": 2333,
+      "sha256": "094202b93e64d0b8b43afbfaf2fd322d1ade72b719c01b9fe3bff3ee4e8cf950"
+    },
+    {
+      "path": "services/backend/tests/unit/test_business_lead_schemas.py",
+      "size_bytes": 3467,
+      "sha256": "83aa22076c35288ac2903d9b948af2f8e256a06b35c8f013c5471b1a8c1a9f01"
+    },
+    {
       "path": "services/backend/tests/unit/test_database_safety.py",
       "size_bytes": 6200,
       "sha256": "8cbb74719a326c8858809ba62589e5bf6a04ab716c4569525fa55c11734f3572"
@@ -2894,9 +3434,14 @@
       "sha256": "a14756b6ea96e14bbdf16e25951a40a9e29a288428fb84abc59f49553ce126a9"
     },
     {
+      "path": "services/backend/tests/unit/test_public_analytics.py",
+      "size_bytes": 1976,
+      "sha256": "a9486fdde370e1d791fe8b51d2dc7c5aa28c52b187a32d90690959f3d474ec91"
+    },
+    {
       "path": "services/backend/tests/unit/test_schema_metadata.py",
-      "size_bytes": 1304,
-      "sha256": "f97a9f3a49eaf9d8f32677e7de25543ad2c2b5344d021724ba7a0c672af68de3"
+      "size_bytes": 2381,
+      "sha256": "0819601ed7a860f98e53bf586a02a907f6597cd4c42b72f6a8381eb7ab710884"
     },
     {
       "path": "services/backend/tests/unit/test_support_policy.py",
@@ -2934,9 +3479,19 @@
       "sha256": "71f59971d4c46391de57910aba86b02e3d4a6305a80cb60865da98a529b24d9e"
     },
     {
+      "path": "tests/e2e/public-conversion-live.spec.ts",
+      "size_bytes": 4032,
+      "sha256": "20c845e4c4e0afd0ac9da0f940745256bbf8a20ac31fb58e73544af9d40e5f38"
+    },
+    {
+      "path": "tests/e2e/public-marketing.spec.ts",
+      "size_bytes": 9948,
+      "sha256": "ee7d1b99ecdd49e882bb2f457f99f6851a8507467efa3b4a5fc2aff582a2859b"
+    },
+    {
       "path": "tests/e2e/theme-shells.spec.ts",
-      "size_bytes": 4525,
-      "sha256": "95063da69d35b9c5af927dfdcd8af1bd1d68492e05075a5b04d877ae374274b9"
+      "size_bytes": 4659,
+      "sha256": "024756a2848b58fea2674f48e7546aa7156700fdf411ce91e9de814cdac8f02e"
     },
     {
       "path": "tests/load/auth_boundaries.py",
@@ -2950,13 +3505,13 @@
     },
     {
       "path": "tests/repository/test_app_contract.py",
-      "size_bytes": 3599,
-      "sha256": "9361a5b128c0f91fb3f2170cdc8f67b1da36c5f8e456259135565cd9e9b09fa9"
+      "size_bytes": 4028,
+      "sha256": "de8e3c4412e147f17320ad54077f5523f494b16d76d82519c46cc3445c3c15b3"
     },
     {
       "path": "tests/repository/test_command_contract.py",
-      "size_bytes": 9010,
-      "sha256": "91b79a98327a68591b7b08d0ce6e14cf4744b9de5c0d0391af3fd6574d6adf66"
+      "size_bytes": 9622,
+      "sha256": "f17289e3087d34791d14a50c90c14c0e9adedf8b4cdd7b5212f8f7c4da78e5f7"
     },
     {
       "path": "tests/repository/test_compose_contract.py",
@@ -3000,8 +3555,8 @@
     },
     {
       "path": "tests/repository/test_roadmap_document_contract.py",
-      "size_bytes": 62244,
-      "sha256": "d1e25357f83aef5c41a9acb887420f70d874a9ad4e80d16f837439e91e01cb73"
+      "size_bytes": 62908,
+      "sha256": "0d96669a147468e65194c7de6d6766f3172b2dfcf54334cf18a89e2d9ec16667"
     },
     {
       "path": "tests/repository/test_roadmap_governance_contract.py",

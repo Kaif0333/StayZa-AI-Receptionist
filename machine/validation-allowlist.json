@@ -37,15 +37,6 @@
       "revalidation_trigger": "Provider lifecycle policy changes."
     },
     {
-      "path": "docs/implementation/status.md",
-      "line_number": 185,
-      "line_sha256": "bca81d081f65b67270f0bf2f8c8904cc712933f6e41c2c9b2463bc72dbe6e8f0",
-      "rule_ids": ["UNSUPPORTED-COMPLETION"],
-      "rationale": "Status explicitly records that production readiness has not been claimed.",
-      "owner": "Delivery owner",
-      "revalidation_trigger": "Verified production-readiness status changes."
-    },
-    {
       "path": "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md",
       "line_number": 110,
       "line_sha256": "f76b4765a1591ee0c806cb38b887a6a673a0f086ae4d4ab3f9a9c4790d325177",

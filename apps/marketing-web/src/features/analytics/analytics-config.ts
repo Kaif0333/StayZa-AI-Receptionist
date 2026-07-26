@@ -1,0 +1,35 @@
+export interface PublicAnalyticsConfig {
+  apiBaseUrl: string | null;
+  enabled: boolean;
+}
+
+function verifiedApiBaseUrl(value: string | undefined) {
+  const candidate = value?.trim();
+  if (!candidate) {
+    return null;
+  }
+  try {
+    const url = new URL(candidate);
+    const isLocalHttp =
+      url.protocol === "http:" &&
+      (url.hostname === "localhost" || url.hostname === "127.0.0.1");
+    if (url.protocol !== "https:" && !isLocalHttp) {
+      return null;
+    }
+    url.hash = "";
+    url.search = "";
+    return url.toString().replace(/\/$/, "");
+  } catch {
+    return null;
+  }
+}
+
+export function getPublicAnalyticsConfig(): PublicAnalyticsConfig {
+  const apiBaseUrl = verifiedApiBaseUrl(process.env.NEXT_PUBLIC_STAYZA_API_URL);
+  return {
+    apiBaseUrl,
+    enabled:
+      process.env.NEXT_PUBLIC_STAYZA_ANALYTICS_ENABLED === "true" &&
+      apiBaseUrl !== null,
+  };
+}

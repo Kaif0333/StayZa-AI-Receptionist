@@ -118,6 +118,17 @@ class CommandContractTest(unittest.TestCase):
         self.assertIn('return run("pnpm", args, options);', platform)
         self.assertNotIn("execSync", platform)
 
+    def test_security_command_uses_the_fail_closed_javascript_audit(self) -> None:
+        platform = (ROOT / "scripts/platform.mjs").read_text(encoding="utf-8")
+        audit = (ROOT / "scripts/security/audit-javascript.mjs").read_text(encoding="utf-8")
+
+        self.assertIn('["scripts/security/audit-javascript.mjs", "high"]', platform)
+        self.assertIn("-/npm/v1/security/advisories/bulk", audit)
+        self.assertIn("AbortSignal.timeout(30_000)", audit)
+        self.assertIn("gunzipSync", audit)
+        self.assertIn("failed closed", audit)
+        self.assertNotIn('runPnpm(["audit"', platform)
+
     @unittest.skipIf(
         os.environ.get("STAYZA_SKIP_TOOLCHAIN_DOCTOR") == "1",
         "documentation-only CI explicitly skipped the local toolchain doctor",
