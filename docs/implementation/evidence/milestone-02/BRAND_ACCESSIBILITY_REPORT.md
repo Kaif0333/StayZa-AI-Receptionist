@@ -16,6 +16,13 @@ responsible-human brand and assistive-technology acceptance remains pending.
   suite verifies that both faces load and that body text resolves to Inter.
 - Resort artwork is supporting campaign media, not a customer property,
   product screenshot, live robot, official mark, or deployment claim.
+- The final campaign delivery set is the v5 resort-assistant hero, optimized
+  320 px listening portrait, and decorative waveform. Their prompts, hashes,
+  processing, and non-product disclosures are recorded beside the assets.
+- `apps/marketing-web/src/app/vision-board.css` owns the reference-matched
+  composition layer. Shared `secondary` and `info` semantic colors are sourced
+  from `machine/design-tokens.json` and its regenerated UI token output rather
+  than ad hoc theme values.
 - Exact reference/current and representative-page comparison artifacts are
   recorded in the screenshot evidence directory and evaluated in
   `design-qa.md`.
@@ -24,14 +31,14 @@ responsible-human brand and assistive-technology acceptance remains pending.
 
 | Check | Result |
 |---|---:|
-| Normal Chromium matrix | PASS — 20 executed, 2 explicit-profile skips |
-| Enabled conversion profile | PASS — 2/2 |
-| Approved public-route axe matrix | PASS — 24/24 |
+| Normal Chromium matrix | PASS - 20 executed, 2 explicit-profile skips |
+| Enabled conversion profile | PASS - 2/2 |
+| Approved public-route axe matrix | PASS - 24/24 |
 | Three public themes | PASS |
 | Mobile overflow/reflow at 390px | PASS |
 | Reduced-motion representative paths | PASS |
 | Keyboard mobile navigation and demo controls | PASS |
-| Marketing component tests | PASS — 38/38 |
+| Marketing component tests | PASS - 38/38 |
 
 Every public route has one H1, a visible main landmark, no account redirect,
 equal document client/scroll widths at the tested desktop viewport, and no
@@ -44,6 +51,13 @@ fall below the target. That defect was caught by axe and removed. Scroll
 enhancement now uses only transform, translate, and scale. `prefers-reduced-motion`
 removes animation and smooth scrolling, while `prefers-contrast: more` removes
 translucent surfaces and unnecessary shadows.
+
+The final local visual pass covered 1440 x 1000 desktop and 390 x 844 mobile
+views across Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark. It found
+no horizontal overflow or browser-console error. The dense synthetic dashboard
+keeps a 12 px minimum visible type size in the inspected state, its room cards
+remain within their grid, and the assistant face remains clear of the hero
+conversation cards.
 
 ## Human/device checks still required
 

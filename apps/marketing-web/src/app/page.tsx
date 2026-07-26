@@ -55,13 +55,56 @@ export default function HomePage() {
     <PublicSiteLayout>
       <HomeHero />
 
-      <section className="marketing-section" aria-labelledby="workspace-title">
+      <section
+        className="marketing-section marketing-home-capabilities"
+        aria-labelledby="capabilities-title"
+      >
+        <div className="marketing-container">
+          <SectionHeading
+            id="capabilities-title"
+            align="center"
+            eyebrow="A complete front-desk flow"
+            title="Everything your hotel team needs to respond with confidence"
+            description="One hospitality-focused experience for conversations, verified room facts, guest continuation, staff visibility, and safe recovery."
+          />
+          <div className="marketing-feature-grid">
+            {featureGroups.map((feature, index) => (
+              <FeatureCard
+                description={feature.summary}
+                Icon={featureIcons[index] ?? Sparkles}
+                key={feature.id}
+                title={feature.title}
+              />
+            ))}
+          </div>
+          <Disclosure>
+            These cards describe intended product behavior. Availability, rates,
+            policies, payments, bookings, and staff permissions remain
+            controlled by verified deterministic systems and responsible people.
+          </Disclosure>
+          <div className="marketing-section__action">
+            <Link
+              className="marketing-inline-link"
+              href="/features"
+              prefetch={false}
+            >
+              Explore every capability and safety boundary
+              <ArrowRight aria-hidden="true" size={17} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="marketing-section marketing-section--soft"
+        aria-labelledby="workspace-title"
+      >
         <div className="marketing-container">
           <SectionHeading
             id="workspace-title"
             eyebrow="One clear operating picture"
-            title="A front-desk workspace designed around verified hotel truth"
-            description="The product vision brings enquiries, room context, handoffs, and auditable next steps into one simple surface for authorised hotel teams. The preview below is entirely synthetic."
+            title="A calm workspace built around verified hotel truth"
+            description="Rooms, enquiries, handoffs, and next steps come together in one simple surface for authorised hotel teams. Every item in this preview is synthetic."
           />
           <ProductConsolePreview />
           <Disclosure tone="safe">
@@ -73,7 +116,7 @@ export default function HomePage() {
       </section>
 
       <section
-        className="marketing-section marketing-section--soft"
+        className="marketing-section"
         aria-labelledby="guest-journey-title"
       >
         <div className="marketing-container">
@@ -91,42 +134,6 @@ export default function HomePage() {
               prefetch={false}
             >
               Step through the deterministic scenario
-              <ArrowRight aria-hidden="true" size={17} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section
-        className="marketing-section"
-        aria-labelledby="capabilities-title"
-      >
-        <div className="marketing-container">
-          <SectionHeading
-            id="capabilities-title"
-            align="center"
-            eyebrow="A safer product shape"
-            title="Everything needed for a careful enquiry journey"
-            description="AI handles the conversation. Deterministic services validate commercial facts. Hotel staff control exceptions."
-          />
-          <div className="marketing-feature-grid">
-            {featureGroups.map((feature, index) => (
-              <FeatureCard
-                description={feature.summary}
-                Icon={featureIcons[index] ?? Sparkles}
-                key={feature.id}
-                note={feature.boundary}
-                title={feature.title}
-              />
-            ))}
-          </div>
-          <div className="marketing-section__action">
-            <Link
-              className="marketing-inline-link"
-              href="/features"
-              prefetch={false}
-            >
-              Review every capability and boundary
               <ArrowRight aria-hidden="true" size={17} />
             </Link>
           </div>

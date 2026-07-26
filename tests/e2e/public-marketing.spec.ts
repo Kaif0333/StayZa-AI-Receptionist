@@ -91,21 +91,21 @@ test("public homepage matches the approved product boundary in all themes", asyn
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: /Every enquiry, handled with care/i,
+      name: /Answer Every Call. Capture Every Opportunity./i,
     }),
   ).toBeVisible();
   await expect(
     page.getByText("Synthetic product preview", { exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /Explore the synthetic demo/i }).first(),
+    page.getByRole("link", { name: /Book a demo/i }).first(),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /Existing customer sign in/i }),
   ).toHaveCount(1);
 
   const heroLoaded = await page
-    .locator('img[src*="stayza-resort-assistant-hero-v1"]')
+    .locator('img[src*="stayza-resort-assistant-hero-v5"]')
     .evaluate(
       (image: HTMLImageElement) => image.complete && image.naturalWidth > 0,
     );

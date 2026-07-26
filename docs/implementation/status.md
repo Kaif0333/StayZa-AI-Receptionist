@@ -4,8 +4,8 @@
 
 Revenue-gated roadmap baseline: awaiting final responsible-human acceptance.
 Milestone 1 acceptance is pending (manual accessibility review outstanding).
-A stacked Milestone 2 public-marketing implementation candidate is under local
-verification, but it may not be accepted, merged through the recovery stack, or
+A stacked Milestone 2 public-marketing implementation candidate is locally
+verified, but it may not be accepted, merged through the recovery stack, or
 released until Milestone 1 is explicitly accepted. No production deployment is
 authorized by this documentation program.
 
@@ -33,7 +33,7 @@ SEO/system routes, self-hosted variable typography, a default-disabled
 encrypted business-lead boundary, and default-disabled aggregate first-party
 analytics. The final local matrix passes formatting, lint, strict type
 checking across 120 Python source/test files, 13/13 JavaScript workspace test
-tasks, 38/38 marketing tests, 350 selected non-integration tests, 41 live
+tasks, 38/38 marketing tests, 351 non-integration tests with 41 deselected, 41 live
 integration tests, 20/20 executed normal Chromium journeys plus 2/2 enabled
 conversion journeys, all 24 public-route serious/critical axe and overflow
 checks, all three production web builds (including 35 marketing route/page
@@ -42,6 +42,16 @@ drift checks. Evidence is recorded under
 `docs/implementation/evidence/milestone-02/`. This is implementation evidence,
 not Milestone 2 acceptance, a production claim, or permission to bypass the
 recovery/Milestone 1 gates.
+
+The refreshed public homepage now matches the approved visual board through the
+v5 resort-assistant hero composition, compact capability grid, and dense
+synthetic hotel-console preview. The optimized listening portrait and
+decorative waveform have recorded provenance, and all three themes were
+reviewed locally at 1440 x 1000 desktop and 390 x 844 mobile with no horizontal
+overflow or browser-console error. Equal-density visual comparisons leave no
+unresolved P0, P1, or P2 implementation design defect. This closes local visual
+QA only; responsible-human brand, accessibility, field-performance, legal,
+hosted-check, deployment, and Milestone acceptance gates remain open.
 
 The recovery live dependency audit originally found three high-severity
 transitive resolutions (`shell-quote 1.8.4`, `fast-uri 3.1.3`, and

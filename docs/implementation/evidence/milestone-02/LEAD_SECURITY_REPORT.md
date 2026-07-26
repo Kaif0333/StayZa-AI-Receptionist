@@ -75,12 +75,12 @@ records 578 JavaScript components and 100 Python components.
 
 | Check | Result |
 |---|---:|
-| Marketing lead/analytics component tests | PASS — 7 focused tests within 38/38 |
-| Backend lead/analytics unit tests | PASS within 350/350 |
+| Marketing lead/analytics component tests | PASS - 7 focused tests within 38/38 |
+| Backend lead/analytics unit tests | PASS within 351 passed, 41 deselected |
 | Live lead migration/service integration | PASS within 41/41 |
 | Live analytics integration | PASS within 41/41 |
-| Enabled browser conversion profile | PASS — 2/2 |
-| Migration lifecycle | PASS — 2/2 |
+| Enabled browser conversion profile | PASS - 2/2 |
+| Migration lifecycle | PASS - 2/2 |
 | OpenAPI/client drift | PASS |
 | Normal public profile | PASS — forms/analytics fail closed |
 | Current/history secret scan | PASS |
@@ -92,6 +92,16 @@ The enabled browser profile proves that analytics emits nothing before consent,
 stores only the explicit preference cookie, posts one allowed aggregate event,
 and that a synthetic business lead reaches the real encrypted intake path with
 HTTP 202 and cleared form data.
+
+That profile requires the explicit local browser API boundary
+`NEXT_PUBLIC_STAYZA_API_URL=http://localhost:8000`. An initial invocation that
+omitted this required variable failed closed; the corrected invocation passed
+2/2. This is configuration evidence, not permission to infer a production API
+origin.
+
+Retention windows and monthly-cap values used by local and automated tests are
+test fixtures only. They do not define production privacy policy, spend
+authority, operational service levels, or approved limits.
 
 ## Open acceptance boundary
 

@@ -1,107 +1,144 @@
 # StayZa public marketing design QA
 
 **Review date:** 26 July 2026
-
 **Candidate branch:** `codex/milestone-02-public-marketing`
-**Result:** implementation-candidate visual QA passed; responsible-human brand,
-accessibility, legal, and production acceptance remain open.
+**Visual state:** Cloud Light for the matched comparison; Warm Horizon Sunset,
+Midnight Stay Dark, and 390 px mobile were reviewed separately.
+**Final result:** passed — implementation visual QA; Milestone 2 acceptance
+remains pending responsible-human review.
 
-final result: passed
+## Comparison contract
 
-## Visual target and identity boundary
-
-- North star:
+- Full visual north star:
   `docs/02-design/references/stayza-frontend-vision-board.png`
-- Exact comparison artifact:
-  `docs/implementation/evidence/milestone-02/screenshots/design-qa-reference-vs-current.png`
-- Representative page-system artifact:
-  `docs/implementation/evidence/milestone-02/screenshots/design-qa-public-page-system.jpg`
-- The north star is a composite covering public marketing, hotel workspace,
-  mobile, typography, palette, and three themes. It is not a one-to-one page
-  screenshot.
-- The implementation retains the official app icon from `packages/brand`. The
-  imagined purple mark in the north star is not treated as an approved logo
-  replacement.
+  (`1536 x 1024`).
+- Marketing reference crop:
+  `docs/implementation/evidence/milestone-02/screenshots/vision-board-marketing-reference-crop.png`
+  (`1280 x 687`, normalized from the board's approximately `626 x 336`
+  marketing panel).
+- Current implementation frame:
+  `docs/implementation/evidence/milestone-02/screenshots/public-home-vision-board-desktop-final.png`
+  (`1280 x 689`, Cloud Light).
+- Required same-density side-by-side comparison:
+  `docs/implementation/evidence/milestone-02/screenshots/design-qa-vision-board-vs-implementation.png`
+  (`2588 x 689`).
+- Focused dashboard comparison:
+  `docs/implementation/evidence/milestone-02/screenshots/design-qa-dashboard-reference-vs-implementation.png`
+  (`2117 x 923`). The board's light dashboard crop and the `1280 x 923`
+  implementation capture are resampled proportionally to a shared surface
+  height. Neither side is stretched to conceal its real responsive aspect
+  ratio.
 
-## Final art direction
+The reference and implementation were compared at the same visual density and
+the same theme state. The implementation is not permitted to copy unsupported
+claims, the imagined purple logo derivative, or unlabeled fictional hotel
+data. Those differences are intentional source-of-truth corrections, not
+fidelity defects.
 
-The public experience uses a deliberate editorial hierarchy rather than a
-generic card template:
+## Implemented match
 
-- self-hosted variable Manrope for display type and variable Inter for body
-  text, with browser assertions proving both faces load;
-- Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark through semantic
-  product tokens;
-- a resort/assistant campaign image with measured negative space, a controlled
-  content fade, and an explicit synthetic-artwork disclosure;
-- full-width editorial page heroes when no evidence panel is needed and a
-  balanced evidence-panel composition when one is required;
-- operational previews, deterministic journey cards, workflow steps, pricing
-  hypotheses, FAQ disclosures, and conversion surfaces with consistent but
-  non-identical visual rhythm;
-- transform-only scroll progress, hero depth, and surface reveals as
-  progressive enhancement; and
-- complete reduced-motion and increased-contrast fallbacks.
+- The homepage hero now uses the reference's approximately `1.86:1` cinematic
+  frame, integrated compact glass navigation, measured left content column,
+  resort/pool sunset scene, headset-equipped assistant, staggered conversation
+  cards, voice-preview card, disclosure, and four-item bottom proof strip.
+- The headline is a compact two-line display treatment. The reference's unsafe
+  "Always Perfect" language is replaced with the Master Bible's approved
+  "Answer Every Call. Capture Every Opportunity." direction.
+- The next section is a compact `3 x 2` capability grid with pastel icon
+  surfaces, restrained borders, and board-matched density.
+- The synthetic hotel console uses the reference's compact property bar,
+  sidebar, five room-state metrics, `2 x 5` room grid, operations summary,
+  recent-call table, and AI-agent status composition.
+- Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark preserve the same
+  hierarchy while recoloring semantic surfaces, borders, type, status fills,
+  and shadows.
+- The mobile experience is a faithful reflow rather than a device-frame copy:
+  compact navigation and theme control, copy before media, full-width artwork,
+  conversation overlays within the media area, and a `2 x 2` proof grid.
 
-No GSAP, Three.js, locomotive-scroll, parallax runtime, remote font, third-party
-tracker, or decorative animation framework was added. The site keeps the
-premium visual result while avoiding main-thread animation loops and duplicated
-motion stacks.
+## Iteration history and findings
 
-## Rendered comparison evidence
+### Rejected first implementation
 
-Focused browser captures:
+The previous generic editorial SaaS layout was reopened and rejected as a P1
+fidelity failure. It had the wrong hero aspect ratio, oversized multi-line
+headline, separate heavy header, opaque image fade, missing conversation/voice
+composition, missing proof strip, insufficient dashboard density, and weak
+relationship to the supplied board.
 
-- `public-home-desktop-viewport-final.png` — 1440 × 1000, Cloud Light;
-- `public-home-desktop-sunset-final.png` — 1440 × 1000, Warm Horizon Sunset;
-- `public-home-desktop-dark-final.png` — 1440 × 1000, Midnight Stay Dark;
-- `public-home-desktop-dark-full-final.jpg` — full homepage, dark theme;
-- `public-home-mobile-viewport-final.png` — 390 × 844, Cloud Light; and
-- `public-demo-desktop-light-final.png` — deterministic demo.
+### Final comparison
 
-Representative page captures cover product, solutions, pricing, security, FAQ,
-and Founding Hotel routes. The final screenshot set contains synthetic
-presentation data only.
+- **P0:** none.
+- **P1:** none.
+- **P2:** none.
+- **P3:** the official raster app icon does not look identical to the imagined
+  purple board mark. Repository brand authority requires the official asset,
+  so no unapproved vector/logo recreation was introduced. Responsible-human
+  approval of any future official logo derivative remains a separate gate.
 
-## Interaction and accessibility QA
+Two automated regressions found during final browser QA were corrected:
 
-- The normal Chromium matrix passed **20/20 executed journeys**, with two
-  explicit opt-in conversion tests skipped in the default-disabled profile.
-- The explicit enabled conversion profile passed **2/2** additional journeys.
-- All 24 approved public routes returned 200, rendered one H1 and a main
-  landmark, avoided account gates and forbidden claims, had no horizontal
-  overflow, and passed the automated serious/critical axe scan.
-- Theme controls, primary/mobile navigation, CTAs, FAQ disclosures, forms,
-  deterministic-demo controls, analytics choices, and existing-hotel sign-in
-  boundaries are keyboard operable in the covered journeys.
-- A real contrast regression was found when opacity was first applied to
-  scrolling sections. Opacity animation was removed; movement now uses only
-  transform/translate/scale, and the three-theme accessibility run is green.
-- Evidence capture is an explicit mode so ordinary CI does not mutate or lock
-  synchronized image files.
+1. the existing-customer sign-in remained available as a low-emphasis desktop
+   utility while staying out of the public conversion hierarchy; and
+2. the mobile theme selector remained keyboard and screen-reader available.
 
-## Asset provenance
+The final dark-theme pass also increased two compact blue labels from
+`--primary` to `--primary-hover`, clearing the WCAG AA contrast threshold
+without changing the composition.
 
-The hero was generated for this implementation with the image-generation tool.
-Prompt direction: a premium Indian hospitality resort at sunset, an original
-friendly assistant robot on the right, clean negative space on the left,
-StayZa-aligned blue/warm tones, and no text, logo, people, provider, guest, or
-customer data.
+## Interaction, accessibility, and performance review
 
-The final asset is
-`apps/marketing-web/public/images/marketing/stayza-resort-assistant-hero-v1.png`.
-Its dimensions, hash, generation source, and use restrictions are recorded in
-the adjacent `README.md`.
+- All 24 approved public routes remain unauthenticated and retain one H1,
+  `main#main-content`, no horizontal overflow, no framework/console error, and
+  no serious or critical axe finding in the covered browser matrix.
+- Theme controls, desktop/mobile navigation, CTAs, disclosure controls, demo
+  controls, and the separate existing-hotel sign-in boundary remain
+  keyboard-operable.
+- Reduced motion removes nonessential animation and smooth scrolling.
+- Increased contrast replaces translucent decoration with solid semantic
+  surfaces.
+- The implementation adds no GSAP, Three.js, Locomotive Scroll, AOS, Framer
+  Motion, remote font, tracker, or continuous JavaScript animation loop.
+- The hero uses local generated media through `next/image`; Manrope and Inter
+  remain self-hosted.
 
-## Open human gates
+## Generated asset provenance
 
-Automated and screenshot QA do not replace responsible-human checks for full
-keyboard order, screen-reader output, 200% zoom, 320 CSS-pixel reflow, long
-Indian labels, real-device rendering, final public brand approval, or legal
-review. The in-app preview browser was unavailable in this session; the
-comparison used repository Playwright captures and exact side-by-side artifacts.
+The final hero candidate uses
+`apps/marketing-web/public/images/marketing/stayza-resort-assistant-hero-v5.png`
+(`1710 x 920`, SHA-256
+`eb9c2bc8d67453f8ab5c4ec736d92b4568825be0c8b017212b7cd2d4ebd43ea2`).
+Generation mode: `precise-object-edit`. The approved vision board and prior
+generated resort composition were used as references. The final placement
+keeps the assistant's face and silhouette clear of the HTML conversation cards
+while preserving the left-side copy area.
 
-No P0 or P1 implementation defect remains open from this comparison. This
-`passed` result applies only to the local implementation candidate. It does not
-mean Milestone 2 is accepted, hosted, production-approved, field-performance
-proven, or live at a hotel.
+The synthetic dashboard listening card uses the optimized delivery asset
+`apps/marketing-web/public/images/marketing/stayza-assistant-listening-v1-320.webp`
+(`320 x 320`, SHA-256
+`b2788f6370287544e9c1dfa01ea7a539054c26ed410634e4b89563bdc9f2220d`).
+Generation mode: `reference-consistent isolated product illustration`; the
+generated source was optimized locally with the repository-installed Sharp
+pipeline.
+
+The decorative voice trace uses
+`apps/marketing-web/public/images/marketing/stayza-voice-waveform-v1.webp`
+(`512 x 160`, SHA-256
+`0803ff88bb2007ffc1a63cf033a9ebb4842342d4789bc763ff8b2ae2311bd6e8`).
+It is synthetic campaign artwork, not a recording or speech-quality result.
+Exact prompts, processing details, and restrictions are recorded in
+`apps/marketing-web/public/images/marketing/README.md`.
+
+## Scope of this pass
+
+The refreshed equal-density comparisons and exact-tree verification leave no
+unresolved P0, P1, or P2 implementation design defect against the supplied
+marketing and dashboard references. This closes local implementation visual QA
+only. It is not responsible-human brand approval, production approval, or
+Milestone 2 acceptance.
+
+Responsible-human brand, assistive-technology, legal/privacy, real-device,
+field-performance, committed-head hosted CI/GitGuardian, production, and
+Milestone acceptance gates remain open. This report does not claim production
+deployment, live hotel use, voice-agent quality, uptime, accuracy, or Milestone
+2 acceptance.

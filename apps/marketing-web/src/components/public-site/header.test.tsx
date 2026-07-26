@@ -25,7 +25,7 @@ describe("PublicHeader", () => {
     expect(
       screen.getByRole("link", { name: "Existing customer sign in" }),
     ).toHaveAttribute("href", "/login");
-    expect(screen.getByRole("link", { name: "Explore demo" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Book a demo" })).toHaveAttribute(
       "href",
       "/demo",
     );

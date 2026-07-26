@@ -52,7 +52,7 @@ export function PublicHeader() {
       <a className="marketing-skip-link" href="#main-content">
         Skip to main content
       </a>
-      <header className="marketing-header">
+      <header className="marketing-header" data-home={pathname === "/"}>
         <div className="marketing-container marketing-header__inner">
           <Link className="marketing-brand" href="/" aria-label="StayZa home">
             <Image
@@ -88,11 +88,15 @@ export function PublicHeader() {
             <div className="marketing-theme-control">
               <ThemeSelector />
             </div>
-            <Link className="marketing-header__signin" href="/login">
-              Existing customer sign in
+            <Link
+              aria-label="Existing customer sign in"
+              className="marketing-header__signin"
+              href="/login"
+            >
+              Sign in
             </Link>
             <Link className="marketing-header__cta" href="/demo">
-              Explore demo
+              Book a demo
               <ArrowUpRight aria-hidden="true" size={16} strokeWidth={2.2} />
             </Link>
             <button
@@ -138,7 +142,7 @@ export function PublicHeader() {
               href="/demo"
               onClick={() => setMenuOpen(false)}
             >
-              Explore demo
+              Book a demo
             </Link>
             <Link href="/login" onClick={() => setMenuOpen(false)}>
               Existing hotel sign-in

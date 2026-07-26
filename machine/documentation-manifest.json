@@ -5,7 +5,7 @@
   "last_verified": "2026-07-26",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 706,
+  "file_count_excluding_manifest": 718,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -565,13 +565,28 @@
     },
     {
       "path": "apps/marketing-web/public/images/marketing/README.md",
-      "size_bytes": 1230,
-      "sha256": "ecfff6a66308d62f3e7931bc23df16bc00d60fe8c57ffc82b017e821006c14e6"
+      "size_bytes": 6501,
+      "sha256": "28a07883020118eae2fa2fdfb934df98ef97a7af93741d463f16ee71825d1192"
+    },
+    {
+      "path": "apps/marketing-web/public/images/marketing/stayza-assistant-listening-v1-320.webp",
+      "size_bytes": 7844,
+      "sha256": "b2788f6370287544e9c1dfa01ea7a539054c26ed410634e4b89563bdc9f2220d"
     },
     {
       "path": "apps/marketing-web/public/images/marketing/stayza-resort-assistant-hero-v1.png",
       "size_bytes": 2249262,
       "sha256": "37673ce083b2517f2b3ecb64959301c8e2856e1ffb97eabcd3adad0948c155b9"
+    },
+    {
+      "path": "apps/marketing-web/public/images/marketing/stayza-resort-assistant-hero-v5.png",
+      "size_bytes": 2212593,
+      "sha256": "eb9c2bc8d67453f8ab5c4ec736d92b4568825be0c8b017212b7cd2d4ebd43ea2"
+    },
+    {
+      "path": "apps/marketing-web/public/images/marketing/stayza-voice-waveform-v1.webp",
+      "size_bytes": 41906,
+      "sha256": "0803ff88bb2007ffc1a63cf033a9ebb4842342d4789bc763ff8b2ae2311bd6e8"
     },
     {
       "path": "apps/marketing-web/src/app/(auth)/forgot-password/page.tsx",
@@ -645,8 +660,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/globals.css",
-      "size_bytes": 64947,
-      "sha256": "29362b0a79dbb00cefaf974cc1f891d946c13858f30b27705a78d84332ddc69b"
+      "size_bytes": 60013,
+      "sha256": "7f5569bb827a34791ede0e02a0d7117e5dcc767e6f2a27bdcd795356979ddb6e"
     },
     {
       "path": "apps/marketing-web/src/app/help/page.tsx",
@@ -660,8 +675,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/layout.tsx",
-      "size_bytes": 1323,
-      "sha256": "4623e8a9081a9c883844143a42cbd4157b45f0d522765fb8c3d5a974fb87e57d"
+      "size_bytes": 1352,
+      "sha256": "4a96ed8f3040478039fbe6351dda7717b8e152c770e4001a01d92c58d8cb705f"
     },
     {
       "path": "apps/marketing-web/src/app/manifest.ts",
@@ -675,8 +690,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/page.tsx",
-      "size_bytes": 15255,
-      "sha256": "96f901534b59c9976991f3bfeb05259365c7cf65680cc4abd521fdfed1258752"
+      "size_bytes": 15552,
+      "sha256": "606ac1ce1f48de67079ed2c5160c2c3e35ff573c6609853d1659043995005929"
     },
     {
       "path": "apps/marketing-web/src/app/pilot/page.tsx",
@@ -749,19 +764,24 @@
       "sha256": "c161056f38af6c7b3838e804d2f4ab4b5bddb2a4ad1eb6f06947275c49643447"
     },
     {
+      "path": "apps/marketing-web/src/app/vision-board.css",
+      "size_bytes": 37602,
+      "sha256": "0b5d54c6a5c2a436226335df573d093ecf4f3ef133c94ad9bb090d3ce1506101"
+    },
+    {
       "path": "apps/marketing-web/src/components/home/guest-journey-preview.tsx",
       "size_bytes": 4046,
       "sha256": "28c0710188642b50f1ebc5a1b160d43d8f8158beb3bca3424899bcb31f5b0df5"
     },
     {
       "path": "apps/marketing-web/src/components/home/hero.tsx",
-      "size_bytes": 2622,
-      "sha256": "a7dbbe6b6f1d1bf4f83cafc55dd22e3489a465a5651e2e9b87a39450acdda709"
+      "size_bytes": 4844,
+      "sha256": "81d2260916c0101ed69bc4eb2009fdb70412bcae7b9b02a3b6c67062e4894815"
     },
     {
       "path": "apps/marketing-web/src/components/home/product-console-preview.tsx",
-      "size_bytes": 4802,
-      "sha256": "45f7049ba981f9daaa428b935fda71da535f8f329ac35c0fa4ae62fa9f13b73e"
+      "size_bytes": 16812,
+      "sha256": "8570c7af17857eeaebb1af0a818690c553c7fb3de5b027f976f418c6366c9e09"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/contact-boundary.tsx",
@@ -775,13 +795,13 @@
     },
     {
       "path": "apps/marketing-web/src/components/public-site/header.test.tsx",
-      "size_bytes": 1817,
-      "sha256": "446e2583ba176e137a036c9960fa042c6469536f49ff8bc97bd556a5e4770814"
+      "size_bytes": 1816,
+      "sha256": "774ce3af37519e28ebb9c30337dda4f6417887f4b0c849e680e1dd2810e0e2da"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/header.tsx",
-      "size_bytes": 4899,
-      "sha256": "680a88e3b2c3066fc5054bcdf9783c5c74d6c5b7d1ca0489fa5afa29c7cf06f9"
+      "size_bytes": 5002,
+      "sha256": "72045b448c4c53995f6b779c7091247cbc1df8eefa196fba3d9db92b35e45751"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/page-shell.tsx",
@@ -911,12 +931,12 @@
     {
       "path": "apps/marketing-web/src/lib/site-metadata.test.ts",
       "size_bytes": 3975,
-      "sha256": "39beda0364a75bd706a7a407fccd39a7267d69e59e34d58d4928c3459154f131"
+      "sha256": "0b64bc2ac0bf289fb36d45d5345942d50af0058f412d159d94fae7b62e6b52e9"
     },
     {
       "path": "apps/marketing-web/src/lib/site-metadata.ts",
       "size_bytes": 6759,
-      "sha256": "55a06def091a0554c9e539a81a8a8d8816788209fad6daaf6f1896fefeb82dd5"
+      "sha256": "fc78b55cc7bd4cd02518317544cc7fd96a9790e7e59d5a415e2c8b28e7778abd"
     },
     {
       "path": "apps/marketing-web/src/test/setup.ts",
@@ -980,8 +1000,8 @@
     },
     {
       "path": "design-qa.md",
-      "size_bytes": 5132,
-      "sha256": "0718310df2cbc885b9af70074f6ba7ff0d67f21715e300359eae276df77afdef"
+      "size_bytes": 7148,
+      "sha256": "6097355498123b4676a2a7c2b0b00770bf86f7f394f9c92d14b24b522cc6e079"
     },
     {
       "path": "docs/00-governance/AI_AGENT_GOVERNANCE.md",
@@ -2059,19 +2079,24 @@
       "sha256": "c82e6c66ffe48c5500a449e578bbdeb94939e201f032c8d7a01278e2d4d170d3"
     },
     {
+      "path": "docs/implementation/evidence/milestone-02/ACCEPTANCE_REPORT.md",
+      "size_bytes": 3655,
+      "sha256": "5204c11d75f03cca82a7e4aad315de2f35c637684db4cd3349ec1ed9a9edd1b8"
+    },
+    {
       "path": "docs/implementation/evidence/milestone-02/BASELINE_AUDIT.md",
       "size_bytes": 6180,
       "sha256": "9c5c93f74f089648c537b40fc86a6d783f0140fc3ed1922af09fd740ddf5b954"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/BRAND_ACCESSIBILITY_REPORT.md",
-      "size_bytes": 3138,
-      "sha256": "daba35ba095dcf290f5b852f46988dded2d33854050dada1ef5aa6ab84612015"
+      "size_bytes": 4030,
+      "sha256": "4e0dcbdb016415f95f1126e8a821a26be29370498abf0496b960ebe6dce03818"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/LEAD_SECURITY_REPORT.md",
-      "size_bytes": 5045,
-      "sha256": "994e389f5b0dd083dfdb90775bd8680cdb305c11f92389747e0490306129dadb"
+      "size_bytes": 5574,
+      "sha256": "f6faf037d9370cc28e8d4c060108d836db55a3b561a2b383972e5449125d3c9b"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/LEGACY_BRANCH_RECONCILIATION.md",
@@ -2080,18 +2105,18 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-02/PERFORMANCE_REPORT.md",
-      "size_bytes": 3248,
-      "sha256": "45490c536f1f2dfbf04a16a2a18f7c74a5cce6680450bfab24659e13f462e4ba"
+      "size_bytes": 3629,
+      "sha256": "2103d24ae35e63422fa8247fadae1130ad40304a21ce19c823eb78ae2853ec61"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/PUBLIC_EXPERIENCE_REPORT.md",
-      "size_bytes": 4762,
-      "sha256": "2ded806b432552a32f45a288cabb5971d259b395cf1b5dd95f15d6433621a3f5"
+      "size_bytes": 5215,
+      "sha256": "c67f06d0478f12fcd66dad9f9712d30f38ee3dc749a4b80c3c28eb40decd65bd"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/ROLLBACK_REPORT.md",
-      "size_bytes": 2975,
-      "sha256": "3ab056112e51f1bbb6063510edb5a536ba32ffbd33c1ae3beeafb5c2ae72a7b0"
+      "size_bytes": 3732,
+      "sha256": "6ca1126659947c63284258825ac72ac9215ea69796707ef5712c1c2ecd25556b"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/baseline-home-desktop.png",
@@ -2104,6 +2129,11 @@
       "sha256": "985a56b1f1f4786f221098aab58f7da7ebd07ed673ab910459a620be9950a0af"
     },
     {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/design-qa-dashboard-reference-vs-implementation.png",
+      "size_bytes": 829628,
+      "sha256": "724384603b81290b768ae018dc75468c5d2ca7bcac86370d6a4cdf11b179f9b4"
+    },
+    {
       "path": "docs/implementation/evidence/milestone-02/screenshots/design-qa-public-page-system.jpg",
       "size_bytes": 148873,
       "sha256": "d3988729a9b884e83edd1f8e9df0894050eb70bb0f956d61c68946726453a73e"
@@ -2112,6 +2142,11 @@
       "path": "docs/implementation/evidence/milestone-02/screenshots/design-qa-reference-vs-current.png",
       "size_bytes": 1245749,
       "sha256": "c52f452f11f6fdd42932752a3354679d7bece4729dab74ac3d6234f0d4ca8208"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/design-qa-vision-board-vs-implementation.png",
+      "size_bytes": 3074901,
+      "sha256": "75e6da2d4a7338240bc30d39887c3afa3479e4f7671e93cdf270d7f327084440"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-contact-mobile.png",
@@ -2134,9 +2169,19 @@
       "sha256": "2e1e26fd97438575438a3fea3a07bf512ab45e0227b5dc5b51adae37609837ea"
     },
     {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-capability-grid-final.png",
+      "size_bytes": 280021,
+      "sha256": "017d215daa5e0831c8fbd19a78793d82c10106edabf05c62972e31b9b42d2637"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-dashboard-preview-final.png",
+      "size_bytes": 205041,
+      "sha256": "f62504dbaab442715569f63bba7f66cc689911efc1d4df9e372eb81513e3c065"
+    },
+    {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-dark-final.png",
-      "size_bytes": 1030983,
-      "sha256": "a5dbcf034ff9946f274f7ddcf956af8485012366ce1dd60f65ae025a3ff21892"
+      "size_bytes": 1004145,
+      "sha256": "bf22f711c7e67f367c0183a9e7a94c91cf9152915e18402066ab3262a044b19e"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-dark-full-final.jpg",
@@ -2145,23 +2190,33 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-sunset-final.png",
-      "size_bytes": 1053779,
-      "sha256": "d729ae4d33efa4c7fce20a065979cf4d6b09f17aa3a30c198405e3a3439b90fa"
+      "size_bytes": 1020192,
+      "sha256": "d352e3bfef42598f1bfb56fbf4017e0078c329710a3bf1eb95ca6eac97ce9c9c"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-desktop-viewport-final.png",
-      "size_bytes": 990289,
-      "sha256": "6ea3e154bdbca6199b586eb577a6357f760a4a8603cf3f71535cbb5383798499"
+      "size_bytes": 2643179,
+      "sha256": "425715d3978b587e802428d3dcc79b774ba7af5d503ce9364e035538e2723de8"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-mobile-viewport-final.png",
-      "size_bytes": 195422,
-      "sha256": "e9ea9978b1c7bb387220989ae6d81f022d3cb1a094ffe0e03619dc96b0b8530f"
+      "size_bytes": 269496,
+      "sha256": "910f295f134a7fb4a9cbe54a9b1d36178b4b1606fe43e6af908724046a42ee61"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-home-vision-board-desktop-final.png",
+      "size_bytes": 957655,
+      "sha256": "79a0228d298257ea38fab911cd73428f5d3c50fd0f58890be0f25df4dc32138b"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-pricing-desktop.jpg",
       "size_bytes": 104777,
       "sha256": "8f4f50b16ee4a4eee3a681b9b8e18d63530429dc3197837419602f64269970f8"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/public-product-desktop-final.png",
+      "size_bytes": 355273,
+      "sha256": "c297727fd29fc3175573a66c1966a87e8c8aa0bbca64cb988927718df2ed3625"
     },
     {
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-product-desktop.jpg",
@@ -2177,6 +2232,11 @@
       "path": "docs/implementation/evidence/milestone-02/screenshots/public-solutions-desktop.jpg",
       "size_bytes": 96193,
       "sha256": "38758d7b2b842bff96dc5d606fcd096c4bee0360be3df199ebc0c0fa8fee5ee4"
+    },
+    {
+      "path": "docs/implementation/evidence/milestone-02/screenshots/vision-board-marketing-reference-crop.png",
+      "size_bytes": 1381153,
+      "sha256": "d3415d4e869a80c5697b8ca754ceeff516c9dba7529cd32b2425fb145d2ceec9"
     },
     {
       "path": "docs/implementation/evidence/repository-recovery/BRANCH_AND_WORKTREE_AUDIT.md",
@@ -2235,8 +2295,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 36781,
-      "sha256": "47c3d9166d798bbee6f669d21bb28792765ca2f02f81f490a50acf13b6cb70c7"
+      "size_bytes": 37461,
+      "sha256": "a46d41c35fb8015d3af74b108a1445d3ae6ebc1bc9b64bacf6a35d8904b1d4c9"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -2295,8 +2355,8 @@
     },
     {
       "path": "machine/design-tokens.json",
-      "size_bytes": 1955,
-      "sha256": "3e16d3b54ee913937ab10046b1c39178bdc3cc2819d89796102a5859bb539cfe"
+      "size_bytes": 2120,
+      "sha256": "c678db2970f6fc80b13a92983784819006a80ba87cc1f805987f6702d8bc76b4"
     },
     {
       "path": "machine/event-catalog.yaml",
@@ -2605,8 +2665,8 @@
     },
     {
       "path": "packages/ui/src/styles/tokens.css",
-      "size_bytes": 1529,
-      "sha256": "1fb64c6bda8dc0efac39bf9e22ad42e4d2486fade6b0943a8a28bafa96f52e16"
+      "size_bytes": 1658,
+      "sha256": "22e3392cc0b982fd00cacea02fa099f465c291d2c5f54287709d03570e4912ad"
     },
     {
       "path": "packages/ui/src/theme/theme-preview.tsx",
@@ -2635,8 +2695,8 @@
     },
     {
       "path": "packages/ui/tests/design-tokens.test.ts",
-      "size_bytes": 2225,
-      "sha256": "01a3311feb948058efd398badd474c7cf60f4d62683362940b4a243f41d949f7"
+      "size_bytes": 2250,
+      "sha256": "00e555fc36ee0e055966d86a6ec662fae854c1217bc86b625e5dd78e486dc329"
     },
     {
       "path": "packages/ui/tests/theme-provider.test.tsx",
@@ -3485,8 +3545,8 @@
     },
     {
       "path": "tests/e2e/public-marketing.spec.ts",
-      "size_bytes": 9948,
-      "sha256": "ee7d1b99ecdd49e882bb2f457f99f6851a8507467efa3b4a5fc2aff582a2859b"
+      "size_bytes": 9946,
+      "sha256": "bbe993b0fb9a5183ba2941541d3977c4ca9519a14e446a51a074b58e6460c4a3"
     },
     {
       "path": "tests/e2e/theme-shells.spec.ts",

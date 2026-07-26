@@ -2,10 +2,36 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
-  FlaskConical,
-  ShieldCheck,
+  CalendarCheck2,
+  CirclePlay,
+  MessageCircleMore,
+  PhoneCall,
+  Sparkles,
   UserRoundCheck,
 } from "lucide-react";
+
+const proofItems = [
+  {
+    Icon: PhoneCall,
+    label: "AI-assisted calls",
+    detail: "Hospitality enquiry support",
+  },
+  {
+    Icon: CalendarCheck2,
+    label: "Verified booking checks",
+    detail: "System-sourced facts",
+  },
+  {
+    Icon: MessageCircleMore,
+    label: "WhatsApp continuation",
+    detail: "Only with guest consent",
+  },
+  {
+    Icon: UserRoundCheck,
+    label: "Human handoff",
+    detail: "People own exceptions",
+  },
+] as const;
 
 export function HomeHero() {
   return (
@@ -17,20 +43,22 @@ export function HomeHero() {
             className="marketing-home-hero__image"
             fill
             priority
-            sizes="(max-width: 768px) 100vw, 1216px"
-            src="/images/marketing/stayza-resort-assistant-hero-v1.png"
+            sizes="(max-width: 768px) 100vw, 1280px"
+            src="/images/marketing/stayza-resort-assistant-hero-v5.png"
           />
         </div>
+
         <div className="marketing-home-hero__content">
-          <p className="marketing-eyebrow">AI front desk for modern hotels</p>
+          <p className="marketing-home-hero__eyebrow">
+            <Sparkles aria-hidden="true" size={12} strokeWidth={2.1} />
+            AI front desk for modern hotels
+          </p>
           <h1>
-            Every enquiry, <span>handled with care.</span>
+            Answer Every Call. <span>Capture Every Opportunity.</span>
           </h1>
           <p className="marketing-home-hero__description">
-            StayZa is being built to help hotel teams answer calls, use verified
-            property information, and continue suitable booking journeys on
-            WhatsApp—while deterministic systems and people retain control of
-            every critical decision.
+            StayZa is being built to answer hotel calls, check rooms, handle
+            enquiries, and continue suitable bookings through WhatsApp.
           </p>
           <div className="marketing-actions">
             <Link
@@ -38,38 +66,87 @@ export function HomeHero() {
               data-analytics-event="primary_cta"
               href="/demo"
             >
-              Explore the synthetic demo
+              Book a demo
               <ArrowRight aria-hidden="true" size={17} />
             </Link>
             <Link
               className="marketing-button marketing-button--secondary"
-              href="/founding-hotels"
+              href="/how-it-works"
             >
-              Discuss a founding-hotel fit
+              <CirclePlay aria-hidden="true" size={17} />
+              See how it works
             </Link>
           </div>
-          <ul className="marketing-hero-points" aria-label="Product principles">
-            <li>
-              <ShieldCheck aria-hidden="true" size={14} />
-              Verified system facts
-            </li>
-            <li>
-              <UserRoundCheck aria-hidden="true" size={14} />
-              Human handoff by design
-            </li>
-            <li>
-              <FlaskConical aria-hidden="true" size={14} />
-              Simulator-first today
-            </li>
-          </ul>
         </div>
-        <div className="marketing-hero-note">
-          <strong>Synthetic product preview</strong>
-          <span>
-            Supporting artwork only. No live robot, hotel, guest, call,
-            provider, payment, or booking is represented.
-          </span>
+
+        <div
+          aria-label="Synthetic StayZa conversation preview"
+          className="marketing-home-hero__conversation"
+          role="group"
+        >
+          <div
+            className="marketing-hero-chat marketing-hero-chat--assistant"
+            data-sequence="one"
+          >
+            <small>StayZa</small>
+            <p>Hello. How can I help with your stay today?</p>
+          </div>
+          <div
+            className="marketing-hero-chat marketing-hero-chat--guest"
+            data-sequence="two"
+          >
+            <small>Synthetic guest</small>
+            <p>I need one room for two adults tomorrow night.</p>
+          </div>
+          <div
+            className="marketing-hero-chat marketing-hero-chat--assistant"
+            data-sequence="three"
+          >
+            <small>StayZa</small>
+            <p>I&apos;ll check the sample property system.</p>
+          </div>
+          <div className="marketing-hero-voice">
+            <span className="marketing-hero-voice__icon">
+              <CirclePlay aria-hidden="true" size={25} strokeWidth={1.8} />
+            </span>
+            <span aria-hidden="true" className="marketing-hero-voice__waveform">
+              <Image
+                alt=""
+                className="marketing-hero-voice__waveform-image"
+                height={160}
+                src="/images/marketing/stayza-voice-waveform-v1.webp"
+                width={512}
+              />
+            </span>
+            <span className="marketing-hero-voice__copy">
+              <strong>Synthetic call preview</strong>
+              <small>No live call or recording</small>
+            </span>
+            <span className="marketing-hero-voice__duration">00:12</span>
+          </div>
         </div>
+
+        <p className="marketing-hero-note">
+          <strong>Synthetic product preview</strong> — artwork and examples
+          represent no live hotel, guest, provider, payment, or booking.
+        </p>
+
+        <ul
+          aria-label="StayZa product principles"
+          className="marketing-hero-proof"
+        >
+          {proofItems.map(({ Icon, label, detail }) => (
+            <li key={label}>
+              <span>
+                <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
+              </span>
+              <span>
+                <strong>{label}</strong>
+                <small>{detail}</small>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

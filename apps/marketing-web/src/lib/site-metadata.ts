@@ -5,9 +5,9 @@ import { appIcon } from "@stayza/brand";
 export const CANONICAL_SITE_ORIGIN = "https://stayza.ai";
 
 export const SOCIAL_PREVIEW_IMAGE = {
-  path: "/images/marketing/stayza-resort-assistant-hero-v1.png",
-  width: 1672,
-  height: 941,
+  path: "/images/marketing/stayza-resort-assistant-hero-v5.png",
+  width: 1710,
+  height: 920,
   type: "image/png",
   alt: "StayZa product illustration beside an Indian resort at sunset",
 } as const;

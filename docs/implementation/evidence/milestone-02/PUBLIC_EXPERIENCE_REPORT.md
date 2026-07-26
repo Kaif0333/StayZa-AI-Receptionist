@@ -64,22 +64,32 @@ no visitor identifier, form content, IP address, user agent, referrer, or query.
 | Check | Result |
 |---|---:|
 | Formatting, lint, strict typing | PASS |
-| Marketing unit/component suite | PASS — 38/38 |
-| Selected Python/repository/security tests | PASS — 350/350 |
-| Live PostgreSQL/Redis integration suite | PASS — 41/41 |
-| Normal Chromium matrix | PASS — 20 executed, 2 explicit-profile skips |
-| Enabled lead/analytics browser profile | PASS — 2/2 |
-| Public route HTTP/claim/layout/axe matrix | PASS — 24/24 |
-| Production build | PASS — 14/14 tasks; 35/35 marketing entries |
-| Migration lifecycle | PASS — 2/2 |
+| Marketing unit/component suite | PASS - 38/38 |
+| Selected Python/repository/security tests | PASS - 351 passed, 41 deselected |
+| Live PostgreSQL/Redis integration suite | PASS - 41/41 |
+| Normal Chromium matrix | PASS - 20 executed, 2 explicit-profile skips |
+| Enabled lead/analytics browser profile | PASS - 2/2 |
+| Public route HTTP/claim/layout/axe matrix | PASS - 24/24 |
+| Production build | PASS - 14/14 tasks; 35/35 marketing entries |
+| Migration lifecycle | PASS - 2/2 |
 | OpenAPI/client drift | PASS — SHA-256 `7b37ff899de1d59fa16120c026f91a51ed797589f447b2bfa1a70f670352b144` |
 
 ## Visual evidence
 
-The evidence directory contains baseline captures, four current homepage theme
-and viewport captures, a full dark homepage, mobile contact, deterministic
-demo, six representative page-system captures, and two combined design-QA
-artifacts. `design-qa.md` records the visual decision and remaining human gates.
+Local implementation visual QA passed with no unresolved P0, P1, or P2 design
+defect. The refreshed evidence inventory includes:
+
+- the final Cloud Light hero composition and dashboard preview;
+- desktop and mobile viewport captures;
+- Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark captures;
+- the compact capability grid and representative product page; and
+- equal-density vision-board/implementation and focused-dashboard comparison
+  artifacts.
+
+The evidence directory also retains baseline, mobile contact, deterministic
+demo, and representative page-system captures. `design-qa.md` records the local
+visual decision and remaining human gates. This is implementation QA evidence,
+not responsible-human brand approval or Milestone 2 acceptance.
 
 ## Open acceptance/release gates
 

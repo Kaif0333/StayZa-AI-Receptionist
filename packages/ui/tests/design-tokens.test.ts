@@ -24,6 +24,8 @@ const requiredThemeTokens = [
   "borderStrong",
   "primary",
   "primaryHover",
+  "secondary",
+  "info",
   "success",
   "warning",
   "danger",

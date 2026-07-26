@@ -7,8 +7,11 @@ pass; approved preview/field Core Web Vitals remain open.
 ## Performance design
 
 - The marketing production build generated 35/35 route/page entries.
-- The hero uses Next.js `Image`, responsive `sizes`, a stable aspect surface,
+- The v5 hero uses Next.js `Image`, responsive `sizes`, a stable aspect surface,
   priority loading for the expected LCP image, and runtime image optimization.
+- The supporting dashboard portrait is a 320 x 320, 7,844-byte WebP. The
+  decorative 512 x 160 waveform is reused across preview surfaces instead of
+  adding a JavaScript audio visualization runtime.
 - Variable Manrope and Inter are self-hosted with `font-display: swap` and
   unicode ranges. No runtime font provider is contacted.
 - Below-fold sections use `content-visibility: auto` with an intrinsic-size
@@ -33,22 +36,26 @@ web.dev's transform-oriented animation guidance.
 
 | Check | Result |
 |---|---:|
-| Production build | PASS — 14/14 workspace tasks |
-| Marketing static generation | PASS — 35/35 |
-| Public route loop | PASS — 24/24 |
+| Production build | PASS - 14/14 workspace tasks |
+| Marketing static generation | PASS - 35/35 |
+| Public route loop | PASS - 24/24 |
 | Horizontal overflow | PASS on all 24 routes at tested desktop; mobile representative paths pass at 390px |
 | Reduced motion | PASS on covered public/auth/theme paths |
 | Console/page errors | none in covered public journeys |
 
-The earlier warm local diagnostic measured LCP below 0.5 seconds and CLS 0 in
-its loopback conditions. Those numbers are retained only as local diagnostics;
-they are not field evidence and predate the final self-hosted-font and visual
-refinement pass.
+The final visual pass also covered 1440 x 1000 desktop and 390 x 844 mobile
+viewports across Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark. No
+horizontal overflow or browser-console error was observed in those local
+captures.
+
+An earlier warm loopback diagnostic measured LCP below 0.5 seconds and CLS 0,
+but it predates the final v5 artwork and composition pass. It is not used as a
+release result or field-performance claim.
 
 ## Open quantitative gate
 
-`QG-M02-WEB-PERFORMANCE` requires an approved boundary showing LCP ≤ 2.5 s,
-INP ≤ 200 ms, and CLS ≤ 0.1. Before promotion or production, record:
+`QG-M02-WEB-PERFORMANCE` requires an approved boundary showing LCP <= 2.5 s,
+INP <= 200 ms, and CLS <= 0.1. Before promotion or production, record:
 
 1. the exact committed build, host region, cache/CDN state, viewport,
    device/CPU profile, and network profile;

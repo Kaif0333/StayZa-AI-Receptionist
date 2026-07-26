@@ -75,9 +75,9 @@ describe("public-site metadata", () => {
 
     expect(existsSync(assetPath)).toBe(true);
     expect(SOCIAL_PREVIEW_IMAGE).toMatchObject({
-      height: 941,
+      height: 920,
       type: "image/png",
-      width: 1672,
+      width: 1710,
     });
   });
 
