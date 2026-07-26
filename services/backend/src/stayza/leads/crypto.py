@@ -36,8 +36,10 @@ def generate_lead_key_file(path: Path) -> None:
     encoded = base64.urlsafe_b64encode(secrets.token_bytes(32)).rstrip(b"=") + b"\n"
     try:
         descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
-    except FileExistsError:
-        return
+    except FileExistsError as error:
+        if path.is_file():
+            return
+        raise ValueError("Unable to create local lead key material") from error
     except OSError as error:
         raise ValueError("Unable to create local lead key material") from error
     with os.fdopen(descriptor, "wb") as key_file:
