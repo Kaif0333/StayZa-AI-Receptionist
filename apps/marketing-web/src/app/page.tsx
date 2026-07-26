@@ -58,6 +58,7 @@ export default function HomePage() {
       <section
         className="marketing-section marketing-home-capabilities"
         aria-labelledby="capabilities-title"
+        data-visual="capability-signals"
       >
         <div className="marketing-container">
           <SectionHeading
@@ -74,6 +75,7 @@ export default function HomePage() {
                 Icon={featureIcons[index] ?? Sparkles}
                 key={feature.id}
                 title={feature.title}
+                visualVariant={feature.id}
               />
             ))}
           </div>
@@ -96,8 +98,9 @@ export default function HomePage() {
       </section>
 
       <section
-        className="marketing-section marketing-section--soft"
+        className="marketing-section marketing-section--soft marketing-home-workspace"
         aria-labelledby="workspace-title"
+        data-visual="verified-workspace"
       >
         <div className="marketing-container">
           <SectionHeading
@@ -116,8 +119,9 @@ export default function HomePage() {
       </section>
 
       <section
-        className="marketing-section"
+        className="marketing-section marketing-home-journey"
         aria-labelledby="guest-journey-title"
+        data-visual="conversation-journey"
       >
         <div className="marketing-container">
           <SectionHeading
@@ -141,8 +145,9 @@ export default function HomePage() {
       </section>
 
       <section
-        className="marketing-section marketing-section--soft"
+        className="marketing-section marketing-section--soft marketing-home-solutions"
         aria-labelledby="solutions-title"
+        data-visual="property-keyrack"
       >
         <div className="marketing-container">
           <SectionHeading
@@ -153,7 +158,13 @@ export default function HomePage() {
           />
           <div className="marketing-solution-links">
             {solutions.map((solution) => (
-              <Link href={solution.href} key={solution.slug} prefetch={false}>
+              <Link
+                data-motion="surface"
+                data-visual={solution.slug}
+                href={solution.href}
+                key={solution.slug}
+                prefetch={false}
+              >
                 <span>
                   {solution.title.replace(
                     /^A |^Clear |^Grounded |^Policy-aware /,
@@ -172,9 +183,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="marketing-section" aria-labelledby="language-title">
+      <section
+        className="marketing-section marketing-home-language"
+        aria-labelledby="language-title"
+        data-visual="voice-benchmark"
+      >
         <div className="marketing-container marketing-language-panel">
-          <div>
+          <div data-motion="slide-inline">
             <p className="marketing-eyebrow">India-first voice quality</p>
             <h2 id="language-title">
               Language quality before language quantity
@@ -195,7 +210,22 @@ export default function HomePage() {
               <ArrowRight aria-hidden="true" size={16} />
             </Link>
           </div>
-          <div className="marketing-language-panel__principles">
+          <div
+            className="marketing-language-panel__principles"
+            data-motion="surface"
+          >
+            <div
+              aria-hidden="true"
+              className="marketing-language-signal"
+              data-motion-loop
+            >
+              <span className="marketing-language-signal__orbit" />
+              <span className="marketing-language-signal__core">
+                {Array.from({ length: 11 }, (_, index) => (
+                  <i key={index} />
+                ))}
+              </span>
+            </div>
             <span>
               <Languages aria-hidden="true" size={23} />
             </span>
@@ -216,7 +246,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="marketing-section" aria-labelledby="workflow-title">
+      <section
+        className="marketing-section marketing-home-workflow"
+        aria-labelledby="workflow-title"
+        data-visual="authority-rail"
+      >
         <div className="marketing-container marketing-split-heading">
           <SectionHeading
             id="workflow-title"
@@ -231,9 +265,9 @@ export default function HomePage() {
           </Disclosure>
         </div>
         <div className="marketing-container">
-          <ol className="marketing-workflow">
+          <ol className="marketing-workflow" data-motion="rail">
             {workflowSteps.slice(0, 5).map((step) => (
-              <li key={step.id}>
+              <li data-motion="slide-inline" key={step.id}>
                 <span className="marketing-workflow__number">{step.step}</span>
                 <div>
                   <span className="marketing-pill">{step.authority}</span>
@@ -257,8 +291,9 @@ export default function HomePage() {
       </section>
 
       <section
-        className="marketing-section marketing-section--soft"
+        className="marketing-section marketing-section--soft marketing-home-safety"
         aria-labelledby="control-title"
+        data-visual="human-control"
       >
         <div className="marketing-container marketing-safety-grid">
           <div>
@@ -278,7 +313,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="marketing-safety-stack">
-            <article className="marketing-safety-card">
+            <article className="marketing-safety-card" data-motion="surface">
               <span>
                 <Bot aria-hidden="true" size={22} />
               </span>
@@ -290,7 +325,7 @@ export default function HomePage() {
                 </p>
               </div>
             </article>
-            <article className="marketing-safety-card">
+            <article className="marketing-safety-card" data-motion="surface">
               <span>
                 <ShieldCheck aria-hidden="true" size={22} />
               </span>
@@ -302,7 +337,7 @@ export default function HomePage() {
                 </p>
               </div>
             </article>
-            <article className="marketing-safety-card">
+            <article className="marketing-safety-card" data-motion="surface">
               <span>
                 <Handshake aria-hidden="true" size={22} />
               </span>
@@ -318,7 +353,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="marketing-section" aria-labelledby="pricing-title">
+      <section
+        className="marketing-section marketing-home-pricing"
+        aria-labelledby="pricing-title"
+        data-visual="plan-horizon"
+      >
         <div className="marketing-container">
           <SectionHeading
             id="pricing-title"
@@ -332,6 +371,7 @@ export default function HomePage() {
               <article
                 className="marketing-pricing-card"
                 data-featured={index === 1}
+                data-motion="surface"
                 key={plan.id}
               >
                 {index === 1 ? (
@@ -376,8 +416,9 @@ export default function HomePage() {
       </section>
 
       <section
-        className="marketing-section marketing-section--soft"
+        className="marketing-section marketing-section--soft marketing-home-faq"
         aria-labelledby="faq-title"
+        data-visual="question-field"
       >
         <div className="marketing-container marketing-faq-layout">
           <SectionHeading
@@ -388,7 +429,7 @@ export default function HomePage() {
           />
           <div className="marketing-faq-list">
             {frequentlyAskedQuestions.slice(0, 5).map((item) => (
-              <details key={item.id}>
+              <details data-motion="note" key={item.id}>
                 <summary>{item.question}</summary>
                 <p>{item.answer}</p>
               </details>

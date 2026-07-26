@@ -128,6 +128,9 @@ export function ProductConsolePreview() {
     <section
       aria-label="Synthetic StayZa hotel operations dashboard preview"
       className="marketing-product-console"
+      data-motion="console"
+      data-motion-loop
+      data-visual="verified-workspace"
     >
       <header className="marketing-product-console__header">
         <div className="marketing-product-console__brand">

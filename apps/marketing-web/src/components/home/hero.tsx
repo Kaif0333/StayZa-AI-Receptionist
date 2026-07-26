@@ -35,8 +35,15 @@ const proofItems = [
 
 export function HomeHero() {
   return (
-    <section className="marketing-home-hero">
-      <div className="marketing-container marketing-home-hero__frame">
+    <section
+      className="marketing-home-hero"
+      data-motion-loop
+      data-visual="resort-conversation"
+    >
+      <div
+        className="marketing-container marketing-home-hero__frame"
+        data-motion="hero"
+      >
         <div className="marketing-home-hero__media" aria-hidden="true">
           <Image
             alt=""
@@ -48,7 +55,10 @@ export function HomeHero() {
           />
         </div>
 
-        <div className="marketing-home-hero__content">
+        <div
+          className="marketing-home-hero__content"
+          data-motion="slide-inline"
+        >
           <p className="marketing-home-hero__eyebrow">
             <Sparkles aria-hidden="true" size={12} strokeWidth={2.1} />
             AI front desk for modern hotels
@@ -136,7 +146,7 @@ export function HomeHero() {
           className="marketing-hero-proof"
         >
           {proofItems.map(({ Icon, label, detail }) => (
-            <li key={label}>
+            <li data-motion="surface" key={label}>
               <span>
                 <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
               </span>

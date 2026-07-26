@@ -181,6 +181,10 @@ test("every approved public route renders without an account gate or forbidden c
     expect(response?.status(), route).toBe(200);
     await expect(page.locator("h1"), route).toHaveCount(1);
     await expect(page.locator("main#main-content"), route).toBeVisible();
+    await expect(page.locator(".marketing-site"), route).toHaveAttribute(
+      "data-route",
+      route,
+    );
     expect(page.url(), route).not.toContain("/login");
     const body = (await page.locator("body").innerText()).toLocaleLowerCase(
       "en-IN",
@@ -264,8 +268,18 @@ test("mobile navigation and privacy-safe contact routing work without overflow",
   await expect(menuButton).toBeFocused();
 
   await menuButton.click();
+  const compactProductLink = page
+    .getByRole("navigation", { name: "Mobile navigation" })
+    .getByRole("link", { name: "Product" });
+  await compactProductLink.focus();
+  await expect(compactProductLink).toBeFocused();
   await page.setViewportSize({ width: 1200, height: 844 });
   await expect(mobileNavigation).toBeHidden();
+  await expect(
+    page
+      .locator(".marketing-header")
+      .getByRole("link", { name: "StayZa home" }),
+  ).toBeFocused();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(mobileNavigation).toBeHidden();
   await menuButton.click();
@@ -295,6 +309,145 @@ test("mobile navigation and privacy-safe contact routing work without overflow",
       path: path.join(evidenceDirectory, "public-contact-mobile.png"),
     });
   }
+});
+
+test("homepage navigation stays sticky without resizing on desktop or mobile", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+
+  for (const viewport of [
+    {
+      width: 1440,
+      height: 900,
+      initialHeaderTop: 35.1875,
+      stickyTop: 12,
+    },
+    {
+      width: 390,
+      height: 844,
+      initialHeaderTop: 15.1875,
+      stickyTop: 8,
+    },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto(origin);
+    const header = page.locator(".marketing-header");
+    const before = await header.boundingBox();
+    const mainBefore = await page.locator("main#main-content").boundingBox();
+    expect(before).not.toBeNull();
+    expect(mainBefore).not.toBeNull();
+    expect(
+      Math.abs((before?.y ?? -1) - viewport.initialHeaderTop),
+    ).toBeLessThanOrEqual(1.5);
+    expect(Math.abs(mainBefore?.y ?? Infinity)).toBeLessThanOrEqual(1);
+
+    await page.evaluate(() => window.scrollTo(0, 900));
+    await expect(header).toHaveAttribute("data-scrolled", "true");
+    const after = await header.boundingBox();
+    expect(after).not.toBeNull();
+
+    expect(Math.abs((after?.width ?? 0) - (before?.width ?? 0))).toBeLessThan(
+      1,
+    );
+    expect(Math.abs((after?.height ?? 0) - (before?.height ?? 0))).toBeLessThan(
+      1,
+    );
+    expect(after?.y ?? -1).toBeGreaterThanOrEqual(0);
+    expect(after?.y ?? Infinity).toBeLessThanOrEqual(viewport.stickyTop + 1);
+
+    if (viewport.width > 1000) {
+      await expect(
+        header.getByRole("link", { name: "Book a demo" }),
+      ).toBeVisible();
+    } else {
+      await expect(
+        header.getByRole("button", { name: "Open navigation" }),
+      ).toBeVisible();
+    }
+  }
+
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${origin}/product`);
+  await page.evaluate(() => window.scrollTo(0, 600));
+  const innerHeader = page.locator(".marketing-header");
+  const innerBox = await innerHeader.boundingBox();
+  expect(innerBox?.y ?? -1).toBeGreaterThanOrEqual(0);
+  expect(innerBox?.y ?? Infinity).toBeLessThanOrEqual(1);
+});
+
+test("normal motion activates only visible ambient scenes and reveals finite surfaces", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(origin);
+
+  const hero = page.locator(".marketing-home-hero");
+  const workspace = page.locator(".marketing-product-console");
+  await expect(hero).toHaveAttribute("data-motion-active", "true");
+
+  await workspace.scrollIntoViewIfNeeded();
+  await expect(workspace).toHaveAttribute("data-motion-visible", "true");
+  await expect(workspace).toHaveAttribute("data-motion-active", "true");
+  await expect(hero).toHaveAttribute("data-motion-active", "false");
+
+  const featureCard = page.locator(".marketing-feature-card").first();
+  await featureCard.scrollIntoViewIfNeeded();
+  await expect(featureCard).toHaveAttribute("data-motion-visible", "true");
+  const transitionProperties = await featureCard.evaluate(
+    (element) => getComputedStyle(element).transitionProperty,
+  );
+  expect(transitionProperties).toContain("transform");
+  await featureCard.hover();
+  await expect
+    .poll(() =>
+      featureCard.evaluate((element) => getComputedStyle(element).transform),
+    )
+    .not.toBe("none");
+});
+
+test("motion preferences preserve static content and compact navigation remains reachable", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(origin);
+
+  const motionState = await page.evaluate(() => {
+    const chat = document.querySelector(".marketing-hero-chat");
+    const motionSurface = document.querySelector<HTMLElement>("[data-motion]");
+    return {
+      animationName: chat ? getComputedStyle(chat).animationName : null,
+      motionScale: motionSurface ? getComputedStyle(motionSurface).scale : null,
+      motionTranslate: motionSurface
+        ? getComputedStyle(motionSurface).translate
+        : null,
+      scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+    };
+  });
+  expect(motionState.animationName).toBe("none");
+  expect(motionState.scrollBehavior).toBe("auto");
+  expect(["none", "1"]).toContain(motionState.motionScale);
+  expect(["none", "0px"]).toContain(motionState.motionTranslate);
+
+  await page.getByRole("button", { name: "Open navigation" }).click();
+  const mobileMenu = page.locator(".marketing-mobile-menu");
+  await expect(
+    page.getByRole("navigation", { name: "Mobile navigation" }),
+  ).toBeVisible();
+  const menuBox = await mobileMenu.boundingBox();
+  expect(menuBox?.x ?? -1).toBeGreaterThanOrEqual(0);
+  expect((menuBox?.x ?? 0) + (menuBox?.width ?? 0)).toBeLessThanOrEqual(320);
+  expect(menuBox?.y ?? -1).toBeGreaterThanOrEqual(0);
+  expect((menuBox?.y ?? 0) + (menuBox?.height ?? 0)).toBeLessThanOrEqual(568);
+
+  const dimensions = await page.evaluate(() => ({
+    clientWidth: document.documentElement.clientWidth,
+    scrollWidth: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.scrollWidth).toBe(dimensions.clientWidth);
+  await expectNoBlockingAccessibilityViolations(page);
 });
 
 test("demo and Founding Hotel forms fail closed without an enabled intake", async ({

@@ -16,6 +16,7 @@ import "@stayza/ui/styles/shell.css";
 import "@stayza/ui/styles/foundation.css";
 import "./globals.css";
 import "./vision-board.css";
+import "./motion.css";
 
 export const metadata: Metadata = createRootMetadata();
 

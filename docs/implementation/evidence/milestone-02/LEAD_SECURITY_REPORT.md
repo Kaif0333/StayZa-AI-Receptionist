@@ -75,7 +75,7 @@ records 578 JavaScript components and 100 Python components.
 
 | Check | Result |
 |---|---:|
-| Marketing lead/analytics component tests | PASS - 7 focused tests within 38/38 |
+| Marketing lead/analytics component tests | PASS - 7 focused tests within 42/42 |
 | Backend lead/analytics unit tests | PASS within 351 passed, 41 deselected |
 | Live lead migration/service integration | PASS within 41/41 |
 | Live analytics integration | PASS within 41/41 |

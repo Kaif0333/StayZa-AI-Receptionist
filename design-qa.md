@@ -55,6 +55,18 @@ fidelity defects.
 - The mobile experience is a faithful reflow rather than a device-frame copy:
   compact navigation and theme control, copy before media, full-width artwork,
   conversation overlays within the media area, and a `2 x 2` proof grid.
+- The floating navigation is now genuinely sticky on the homepage as well as
+  every inner route. Its desktop and mobile width/height remain invariant when
+  it moves from the opening composition to its scrolled glass state.
+- Each homepage region now has its own code-native visual language: operational
+  signal miniatures, a workspace grid, a call-to-review connector, hospitality
+  key rack, telephone-audio benchmark field, authority rail, human-control
+  relay, plan horizon, editorial FAQ field, and connection-horizon CTA/footer.
+- Inner routes now use five claim-free visual narratives instead of one
+  repeated page treatment: product signal fields, hospitality key racks,
+  commercial horizons, trust shields, and editorial learning fields. Shared
+  cards vary their miniature signal language while preserving one coherent
+  system.
 
 ## Iteration history and findings
 
@@ -94,13 +106,28 @@ without changing the composition.
 - Theme controls, desktop/mobile navigation, CTAs, disclosure controls, demo
   controls, and the separate existing-hotel sign-in boundary remain
   keyboard-operable.
+- Compact-menu focus returns to the visible brand when the responsive layout
+  crosses into desktop navigation; initial home hero geometry remains stable
+  before the sticky header starts moving.
 - Reduced motion removes nonessential animation and smooth scrolling.
 - Increased contrast replaces translucent decoration with solid semantic
   surfaces.
+- One shared `IntersectionObserver` reveals transform-only surfaces once and
+  pauses the few ambient waveform/orbit treatments outside the viewport. A
+  single passive scroll listener updates only the sticky header's boolean
+  surface state.
+- Finite entry animations release their individual transform properties after
+  completion, preserving the cards' authored hover motion and disclosure
+  transitions. Slow-update, reduced-motion, and print paths force a fully
+  static presentation.
 - The implementation adds no GSAP, Three.js, Locomotive Scroll, AOS, Framer
   Motion, remote font, tracker, or continuous JavaScript animation loop.
 - The hero uses local generated media through `next/image`; Manrope and Inter
   remain self-hosted.
+- Browser interaction QA covered sticky geometry at 1440 and 390 CSS pixels,
+  compact navigation at 320 x 568, reduced motion, all three themes, zero
+  horizontal overflow throughout a complete mobile scroll, no console error,
+  and zero observed layout shift in the local 390 x 844 session.
 
 ## Generated asset provenance
 

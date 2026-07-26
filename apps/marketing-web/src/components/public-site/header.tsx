@@ -20,7 +20,28 @@ function isCurrentPath(pathname: string, href: string) {
 export function PublicHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const brandRef = useRef<HTMLAnchorElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    let animationFrame = 0;
+
+    const updateScrollState = () => {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 16);
+      });
+    };
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener("scroll", updateScrollState);
+    };
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -39,22 +60,33 @@ export function PublicHeader() {
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 62.001rem)");
     const closeAtDesktop = (event: MediaQueryListEvent) => {
-      if (event.matches) {
+      if (event.matches && menuOpen) {
         setMenuOpen(false);
+        window.requestAnimationFrame(() => brandRef.current?.focus());
       }
     };
     desktop.addEventListener("change", closeAtDesktop);
     return () => desktop.removeEventListener("change", closeAtDesktop);
-  }, []);
+  }, [menuOpen]);
 
   return (
     <>
       <a className="marketing-skip-link" href="#main-content">
         Skip to main content
       </a>
-      <header className="marketing-header" data-home={pathname === "/"}>
+      <header
+        className="marketing-header"
+        data-home={pathname === "/"}
+        data-menu-open={menuOpen}
+        data-scrolled={scrolled}
+      >
         <div className="marketing-container marketing-header__inner">
-          <Link className="marketing-brand" href="/" aria-label="StayZa home">
+          <Link
+            className="marketing-brand"
+            href="/"
+            aria-label="StayZa home"
+            ref={brandRef}
+          >
             <Image
               alt=""
               className="marketing-brand__icon"
@@ -118,10 +150,11 @@ export function PublicHeader() {
         </div>
 
         <div
+          aria-hidden={!menuOpen}
           className="marketing-mobile-menu"
           data-open={menuOpen}
-          hidden={!menuOpen}
           id="marketing-mobile-menu"
+          inert={!menuOpen}
         >
           <nav aria-label="Mobile navigation" className="marketing-container">
             {primaryNavigation.map((item) => (

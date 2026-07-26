@@ -64,12 +64,14 @@ no visitor identifier, form content, IP address, user agent, referrer, or query.
 | Check | Result |
 |---|---:|
 | Formatting, lint, strict typing | PASS |
-| Marketing unit/component suite | PASS - 38/38 |
+| Marketing unit/component suite | PASS - 42/42 |
 | Selected Python/repository/security tests | PASS - 351 passed, 41 deselected |
 | Live PostgreSQL/Redis integration suite | PASS - 41/41 |
 | Normal Chromium matrix | PASS - 20 executed, 2 explicit-profile skips |
 | Enabled lead/analytics browser profile | PASS - 2/2 |
 | Public route HTTP/claim/layout/axe matrix | PASS - 24/24 |
+| Focused public marketing browser suite | PASS - 8/8 |
+| Sticky/motion/mobile browser regression suite | PASS - desktop and 390px sticky geometry, initial no-shift geometry, breakpoint focus recovery, 320 x 568 menu, normal/offscreen motion, preserved hover transitions, and reduced motion |
 | Production build | PASS - 14/14 tasks; 35/35 marketing entries |
 | Migration lifecycle | PASS - 2/2 |
 | OpenAPI/client drift | PASS — SHA-256 `7b37ff899de1d59fa16120c026f91a51ed797589f447b2bfa1a70f670352b144` |
@@ -85,6 +87,14 @@ defect. The refreshed evidence inventory includes:
 - the compact capability grid and representative product page; and
 - equal-density vision-board/implementation and focused-dashboard comparison
   artifacts.
+
+The interaction pass also verifies an invariant-size sticky navigation capsule,
+an animated but inert-when-closed mobile disclosure, and distinct code-native
+visual/motion treatments for every homepage region. Product, hospitality,
+commercial, trust/legal, and learning/support routes also receive distinct
+semantic hero and section motifs through a shared route-aware CSS system. No
+new product, provider, customer, certification, accuracy, uptime, or production
+claim was introduced.
 
 The evidence directory also retains baseline, mobile contact, deterministic
 demo, and representative page-system captures. `design-qa.md` records the local

@@ -14,6 +14,8 @@ export function GuestJourneyPreview() {
     <div
       aria-label="Synthetic call-to-booking review preview"
       className="marketing-guest-journey"
+      data-motion="journey"
+      data-visual="call-to-review"
       role="group"
     >
       <article className="marketing-journey-call">

@@ -13,8 +13,11 @@ export function PublicFooter({
 }) {
   return (
     <footer className="marketing-footer">
-      <div className="marketing-container marketing-footer__grid">
-        <div className="marketing-footer__brand">
+      <div
+        className="marketing-container marketing-footer__grid"
+        data-motion="footer"
+      >
+        <div className="marketing-footer__brand" data-motion="slide-inline">
           <Link className="marketing-brand" href="/" aria-label="StayZa home">
             <Image
               alt=""
@@ -41,7 +44,7 @@ export function PublicFooter({
         </div>
 
         {footerNavigation.map((group) => (
-          <nav aria-label={group.label} key={group.label}>
+          <nav aria-label={group.label} data-motion="surface" key={group.label}>
             <h2>{group.label}</h2>
             <ul>
               {group.items.map((item) => (

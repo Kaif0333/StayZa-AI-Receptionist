@@ -36,9 +36,12 @@ responsible-human brand and assistive-technology acceptance remains pending.
 | Approved public-route axe matrix | PASS - 24/24 |
 | Three public themes | PASS |
 | Mobile overflow/reflow at 390px | PASS |
+| Compact mobile navigation at 320 x 568 | PASS |
 | Reduced-motion representative paths | PASS |
 | Keyboard mobile navigation and demo controls | PASS |
-| Marketing component tests | PASS - 38/38 |
+| Sticky navigation geometry at desktop and mobile | PASS |
+| Marketing component tests | PASS - 42/42 |
+| Focused public marketing browser journeys | PASS - 8/8 |
 
 Every public route has one H1, a visible main landmark, no account redirect,
 equal document client/scroll widths at the tested desktop viewport, and no
@@ -51,6 +54,23 @@ fall below the target. That defect was caught by axe and removed. Scroll
 enhancement now uses only transform, translate, and scale. `prefers-reduced-motion`
 removes animation and smooth scrolling, while `prefers-contrast: more` removes
 translucent surfaces and unnecessary shadows.
+
+The homepage header now remains sticky without resizing at both 1440 and 390
+CSS pixels. The compact menu stays mounted for a real transition but is
+`aria-hidden` and inert while closed; Escape closes it and restores trigger
+focus. Crossing from the compact layout into the desktop layout closes the
+menu and restores focus to the visible StayZa home link. Skip-to-main lands on
+a focusable main landmark with sticky-header clearance. One shared observer
+controls finite entry states and pauses ambient decorative motion offscreen;
+server-rendered content remains fully present without opacity-based hiding.
+Entry animation uses backward fill only, so it releases translate and scale
+after completion and does not replace card hover or disclosure transitions.
+
+Inner public routes now share a route-aware visual grammar without changing
+their factual content: product, hospitality, commercial, trust/legal, and
+learning/support routes receive distinct semantic accents and claim-free
+code-native hero/section motifs. Route identity is exposed only as a local
+`data-route` presentation hook and has lifecycle cleanup coverage.
 
 The final local visual pass covered 1440 x 1000 desktop and 390 x 844 mobile
 views across Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark. It found

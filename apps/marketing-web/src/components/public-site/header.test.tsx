@@ -1,4 +1,11 @@
-import { render, screen, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -36,18 +43,18 @@ describe("PublicHeader", () => {
     render(<PublicHeader />);
 
     const trigger = screen.getByRole("button", { name: "Open navigation" });
-    expect(
-      screen.getByRole("navigation", {
-        hidden: true,
-        name: "Mobile navigation",
-      }),
-    ).not.toBeVisible();
-
-    await user.click(trigger);
     const mobileNavigation = screen.getByRole("navigation", {
+      hidden: true,
       name: "Mobile navigation",
     });
-    expect(mobileNavigation).toBeVisible();
+    const mobileMenu = mobileNavigation.parentElement;
+
+    expect(mobileMenu).toHaveAttribute("aria-hidden", "true");
+    expect(mobileMenu).toHaveAttribute("inert");
+
+    await user.click(trigger);
+    expect(mobileMenu).toHaveAttribute("aria-hidden", "false");
+    expect(mobileMenu).not.toHaveAttribute("inert");
     expect(
       within(mobileNavigation).getByRole("link", {
         name: "Existing hotel sign-in",
@@ -55,7 +62,108 @@ describe("PublicHeader", () => {
     ).toHaveAttribute("href", "/login");
 
     await user.keyboard("{Escape}");
-    expect(mobileNavigation).not.toBeVisible();
+    expect(mobileMenu).toHaveAttribute("aria-hidden", "true");
+    expect(mobileMenu).toHaveAttribute("inert");
     expect(trigger).toHaveFocus();
+  });
+
+  it("restores focus to the brand when an open compact menu crosses the desktop breakpoint", async () => {
+    const desktopListeners = new Set<EventListener>();
+    const addEventListener = vi.fn(
+      (_type: string, listener: EventListenerOrEventListenerObject) => {
+        if (typeof listener === "function") {
+          desktopListeners.add(listener);
+        }
+      },
+    );
+    const removeEventListener = vi.fn(
+      (_type: string, listener: EventListenerOrEventListenerObject) => {
+        if (typeof listener === "function") {
+          desktopListeners.delete(listener);
+        }
+      },
+    );
+    const mediaQuery = {
+      matches: false,
+      media: "(min-width: 62.001rem)",
+      onchange: null,
+      addEventListener,
+      removeEventListener,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(() => true),
+    } as unknown as MediaQueryList;
+    const originalMatchMedia = window.matchMedia;
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: vi.fn(() => mediaQuery),
+    });
+
+    try {
+      const user = userEvent.setup();
+      const { unmount } = render(<PublicHeader />);
+      const trigger = screen.getByRole("button", {
+        name: "Open navigation",
+      });
+      const mobileNavigation = screen.getByRole("navigation", {
+        hidden: true,
+        name: "Mobile navigation",
+      });
+      const mobileMenu = mobileNavigation.parentElement;
+
+      await user.click(trigger);
+      const productLink = within(mobileNavigation).getByRole("link", {
+        name: "Product",
+      });
+      productLink.focus();
+      expect(productLink).toHaveFocus();
+
+      const desktopEvent = Object.assign(new Event("change"), {
+        matches: true,
+        media: mediaQuery.media,
+      }) as MediaQueryListEvent;
+      act(() => {
+        desktopListeners.forEach((listener) => listener(desktopEvent));
+      });
+
+      expect(mobileMenu).toHaveAttribute("aria-hidden", "true");
+      expect(mobileMenu).toHaveAttribute("inert");
+      await waitFor(() =>
+        expect(screen.getByRole("link", { name: "StayZa home" })).toHaveFocus(),
+      );
+
+      const removeCallsBeforeUnmount = removeEventListener.mock.calls.length;
+      unmount();
+      expect(removeEventListener).toHaveBeenCalledTimes(
+        removeCallsBeforeUnmount + 1,
+      );
+    } finally {
+      Object.defineProperty(window, "matchMedia", {
+        configurable: true,
+        value: originalMatchMedia,
+      });
+    }
+  });
+
+  it("strengthens the sticky surface after the page begins scrolling", async () => {
+    Object.defineProperty(window, "scrollY", {
+      configurable: true,
+      value: 24,
+    });
+
+    render(<PublicHeader />);
+    fireEvent.scroll(window);
+
+    await waitFor(() =>
+      expect(screen.getByRole("banner")).toHaveAttribute(
+        "data-scrolled",
+        "true",
+      ),
+    );
+
+    Object.defineProperty(window, "scrollY", {
+      configurable: true,
+      value: 0,
+    });
   });
 });

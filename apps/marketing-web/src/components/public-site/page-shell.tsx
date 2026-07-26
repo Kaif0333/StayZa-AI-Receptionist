@@ -31,6 +31,7 @@ export function PublicPage({
         <div
           className="marketing-container marketing-page-hero__grid"
           data-has-aside={Boolean(aside)}
+          data-motion="page-hero"
         >
           <div>
             <p className="marketing-eyebrow">{eyebrow}</p>
@@ -84,7 +85,11 @@ export function SectionHeading({
   align = "left",
 }: SectionHeadingProps) {
   return (
-    <div className="marketing-section-heading" data-align={align}>
+    <div
+      className="marketing-section-heading"
+      data-align={align}
+      data-motion="heading"
+    >
       {eyebrow ? <p className="marketing-eyebrow">{eyebrow}</p> : null}
       <h2 id={id}>{title}</h2>
       {description ? <p>{description}</p> : null}
@@ -97,6 +102,7 @@ interface FeatureCardProps {
   title: string;
   description: string;
   note?: string;
+  visualVariant?: string;
 }
 
 export function FeatureCard({
@@ -104,11 +110,21 @@ export function FeatureCard({
   title,
   description,
   note,
+  visualVariant,
 }: FeatureCardProps) {
   return (
-    <article className="marketing-feature-card">
+    <article
+      className="marketing-feature-card"
+      data-motion="surface"
+      data-visual={visualVariant ?? "ambient"}
+    >
       <span className="marketing-feature-card__icon">
         <Icon aria-hidden="true" size={24} strokeWidth={1.9} />
+      </span>
+      <span aria-hidden="true" className="marketing-feature-card__signal">
+        {Array.from({ length: 6 }, (_, index) => (
+          <i key={index} />
+        ))}
       </span>
       <h3>{title}</h3>
       <p>{description}</p>
@@ -126,7 +142,12 @@ interface DisclosureProps {
 
 export function Disclosure({ children, tone = "info" }: DisclosureProps) {
   return (
-    <div className="marketing-disclosure" data-tone={tone} role="note">
+    <div
+      className="marketing-disclosure"
+      data-motion="note"
+      data-tone={tone}
+      role="note"
+    >
       {children}
     </div>
   );
@@ -149,7 +170,11 @@ export function CtaBand({
 }: CtaBandProps) {
   return (
     <section className="marketing-cta-band">
-      <div className="marketing-container marketing-cta-band__inner">
+      <div
+        className="marketing-container marketing-cta-band__inner"
+        data-motion="cta"
+        data-motion-loop
+      >
         <div>
           {eyebrow ? <p className="marketing-eyebrow">{eyebrow}</p> : null}
           <h2>{title}</h2>
