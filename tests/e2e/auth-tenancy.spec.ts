@@ -207,6 +207,47 @@ test("hotel registration uses one chosen contact and a short recoverable flow", 
   await expectNoBlockingAxeViolations(page);
 });
 
+test("registration keeps both primary steps visible on common laptop screens", async ({
+  page,
+}) => {
+  for (const viewport of [
+    { height: 900, width: 1440 },
+    { height: 768, width: 1366 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto(`${marketingOrigin}/register`);
+
+    const continueButton = page.getByRole("button", {
+      name: "Continue securely",
+    });
+    const continueBox = await continueButton.boundingBox();
+    expect(continueBox).not.toBeNull();
+    expect(
+      (continueBox?.y ?? 0) + (continueBox?.height ?? 0),
+      `${viewport.width}x${viewport.height} details action is below the fold`,
+    ).toBeLessThanOrEqual(viewport.height);
+
+    await page
+      .getByLabel("Hotel or organization name")
+      .fill("Janhvi Residency");
+    await page.getByLabel("Work email address").fill("owner@example.test");
+    await continueButton.click();
+
+    const createButton = page.getByRole("button", { name: "Create account" });
+    const createBox = await createButton.boundingBox();
+    const backBox = await page
+      .getByRole("button", { name: "Back", exact: true })
+      .boundingBox();
+    expect(createBox).not.toBeNull();
+    expect(backBox).not.toBeNull();
+    expect(
+      (createBox?.y ?? 0) + (createBox?.height ?? 0),
+      `${viewport.width}x${viewport.height} account action is below the fold`,
+    ).toBeLessThanOrEqual(viewport.height);
+    expect(backBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+});
+
 test("hotel sign-in is labelled, keyboard usable, CSRF protected, and prevents duplicate submission", async ({
   page,
 }) => {
@@ -288,6 +329,10 @@ test("hotel MFA continuation never renders or stores the challenge token", async
   await expect(
     page.getByText("Complete verification", { exact: true }),
   ).toBeVisible();
+  await expect(page.getByText(/authenticator or recovery code/i)).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Use another account" }),
+  ).toBeVisible();
   await page.getByLabel("Verification code").fill("123456");
   await page.getByRole("button", { name: "Verify and continue" }).click();
   await expect(page).toHaveURL(`${hotelOrigin}/overview`);
@@ -316,6 +361,13 @@ test("password recovery is generic and reset tokens are not rendered or stored",
       "If an account matches those details, password reset instructions will be sent shortly.",
     ),
   ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Return to sign in" }),
+  ).toHaveAttribute("href", "/login");
+  await expect(
+    page.getByRole("button", { name: "Use another email or phone" }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Email address or phone number")).toHaveCount(0);
 
   const resetToken = "secret-reset-token-that-must-not-render";
   const documentRequests: string[] = [];

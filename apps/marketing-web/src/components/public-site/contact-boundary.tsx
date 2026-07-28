@@ -19,7 +19,11 @@ export function ContactBoundary() {
           separate so you can share only the minimum relevant business context.
         </p>
         <div className="marketing-contact-choices">
-          <Link href="/demo#guided-demo-request">
+          <Link
+            href={
+              enabled ? "/demo#guided-demo-request" : "/demo#interactive-demo"
+            }
+          >
             <FlaskConical aria-hidden="true" size={20} />
             <span>
               <strong>
@@ -33,7 +37,13 @@ export function ContactBoundary() {
             </span>
             <ArrowUpRight aria-hidden="true" size={18} />
           </Link>
-          <Link href="/founding-hotels#founding-hotel-enquiry">
+          <Link
+            href={
+              enabled
+                ? "/founding-hotels#founding-hotel-enquiry"
+                : "/founding-hotels#fit"
+            }
+          >
             <Building2 aria-hidden="true" size={20} />
             <span>
               <strong>

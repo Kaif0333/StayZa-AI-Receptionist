@@ -105,8 +105,32 @@ describe("RegisterForm", () => {
       await screen.findByRole("status", { name: "Account request received" }),
     ).toBeVisible();
     expect(
-      screen.getByRole("link", { name: "Continue to sign in" }),
+      screen.getByRole("link", { name: "I've verified — sign in" }),
     ).toHaveAttribute("href", "/login");
+  });
+
+  it("rejects a phone shape the API cannot canonicalize before asking for a password", async () => {
+    const user = userEvent.setup();
+    render(<RegisterForm />);
+
+    await user.type(
+      screen.getByLabelText(/^Hotel or organization name/),
+      "Janhvi Residency",
+    );
+    await user.click(screen.getByLabelText("Mobile number"));
+    await user.type(
+      screen.getByLabelText(/^Mobile number for verification/),
+      "+91 98765 43210 ext 5",
+    );
+    await user.click(screen.getByRole("button", { name: "Continue securely" }));
+
+    expect(screen.getByText("Step 1 of 2", { exact: true })).toBeVisible();
+    expect(
+      screen.getByLabelText(/^Mobile number for verification/),
+    ).toHaveAccessibleDescription(
+      /Enter a valid mobile number with country code/i,
+    );
+    expect(apiMocks.request).not.toHaveBeenCalled();
   });
 
   it("keeps account details available after a network failure", async () => {

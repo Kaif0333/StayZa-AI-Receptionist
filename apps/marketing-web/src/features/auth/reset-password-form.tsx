@@ -32,7 +32,11 @@ export function ResetPasswordForm() {
     setSuccess(false);
     const form = new FormData(formElement);
     const password = String(form.get("password") ?? "");
-    if (password.length < 15) {
+    if (
+      password.length < 15 ||
+      password.length > 128 ||
+      /[\u0000-\u001f\u007f]/.test(password)
+    ) {
       setFieldErrors({ password: en.auth.passwordHint });
       setMessages([en.auth.passwordHint]);
       return;
@@ -109,6 +113,7 @@ export function ResetPasswordForm() {
         hint={en.auth.passwordHint}
         id="reset-password"
         label={en.auth.passwordLabel}
+        maxLength={128}
         minLength={15}
         name="password"
         required
@@ -120,6 +125,7 @@ export function ResetPasswordForm() {
         hideLabel={en.auth.hidePassword}
         id="reset-password-confirmation"
         label={en.auth.reset.confirmLabel}
+        maxLength={128}
         minLength={15}
         name="confirm_password"
         required

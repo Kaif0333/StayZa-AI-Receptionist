@@ -115,7 +115,12 @@ export function HomeHero() {
             <small>StayZa</small>
             <p>I&apos;ll check the sample property system.</p>
           </div>
-          <div className="marketing-hero-voice">
+          <Link
+            aria-label="Open the synthetic call demo"
+            className="marketing-hero-voice"
+            href="/demo#interactive-demo"
+            prefetch={false}
+          >
             <span className="marketing-hero-voice__icon">
               <CirclePlay aria-hidden="true" size={25} strokeWidth={1.8} />
             </span>
@@ -131,10 +136,10 @@ export function HomeHero() {
             </span>
             <span className="marketing-hero-voice__copy">
               <strong>Synthetic call preview</strong>
-              <small>No live call or recording</small>
+              <small>Open the synthetic demo</small>
             </span>
             <span className="marketing-hero-voice__duration">00:12</span>
-          </div>
+          </Link>
         </div>
 
         <p className="marketing-hero-note">

@@ -12,7 +12,7 @@ export function PublicFooter({
   analyticsEnabled?: boolean;
 }) {
   return (
-    <footer className="marketing-footer">
+    <footer aria-label="StayZa footer" className="marketing-footer">
       <div
         className="marketing-container marketing-footer__grid"
         data-motion="footer"
@@ -29,40 +29,48 @@ export function PublicFooter({
             <span className="marketing-brand__wordmark">StayZa</span>
           </Link>
           <p>
-            A careful AI front-desk platform for modern Indian hospitality,
-            designed to communicate clearly while verified systems and hotel
-            teams remain in control.
+            Careful AI front-desk software for modern Indian hospitality—clear
+            communication, verified systems, and hotel teams in control.
           </p>
           <Link
             className="marketing-footer__demo-link"
             href="/demo"
             prefetch={false}
           >
-            Explore the synthetic demo
+            Explore synthetic demo
             <ArrowUpRight aria-hidden="true" size={16} />
           </Link>
         </div>
 
-        {footerNavigation.map((group) => (
-          <nav aria-label={group.label} data-motion="surface" key={group.label}>
-            <h2>{group.label}</h2>
-            <ul>
-              {group.items.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} prefetch={false}>
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+        {footerNavigation.map((group, groupIndex) => {
+          const headingId = `marketing-footer-group-${groupIndex}`;
+          return (
+            <nav
+              aria-labelledby={headingId}
+              className="marketing-footer__nav"
+              data-motion="surface"
+              key={group.label}
+            >
+              <h2 id={headingId}>{group.label}</h2>
+              <ul>
+                {group.items.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} prefetch={false}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          );
+        })}
       </div>
       <div className="marketing-container marketing-footer__bottom">
-        <p>© 2026 StayZa. Product development in progress.</p>
-        <div>
+        <p>© 2026 StayZa. Product preview in active development.</p>
+        <div className="marketing-footer__disclosure">
           <p>
-            No live provider or production-hotel claim is made by this preview.
+            This preview is not connected to a live provider or production
+            hotel.
           </p>
           <AnalyticsSettingsButton enabled={analyticsEnabled} />
         </div>

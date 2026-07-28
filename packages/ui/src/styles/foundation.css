@@ -435,7 +435,7 @@
   align-items: center;
   gap: 0.4rem;
   width: fit-content;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   border: 0;
   border-radius: 0.7rem;
   background: transparent;
@@ -445,6 +445,70 @@
   font-weight: 740;
   padding: 0.45rem 0.6rem;
   cursor: pointer;
+}
+
+/*
+ * Common 768–900px laptop screens need the primary registration action
+ * visible without shrinking controls. This layout removes whitespace and
+ * places the two short hotel-detail choices side by side while preserving
+ * DOM order, readable type, and 44px targets.
+ */
+@media (min-width: 62.001rem) and (max-height: 57rem) {
+  .stayza-auth-main {
+    gap: 1.25rem;
+    padding-block: 0.5rem;
+  }
+
+  .stayza-auth-story,
+  .stayza-auth-card {
+    padding: 1.25rem;
+  }
+
+  .stayza-auth-story h2 {
+    font-size: clamp(2rem, 3.35vw, 2.7rem);
+  }
+
+  .stayza-auth-story > p:not(.stayza-auth-eyebrow) {
+    margin-top: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .stayza-auth-story ul {
+    gap: 0.55rem;
+    margin-top: 1.2rem;
+  }
+
+  .stayza-auth-card__heading h1 {
+    font-size: clamp(1.85rem, 3.4vw, 2.25rem);
+  }
+
+  .stayza-auth-card__heading > p:last-child {
+    margin-top: 0.5rem;
+    line-height: 1.45;
+  }
+
+  .stayza-auth-form {
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .stayza-auth-step {
+    gap: 0.7rem;
+  }
+
+  .stayza-auth-step[data-step="details"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stayza-auth-step[data-step="details"] > .stayza-auth-step__heading,
+  .stayza-auth-step[data-step="details"] > .stayza-field:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .stayza-auth-card__footer {
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+  }
 }
 
 .stayza-auth-back-button:hover {

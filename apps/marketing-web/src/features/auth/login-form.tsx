@@ -2,6 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
+import { ArrowLeft } from "lucide-react";
 
 import { StayZaApiError } from "@stayza/api-client";
 import { en } from "@stayza/i18n";
@@ -92,6 +93,18 @@ export function LoginForm() {
             pattern="[0-9A-Za-z-]+"
             required
           />
+          <button
+            className="stayza-auth-back-button"
+            onClick={() => {
+              setRequiresMfa(false);
+              setMessages([]);
+              setFieldErrors({});
+            }}
+            type="button"
+          >
+            <ArrowLeft aria-hidden="true" size={17} />
+            {en.auth.signIn.mfaUseAnotherAccount}
+          </button>
         </>
       ) : (
         <>

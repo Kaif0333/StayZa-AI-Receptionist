@@ -75,14 +75,14 @@ html {
 }
 
 .marketing-header[data-home="true"] {
-  --marketing-home-header-start-gap: 2.2rem;
+  --marketing-home-header-start-gap: 0.5rem;
   position: sticky;
-  top: max(0.75rem, env(safe-area-inset-top));
+  top: max(0.5rem, env(safe-area-inset-top));
   left: auto;
   width: min(calc(100% - 9rem), 72rem);
   transform: none;
   margin-block-start: var(--marketing-home-header-start-gap);
-  margin-block-end: clamp(0.85rem, 1.7vw, 1.35rem);
+  margin-block-end: 0.25rem;
   margin-inline: auto;
   -webkit-backdrop-filter: blur(16px) saturate(122%);
 }

@@ -103,6 +103,9 @@ test("public homepage matches the approved product boundary in all themes", asyn
   await expect(
     page.getByRole("link", { name: /Existing customer sign in/i }),
   ).toHaveCount(1);
+  await expect(
+    page.getByRole("link", { name: "Open the synthetic call demo" }),
+  ).toHaveAttribute("href", "/demo#interactive-demo");
 
   const heroLoaded = await page
     .locator('img[src*="stayza-resort-assistant-hero-v5"]')
@@ -330,6 +333,12 @@ test("mobile navigation and privacy-safe contact routing work without overflow",
       name: /Choose the conversation that matches your property/i,
     }),
   ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /Explore the demo/i }),
+  ).toHaveAttribute("href", "/demo#interactive-demo");
+  await expect(
+    page.getByRole("link", { name: /Review Founding Hotel fit/i }),
+  ).toHaveAttribute("href", "/founding-hotels#fit");
   const dimensions = await page.evaluate(() => ({
     clientWidth: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
@@ -345,24 +354,46 @@ test("mobile navigation and privacy-safe contact routing work without overflow",
   }
 });
 
+test("pricing explains the verified commercial path without exposing checkout", async ({
+  page,
+}) => {
+  await page.goto(`${origin}/pricing`);
+  await expect(
+    page.getByRole("heading", {
+      name: "A simple commercial path without payment surprises",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "1. Review fit" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "2. Receive a versioned offer" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "3. Use a verified channel" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "4. Activate only after verification",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Guest room payments remain separate/i),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: /pay|checkout|buy/i }),
+  ).toHaveCount(0);
+  await expectNoBlockingAccessibilityViolations(page);
+});
+
 test("homepage navigation stays sticky without covering the hero on desktop or mobile", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 
   for (const viewport of [
-    {
-      width: 1440,
-      height: 900,
-      initialHeaderTop: 35.1875,
-      stickyTop: 12,
-    },
-    {
-      width: 390,
-      height: 844,
-      initialHeaderTop: 15.1875,
-      stickyTop: 8,
-    },
+    { width: 1440, height: 900, stickyTop: 8 },
+    { width: 1366, height: 768, stickyTop: 8 },
   ]) {
     await page.setViewportSize(viewport);
     await page.goto(origin);
@@ -372,13 +403,25 @@ test("homepage navigation stays sticky without covering the hero on desktop or m
     const heroBefore = await hero.boundingBox();
     expect(before).not.toBeNull();
     expect(heroBefore).not.toBeNull();
+    const headerBottom = (before?.y ?? 0) + (before?.height ?? 0);
+    const headerToHeroGap = (heroBefore?.y ?? 0) - headerBottom;
     expect(
-      Math.abs((before?.y ?? -1) - viewport.initialHeaderTop),
-    ).toBeLessThanOrEqual(1.5);
-    expect(
-      (before?.y ?? 0) + (before?.height ?? 0),
+      headerToHeroGap,
       `${viewport.width}px header overlaps the hero`,
-    ).toBeLessThanOrEqual(heroBefore?.y ?? 0);
+    ).toBeGreaterThanOrEqual(-0.5);
+    expect(
+      headerToHeroGap,
+      `${viewport.width}px header-to-hero gap is too large`,
+    ).toBeLessThanOrEqual(8);
+    expect(
+      (heroBefore?.y ?? 0) + (heroBefore?.height ?? 0),
+      `${viewport.width}px hero does not fit in the initial viewport`,
+    ).toBeLessThanOrEqual(viewport.height + 1);
+    expect(heroBefore?.width ?? 0).toBeGreaterThanOrEqual(1278);
+    expect((heroBefore?.width ?? 0) / (heroBefore?.height ?? 1)).toBeCloseTo(
+      1.86,
+      2,
+    );
 
     await page.evaluate(() => window.scrollTo(0, 900));
     await expect(header).toHaveAttribute("data-scrolled", "true");
@@ -394,16 +437,26 @@ test("homepage navigation stays sticky without covering the hero on desktop or m
     expect(after?.y ?? -1).toBeGreaterThanOrEqual(0);
     expect(after?.y ?? Infinity).toBeLessThanOrEqual(viewport.stickyTop + 1);
 
-    if (viewport.width > 1000) {
-      await expect(
-        header.getByRole("link", { name: "Explore demo" }),
-      ).toBeVisible();
-    } else {
-      await expect(
-        header.getByRole("button", { name: "Open navigation" }),
-      ).toBeVisible();
-    }
+    await expect(
+      header.getByRole("link", { name: "Explore demo" }),
+    ).toBeVisible();
   }
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin);
+  const mobileHeader = page.locator(".marketing-header");
+  const mobileHero = page.locator(".marketing-home-hero__frame");
+  const mobileHeaderBefore = await mobileHeader.boundingBox();
+  const mobileHeroBefore = await mobileHero.boundingBox();
+  expect(mobileHeaderBefore).not.toBeNull();
+  expect(mobileHeroBefore).not.toBeNull();
+  expect(
+    (mobileHeaderBefore?.y ?? 0) + (mobileHeaderBefore?.height ?? 0),
+    "390px header overlaps the intentionally scrollable mobile hero",
+  ).toBeLessThanOrEqual(mobileHeroBefore?.y ?? 0);
+  await expect(
+    mobileHeader.getByRole("button", { name: "Open navigation" }),
+  ).toBeVisible();
 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(`${origin}/product`);
@@ -636,27 +689,142 @@ test("compact route visuals keep every scene above its disclosure", async ({
   }
 });
 
-test("mobile footer controls meet the minimum target size", async ({
+test("footer remains semantic, aligned, and operable across breakpoints", async ({
   page,
 }) => {
-  await page.setViewportSize({ height: 568, width: 320 });
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(origin);
+  const navigationGroups = [
+    "Product",
+    "Solutions",
+    "Programs",
+    "Resources and help",
+    "Trust and legal",
+  ] as const;
 
-  const footerLinks = page.locator(".marketing-footer a");
-  await footerLinks.first().scrollIntoViewIfNeeded();
-  for (let index = 0; index < (await footerLinks.count()); index += 1) {
-    const link = footerLinks.nth(index);
-    const box = await link.boundingBox();
-    expect(box, `footer link ${index} is not rendered`).not.toBeNull();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+
+  for (const viewport of [
+    { columns: 6, height: 900, width: 1440 },
+    { columns: 3, height: 1000, width: 820 },
+    { columns: 2, height: 844, width: 390 },
+    { columns: 1, height: 568, width: 320 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto(origin);
+
+    const footer = page.getByRole("contentinfo", { name: "StayZa footer" });
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer).toBeVisible();
+    await footer.evaluate((element) =>
+      window.scrollTo({ left: 0, top: (element as HTMLElement).offsetTop }),
+    );
+    const stickyClearance = await page.evaluate(() => {
+      const header = document
+        .querySelector(".marketing-header")
+        ?.getBoundingClientRect();
+      const brand = document
+        .querySelector(".marketing-footer__brand")
+        ?.getBoundingClientRect();
+      return {
+        brandTop: brand?.top ?? 0,
+        headerBottom: header?.bottom ?? 0,
+      };
+    });
     expect(
-      box?.width ?? 0,
-      `footer link ${index} target width`,
-    ).toBeGreaterThanOrEqual(44);
-    expect(
-      box?.height ?? 0,
-      `footer link ${index} target height`,
-    ).toBeGreaterThanOrEqual(44);
+      stickyClearance.brandTop,
+      `${viewport.width}px sticky header overlaps the footer brand`,
+    ).toBeGreaterThanOrEqual(stickyClearance.headerBottom);
+
+    for (const group of navigationGroups) {
+      const navigation = footer.getByRole("navigation", {
+        name: group,
+        exact: true,
+      });
+      await expect(navigation).toBeVisible();
+      await expect(navigation.locator("h2")).toHaveCSS(
+        "text-transform",
+        "none",
+      );
+    }
+
+    const layout = await footer.evaluate((element) => {
+      const footerBox = element.getBoundingClientRect();
+      const grid = element.querySelector<HTMLElement>(
+        ".marketing-footer__grid",
+      );
+      const copyright = element.querySelector<HTMLElement>(
+        ".marketing-footer__bottom > p",
+      );
+      const disclosure = element.querySelector<HTMLElement>(
+        ".marketing-footer__disclosure",
+      );
+      const controls = Array.from(
+        element.querySelectorAll<HTMLElement>("a, button"),
+      ).map((control) => {
+        const box = control.getBoundingClientRect();
+        return {
+          bottom: box.bottom,
+          height: box.height,
+          left: box.left,
+          right: box.right,
+          width: box.width,
+        };
+      });
+      const contentBoxes = Array.from(
+        element.querySelectorAll<HTMLElement>(
+          ".marketing-footer__grid > *, .marketing-footer__bottom > *",
+        ),
+      ).map((item) => {
+        const box = item.getBoundingClientRect();
+        return { left: box.left, right: box.right };
+      });
+      const copyrightBox = copyright?.getBoundingClientRect();
+      const disclosureBox = disclosure?.getBoundingClientRect();
+      const bottomItemsOverlap =
+        copyrightBox && disclosureBox
+          ? copyrightBox.left < disclosureBox.right &&
+            copyrightBox.right > disclosureBox.left &&
+            copyrightBox.top < disclosureBox.bottom &&
+            copyrightBox.bottom > disclosureBox.top
+          : true;
+
+      return {
+        bottomItemsOverlap,
+        columns: getComputedStyle(grid!).gridTemplateColumns.split(" ").length,
+        contentInsideFooter: contentBoxes.every(
+          (box) =>
+            box.left >= footerBox.left - 1 && box.right <= footerBox.right + 1,
+        ),
+        controls,
+        horizontalOverflow:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      };
+    });
+
+    expect(layout.columns, `${viewport.width}px footer columns`).toBe(
+      viewport.columns,
+    );
+    expect(layout.contentInsideFooter).toBe(true);
+    expect(layout.bottomItemsOverlap).toBe(false);
+    expect(layout.horizontalOverflow).toBe(0);
+
+    if (viewport.width <= 390) {
+      for (const [index, control] of layout.controls.entries()) {
+        expect(
+          control.width,
+          `${viewport.width}px footer control ${index} width`,
+        ).toBeGreaterThanOrEqual(44);
+        expect(
+          control.height,
+          `${viewport.width}px footer control ${index} height`,
+        ).toBeGreaterThanOrEqual(44);
+      }
+    }
+
+    await expect(
+      footer.getByText("© 2026 StayZa.", { exact: false }),
+    ).toBeVisible();
+    await expectNoBlockingAccessibilityViolations(page);
   }
 });
 

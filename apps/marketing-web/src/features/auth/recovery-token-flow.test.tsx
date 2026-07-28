@@ -3,6 +3,8 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { StayZaApiError } from "@stayza/api-client";
+
 import { ResetPasswordForm } from "./reset-password-form";
 import { VerifyAccount } from "./verify-account";
 
@@ -95,6 +97,158 @@ describe("sensitive recovery links", () => {
       await screen.findByRole("link", { name: "Continue to sign in" }),
     ).toHaveAttribute("href", "/login");
     expect(window.location.pathname).toBe("/verify");
+  });
+
+  it("keeps a scrubbed verification token only in memory for a retryable network failure", async () => {
+    const user = userEvent.setup();
+    const token = "retryable-network-token-that-must-not-persist";
+    window.history.replaceState(
+      {
+        as: `/verify?source=email#token=${token}`,
+        nested: { token },
+      },
+      "",
+      `/verify?source=email#token=${token}`,
+    );
+    apiMocks.request
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValueOnce({
+        data: { status: "verified" },
+        requestId: "request-id",
+        status: 200,
+        traceId: "trace-id",
+      });
+
+    render(
+      <StrictMode>
+        <VerifyAccount />
+      </StrictMode>,
+    );
+
+    const retry = await screen.findByRole("button", {
+      name: "Try verification again",
+    });
+    expect(apiMocks.request).toHaveBeenNthCalledWith(
+      1,
+      "verify_api_v1_auth_verify_post",
+      { body: { token } },
+    );
+    expect(window.location.href).not.toContain(token);
+    expect(JSON.stringify(window.history.state)).not.toContain(token);
+    expect(document.body.textContent).not.toContain(token);
+    expect(browserStorage()).not.toContain(token);
+
+    await user.click(retry);
+
+    await waitFor(() => expect(apiMocks.request).toHaveBeenCalledTimes(2));
+    expect(apiMocks.request).toHaveBeenNthCalledWith(
+      2,
+      "verify_api_v1_auth_verify_post",
+      { body: { token } },
+    );
+    expect(
+      await screen.findByRole("link", { name: "Continue to sign in" }),
+    ).toHaveAttribute("href", "/login");
+    expect(
+      screen.queryByRole("button", { name: "Try verification again" }),
+    ).not.toBeInTheDocument();
+    expect(window.location.href).not.toContain(token);
+    expect(JSON.stringify(window.history.state)).not.toContain(token);
+    expect(document.body.textContent).not.toContain(token);
+    expect(browserStorage()).not.toContain(token);
+  });
+
+  it("allows retrying a verification failure returned with a server status", async () => {
+    const user = userEvent.setup();
+    const token = "retryable-server-token-that-must-not-persist";
+    window.history.replaceState(
+      null,
+      "",
+      `/verify?source=email#token=${token}`,
+    );
+    apiMocks.request
+      .mockRejectedValueOnce(
+        new StayZaApiError(
+          {
+            code: "INTERNAL_ERROR",
+            field_errors: [],
+            message: "Verification is temporarily unavailable.",
+            retryable: false,
+            support_reference: "safe-reference",
+          },
+          {
+            requestId: "request-id",
+            status: 503,
+            traceId: "trace-id",
+          },
+        ),
+      )
+      .mockResolvedValueOnce({
+        data: { status: "verified" },
+        requestId: "retry-request-id",
+        status: 200,
+        traceId: "retry-trace-id",
+      });
+
+    render(<VerifyAccount />);
+
+    const retry = await screen.findByRole("button", {
+      name: "Try verification again",
+    });
+    expect(document.body.textContent).not.toContain(token);
+    expect(browserStorage()).not.toContain(token);
+
+    await user.click(retry);
+
+    await waitFor(() => expect(apiMocks.request).toHaveBeenCalledTimes(2));
+    expect(apiMocks.request).toHaveBeenLastCalledWith(
+      "verify_api_v1_auth_verify_post",
+      { body: { token } },
+    );
+    expect(
+      await screen.findByRole("link", { name: "Continue to sign in" }),
+    ).toBeVisible();
+  });
+
+  it("does not retain or offer a retry for an invalid verification token", async () => {
+    const token = "terminal-invalid-token-that-must-not-persist";
+    window.history.replaceState(
+      { nested: [token] },
+      "",
+      `/verify?source=email#token=${token}`,
+    );
+    apiMocks.request.mockRejectedValueOnce(
+      new StayZaApiError(
+        {
+          code: "AUTH_VERIFICATION_INVALID",
+          field_errors: [],
+          message: "This verification link is invalid or expired.",
+          retryable: false,
+          support_reference: "",
+        },
+        {
+          requestId: "request-id",
+          status: 400,
+          traceId: "trace-id",
+        },
+      ),
+    );
+
+    render(<VerifyAccount />);
+
+    expect(
+      await screen.findByText("The link could not be completed."),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("button", { name: "Try verification again" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Continue to sign in" }),
+    ).toHaveAttribute("href", "/login");
+    expect(window.location.href).not.toContain(token);
+    expect(JSON.stringify(window.history.state)).not.toContain(token);
+    expect(document.body.textContent).not.toContain(token);
+    expect(browserStorage()).not.toContain(token);
   });
 
   it("scrubs a reset token, submits it once, and offers a direct sign-in action after success", async () => {

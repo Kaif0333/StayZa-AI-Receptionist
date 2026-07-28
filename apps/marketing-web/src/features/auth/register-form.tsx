@@ -31,6 +31,33 @@ type ContactMethod = "email" | "phone";
 type RegistrationStep = "details" | "security";
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const e164Pattern = /^\+[1-9][0-9]{7,14}$/;
+const controlCharacterPattern = /[\u0000-\u001f\u007f]/;
+
+function isValidPhoneInput(value: string): boolean {
+  let compact = value.trim().replace(/[ .()-]/g, "");
+  if (compact.startsWith("00")) compact = `+${compact.slice(2)}`;
+  else if (
+    compact.startsWith("0") &&
+    compact.length === 11 &&
+    /^\d+$/.test(compact.slice(1))
+  ) {
+    compact = `+91${compact.slice(1)}`;
+  } else if (compact.length === 10 && /^[6-9]\d{9}$/.test(compact)) {
+    compact = `+91${compact}`;
+  } else if (compact.length === 12 && /^91\d{10}$/.test(compact)) {
+    compact = `+${compact}`;
+  }
+  return e164Pattern.test(compact);
+}
+
+function isValidNewPassword(value: string): boolean {
+  return (
+    value.length >= 15 &&
+    value.length <= 128 &&
+    !controlCharacterPattern.test(value)
+  );
+}
 
 export function RegisterForm() {
   const hydrated = useHydrated();
@@ -74,7 +101,6 @@ export function RegisterForm() {
     const nextMessages: string[] = [];
     const normalizedOrganization = organizationName.trim();
     const normalizedEmail = email.trim();
-    const phoneDigits = phone.replace(/\D/g, "");
 
     if (normalizedOrganization.length < 2) {
       nextErrors.organization_name = en.auth.register.organizationRequired;
@@ -91,7 +117,7 @@ export function RegisterForm() {
     } else if (phone.trim() === "") {
       nextErrors.phone = en.auth.register.phoneRequired;
       nextMessages.push(en.auth.register.phoneRequired);
-    } else if (phoneDigits.length < 8 || phoneDigits.length > 15) {
+    } else if (!isValidPhoneInput(phone)) {
       nextErrors.phone = en.auth.register.phoneInvalid;
       nextMessages.push(en.auth.register.phoneInvalid);
     }
@@ -114,7 +140,7 @@ export function RegisterForm() {
       return;
     }
 
-    if (password.length < 15) {
+    if (!isValidNewPassword(password)) {
       setFieldErrors({ password: en.auth.passwordHint });
       setMessages([en.auth.passwordHint]);
       return;
@@ -363,6 +389,7 @@ export function RegisterForm() {
             hint={en.auth.passwordHint}
             id="register-password"
             label={en.auth.register.passwordLabel}
+            maxLength={128}
             minLength={15}
             name="password"
             onChange={(event) => setPassword(event.currentTarget.value)}

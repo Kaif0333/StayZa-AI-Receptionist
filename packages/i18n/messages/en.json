@@ -39,9 +39,9 @@
     "identifierLabel": "Email address or phone number",
     "identifierHint": "Use the verified email address or phone number linked to your StayZa account.",
     "passwordLabel": "Password",
-    "passwordHint": "Use at least 15 characters.",
+    "passwordHint": "Use 15 to 128 characters with no control characters.",
     "verificationCodeLabel": "Verification code",
-    "verificationCodeHint": "Enter the code from your authenticator app.",
+    "verificationCodeHint": "Enter an authenticator code or one unused recovery code.",
     "supportReference": "Support reference",
     "signIn": {
       "title": "Sign in to your hotel workspace",
@@ -52,7 +52,8 @@
       "registerPrompt": "New to StayZa?",
       "registerLink": "Create a hotel account",
       "mfaTitle": "Complete verification",
-      "mfaDescription": "Your password was accepted. Enter your verification code to continue.",
+      "mfaDescription": "Your password was accepted. Enter an authenticator or recovery code to continue.",
+      "mfaUseAnotherAccount": "Use another account",
       "verify": "Verify and continue",
       "verifying": "Verifying…",
       "expired": "Your session ended. Sign in again to continue safely."
@@ -93,7 +94,7 @@
       "success": "If the details can be accepted, verification instructions will be sent to the contact you provided.",
       "successTitle": "Account request received",
       "successNext": "Open the latest verification message, verify your contact, then return to sign in.",
-      "continueToSignIn": "Continue to sign in",
+      "continueToSignIn": "I've verified — sign in",
       "resendHint": "Did not receive it? Request one new verification message, then use only the latest message.",
       "resend": "Send a new verification message",
       "resendPending": "Requesting a new message\u2026",
@@ -107,6 +108,8 @@
       "submit": "Send reset instructions",
       "pending": "Sending instructions…",
       "success": "If an account matches those details, password reset instructions will be sent shortly.",
+      "successSignIn": "Return to sign in",
+      "successRetry": "Use another email or phone",
       "back": "Back to sign in"
     },
     "reset": {

@@ -5,7 +5,7 @@
   "last_verified": "2026-07-28",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 734,
+  "file_count_excluding_manifest": 735,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -665,13 +665,13 @@
     },
     {
       "path": "apps/marketing-web/src/app/get-started/page.tsx",
-      "size_bytes": 3239,
-      "sha256": "2ba4e3e2756ab7af4099c02244d47f59d6ce4a13c74dee5febcaec00a1079c65"
+      "size_bytes": 3834,
+      "sha256": "03c1e83d58146f7a9dd273c570500633c04d491c6e2524e229c35b4bf778e89d"
     },
     {
       "path": "apps/marketing-web/src/app/globals.css",
-      "size_bytes": 61093,
-      "sha256": "05fd0c55e5a0fa353403116f0e8b4c55b2761d09d59473201ecdaff0e08381d7"
+      "size_bytes": 62525,
+      "sha256": "e56a6ca118bb3f15ff078b12cea98dcb506f474e4feae164dc334b1e1caf0f56"
     },
     {
       "path": "apps/marketing-web/src/app/help/page.tsx",
@@ -695,8 +695,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/motion.css",
-      "size_bytes": 72704,
-      "sha256": "3ab5b0a6127ae01ac65ad974114e8f9ce9491edc988d93c83888fe6e2810cf88"
+      "size_bytes": 72680,
+      "sha256": "636005e2a5f42b14f264c1fc991963f3dc907df499d02709637051816c439204"
     },
     {
       "path": "apps/marketing-web/src/app/not-found.tsx",
@@ -715,8 +715,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/pricing/page.tsx",
-      "size_bytes": 9023,
-      "sha256": "8f7880fde61d8ae61beb71fccefaa48db55eae2576cb65296d94d5b4fedf92c5"
+      "size_bytes": 11620,
+      "sha256": "03aa3748c852f6bf3bc954559c81f3b9247e0218f9a80e3f39a0aa4c5d581632"
     },
     {
       "path": "apps/marketing-web/src/app/privacy/page.tsx",
@@ -780,8 +780,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/vision-board.css",
-      "size_bytes": 38364,
-      "sha256": "81a1300957f5a922d316eb21f589c1dab2f83f3569c9a36f3c8cfc0556df1f5a"
+      "size_bytes": 38714,
+      "sha256": "30754c566080de2dd7b69bd2ab01bb9c383e74bc0b2650501cc6c3e5ddbb821f"
     },
     {
       "path": "apps/marketing-web/src/components/home/guest-journey-preview.tsx",
@@ -790,8 +790,8 @@
     },
     {
       "path": "apps/marketing-web/src/components/home/hero.tsx",
-      "size_bytes": 5093,
-      "sha256": "44122a2730770c617d193d381de7c138ce729c6e0c8b6730299a19900cce4fb7"
+      "size_bytes": 5241,
+      "sha256": "fa4cc1ae6f4b5c07fc1aacd199cf0744150f4c8ee5db550c8aac93d55c65f031"
     },
     {
       "path": "apps/marketing-web/src/components/home/product-console-preview.tsx",
@@ -800,13 +800,13 @@
     },
     {
       "path": "apps/marketing-web/src/components/public-site/contact-boundary.tsx",
-      "size_bytes": 2914,
-      "sha256": "b808bc450469e7447e35c37db5738c8eacd11fa698526eda184a9ebdda041cce"
+      "size_bytes": 3124,
+      "sha256": "a8ed775ed0724f834daf4362002a6c57da14ef377489b98a2122c95689ed284e"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/footer.tsx",
-      "size_bytes": 2324,
-      "sha256": "8d8877bbfbf06016957f2ab64e5bf1f423ff2a9c5a118c7562e66900fa3465b4"
+      "size_bytes": 2629,
+      "sha256": "26b2be82bf26edc3207aa8b66ca4147fac7607b319b19ea19839f019cbfe55e8"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/header.test.tsx",
@@ -884,9 +884,14 @@
       "sha256": "9166f1c66484c66c4822113de10f7a8cd97947c2cd6b3f29a5638ed822561cc9"
     },
     {
+      "path": "apps/marketing-web/src/features/auth/api.test.ts",
+      "size_bytes": 4176,
+      "sha256": "7c4610e6a4ea13704f95ecec9a71db6bfdf604529c25f66e3b8da2b9b712e36d"
+    },
+    {
       "path": "apps/marketing-web/src/features/auth/api.ts",
-      "size_bytes": 1567,
-      "sha256": "fe2f919a5f5a6a666fa16272969f5f51c94f62df51db85c248a7b6d797cae1f2"
+      "size_bytes": 5740,
+      "sha256": "89c4f561ec9bb3a1226651caeccf6d93bc39fcb9bc895d33faaa6270886ffc92"
     },
     {
       "path": "apps/marketing-web/src/features/auth/auth-surface.tsx",
@@ -895,33 +900,33 @@
     },
     {
       "path": "apps/marketing-web/src/features/auth/forgot-password-form.tsx",
-      "size_bytes": 2006,
-      "sha256": "cf6e082540b3213ec2f1aa721a6b52d708227ed32c0c9edb50414a3e3b233e2f"
+      "size_bytes": 2372,
+      "sha256": "0c5b693508e908c2f10f1c6458f86048bb6a27dbbb005ce9ff182d6048e56206"
     },
     {
       "path": "apps/marketing-web/src/features/auth/login-form.tsx",
-      "size_bytes": 3893,
-      "sha256": "38f34f182be7a737a39fbecfe9c15bf93c9f5ff33075f026078d1128f4cb3102"
+      "size_bytes": 4310,
+      "sha256": "d94b8542fe10ed8222d82c5c5d1dcb38af0583e1ffdeaba59cb8149e4e58fd57"
     },
     {
       "path": "apps/marketing-web/src/features/auth/recovery-token-flow.test.tsx",
-      "size_bytes": 6545,
-      "sha256": "065784df01e23b6ac4a4ca3de006248ebb7c1ff866ecc084a62bac445c3d30ee"
+      "size_bytes": 11357,
+      "sha256": "0dc9c46b726a612fd361b9f9616056f9030cf5bf119be7eee91d615e7ca260ca"
     },
     {
       "path": "apps/marketing-web/src/features/auth/register-form.test.tsx",
-      "size_bytes": 7633,
-      "sha256": "0382b436da0be5ffaeecc4b4b424ad65f3fe7fbf65963765f6a3a4dc84b7bbc8"
+      "size_bytes": 8498,
+      "sha256": "dd6f0a5090ed3c409e9ea4d1aa6f97b3d9c5ef6cbc4c15aeb79a0ee19b72803a"
     },
     {
       "path": "apps/marketing-web/src/features/auth/register-form.tsx",
-      "size_bytes": 12852,
-      "sha256": "0f000b7713f795a1e0654b2d406ca0a51d7f7a303c9ed586e1daef7d766e8777"
+      "size_bytes": 13650,
+      "sha256": "5479625d1b98c2f4f208cdc62df0d0035618ec3cc0cb34873f7c070f49c54078"
     },
     {
       "path": "apps/marketing-web/src/features/auth/reset-password-form.tsx",
-      "size_bytes": 3694,
-      "sha256": "f55b58b28d7d441683c7a2e5f6b70a32c39aa81a7bed365dd06c2bf665cc8d50"
+      "size_bytes": 3833,
+      "sha256": "f34e01dcb24bc608c291f9e2bfbf29deb104f3c3fda3801026008ae7e9b125e3"
     },
     {
       "path": "apps/marketing-web/src/features/auth/use-sensitive-url-token.ts",
@@ -930,8 +935,8 @@
     },
     {
       "path": "apps/marketing-web/src/features/auth/verify-account.tsx",
-      "size_bytes": 1982,
-      "sha256": "49d2fd8c9f3a3f5792a3434e9cc19569a695c505b2a8726c24000db1c21fe721"
+      "size_bytes": 3100,
+      "sha256": "b1ea4273289f0398db00664b548591f225c2c24e2fe93f1b5550ea922364f3c8"
     },
     {
       "path": "apps/marketing-web/src/features/demo/synthetic-call-demo.test.tsx",
@@ -2620,8 +2625,8 @@
     },
     {
       "path": "packages/i18n/messages/en.json",
-      "size_bytes": 10979,
-      "sha256": "19014fd6b4438b089ba5898fece1cd1379c6637ef07020ce7f1c37db907d9db3"
+      "size_bytes": 11183,
+      "sha256": "4689b4bb9254a36a34ce234e3b24abc56e7426e8e9d7f726b0559587fd2d5e62"
     },
     {
       "path": "packages/i18n/package.json",
@@ -2705,8 +2710,8 @@
     },
     {
       "path": "packages/ui/src/styles/foundation.css",
-      "size_bytes": 24793,
-      "sha256": "6dee476899c9d82b2dd9d1b7ed74e51764c013527fb35b9071629eb13fbbd795"
+      "size_bytes": 26177,
+      "sha256": "53cc4f2d5fe84d7a90755abbee197392e63a4ae15878b8d4f6c87887c80b04dd"
     },
     {
       "path": "packages/ui/src/styles/shell.css",
@@ -3615,8 +3620,8 @@
     },
     {
       "path": "tests/e2e/auth-tenancy.spec.ts",
-      "size_bytes": 15828,
-      "sha256": "86617197393a54590be9d3493c032821013d107edd0779ec3c18d10abaa23cbf"
+      "size_bytes": 17783,
+      "sha256": "e099a2f95a916b1f7ee5c5596e7a4f671ec16f2d8057dd4d3d6a3cc93df14f97"
     },
     {
       "path": "tests/e2e/public-conversion-live.spec.ts",
@@ -3625,8 +3630,8 @@
     },
     {
       "path": "tests/e2e/public-marketing.spec.ts",
-      "size_bytes": 22441,
-      "sha256": "823493351224e288d55835d8c3d600b3ac2d45826ab9467ca06aa3a53930f1f3"
+      "size_bytes": 28470,
+      "sha256": "1ca79e2ff176d44cdd670eced1efdbed4bd2ea4f8d5f4deaf19ebb265d49131a"
     },
     {
       "path": "tests/e2e/theme-shells.spec.ts",

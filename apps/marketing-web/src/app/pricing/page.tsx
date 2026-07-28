@@ -1,9 +1,17 @@
 import Link from "next/link";
-import { Check, IndianRupee, ShieldCheck } from "lucide-react";
+import {
+  Check,
+  FileCheck2,
+  IndianRupee,
+  Landmark,
+  MessageSquareText,
+  ShieldCheck,
+} from "lucide-react";
 
 import {
   CtaBand,
   Disclosure,
+  FeatureCard,
   PublicPage,
   SectionHeading,
 } from "../../components/public-site/page-shell";
@@ -147,8 +155,58 @@ export default function PricingPage() {
         </section>
 
         <section
-          aria-labelledby="pilot-pricing-title"
+          aria-labelledby="commercial-path-title"
           className="marketing-section marketing-section--soft"
+        >
+          <div className="marketing-container">
+            <SectionHeading
+              align="center"
+              description="There is no public checkout. Any later fee follows a human-reviewed, traceable path with a clear scope and verified destination."
+              eyebrow="What happens next"
+              id="commercial-path-title"
+              title="A simple commercial path without payment surprises"
+            />
+            <div className="marketing-feature-grid marketing-feature-grid--four">
+              <FeatureCard
+                Icon={MessageSquareText}
+                description="Discuss property fit, intended scope, operating constraints, and the evidence still required."
+                note="Share business context only—never guest or operational data."
+                title="1. Review fit"
+                visualVariant="conversation"
+              />
+              <FeatureCard
+                Icon={FileCheck2}
+                description="Receive a current written offer that identifies plan assumptions, applicable GST, invoice terms, scope, and expiry."
+                note="Published hypotheses are not an invoice or final offer."
+                title="2. Receive a versioned offer"
+                visualVariant="document"
+              />
+              <FeatureCard
+                Icon={Landmark}
+                description="If every gate is approved, use only a verified StayZa-owned bank-transfer, UPI, invoice, or payment-link channel."
+                note="Confirm the beneficiary and written reference before paying."
+                title="3. Use a verified channel"
+                visualVariant="verified-payment"
+              />
+              <FeatureCard
+                Icon={ShieldCheck}
+                description="A named StayZa owner verifies funds and readiness before any account, provider, or pilot activation."
+                note="A screenshot or message alone never confirms payment."
+                title="4. Activate only after verification"
+                visualVariant="safe"
+              />
+            </div>
+            <Disclosure tone="safe">
+              This path is for a future StayZa platform or pilot fee. Guest room
+              payments remain separate and must use the hotel&apos;s own
+              merchant account and approved payment process.
+            </Disclosure>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="pilot-pricing-title"
+          className="marketing-section"
         >
           <div className="marketing-container marketing-safety-grid">
             <div>

@@ -114,7 +114,7 @@
 }
 
 .marketing-home-hero {
-  padding-block: 1.1rem clamp(4rem, 7vw, 6rem);
+  padding-block: 0 clamp(4rem, 7vw, 6rem);
 }
 
 .marketing-home-hero__frame {
@@ -343,7 +343,21 @@
   padding: 0.66rem 0.72rem;
   box-shadow: 0 1rem 2.2rem rgb(8 16 38 / 16%);
   backdrop-filter: blur(18px) saturate(130%);
+  text-decoration: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
   animation: marketing-conversation-float 8s ease-in-out -1.4s infinite;
+}
+
+.marketing-hero-voice:hover {
+  border-color: color-mix(in srgb, var(--primary) 44%, var(--surface));
+  box-shadow: 0 1.15rem 2.5rem rgb(8 16 38 / 21%);
+}
+
+.marketing-hero-voice:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 .marketing-hero-voice__icon {
