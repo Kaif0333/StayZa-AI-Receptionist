@@ -866,7 +866,7 @@ export const claimSafeCopy = {
   heroBody:
     "StayZa is building a hospitality-specific AI Front Desk that can communicate with guests while deterministic services validate room, price, payment, and booking truth and hotel staff control exceptions.",
   primaryAction: {
-    label: "Book a demo",
+    label: "Explore demo",
     href: "/demo",
     description:
       "Explore the synthetic experience or request a guided discussion.",

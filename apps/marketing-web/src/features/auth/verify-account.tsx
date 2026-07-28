@@ -1,28 +1,27 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { en } from "@stayza/i18n";
 import { FoundationState, FormStatus } from "@stayza/ui";
 
 import { authClient, describeAuthFailure } from "./api";
+import { useSensitiveUrlToken } from "./use-sensitive-url-token";
 
 type VerificationState = "error" | "loading" | "success";
 
 export function VerifyAccount() {
-  const token = useSearchParams().get("token");
+  const { clearToken, readToken, status } = useSensitiveUrlToken();
   const started = useRef(false);
-  const [message, setMessage] = useState(
-    token === null ? en.auth.verify.missingToken : en.auth.verify.pending,
-  );
-  const [state, setState] = useState<VerificationState>(
-    token === null ? "error" : "loading",
-  );
+  const [message, setMessage] = useState(en.auth.verify.pending);
+  const [state, setState] = useState<VerificationState>("loading");
 
   useEffect(() => {
-    if (token === null || started.current) return;
+    if (status !== "present" || started.current) return;
     started.current = true;
+    const token = readToken();
+    if (token === null) return;
+
     void authClient
       .request("verify_api_v1_auth_verify_post", { body: { token } })
       .then(() => {
@@ -32,8 +31,20 @@ export function VerifyAccount() {
       .catch((error: unknown) => {
         setMessage(describeAuthFailure(error).messages[0]);
         setState("error");
-      });
-  }, [token]);
+      })
+      .finally(clearToken);
+  }, [clearToken, readToken, status]);
+
+  if (status === "missing") {
+    return (
+      <div className="stayza-auth-form">
+        <FormStatus message={en.auth.verify.missingToken} tone="error" />
+        <a className="stayza-primary-button" href="/login">
+          {en.auth.verify.signIn}
+        </a>
+      </div>
+    );
+  }
 
   return (
     <div className="stayza-auth-form">

@@ -9,7 +9,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { PublicHeader } from "./header";
+import { isCurrentPath, PublicHeader } from "./header";
 
 vi.mock("next/image", () => ({
   default: ({ alt }: { alt: string }) => <span aria-label={alt || undefined} />,
@@ -26,13 +26,23 @@ vi.mock("@stayza/ui/theme/selector", () => ({
 }));
 
 describe("PublicHeader", () => {
+  it("maps supporting pages to an intentional primary navigation group", () => {
+    expect(isCurrentPath("/features", "/product")).toBe(true);
+    expect(isCurrentPath("/demo", "/product")).toBe(true);
+    expect(isCurrentPath("/pilot", "/pricing")).toBe(true);
+    expect(isCurrentPath("/security", "/resources")).toBe(true);
+    expect(isCurrentPath("/contact", "/founding-hotels")).toBe(true);
+    expect(isCurrentPath("/solutions/hotels", "/solutions")).toBe(true);
+    expect(isCurrentPath("/pricing", "/product")).toBe(false);
+  });
+
   it("keeps existing-customer sign in and the demo action visible on desktop", () => {
     render(<PublicHeader />);
 
     expect(
       screen.getByRole("link", { name: "Existing customer sign in" }),
     ).toHaveAttribute("href", "/login");
-    expect(screen.getByRole("link", { name: "Book a demo" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Explore demo" })).toHaveAttribute(
       "href",
       "/demo",
     );

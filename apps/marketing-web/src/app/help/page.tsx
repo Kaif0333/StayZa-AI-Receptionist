@@ -20,6 +20,7 @@ export default function HelpPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="help"
         eyebrow="Choose the right boundary"
         title="Help without sending sensitive information to the wrong place."
         description="Public product education needs no account. Authorised hotel operations belong behind the separate sign-in boundary."

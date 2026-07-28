@@ -1,11 +1,11 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
 import { en } from "@stayza/i18n";
 import {
   FormErrorSummary,
+  FoundationState,
   FormStatus,
   PasswordField,
   SubmitButton,
@@ -13,10 +13,11 @@ import {
 } from "@stayza/ui";
 
 import { authClient, describeAuthFailure } from "./api";
+import { useSensitiveUrlToken } from "./use-sensitive-url-token";
 
 export function ResetPasswordForm() {
   const hydrated = useHydrated();
-  const token = useSearchParams().get("token");
+  const { clearToken, readToken, status } = useSensitiveUrlToken();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [messages, setMessages] = useState<string[]>([]);
   const [pending, setPending] = useState(false);
@@ -24,7 +25,7 @@ export function ResetPasswordForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending || token === null) return;
+    if (pending) return;
     const formElement = event.currentTarget;
     setMessages([]);
     setFieldErrors({});
@@ -42,6 +43,12 @@ export function ResetPasswordForm() {
       return;
     }
 
+    const token = readToken();
+    if (token === null) {
+      setMessages([en.auth.reset.missingToken]);
+      return;
+    }
+
     setPending(true);
     try {
       await authClient.request(
@@ -51,6 +58,7 @@ export function ResetPasswordForm() {
         },
       );
       formElement.reset();
+      clearToken();
       setSuccess(true);
     } catch (error) {
       const failure = describeAuthFailure(error);
@@ -61,7 +69,28 @@ export function ResetPasswordForm() {
     }
   }
 
-  if (token === null) {
+  if (status === "pending") {
+    return (
+      <FoundationState
+        description={en.auth.reset.description}
+        title={en.auth.reset.title}
+        tone="loading"
+      />
+    );
+  }
+
+  if (success) {
+    return (
+      <div className="stayza-auth-form">
+        <FormStatus message={en.auth.reset.success} tone="success" />
+        <a className="stayza-primary-button" href="/login">
+          {en.auth.verify.signIn}
+        </a>
+      </div>
+    );
+  }
+
+  if (status === "missing") {
     return <FormStatus message={en.auth.reset.missingToken} tone="error" />;
   }
 
@@ -73,10 +102,6 @@ export function ResetPasswordForm() {
       onSubmit={handleSubmit}
     >
       <FormErrorSummary errors={messages} title={en.auth.errorTitle} />
-      <FormStatus
-        message={success ? en.auth.reset.success : undefined}
-        tone="success"
-      />
       <PasswordField
         autoComplete="new-password"
         error={fieldErrors.password}

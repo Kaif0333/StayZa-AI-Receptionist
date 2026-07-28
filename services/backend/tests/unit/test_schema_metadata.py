@@ -10,6 +10,8 @@ from stayza.infrastructure.models import Base
 def test_runtime_tables_are_registered_once() -> None:
     expected_tables = {
         "audit_events",
+        "auth_verification_outbox",
+        "auth_verification_resend_commands",
         "business_lead_admin_events",
         "business_lead_submissions",
         "business_leads",
@@ -80,5 +82,53 @@ def test_public_marketing_metrics_are_aggregate_only_and_tenant_isolated() -> No
         "referrer",
         "query_string",
         "form_content",
+    ):
+        assert forbidden not in column_names
+
+
+@pytest.mark.unit
+def test_verification_outbox_contains_only_encrypted_delivery_material() -> None:
+    columns = Base.metadata.tables["auth_verification_outbox"].columns
+    column_names = set(columns.keys())
+    assert {
+        "verification_token_id",
+        "user_id",
+        "organization_id",
+        "identifier_kind",
+        "encrypted_payload",
+        "encryption_key_id",
+        "status",
+    }.issubset(column_names)
+    for forbidden in (
+        "destination",
+        "email",
+        "phone",
+        "token",
+        "raw_token",
+        "provider_response",
+        "error_message",
+    ):
+        assert forbidden not in column_names
+
+
+@pytest.mark.unit
+def test_verification_resend_queue_contains_no_plaintext_identifier_columns() -> None:
+    columns = Base.metadata.tables["auth_verification_resend_commands"].columns
+    column_names = set(columns.keys())
+    assert {
+        "encrypted_payload",
+        "encryption_key_id",
+        "status",
+        "attempt_count",
+        "available_at",
+        "expires_at",
+    }.issubset(column_names)
+    for forbidden in (
+        "identifier",
+        "destination",
+        "email",
+        "phone",
+        "token",
+        "error_message",
     ):
         assert forbidden not in column_names

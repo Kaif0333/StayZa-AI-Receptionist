@@ -54,6 +54,7 @@ export default function GetStartedPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="get-started"
         eyebrow="Choose your next step"
         title="Start at the boundary that matches your need."
         description="StayZa keeps public education, business discovery, and authenticated hotel operations separate so visitors do not have to create an account to understand the product."

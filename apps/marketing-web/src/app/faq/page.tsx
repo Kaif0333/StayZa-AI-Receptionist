@@ -22,6 +22,7 @@ export default function FaqPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="faq"
         eyebrow="Straight answers"
         title="Questions before a hotel conversation."
         description="StayZa is under development. These answers separate the intended product from current public evidence and avoid promises that only a real pilot can prove."

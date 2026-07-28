@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+import asyncio
 import secrets
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from typing import Any
 
 from fastapi import FastAPI
@@ -20,6 +21,16 @@ from stayza.auth.mfa import MfaCipher, RedisMfaChallengeStore, generate_mfa_key_
 from stayza.auth.notifier import AuthNotifier, LocalSimulatorAuthNotifier
 from stayza.auth.passwords import PasswordManager
 from stayza.auth.rate_limit import RedisAuthRateLimiter
+from stayza.auth.verification_delivery import (
+    VerificationDeliveryCipher,
+    VerificationDeliveryProcessor,
+    run_verification_delivery_dispatcher,
+)
+from stayza.auth.verification_resend import (
+    VerificationResendCommandCipher,
+    VerificationResendCommandProcessor,
+    run_verification_resend_command_processor,
+)
 from stayza.common.errors import SafeExceptionBoundaryMiddleware, install_exception_handlers
 from stayza.common.request_context import RequestContextMiddleware
 from stayza.common.security_headers import SecurityHeadersMiddleware
@@ -105,6 +116,31 @@ def create_app(
         key_paths=active.mfa_key_paths,
         active_key_id=active.mfa_active_key_id,
     )
+    verification_delivery_cipher = VerificationDeliveryCipher.from_key_paths(
+        key_paths=active.mfa_key_paths,
+        active_key_id=active.mfa_active_key_id,
+    )
+    verification_delivery_processor = VerificationDeliveryProcessor(
+        session_factory=database_session_factory,
+        cipher=verification_delivery_cipher,
+        notifier=active_notifier,
+        process_inline=active.app_env in {"local", "test"},
+    )
+    verification_resend_command_cipher = VerificationResendCommandCipher.from_key_paths(
+        key_paths=active.mfa_key_paths,
+        active_key_id=active.mfa_active_key_id,
+    )
+    verification_resend_command_processor = VerificationResendCommandProcessor(
+        session_factory=database_session_factory,
+        command_cipher=verification_resend_command_cipher,
+        delivery_cipher=verification_delivery_cipher,
+        delivery_processor=verification_delivery_processor,
+        verification_token_pepper=active.verification_token_pepper.get_secret_value(),
+        verification_token_ttl_seconds=active.verification_token_ttl_seconds,
+        max_attempts=active.verification_resend_command_max_attempts,
+        lease_seconds=active.verification_resend_command_lease_seconds,
+        retention_seconds=active.verification_resend_command_retention_seconds,
+    )
     mfa_challenges = RedisMfaChallengeStore(
         redis_client,
         pepper=active.mfa_challenge_pepper.get_secret_value(),
@@ -151,14 +187,45 @@ def create_app(
         )
 
     @asynccontextmanager
-    async def lifespan(_application: FastAPI) -> AsyncIterator[None]:
+    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        dispatcher_task: asyncio.Task[None] | None = None
+        if not verification_delivery_processor.process_inline:
+            dispatcher_task = asyncio.create_task(
+                run_verification_delivery_dispatcher(
+                    verification_delivery_processor,
+                    poll_interval_seconds=active.verification_delivery_poll_interval_seconds,
+                ),
+                name="stayza-verification-delivery-dispatcher",
+            )
+        resend_command_task = asyncio.create_task(
+            run_verification_resend_command_processor(
+                verification_resend_command_processor,
+                poll_interval_seconds=active.verification_delivery_poll_interval_seconds,
+            ),
+            name="stayza-verification-resend-command-processor",
+        )
+        application.state.verification_delivery_dispatcher_task = dispatcher_task
+        application.state.verification_resend_command_task = resend_command_task
         try:
             yield
         finally:
             try:
-                await redis_client.aclose()
+                resend_command_task.cancel()
+                with suppress(asyncio.CancelledError):
+                    await resend_command_task
+                application.state.verification_resend_command_task = None
             finally:
-                await database_engine.dispose()
+                try:
+                    if dispatcher_task is not None:
+                        dispatcher_task.cancel()
+                        with suppress(asyncio.CancelledError):
+                            await dispatcher_task
+                        application.state.verification_delivery_dispatcher_task = None
+                finally:
+                    try:
+                        await redis_client.aclose()
+                    finally:
+                        await database_engine.dispose()
 
     app = StayZaFastAPI(
         title="StayZa API",
@@ -180,6 +247,12 @@ def create_app(
     app.state.dummy_password_hash = password_manager.hash(secrets.token_urlsafe(32))
     app.state.jwt_service = jwt_service
     app.state.auth_rate_limiter = rate_limiter
+    app.state.verification_delivery_cipher = verification_delivery_cipher
+    app.state.verification_delivery_processor = verification_delivery_processor
+    app.state.verification_delivery_dispatcher_task = None
+    app.state.verification_resend_command_cipher = verification_resend_command_cipher
+    app.state.verification_resend_command_processor = verification_resend_command_processor
+    app.state.verification_resend_command_task = None
     app.state.mfa_cipher = mfa_cipher
     app.state.mfa_challenges = mfa_challenges
     app.state.auth_notifier = active_notifier

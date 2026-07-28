@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import {
   resolveRouteHeroVisualVariant,
@@ -7,19 +7,9 @@ import {
   type RouteHeroVisualVariant,
 } from "./route-hero-visual";
 
-const navigation = vi.hoisted(() => ({ pathname: "/product" }));
-
-vi.mock("next/navigation", () => ({
-  usePathname: () => navigation.pathname,
-}));
-
-afterEach(() => {
-  navigation.pathname = "/product";
-});
-
 describe("RouteHeroVisual", () => {
-  it("infers a semantic product scene from the current route", () => {
-    const { container } = render(<RouteHeroVisual />);
+  it("renders an explicit semantic product scene without client route state", () => {
+    const { container } = render(<RouteHeroVisual variant="product" />);
 
     const scene = screen.getByRole("img", {
       name: /synthetic front desk workspace/i,
@@ -42,17 +32,11 @@ describe("RouteHeroVisual", () => {
   ] satisfies readonly [string, RouteHeroVisualVariant][])(
     "maps %s to the %s visual",
     (pathname, expectedVariant) => {
-      navigation.pathname = pathname;
-      const { container } = render(<RouteHeroVisual />);
-
-      expect(
-        container.querySelector(".marketing-route-visual"),
-      ).toHaveAttribute("data-variant", expectedVariant);
+      expect(resolveRouteHeroVisualVariant(pathname)).toBe(expectedVariant);
     },
   );
 
-  it("lets an explicit variant override the current route", () => {
-    navigation.pathname = "/pricing";
+  it("renders the supplied visual variant", () => {
     const { container } = render(<RouteHeroVisual variant="security" />);
 
     expect(container.querySelector(".marketing-route-visual")).toHaveAttribute(

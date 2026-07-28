@@ -41,6 +41,7 @@ export default function FeaturesPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="features"
         actions={[
           { href: "/demo", label: "See the synthetic journey" },
           {

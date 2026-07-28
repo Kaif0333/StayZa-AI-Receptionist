@@ -29,6 +29,7 @@ export default function PrivacyPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="privacy"
         eyebrow="Public website privacy summary"
         title={privacy.title}
         description={privacy.summary}

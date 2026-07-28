@@ -98,7 +98,7 @@ test("public homepage matches the approved product boundary in all themes", asyn
     page.getByText("Synthetic product preview", { exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: /Book a demo/i }).first(),
+    page.getByRole("link", { name: /Explore demo/i }).first(),
   ).toBeVisible();
   await expect(
     page.getByRole("link", { name: /Existing customer sign in/i }),
@@ -345,7 +345,7 @@ test("mobile navigation and privacy-safe contact routing work without overflow",
   }
 });
 
-test("homepage navigation stays sticky without resizing on desktop or mobile", async ({
+test("homepage navigation stays sticky without covering the hero on desktop or mobile", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -367,14 +367,18 @@ test("homepage navigation stays sticky without resizing on desktop or mobile", a
     await page.setViewportSize(viewport);
     await page.goto(origin);
     const header = page.locator(".marketing-header");
+    const hero = page.locator(".marketing-home-hero__frame");
     const before = await header.boundingBox();
-    const mainBefore = await page.locator("main#main-content").boundingBox();
+    const heroBefore = await hero.boundingBox();
     expect(before).not.toBeNull();
-    expect(mainBefore).not.toBeNull();
+    expect(heroBefore).not.toBeNull();
     expect(
       Math.abs((before?.y ?? -1) - viewport.initialHeaderTop),
     ).toBeLessThanOrEqual(1.5);
-    expect(Math.abs(mainBefore?.y ?? Infinity)).toBeLessThanOrEqual(1);
+    expect(
+      (before?.y ?? 0) + (before?.height ?? 0),
+      `${viewport.width}px header overlaps the hero`,
+    ).toBeLessThanOrEqual(heroBefore?.y ?? 0);
 
     await page.evaluate(() => window.scrollTo(0, 900));
     await expect(header).toHaveAttribute("data-scrolled", "true");
@@ -392,7 +396,7 @@ test("homepage navigation stays sticky without resizing on desktop or mobile", a
 
     if (viewport.width > 1000) {
       await expect(
-        header.getByRole("link", { name: "Book a demo" }),
+        header.getByRole("link", { name: "Explore demo" }),
       ).toBeVisible();
     } else {
       await expect(
@@ -408,6 +412,43 @@ test("homepage navigation stays sticky without resizing on desktop or mobile", a
   const innerBox = await innerHeader.boundingBox();
   expect(innerBox?.y ?? -1).toBeGreaterThanOrEqual(0);
   expect(innerBox?.y ?? Infinity).toBeLessThanOrEqual(1);
+});
+
+test("every public internal link resolves and every fragment target exists", async ({
+  page,
+}) => {
+  const links = new Set<string>();
+
+  for (const route of publicRoutes) {
+    await page.goto(`${origin}${route}`);
+    const routeLinks = await page
+      .locator("a[href]")
+      .evaluateAll((anchors) =>
+        anchors.map((anchor) => (anchor as HTMLAnchorElement).href),
+      );
+    for (const href of routeLinks) {
+      const url = new URL(href);
+      if (url.origin === origin) links.add(url.toString());
+    }
+  }
+
+  for (const href of links) {
+    const url = new URL(href);
+    const response = await page.request.get(
+      `${url.origin}${url.pathname}${url.search}`,
+    );
+    expect(response.status(), href).toBeLessThan(400);
+
+    if (url.hash !== "") {
+      await page.goto(href);
+      await expect(
+        page.locator(
+          `[id=${JSON.stringify(decodeURIComponent(url.hash.slice(1)))}]`,
+        ),
+        `${href} has no matching fragment target`,
+      ).toHaveCount(1);
+    }
+  }
 });
 
 test("normal motion activates only visible ambient scenes and reveals finite surfaces", async ({
@@ -523,6 +564,7 @@ test("compact route visuals keep every scene above its disclosure", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
 
   for (const viewport of [
+    { height: 900, width: 1440 },
     { height: 896, width: 414 },
     { height: 800, width: 320 },
   ]) {
@@ -591,6 +633,30 @@ test("compact route visuals keep every scene above its disclosure", async ({
         dimensions.clientWidth,
       );
     }
+  }
+});
+
+test("mobile footer controls meet the minimum target size", async ({
+  page,
+}) => {
+  await page.setViewportSize({ height: 568, width: 320 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(origin);
+
+  const footerLinks = page.locator(".marketing-footer a");
+  await footerLinks.first().scrollIntoViewIfNeeded();
+  for (let index = 0; index < (await footerLinks.count()); index += 1) {
+    const link = footerLinks.nth(index);
+    const box = await link.boundingBox();
+    expect(box, `footer link ${index} is not rendered`).not.toBeNull();
+    expect(
+      box?.width ?? 0,
+      `footer link ${index} target width`,
+    ).toBeGreaterThanOrEqual(44);
+    expect(
+      box?.height ?? 0,
+      `footer link ${index} target height`,
+    ).toBeGreaterThanOrEqual(44);
   }
 });
 

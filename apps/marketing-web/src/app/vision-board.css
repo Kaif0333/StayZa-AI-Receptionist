@@ -108,8 +108,8 @@
 }
 
 .marketing-theme-control .stayza-theme-option {
-  min-width: 1.95rem;
-  min-height: 1.95rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   border-radius: 0.48rem;
 }
 
@@ -584,7 +584,11 @@
       color-mix(in srgb, var(--primary) 16%, transparent),
       transparent 24rem
     ),
-    var(--marketing-inverse-surface);
+    var(--marketing-footer-surface);
+}
+
+.marketing-footer .marketing-brand {
+  padding-block: 0.25rem;
 }
 
 @keyframes marketing-conversation-float {

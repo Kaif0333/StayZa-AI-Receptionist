@@ -9,7 +9,15 @@ from typing import cast
 from sqlalchemy import or_, select, text, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from stayza.auth.models import MfaMethod, PasswordResetToken, Session, User, VerificationToken
+from stayza.auth.models import (
+    AuthVerificationOutbox,
+    AuthVerificationResendCommand,
+    MfaMethod,
+    PasswordResetToken,
+    Session,
+    User,
+    VerificationToken,
+)
 from stayza.auth.notifier import IdentifierKind
 from stayza.infrastructure.tenant_context import Audience, TenantContext, apply_tenant_context
 from stayza.tenancy.models import Membership, MembershipRole, Organization, Role
@@ -17,8 +25,31 @@ from stayza.tenancy.models import Membership, MembershipRole, Organization, Role
 
 @dataclass(frozen=True, slots=True)
 class NewVerificationToken:
+    token_id: uuid.UUID
+    organization_id: uuid.UUID
     identifier_kind: IdentifierKind
     token_hash: bytes
+    expires_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class NewVerificationDelivery:
+    delivery_id: uuid.UUID
+    verification_token_id: uuid.UUID
+    user_id: uuid.UUID
+    organization_id: uuid.UUID
+    identifier_kind: IdentifierKind
+    encrypted_payload: bytes
+    encryption_key_id: str
+    available_at: datetime
+
+
+@dataclass(frozen=True, slots=True)
+class NewVerificationResendCommand:
+    command_id: uuid.UUID
+    encrypted_payload: bytes
+    encryption_key_id: str
+    available_at: datetime
     expires_at: datetime
 
 
@@ -33,6 +64,15 @@ class RegistrationBootstrap:
     phone_canonical: str | None
     password_hash: str
     tokens: tuple[NewVerificationToken, ...]
+    deliveries: tuple[NewVerificationDelivery, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class PendingVerificationIdentity:
+    user_id: uuid.UUID
+    organization_id: uuid.UUID
+    identifier_kind: IdentifierKind
+    destination: str
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,13 +158,29 @@ class AuthRepository:
         )
         self._session.add_all(
             VerificationToken(
-                id=uuid.uuid4(),
+                id=pending.token_id,
                 user_id=bootstrap.user_id,
+                organization_id=pending.organization_id,
                 identifier_kind=pending.identifier_kind,
                 token_hash=pending.token_hash,
                 expires_at=pending.expires_at,
             )
             for pending in bootstrap.tokens
+        )
+        await self._session.flush()
+        self._session.add_all(
+            AuthVerificationOutbox(
+                id=pending.delivery_id,
+                verification_token_id=pending.verification_token_id,
+                user_id=pending.user_id,
+                organization_id=pending.organization_id,
+                identifier_kind=pending.identifier_kind,
+                encrypted_payload=pending.encrypted_payload,
+                encryption_key_id=pending.encryption_key_id,
+                status="pending",
+                available_at=pending.available_at,
+            )
+            for pending in bootstrap.deliveries
         )
         await self._session.flush()
         await self._append_audit_event(
@@ -139,17 +195,134 @@ class AuthRepository:
             },
         )
 
-    async def user_by_identifier(self, identifier: str) -> User | None:
-        return (
+    async def enqueue_verification_resend_command(
+        self,
+        command: NewVerificationResendCommand,
+    ) -> None:
+        self._session.add(
+            AuthVerificationResendCommand(
+                id=command.command_id,
+                encrypted_payload=command.encrypted_payload,
+                encryption_key_id=command.encryption_key_id,
+                status="pending",
+                available_at=command.available_at,
+                expires_at=command.expires_at,
+            )
+        )
+        await self._session.flush()
+
+    async def user_by_identifier(
+        self,
+        identifier: str,
+        *,
+        for_update: bool = False,
+    ) -> User | None:
+        statement = select(User).where(
+            or_(
+                User.email_canonical == identifier,
+                User.phone_canonical == identifier,
+            )
+        )
+        if for_update:
+            statement = statement.with_for_update()
+        return (await self._session.execute(statement)).scalar_one_or_none()
+
+    async def pending_verification_identity(
+        self,
+        identifier: str,
+    ) -> PendingVerificationIdentity | None:
+        user = await self.user_by_identifier(identifier)
+        if user is None or user.status != "pending_verification":
+            return None
+        if user.email_canonical == identifier:
+            identifier_kind: IdentifierKind = "email"
+            destination = identifier
+        elif user.phone_canonical == identifier:
+            identifier_kind = "phone"
+            destination = identifier
+        else:
+            return None
+        token = (
             await self._session.execute(
-                select(User).where(
-                    or_(
-                        User.email_canonical == identifier,
-                        User.phone_canonical == identifier,
-                    )
+                select(VerificationToken)
+                .where(
+                    VerificationToken.user_id == user.id,
+                    VerificationToken.identifier_kind == identifier_kind,
+                    VerificationToken.consumed_at.is_(None),
                 )
+                .order_by(VerificationToken.created_at.desc(), VerificationToken.id.desc())
+                .with_for_update()
+                .limit(1)
             )
         ).scalar_one_or_none()
+        if token is None:
+            return None
+        locked_user = await self.user_by_id(user.id, for_update=True)
+        if (
+            locked_user is None
+            or locked_user.status != "pending_verification"
+            or (identifier_kind == "email" and locked_user.email_canonical != identifier)
+            or (identifier_kind == "phone" and locked_user.phone_canonical != identifier)
+        ):
+            return None
+        return PendingVerificationIdentity(
+            user_id=locked_user.id,
+            organization_id=token.organization_id,
+            identifier_kind=identifier_kind,
+            destination=destination,
+        )
+
+    async def enqueue_verification_delivery(
+        self,
+        *,
+        identity: PendingVerificationIdentity,
+        token: NewVerificationToken,
+        delivery: NewVerificationDelivery,
+    ) -> None:
+        self._session.add(
+            VerificationToken(
+                id=token.token_id,
+                user_id=identity.user_id,
+                organization_id=token.organization_id,
+                identifier_kind=token.identifier_kind,
+                token_hash=token.token_hash,
+                expires_at=token.expires_at,
+            )
+        )
+        await self._session.flush()
+        self._session.add(
+            AuthVerificationOutbox(
+                id=delivery.delivery_id,
+                verification_token_id=delivery.verification_token_id,
+                user_id=delivery.user_id,
+                organization_id=delivery.organization_id,
+                identifier_kind=delivery.identifier_kind,
+                encrypted_payload=delivery.encrypted_payload,
+                encryption_key_id=delivery.encryption_key_id,
+                status="pending",
+                available_at=delivery.available_at,
+            )
+        )
+        await self._session.flush()
+        await apply_tenant_context(
+            self._session,
+            TenantContext(
+                user_id=identity.user_id,
+                organization_id=identity.organization_id,
+                audience="app",
+            ),
+        )
+        await self._append_audit_event(
+            organization_id=identity.organization_id,
+            actor_id=identity.user_id,
+            action="auth.verification.requeued",
+            resource_type="user",
+            resource_id=identity.user_id,
+            after_state={
+                "status": "pending_verification",
+                "identifier_kind": identity.identifier_kind,
+            },
+        )
 
     async def user_by_id(self, user_id: uuid.UUID, *, for_update: bool = False) -> User | None:
         statement = select(User).where(User.id == user_id)

@@ -75,7 +75,6 @@ html {
 }
 
 .marketing-header[data-home="true"] {
-  --marketing-home-header-block-size: calc(3.9rem + 2px);
   --marketing-home-header-start-gap: 2.2rem;
   position: sticky;
   top: max(0.75rem, env(safe-area-inset-top));
@@ -83,10 +82,7 @@ html {
   width: min(calc(100% - 9rem), 72rem);
   transform: none;
   margin-block-start: var(--marketing-home-header-start-gap);
-  margin-block-end: calc(
-    0px - var(--marketing-home-header-block-size) -
-      var(--marketing-home-header-start-gap)
-  );
+  margin-block-end: clamp(0.85rem, 1.7vw, 1.35rem);
   margin-inline: auto;
   -webkit-backdrop-filter: blur(16px) saturate(122%);
 }
@@ -871,6 +867,7 @@ html[data-motion-ready="true"]
 .marketing-route-visual__canvas {
   position: relative;
   padding: clamp(1rem, 3vw, 1.55rem);
+  padding-bottom: calc(clamp(1rem, 3vw, 1.55rem) + 2.5rem);
 }
 
 .marketing-route-visual__canvas-heading small,
@@ -1210,7 +1207,7 @@ html[data-motion-ready="true"]
 }
 
 .marketing-page-hero__media .marketing-page-hero__aside {
-  margin: -2rem 0 0 clamp(1.5rem, 5vw, 3rem);
+  margin: 0.85rem 0 0 clamp(1.5rem, 5vw, 3rem);
   border-radius: 0.9rem;
   background: color-mix(in srgb, var(--surface) 96%, transparent);
   padding: 0.6rem;
@@ -2751,6 +2748,10 @@ html[data-motion-ready="true"]
     bottom: auto;
     left: auto;
     margin: 0.25rem 1rem 1rem;
+  }
+
+  .marketing-route-visual__canvas {
+    padding-bottom: clamp(1rem, 3vw, 1.55rem);
   }
 
   .marketing-route-visual__tiles {

@@ -21,6 +21,7 @@ export default function SolutionsPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="solutions"
         eyebrow="Property-specific examples"
         title="One careful product model, explained in familiar hotel contexts."
         description="The same authority boundaries apply everywhere: AI communicates, deterministic services validate, verified events establish online payment state, and hotel staff control exceptions."

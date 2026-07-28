@@ -28,6 +28,7 @@ export default function TermsPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="terms"
         eyebrow="Public website terms summary"
         title={terms.title}
         description={terms.summary}

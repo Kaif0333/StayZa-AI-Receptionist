@@ -14,6 +14,7 @@ import {
   frequentlyAskedQuestions,
   pricingPlans,
 } from "../../content/site-content";
+import { getPublicLeadIntakeConfig } from "../../features/leads/lead-intake-config";
 import { createPublicMetadata } from "../../lib/site-metadata";
 
 export const metadata = createPublicMetadata({
@@ -30,6 +31,9 @@ function formatLimit(value: number | null, unit: string) {
 }
 
 export default function PricingPage() {
+  const leadConfig = getPublicLeadIntakeConfig();
+  const conversationAvailable =
+    leadConfig.enabled || leadConfig.contactEmail !== null;
   const pricingQuestions = frequentlyAskedQuestions.filter(
     (item) => item.category === "Pricing" || item.category === "Pilot",
   );
@@ -37,8 +41,14 @@ export default function PricingPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="pricing"
         actions={[
-          { href: "/contact", label: "Request a plan discussion" },
+          {
+            href: "/contact",
+            label: conversationAvailable
+              ? "Request a plan discussion"
+              : "Check discussion availability",
+          },
           {
             href: "/founding-hotels",
             label: "Review pilot fit",
@@ -114,9 +124,15 @@ export default function PricingPage() {
                   </ul>
                   <Link
                     className="marketing-button marketing-button--secondary"
-                    href={plan.callToAction.href}
+                    href={
+                      conversationAvailable
+                        ? plan.callToAction.href
+                        : "/founding-hotels"
+                    }
                   >
-                    {plan.callToAction.label}
+                    {conversationAvailable
+                      ? plan.callToAction.label
+                      : "Review launch fit"}
                   </Link>
                 </article>
               ))}
@@ -195,7 +211,12 @@ export default function PricingPage() {
         <CtaBand
           description="Share only business-fit questions. Do not send guest details, booking data, rates, policies, payment information, identity documents, credentials, or secrets."
           eyebrow="Commercial discovery"
-          primary={{ href: "/contact", label: "Request a plan discussion" }}
+          primary={{
+            href: "/contact",
+            label: conversationAvailable
+              ? "Request a plan discussion"
+              : "Check discussion availability",
+          }}
           secondary={{ href: "/faq", label: "Read all questions" }}
           title="Discuss fit before any commercial commitment"
         />

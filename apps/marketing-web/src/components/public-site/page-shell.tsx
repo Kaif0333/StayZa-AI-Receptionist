@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, type LucideIcon } from "lucide-react";
 
-import { RouteHeroVisual } from "./route-hero-visual";
+import {
+  RouteHeroVisual,
+  type RouteHeroVisualVariant,
+} from "./route-hero-visual";
 
 export interface PageHeroAction {
   href: string;
@@ -17,6 +20,7 @@ interface PublicPageProps {
   actions?: PageHeroAction[];
   aside?: ReactNode;
   children: ReactNode;
+  visualVariant: RouteHeroVisualVariant;
 }
 
 export function PublicPage({
@@ -26,6 +30,7 @@ export function PublicPage({
   actions = [],
   aside,
   children,
+  visualVariant,
 }: PublicPageProps) {
   return (
     <>
@@ -63,7 +68,7 @@ export function PublicPage({
             ) : null}
           </div>
           <div className="marketing-page-hero__media">
-            <RouteHeroVisual />
+            <RouteHeroVisual variant={visualVariant} />
             {aside ? (
               <div className="marketing-page-hero__aside">{aside}</div>
             ) : null}

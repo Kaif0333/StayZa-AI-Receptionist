@@ -76,7 +76,7 @@ export function HomeHero() {
               data-analytics-event="primary_cta"
               href="/demo"
             >
-              Book a demo
+              Explore demo
               <ArrowRight aria-hidden="true" size={17} />
             </Link>
             <Link

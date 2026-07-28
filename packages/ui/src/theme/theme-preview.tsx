@@ -9,9 +9,9 @@ export function ThemePreview() {
       <div className="stayza-preview-header">
         <div>
           <p className="stayza-eyebrow">Semantic interface preview</p>
-          <h2 id="theme-preview-title">
+          <h1 id="theme-preview-title">
             A stable shell across every appearance.
-          </h2>
+          </h1>
           <p className="stayza-description">
             These controls use generated semantic tokens and synthetic local
             data only.

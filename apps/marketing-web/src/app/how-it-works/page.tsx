@@ -29,6 +29,7 @@ export default function HowItWorksPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="workflow"
         actions={[
           { href: "/demo", label: "Step through the demo" },
           {

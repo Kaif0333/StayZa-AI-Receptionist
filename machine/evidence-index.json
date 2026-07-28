@@ -132,7 +132,7 @@
       "id": "EVID-M01-DATA-MODEL",
       "status": "verified",
       "path": "docs/implementation/evidence/milestone-01/auth-tenancy.dbml",
-      "sha256": "4866c052c1f0583e8d5a3284b12e5a07c46c3bb57d4b9a5e2718ee2bebc7f669",
+      "sha256": "88db5899e86d0902f288fd8c31f226c29c4a7790b1a70bb6418bb7d99717fa58",
       "source": "M01 authentication, tenant, membership, support, and audit data model.",
       "verified_at": "2026-07-15",
       "verified_by": "Database and tenancy reviewers",

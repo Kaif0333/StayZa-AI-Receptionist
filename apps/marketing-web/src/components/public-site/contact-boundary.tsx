@@ -1,13 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight, Building2, FlaskConical, Mail } from "lucide-react";
 
-function getPublicContactEmail() {
-  const value = process.env.NEXT_PUBLIC_STAYZA_CONTACT_EMAIL?.trim();
-  return value && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? value : null;
-}
+import { getPublicLeadIntakeConfig } from "../../features/leads/lead-intake-config";
 
 export function ContactBoundary() {
-  const contactEmail = getPublicContactEmail();
+  const { contactEmail, enabled } = getPublicLeadIntakeConfig();
 
   return (
     <div className="marketing-contact-boundary">
@@ -25,16 +22,30 @@ export function ContactBoundary() {
           <Link href="/demo#guided-demo-request">
             <FlaskConical aria-hidden="true" size={20} />
             <span>
-              <strong>Request a guided demo</strong>
-              <small>Discuss the product and your enquiry workflow</small>
+              <strong>
+                {enabled ? "Request a guided demo" : "Explore the demo"}
+              </strong>
+              <small>
+                {enabled
+                  ? "Discuss the product and your enquiry workflow"
+                  : "Walk through the complete synthetic product journey"}
+              </small>
             </span>
             <ArrowUpRight aria-hidden="true" size={18} />
           </Link>
           <Link href="/founding-hotels#founding-hotel-enquiry">
             <Building2 aria-hidden="true" size={20} />
             <span>
-              <strong>Founding Hotel discovery</strong>
-              <small>Review fit before any pilot conversation</small>
+              <strong>
+                {enabled
+                  ? "Founding Hotel discovery"
+                  : "Review Founding Hotel fit"}
+              </strong>
+              <small>
+                {enabled
+                  ? "Review fit before any pilot conversation"
+                  : "Understand the criteria before contacting the team"}
+              </small>
             </span>
             <ArrowUpRight aria-hidden="true" size={18} />
           </Link>

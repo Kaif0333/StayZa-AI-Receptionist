@@ -2,10 +2,10 @@
   "pack": "StayZa Complete Development Documentation Pack",
   "version": "3.1",
   "generated": "2026-07-14",
-  "last_verified": "2026-07-26",
+  "last_verified": "2026-07-28",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 725,
+  "file_count_excluding_manifest": 734,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -150,8 +150,8 @@
     },
     {
       "path": ".env.example",
-      "size_bytes": 3681,
-      "sha256": "7db951a5a77f52563ed1c2225318a29620473ffe538f3d0fc3f675ddaf9980f0"
+      "size_bytes": 3727,
+      "sha256": "78903317be6c5e74a339477f5b5ba06d7449296adfbc24f2a56e2adc09097902"
     },
     {
       "path": ".gitattributes",
@@ -635,23 +635,23 @@
     },
     {
       "path": "apps/marketing-web/src/app/contact/page.tsx",
-      "size_bytes": 3070,
-      "sha256": "896ddb9e72d8a7e31f0d5d691a36dedf4a16c78c1cca990a3564d99631ae530b"
+      "size_bytes": 3102,
+      "sha256": "8164203c48f3445c7ad7f2b5cd32e34a52b433d29919dbf3d8957bf2c9fa8e9e"
     },
     {
       "path": "apps/marketing-web/src/app/demo/page.tsx",
-      "size_bytes": 5721,
-      "sha256": "9f4311404070f1cc162eb4717f06d3c88a4e9dd143caa83b2b60df8e4ab873e2"
+      "size_bytes": 6182,
+      "sha256": "de28b424834e1cf1ecb392546ba907fa44e08540f05332def3ad479955043ed8"
     },
     {
       "path": "apps/marketing-web/src/app/faq/page.tsx",
-      "size_bytes": 2388,
-      "sha256": "11f6ec03bfd6b267dd50bc806c9c3dd18680c130d097cb7dd528baaf0b2e417b"
+      "size_bytes": 2416,
+      "sha256": "19420a9c187b3e78796217798e1de94b7122611aef087b1b93ff43cc140cd262"
     },
     {
       "path": "apps/marketing-web/src/app/features/page.tsx",
-      "size_bytes": 5575,
-      "sha256": "89fc8f64e16fa019621d3be851cacca1b41b95dece59278f18264ced7c48057e"
+      "size_bytes": 5608,
+      "sha256": "e99af221fd2bf31a8f01376abddc371f8db07e234427906f4a98f85dd0251728"
     },
     {
       "path": "apps/marketing-web/src/app/founding-hotels/layout.tsx",
@@ -660,28 +660,28 @@
     },
     {
       "path": "apps/marketing-web/src/app/founding-hotels/page.tsx",
-      "size_bytes": 6871,
-      "sha256": "0001395a62d9f50e40a6718855d45b0564a5aec09a8e519e89d63aa1f3ee5c3f"
+      "size_bytes": 7224,
+      "sha256": "d7b3bf5dd619651c4e67de4199580bb183434fe4f40a9cf7e8105b31716fe3d3"
     },
     {
       "path": "apps/marketing-web/src/app/get-started/page.tsx",
-      "size_bytes": 3203,
-      "sha256": "cbc34fa2ce4123bc3731223b339ee7f757fb86e745b29f44e5a2315871188994"
+      "size_bytes": 3239,
+      "sha256": "2ba4e3e2756ab7af4099c02244d47f59d6ce4a13c74dee5febcaec00a1079c65"
     },
     {
       "path": "apps/marketing-web/src/app/globals.css",
-      "size_bytes": 59947,
-      "sha256": "6161174df7f673e1752efe26ff57bf98cc5419bd1543f5381d412741bd678c48"
+      "size_bytes": 61093,
+      "sha256": "05fd0c55e5a0fa353403116f0e8b4c55b2761d09d59473201ecdaff0e08381d7"
     },
     {
       "path": "apps/marketing-web/src/app/help/page.tsx",
-      "size_bytes": 1967,
-      "sha256": "af2cc20c4b46a4a264f486e2390c52dca07a9b19c159aa5355fa25f765eb577b"
+      "size_bytes": 1996,
+      "sha256": "10b9456defdbb4b4e4ee1ab43908b7e5ae423585a451f528d48cfd8d8521d658"
     },
     {
       "path": "apps/marketing-web/src/app/how-it-works/page.tsx",
-      "size_bytes": 5896,
-      "sha256": "9e1c356f6495249c93db13802410653e8210940d93fe9d50cf3da6af53a0e6f3"
+      "size_bytes": 5929,
+      "sha256": "a60cf79a4b02174173d5850092d33548ffff6cf498a2a4a31753cccb300a0560"
     },
     {
       "path": "apps/marketing-web/src/app/layout.tsx",
@@ -695,13 +695,13 @@
     },
     {
       "path": "apps/marketing-web/src/app/motion.css",
-      "size_bytes": 72688,
-      "sha256": "c8701eda5710d0ccd9a3eb6fa5b03cbc3b36aa5a510988228f3f87d737ecf755"
+      "size_bytes": 72704,
+      "sha256": "3ab5b0a6127ae01ac65ad974114e8f9ce9491edc988d93c83888fe6e2810cf88"
     },
     {
       "path": "apps/marketing-web/src/app/not-found.tsx",
-      "size_bytes": 1420,
-      "sha256": "7ec6859e4e033c32362bf9e47368b21017770c7c899a58ab5073fb86a4f2c467"
+      "size_bytes": 1449,
+      "sha256": "49869c87633332dd312ddd3a9e91ea3141b4b7709ac693e43f4e9b690338ec6d"
     },
     {
       "path": "apps/marketing-web/src/app/page.tsx",
@@ -710,28 +710,28 @@
     },
     {
       "path": "apps/marketing-web/src/app/pilot/page.tsx",
-      "size_bytes": 6022,
-      "sha256": "fbad163e6cb9e97a0d172c057e28230ef64fbfe852d8969254e1a2e19b00b966"
+      "size_bytes": 6052,
+      "sha256": "a1e179d2d00c9b2af338e44773ce05da019d39cc3937eea6cc50281501dab4ac"
     },
     {
       "path": "apps/marketing-web/src/app/pricing/page.tsx",
-      "size_bytes": 8295,
-      "sha256": "5570d5b7c44b4a848526a5ea74115a9970e1fe16be895e184c9de1849d11288f"
+      "size_bytes": 9023,
+      "sha256": "8f7880fde61d8ae61beb71fccefaa48db55eae2576cb65296d94d5b4fedf92c5"
     },
     {
       "path": "apps/marketing-web/src/app/privacy/page.tsx",
-      "size_bytes": 4824,
-      "sha256": "94e8a257a9d13dabfd77266585761e21897c92b4be27e17dbbb935ce406e253d"
+      "size_bytes": 4856,
+      "sha256": "ef10d52f438b58d5e36af968410f328e92de67e59861ea853bc3d313a68ef6ce"
     },
     {
       "path": "apps/marketing-web/src/app/product/page.tsx",
-      "size_bytes": 6760,
-      "sha256": "25a5c068ce09bdb54b6a8a67b24c0857f134d72793d8600b66f61cbfa3a7de5e"
+      "size_bytes": 6792,
+      "sha256": "f501af11a30a198736d3d32c900bc56da0e728c813f53943a530a3331c8ae133"
     },
     {
       "path": "apps/marketing-web/src/app/resources/page.tsx",
-      "size_bytes": 3748,
-      "sha256": "37e50408ba37f15f132668cf522e45df688be583d59b757a0db3b8c84387038c"
+      "size_bytes": 3782,
+      "sha256": "40cce40d43b9c4fe08e450ee69d58e9045c35b9046287162bcde856d5ce09419"
     },
     {
       "path": "apps/marketing-web/src/app/robots.ts",
@@ -740,8 +740,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/security/page.tsx",
-      "size_bytes": 6289,
-      "sha256": "047c65d54cb884860fe2774f46f4118bda0b14b0d78579fb27de228b59134fd2"
+      "size_bytes": 6322,
+      "sha256": "76e391639eabb2e3e94d178a838c3e723274f53e403f97182297552c5e10e679"
     },
     {
       "path": "apps/marketing-web/src/app/sitemap.ts",
@@ -755,18 +755,18 @@
     },
     {
       "path": "apps/marketing-web/src/app/solutions/[property-type]/page.tsx",
-      "size_bytes": 5846,
-      "sha256": "27c23a9587e94c545434ec802cdd3aff15f62beb3565c110775899d36ba2481c"
+      "size_bytes": 5880,
+      "sha256": "5c2f070721c92e0ef8c570e6b9bfab9faa226de58f329cf2367c70fad1a41533"
     },
     {
       "path": "apps/marketing-web/src/app/solutions/page.tsx",
-      "size_bytes": 2749,
-      "sha256": "a0d2385d87856300c48ca022ab00d754595a92e54d5c34ae27072bd33d261abf"
+      "size_bytes": 2783,
+      "sha256": "4977f9358c06db99c8e743c552744d686de7bda14f571c2e34dfefe2f8c163ed"
     },
     {
       "path": "apps/marketing-web/src/app/terms/page.tsx",
-      "size_bytes": 3879,
-      "sha256": "549ef4c2bdd982447a260e5caf452fb4b857ed52a28849c66a87b120648322ad"
+      "size_bytes": 3909,
+      "sha256": "f7b7bb8855fbac208aea08bc4973bbdf9c4bc6566586f8d581bd467204e27df7"
     },
     {
       "path": "apps/marketing-web/src/app/theme-preview/layout.tsx",
@@ -780,8 +780,8 @@
     },
     {
       "path": "apps/marketing-web/src/app/vision-board.css",
-      "size_bytes": 38299,
-      "sha256": "94cf1ccfb9fc9ff50c5ac531fe546be905c2dd34e36dae298b8181d0a4723830"
+      "size_bytes": 38364,
+      "sha256": "81a1300957f5a922d316eb21f589c1dab2f83f3569c9a36f3c8cfc0556df1f5a"
     },
     {
       "path": "apps/marketing-web/src/components/home/guest-journey-preview.tsx",
@@ -790,8 +790,8 @@
     },
     {
       "path": "apps/marketing-web/src/components/home/hero.tsx",
-      "size_bytes": 5092,
-      "sha256": "89b761e084559c97466345d33494f81672a391436eafb51dea9792deb67a5ab5"
+      "size_bytes": 5093,
+      "sha256": "44122a2730770c617d193d381de7c138ce729c6e0c8b6730299a19900cce4fb7"
     },
     {
       "path": "apps/marketing-web/src/components/home/product-console-preview.tsx",
@@ -800,8 +800,8 @@
     },
     {
       "path": "apps/marketing-web/src/components/public-site/contact-boundary.tsx",
-      "size_bytes": 2540,
-      "sha256": "6c23f469f3efbb76c6dd37749a792928bcf8bda2cfdce702d92074c05882fbf0"
+      "size_bytes": 2914,
+      "sha256": "b808bc450469e7447e35c37db5738c8eacd11fa698526eda184a9ebdda041cce"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/footer.tsx",
@@ -810,13 +810,13 @@
     },
     {
       "path": "apps/marketing-web/src/components/public-site/header.test.tsx",
-      "size_bytes": 5037,
-      "sha256": "2be76505781f2a052aee0f930699179f42c8078d40a66e46b3b3fcc50f68169b"
+      "size_bytes": 5594,
+      "sha256": "65347069e70df10887b85842dbe1c3ce21a1934414004315de299bdd4bcf85e6"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/header.tsx",
-      "size_bytes": 5905,
-      "sha256": "c848b5a75e2af963c0482c2edf61b8bd5899779b97fcff7e5c42517f5a175c20"
+      "size_bytes": 6351,
+      "sha256": "af8f49b9534ed6b7ba92c2091a9637a15d6a4742fc9dde51dcf8680631ae5c1d"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/motion-controller.test.tsx",
@@ -830,18 +830,18 @@
     },
     {
       "path": "apps/marketing-web/src/components/public-site/page-shell.tsx",
-      "size_bytes": 5167,
-      "sha256": "55446934c916427020aa41b346a9250d64250275a0ebdbeb12810e726b22e032"
+      "size_bytes": 5283,
+      "sha256": "e564c9481eeca33451897722eec993c0833232cc4ff0c41bb559cfaa35d0aa8e"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/route-hero-visual.test.tsx",
-      "size_bytes": 3856,
-      "sha256": "a82ceec90427a5b111e6a75b9b34dd5dea927b22473f6f6e55fb9b0bc245e78f"
+      "size_bytes": 3460,
+      "sha256": "304b8791b9fa2f3558f603a7d40b94c3bb3d4d722824239b8dda4c5f6f6fb55f"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/route-hero-visual.tsx",
-      "size_bytes": 21292,
-      "sha256": "5debbea551f8996df4c1fe4257347a48996a299e5ffe58a168beb0abd171c09f"
+      "size_bytes": 21149,
+      "sha256": "02661655396f6964b259a5f0c61b6a44dd0e6cb645a6d7cc2abdf34e449535ed"
     },
     {
       "path": "apps/marketing-web/src/components/public-site/site-layout.tsx",
@@ -855,8 +855,8 @@
     },
     {
       "path": "apps/marketing-web/src/content/site-content.ts",
-      "size_bytes": 38354,
-      "sha256": "ea003cd24fdd7d9c98634a33713f1cacd840985dce6177fda250879b1bf9af72"
+      "size_bytes": 38355,
+      "sha256": "5e6dc03dbc888bdb59452c8f7c915474d856d8d50da714fc6dbf1afd0363e6c2"
     },
     {
       "path": "apps/marketing-web/src/features/analytics/analytics-config.ts",
@@ -885,8 +885,8 @@
     },
     {
       "path": "apps/marketing-web/src/features/auth/api.ts",
-      "size_bytes": 1466,
-      "sha256": "da5d65f88215c0f4125758374f4c3c6d11d6425e2af5e38dbb7fcf0c5cf3eec5"
+      "size_bytes": 1567,
+      "sha256": "fe2f919a5f5a6a666fa16272969f5f51c94f62df51db85c248a7b6d797cae1f2"
     },
     {
       "path": "apps/marketing-web/src/features/auth/auth-surface.tsx",
@@ -904,19 +904,34 @@
       "sha256": "38f34f182be7a737a39fbecfe9c15bf93c9f5ff33075f026078d1128f4cb3102"
     },
     {
+      "path": "apps/marketing-web/src/features/auth/recovery-token-flow.test.tsx",
+      "size_bytes": 6545,
+      "sha256": "065784df01e23b6ac4a4ca3de006248ebb7c1ff866ecc084a62bac445c3d30ee"
+    },
+    {
+      "path": "apps/marketing-web/src/features/auth/register-form.test.tsx",
+      "size_bytes": 7633,
+      "sha256": "0382b436da0be5ffaeecc4b4b424ad65f3fe7fbf65963765f6a3a4dc84b7bbc8"
+    },
+    {
       "path": "apps/marketing-web/src/features/auth/register-form.tsx",
-      "size_bytes": 3717,
-      "sha256": "8698ea2b457925ca93d82fc415da6bcca7826ceb66fa806fbe1d9cfc5b43e85b"
+      "size_bytes": 12852,
+      "sha256": "0f000b7713f795a1e0654b2d406ca0a51d7f7a303c9ed586e1daef7d766e8777"
     },
     {
       "path": "apps/marketing-web/src/features/auth/reset-password-form.tsx",
-      "size_bytes": 3150,
-      "sha256": "d083b9f0554d742bbc1c83ceac5d01929efaed767bd875c83344a7f00559335b"
+      "size_bytes": 3694,
+      "sha256": "f55b58b28d7d441683c7a2e5f6b70a32c39aa81a7bed365dd06c2bf665cc8d50"
+    },
+    {
+      "path": "apps/marketing-web/src/features/auth/use-sensitive-url-token.ts",
+      "size_bytes": 3178,
+      "sha256": "c6da681564f712b4930d13da7c0d0f10382ddbdb51181e44363060069108d01a"
     },
     {
       "path": "apps/marketing-web/src/features/auth/verify-account.tsx",
-      "size_bytes": 1628,
-      "sha256": "a5ca06b36f448f5473d703a7d92c0b9496ec6ace01c5d834226cb279907d2d5b"
+      "size_bytes": 1982,
+      "sha256": "49d2fd8c9f3a3f5792a3434e9cc19569a695c505b2a8726c24000db1c21fe721"
     },
     {
       "path": "apps/marketing-web/src/features/demo/synthetic-call-demo.test.tsx",
@@ -1260,8 +1275,8 @@
     },
     {
       "path": "docs/03-architecture/API_SPEC.md",
-      "size_bytes": 8584,
-      "sha256": "7cea55b64d7a039f7a9b4987804e94c11dd9ba44e2575a163ee4d5b8d12d2ec7"
+      "size_bytes": 9569,
+      "sha256": "6eda6632c84f98bdf6d8b73b64e3e2aba5bd36a7c933460fa200cd454eeb6b30"
     },
     {
       "path": "docs/03-architecture/API_VERSIONING_AND_COMPATIBILITY.md",
@@ -1275,8 +1290,8 @@
     },
     {
       "path": "docs/03-architecture/DATABASE_SCHEMA.md",
-      "size_bytes": 15755,
-      "sha256": "3a4c526027c37b7fbc1c24103b2b8391cb5f96cb49ea266451e41a4d35cc8b91"
+      "size_bytes": 15864,
+      "sha256": "a9f0aaa1d2b04ff22693d9ebaf015ef6eebd5d440d6815b203a6306d7bcb57fb"
     },
     {
       "path": "docs/03-architecture/DATA_DICTIONARY.md",
@@ -1920,8 +1935,8 @@
     },
     {
       "path": "docs/11-adrs/ADR-0011-auth-session-and-rls-boundaries.md",
-      "size_bytes": 8980,
-      "sha256": "c396a477a054e8b8bbcd652fd9eb6f378cd848a632e6ef21f551cf3cbc3937eb"
+      "size_bytes": 10964,
+      "sha256": "6292a56840913cadfe9bdcd4efbe241bf415510efc86605fb46ba7a95c330e92"
     },
     {
       "path": "docs/11-adrs/ADR-0012-revenue-gated-environment-and-provider-promotion.md",
@@ -2005,8 +2020,8 @@
     },
     {
       "path": "docs/api/openapi.json",
-      "size_bytes": 232793,
-      "sha256": "7b37ff899de1d59fa16120c026f91a51ed797589f447b2bfa1a70f670352b144"
+      "size_bytes": 238023,
+      "sha256": "b28de9616d24a2947f3159223c891079d66725dd36e410f133a9c60e7876fdf0"
     },
     {
       "path": "docs/decisions/ADR-0001-modular-monolith.md",
@@ -2090,8 +2105,8 @@
     },
     {
       "path": "docs/implementation/evidence/milestone-01/auth-tenancy.dbml",
-      "size_bytes": 8292,
-      "sha256": "4866c052c1f0583e8d5a3284b12e5a07c46c3bb57d4b9a5e2718ee2bebc7f669"
+      "size_bytes": 9734,
+      "sha256": "88db5899e86d0902f288fd8c31f226c29c4a7790b1a70bb6418bb7d99717fa58"
     },
     {
       "path": "docs/implementation/evidence/milestone-01/rollback-report.md",
@@ -2330,8 +2345,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 38552,
-      "sha256": "7c8bbbf4f7f7fda753db795ee3cf1a073ceedc451b976d8ca974cdbde0f75ebe"
+      "size_bytes": 40172,
+      "sha256": "e2fbc1c36b0de5deeb983db1f98978819c21968a36f395a5b7b2c34cb9556a33"
     },
     {
       "path": "docs/runbooks/README.md",
@@ -2401,7 +2416,7 @@
     {
       "path": "machine/evidence-index.json",
       "size_bytes": 54621,
-      "sha256": "458dabd53fe04af5ccebef0754abc93d5a8e2dd42ad6fd93a344aaa0a1e0824b"
+      "sha256": "1f3cba61b3aa89fb59bd79838c2d8b1c685e9f100c18312efc95f7ca075387af"
     },
     {
       "path": "machine/evidence-index.schema.json",
@@ -2505,8 +2520,8 @@
     },
     {
       "path": "packages/api-client/src/contracts.generated.ts",
-      "size_bytes": 39247,
-      "sha256": "cd04713c7003ee45d232ef7170a9fc6d624d741d7c40ef9a8e4f9920c51380b8"
+      "size_bytes": 39951,
+      "sha256": "fc3a051066ce6b0fd905b7a16a6006aac52df94bd947821e3c59f967aacbaff8"
     },
     {
       "path": "packages/api-client/src/index.ts",
@@ -2605,8 +2620,8 @@
     },
     {
       "path": "packages/i18n/messages/en.json",
-      "size_bytes": 9203,
-      "sha256": "c6cdb408e582d9343b5bd1d05a807193e40f6bd88f6c7f391bde6b1b158a3b5e"
+      "size_bytes": 10979,
+      "sha256": "19014fd6b4438b089ba5898fece1cd1379c6637ef07020ce7f1c37db907d9db3"
     },
     {
       "path": "packages/i18n/package.json",
@@ -2690,13 +2705,13 @@
     },
     {
       "path": "packages/ui/src/styles/foundation.css",
-      "size_bytes": 16227,
-      "sha256": "9c2a5c0333352dd088dc803063ab7ea253a653b98600ccb4060942eeb30dab9c"
+      "size_bytes": 24793,
+      "sha256": "6dee476899c9d82b2dd9d1b7ed74e51764c013527fb35b9071629eb13fbbd795"
     },
     {
       "path": "packages/ui/src/styles/shell.css",
-      "size_bytes": 5058,
-      "sha256": "f73d971026bccc0555b88efc313fd3a2abb72333d6a67156dd5c63d025d48d49"
+      "size_bytes": 5059,
+      "sha256": "fc07aec3f3797fced9366e2636d13716eba9b5d68f8fc0f15ae887565fad9dc4"
     },
     {
       "path": "packages/ui/src/styles/tokens.css",
@@ -2706,7 +2721,7 @@
     {
       "path": "packages/ui/src/theme/theme-preview.tsx",
       "size_bytes": 1764,
-      "sha256": "63722188f180a0b22a642c54af7a77527abd8b67eb6dceb53ef53b5980e515c8"
+      "sha256": "07eb66fb6508b3fd667281ed4f88426fb72c8a0fb406f62d9160376679bc20b6"
     },
     {
       "path": "packages/ui/src/theme/theme-provider.tsx",
@@ -2919,6 +2934,11 @@
       "sha256": "b72539d5c4e9cf41171750d09ccf72706920847f1247d795b20182ab8c8b1835"
     },
     {
+      "path": "services/backend/alembic/versions/0008_auth_verification_outbox.py",
+      "size_bytes": 11388,
+      "sha256": "66310232e21a3a809b1599472990e4b71fa06fa3bcc839a6d0e95ae063554064"
+    },
+    {
       "path": "services/backend/scripts/assert_local_auth_tooling_targets.py",
       "size_bytes": 529,
       "sha256": "efe7041df48a18662771cd192fb66e526555ed4d43c75e3c1f8e1412e869a33d"
@@ -2995,13 +3015,13 @@
     },
     {
       "path": "services/backend/src/stayza/api/dependencies.py",
-      "size_bytes": 3351,
-      "sha256": "22a942959521999c7b7935f734474e3c8f483f67a1112ea3078246f5dc469259"
+      "size_bytes": 4630,
+      "sha256": "7c5310db5f5707af07b2d483941b805ef40d53cd1054b711b83b3a5dcbc086f2"
     },
     {
       "path": "services/backend/src/stayza/api/openapi_contract.py",
-      "size_bytes": 14026,
-      "sha256": "6e7c358c6eb8e8a3eb5173a38c8279d2ab18bcc0e06c0e40ae460e52b8afd34c"
+      "size_bytes": 14157,
+      "sha256": "b1b2eea897d4c898958924548ba41729872511d2e7e163ffa7aed5c9c7ec57ad"
     },
     {
       "path": "services/backend/src/stayza/api/router.py",
@@ -3075,13 +3095,13 @@
     },
     {
       "path": "services/backend/src/stayza/auth/models.py",
-      "size_bytes": 6278,
-      "sha256": "92a5f47e4b6f01e66bf48cce1ba9c35c20ae03390b5fd5acf5593cca5d398436"
+      "size_bytes": 12414,
+      "sha256": "cc3a11992dd2f20c561441b78e46653b3a48988902da31f858400ae77c137a3b"
     },
     {
       "path": "services/backend/src/stayza/auth/notifier.py",
-      "size_bytes": 2447,
-      "sha256": "8d21c5078bacd85b65791b64ec1cecc5f221b19bb8d9cb0b76cb59491f0ffa78"
+      "size_bytes": 2486,
+      "sha256": "51397638d93144a31dae11403f64cedc4ea1672a5e958ac79aa4474eb9cf27ba"
     },
     {
       "path": "services/backend/src/stayza/auth/passwords.py",
@@ -3095,23 +3115,23 @@
     },
     {
       "path": "services/backend/src/stayza/auth/repository.py",
-      "size_bytes": 16747,
-      "sha256": "1c28b01c7b9e68fe942c779cfbbd3d23695fe78762e1d796bb311da0cb83972c"
+      "size_bytes": 22630,
+      "sha256": "5548f94ac8805910a821fb1c9a91d7cac8514861a5928a7f60badbf17259b0ed"
     },
     {
       "path": "services/backend/src/stayza/auth/router.py",
-      "size_bytes": 11842,
-      "sha256": "0be2cda88e7c4cc578bf680532875f4922f8edfec5bdf15e91b88663a8dfc093"
+      "size_bytes": 12872,
+      "sha256": "bd90058fd71a543b7a6de560cbca05147d93474ad69fc8bc79f0db9c8d0f36e0"
     },
     {
       "path": "services/backend/src/stayza/auth/schemas.py",
-      "size_bytes": 3651,
-      "sha256": "4d5a10a26ead71d812fb437d76badc2fb196bcf70687b9bc938198c88d0397de"
+      "size_bytes": 4005,
+      "sha256": "39c41aa5064b69fc607065349293b0f1d5a9022136ce86152ae76709535a9617"
     },
     {
       "path": "services/backend/src/stayza/auth/service.py",
-      "size_bytes": 45856,
-      "sha256": "b46310b107336f199e0cd4c2490baa0062306c10fcec67faf3f598d6659e681b"
+      "size_bytes": 50046,
+      "sha256": "300bba2f57032cad1c39137b5ef1275ac94a8670442cd38c811c339579f3ddd7"
     },
     {
       "path": "services/backend/src/stayza/auth/sessions.py",
@@ -3122,6 +3142,16 @@
       "path": "services/backend/src/stayza/auth/tokens.py",
       "size_bytes": 2140,
       "sha256": "0afda861b39a1d35aaa10a59519c00c80158a3f6352a6d54f8c2c3125c427096"
+    },
+    {
+      "path": "services/backend/src/stayza/auth/verification_delivery.py",
+      "size_bytes": 19378,
+      "sha256": "b82a612b26b4302688c34fa4b12e9d00324a4524cb9b4c8cc4365335df478410"
+    },
+    {
+      "path": "services/backend/src/stayza/auth/verification_resend.py",
+      "size_bytes": 21711,
+      "sha256": "c97eb10337956609868bfca5db069b4772d04d6ebb2a717999b41ff905d22180"
     },
     {
       "path": "services/backend/src/stayza/bookings/AGENTS.override.md",
@@ -3150,8 +3180,8 @@
     },
     {
       "path": "services/backend/src/stayza/config.py",
-      "size_bytes": 16130,
-      "sha256": "5c3074130b0488cc47d7c3528690aee906378bac5c256030161d7bad9330d06b"
+      "size_bytes": 16638,
+      "sha256": "3dd3f3c6ea0aff98d33bff03a2ca02ad75c0820eb0b5c6ada2ee5ba6ed5d2384"
     },
     {
       "path": "services/backend/src/stayza/health/__init__.py",
@@ -3245,13 +3275,13 @@
     },
     {
       "path": "services/backend/src/stayza/main.py",
-      "size_bytes": 8647,
-      "sha256": "7999be2cc37bdb9cd576d4220f7f90d3410406cbf54fa57b1b8fc6649fd498a1"
+      "size_bytes": 12373,
+      "sha256": "52f92b2015bc584d18a01a312e0c5cd25e5980b888ea9f7cbca50848f0dea35f"
     },
     {
       "path": "services/backend/src/stayza/models.py",
-      "size_bytes": 1116,
-      "sha256": "c90efb959ea95809b9d39d1d34188831f0b610c51cb52224f42c23d6fbd0cb0d"
+      "size_bytes": 1271,
+      "sha256": "2f1b91b3de16442f1cb726f1d14674c1a9018685ea80c4acd61604870a143492"
     },
     {
       "path": "services/backend/src/stayza/payments/AGENTS.override.md",
@@ -3385,13 +3415,18 @@
     },
     {
       "path": "services/backend/tests/integration/test_auth_registration_integration.py",
-      "size_bytes": 12478,
-      "sha256": "dde53a48eb935845232b0dc58b995a14cb980df46c0a76683a5ffbf66a24d708"
+      "size_bytes": 30838,
+      "sha256": "ec0c3b7c5b091a2979fe0cc71d8ad8527a9eee01b8b3d613e4813b2f475d09e3"
     },
     {
       "path": "services/backend/tests/integration/test_auth_sessions_integration.py",
       "size_bytes": 14484,
       "sha256": "74ba64a7324d9570288ddc260818ca5aa69263edf6cf74093cdd470b5cf9ba3d"
+    },
+    {
+      "path": "services/backend/tests/integration/test_auth_verification_dispatcher_integration.py",
+      "size_bytes": 8042,
+      "sha256": "ce87464e403c043d4a6694bd4227d48c4e7099507381b85ba814aeadfcd56766"
     },
     {
       "path": "services/backend/tests/integration/test_business_lead_migration.py",
@@ -3415,8 +3450,8 @@
     },
     {
       "path": "services/backend/tests/integration/test_migration_lifecycle.py",
-      "size_bytes": 8242,
-      "sha256": "f2dd1a07a12e187e2cd1bbe2ed1004206be6093f64fd71bf8ef2dee1203b002f"
+      "size_bytes": 8315,
+      "sha256": "98ec47d9f20f627ec84042bd3eec9a43819f7856519df9e512785ae03e88b96f"
     },
     {
       "path": "services/backend/tests/integration/test_public_analytics_integration.py",
@@ -3460,13 +3495,23 @@
     },
     {
       "path": "services/backend/tests/unit/test_auth_registration.py",
-      "size_bytes": 6646,
-      "sha256": "7a88a0875b8555383b34104ca14dbb90e16d027fb789819e259093f1b63f25e6"
+      "size_bytes": 7840,
+      "sha256": "45866c4bc59bb1558dedcee6ca1617c7a66fdd9da0e410d7d651cc80a55065bb"
     },
     {
       "path": "services/backend/tests/unit/test_auth_sessions.py",
       "size_bytes": 8722,
       "sha256": "e0cce146a60ddfe8863c85b54604da535f2a700df905a74f54774e68e94f6bc7"
+    },
+    {
+      "path": "services/backend/tests/unit/test_auth_verification_delivery.py",
+      "size_bytes": 5522,
+      "sha256": "3fbbcaa08e898656816e6e627434cd10efea99b3fe3d8cdb292c3c5754bd0d99"
+    },
+    {
+      "path": "services/backend/tests/unit/test_auth_verification_resend.py",
+      "size_bytes": 1643,
+      "sha256": "f506622133dd9da62366c6999af4fa9e58be1de8b0572372b1d78f8fa7c2a2ed"
     },
     {
       "path": "services/backend/tests/unit/test_business_lead_api.py",
@@ -3535,8 +3580,8 @@
     },
     {
       "path": "services/backend/tests/unit/test_schema_metadata.py",
-      "size_bytes": 2381,
-      "sha256": "0819601ed7a860f98e53bf586a02a907f6597cd4c42b72f6a8381eb7ab710884"
+      "size_bytes": 3733,
+      "sha256": "3b2059246767616ca3ace654bb276acbfef6ebada6c82bf0652c9f5d46195191"
     },
     {
       "path": "services/backend/tests/unit/test_support_policy.py",
@@ -3570,8 +3615,8 @@
     },
     {
       "path": "tests/e2e/auth-tenancy.spec.ts",
-      "size_bytes": 12975,
-      "sha256": "71f59971d4c46391de57910aba86b02e3d4a6305a80cb60865da98a529b24d9e"
+      "size_bytes": 15828,
+      "sha256": "86617197393a54590be9d3493c032821013d107edd0779ec3c18d10abaa23cbf"
     },
     {
       "path": "tests/e2e/public-conversion-live.spec.ts",
@@ -3580,13 +3625,13 @@
     },
     {
       "path": "tests/e2e/public-marketing.spec.ts",
-      "size_bytes": 20447,
-      "sha256": "20ee546f0486aff4bc30807d8e66044f6bb7a7db50dfedeb2f93b03df7fed7df"
+      "size_bytes": 22441,
+      "sha256": "823493351224e288d55835d8c3d600b3ac2d45826ab9467ca06aa3a53930f1f3"
     },
     {
       "path": "tests/e2e/theme-shells.spec.ts",
       "size_bytes": 4659,
-      "sha256": "024756a2848b58fea2674f48e7546aa7156700fdf411ce91e9de814cdac8f02e"
+      "sha256": "ec0649c0384e4d9b491b2a8eb91103e966f8b0e09d88fcfade94e070346193a8"
     },
     {
       "path": "tests/load/auth_boundaries.py",

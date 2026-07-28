@@ -107,6 +107,10 @@ OPERATION_CONTRACTS: dict[tuple[str, str], OperationContract] = {
         ),
     ),
     ("POST", "/api/v1/auth/register"): _contract("public", errors=(*_CSRF, *_AUTH_FLOW_ERRORS)),
+    ("POST", "/api/v1/auth/verification/resend"): _contract(
+        "public",
+        errors=(*_CSRF, *_AUTH_FLOW_ERRORS),
+    ),
     ("POST", "/api/v1/auth/verify"): _contract(
         "public", errors=(*_CSRF, "AUTH_VERIFICATION_INVALID")
     ),

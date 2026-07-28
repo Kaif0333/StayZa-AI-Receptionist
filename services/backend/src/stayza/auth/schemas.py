@@ -27,15 +27,26 @@ class RegistrationRequest(BaseModel):
         return normalized
 
     @model_validator(mode="after")
-    def require_identifier(self) -> RegistrationRequest:
-        if self.email is None and self.phone is None:
-            raise ValueError("Email or phone is required")
+    def require_exactly_one_identifier(self) -> RegistrationRequest:
+        if (self.email is None) == (self.phone is None):
+            raise ValueError("Provide exactly one email or phone identifier")
         return self
 
 
 class RegistrationAccepted(BaseModel):
     status: str = "accepted"
     message: str = "If these details can be used, verification instructions will be sent."
+
+
+class VerificationResendRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    identifier: str = Field(min_length=3, max_length=254)
+
+
+class VerificationResendAccepted(BaseModel):
+    status: str = "accepted"
+    message: str = "If the account still needs verification, new instructions will be sent."
 
 
 class VerificationRequest(BaseModel):

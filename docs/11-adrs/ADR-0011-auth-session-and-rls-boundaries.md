@@ -91,6 +91,10 @@ Intentionally RLS-exempt tables:
 - `sessions`: global session validation/revocation before tenant selection;
 - `mfa_methods`: authentication-level challenge before tenant selection;
 - `verification_tokens`: pre-auth verification challenge;
+- `auth_verification_outbox`: encrypted pre-auth delivery intent consumed by a
+  narrow dispatcher before a tenant session exists;
+- `auth_verification_resend_commands`: opaque encrypted pre-auth commands
+  resolved only by a narrow background processor;
 - `password_reset_tokens`: pre-auth recovery challenge;
 - `roles`, `permissions`, `role_permissions`: immutable global authorization
   catalogs shared by every tenant.
@@ -99,6 +103,22 @@ Exemption does not mean broad access. These tables receive least-privilege SQL
 grants and are accessible only through dedicated repositories that accept
 identity/session keys, never arbitrary list filters. Automated tests prove
 cross-user denial and prohibit general enumeration.
+
+The verification outbox stores no plaintext destination or raw token. Its
+authenticated ciphertext is bound to the delivery, token, user, organization,
+and identifier kind; the runtime role has no delete grant. Registration writes
+the identity, hashed token, redacted audit event, and encrypted delivery intent
+atomically. Dispatch is at-least-once and occurs only after commit. Resend
+rate-limits, encrypts, and persists the same bounded command for every
+syntactically accepted identifier before returning the generic response; it
+does not query account state in the public request. A `SKIP LOCKED` worker
+decrypts under a distinct HKDF/AAD domain and silently completes unknown,
+active, or invalid commands. Pending identities receive a new independently
+valid token plus encrypted delivery intent. Existing unexpired links remain
+valid; the first successful verification atomically consumes every outstanding
+token for that user. Command TTLs, retry/lease limits, terminal retention, and
+bounded cleanup prevent unbounded queue growth; plaintext identifiers are
+never stored or logged.
 
 Audit events are append-only. A narrowly defined database function may append a
 redacted denial event when ordinary RLS correctly hides the target row. The
@@ -196,6 +216,13 @@ identity-data loss is authorized by this ADR. Once real identities exist,
 rollback requires a separately reviewed forward migration and preservation of
 audit/session evidence.
 
+Additive migration `0008_auth_verification_outbox` binds existing and future
+verification challenges to their organization and adds the encrypted delivery
+queue and opaque resend-command queue with least-privilege runtime grants. Its
+downgrade is authorized only for the same local/empty lifecycle test;
+environments containing real identities must preserve delivery and verification
+evidence through a reviewed forward migration.
+
 ## Approval
 
 - Reviewer: Responsible human / project owner
@@ -203,4 +230,6 @@ audit/session evidence.
 - Date: 14 July 2026
 - Notes: Approved together with the Milestone 1 implementation plan. Changes to
   the recorded session, CSRF, database-role, RLS, exemption, or support-access
-  boundary require explicit review.
+  boundary require explicit review. The project owner's 28 July 2026 instruction
+  to remove the registration delivery dead-end explicitly approved the encrypted
+  pre-auth verification outbox exemption and enumeration-safe resend amendment.

@@ -85,7 +85,7 @@ for (const application of applications) {
     await expect(page).toHaveTitle(application.title);
     await expect(
       page.getByRole("heading", {
-        level: 2,
+        level: 1,
         name: "A stable shell across every appearance.",
       }),
     ).toBeVisible();

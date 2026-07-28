@@ -77,6 +77,7 @@ export default function ResourcesPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="resources"
         eyebrow="Public learning centre"
         title="Understand the product before sharing information."
         description="These concise resources explain the intended experience, current limitations, commercial hypotheses, and gates without turning unfinished work into a claim."

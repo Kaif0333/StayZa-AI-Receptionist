@@ -10,6 +10,7 @@ import {
 import { PublicSiteLayout } from "../../components/public-site/site-layout";
 import { claimSafeCopy } from "../../content/site-content";
 import { SyntheticCallDemo } from "../../features/demo/synthetic-call-demo";
+import { getPublicLeadIntakeConfig } from "../../features/leads/lead-intake-config";
 import { LeadIntakeSurface } from "../../features/leads/lead-intake-surface";
 import { createPublicMetadata } from "../../lib/site-metadata";
 
@@ -21,14 +22,21 @@ export const metadata = createPublicMetadata({
 });
 
 export default function DemoPage() {
+  const leadConfig = getPublicLeadIntakeConfig();
+  const conversationAvailable =
+    leadConfig.enabled || leadConfig.contactEmail !== null;
+
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="demo"
         actions={[
           { href: "#interactive-demo", label: "Start the synthetic journey" },
           {
             href: "#guided-demo-request",
-            label: "Request a guided demo",
+            label: conversationAvailable
+              ? "Request a guided demo"
+              : "Check guided-demo availability",
             variant: "secondary",
           },
         ]}
@@ -133,7 +141,12 @@ export default function DemoPage() {
             href: "/founding-hotels",
             label: "Review founding-hotel fit",
           }}
-          secondary={{ href: "/contact", label: "Ask a product question" }}
+          secondary={{
+            href: "/contact",
+            label: conversationAvailable
+              ? "Ask a product question"
+              : "View contact availability",
+          }}
           title="Move from product education to careful discovery"
         />
       </PublicPage>

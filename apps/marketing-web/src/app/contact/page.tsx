@@ -19,6 +19,7 @@ export default function ContactPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="contact"
         eyebrow="Public business contact"
         title="Start with the property and the operating problem."
         description="Use the verified public contact path for a high-level business enquiry. This public boundary is not a support inbox for guest, booking, payment, or hotel-operational information."

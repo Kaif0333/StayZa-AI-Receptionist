@@ -17,6 +17,7 @@ import {
 } from "../../components/public-site/page-shell";
 import { PublicSiteLayout } from "../../components/public-site/site-layout";
 import { foundingPilotHypothesis } from "../../content/site-content";
+import { getPublicLeadIntakeConfig } from "../../features/leads/lead-intake-config";
 import { LeadIntakeSurface } from "../../features/leads/lead-intake-surface";
 
 export const metadata: Metadata = {
@@ -44,9 +45,14 @@ const earlyDisqualifiers = [
 ];
 
 export default function FoundingHotelsPage() {
+  const leadConfig = getPublicLeadIntakeConfig();
+  const conversationAvailable =
+    leadConfig.enabled || leadConfig.contactEmail !== null;
+
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="founding-hotels"
         eyebrow="Evidence before expansion"
         title="Help shape a careful AI front desk for Indian hotels."
         description="The Founding Hotel path begins with discovery—not a sales checkout. Together we test the real workflow, current alternatives, operational authority, and whether a tightly supervised pilot is responsible and commercially useful."
@@ -54,7 +60,9 @@ export default function FoundingHotelsPage() {
           { href: "#fit", label: "Review candidate fit" },
           {
             href: "#founding-hotel-enquiry",
-            label: "Request a discovery conversation",
+            label: conversationAvailable
+              ? "Request a discovery conversation"
+              : "Check discovery availability",
             variant: "secondary",
           },
         ]}

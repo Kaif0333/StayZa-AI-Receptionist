@@ -132,6 +132,81 @@ async function expectNoBlockingAxeViolations(page: Page) {
   expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
 }
 
+test("hotel registration uses one chosen contact and a short recoverable flow", async ({
+  page,
+}) => {
+  await mockCsrf(page);
+  let registrationBody: unknown;
+  let resendBody: unknown;
+  let csrfHeader: string | undefined;
+  await page.route(`${apiOrigin}/api/v1/auth/register`, (route) => {
+    registrationBody = route.request().postDataJSON();
+    csrfHeader = route.request().headers()["x-csrf-token"];
+    return json(
+      route,
+      {
+        message:
+          "If these details can be used, verification instructions will be sent.",
+        status: "accepted",
+      },
+      202,
+    );
+  });
+  await page.route(`${apiOrigin}/api/v1/auth/verification/resend`, (route) => {
+    resendBody = route.request().postDataJSON();
+    return json(
+      route,
+      {
+        message:
+          "If the account still needs verification, new instructions will be sent.",
+        status: "accepted",
+      },
+      202,
+    );
+  });
+
+  await page.setViewportSize({ height: 844, width: 390 });
+  await page.goto(`${marketingOrigin}/register`);
+  await expect(page.getByText("Step 1 of 2", { exact: true })).toBeVisible();
+  await page.getByLabel("Hotel or organization name").fill("Janhvi Residency");
+  await page.getByLabel("Mobile number", { exact: true }).click();
+  await expect(page.getByLabel("Work email address")).toHaveCount(0);
+  await page
+    .getByLabel("Mobile number for verification")
+    .fill("+91 98765 43210");
+  await page.getByRole("button", { name: "Continue securely" }).click();
+
+  await expect(page.getByText("Step 2 of 2", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText(/No card or payment is requested/i),
+  ).toBeVisible();
+  await page
+    .getByLabel("Create a password")
+    .fill("correct horse battery staple");
+  await page.getByRole("button", { name: "Create account" }).click();
+
+  await expect(
+    page.getByRole("status", { name: "Account request received" }),
+  ).toBeVisible();
+  expect(registrationBody).toEqual({
+    email: null,
+    organization_name: "Janhvi Residency",
+    password: "correct horse battery staple",
+    phone: "+91 98765 43210",
+  });
+  expect(csrfHeader).toBe("e2e-csrf");
+  await page
+    .getByRole("button", { name: "Send a new verification message" })
+    .click();
+  await expect(
+    page.getByText(
+      "If the account still needs verification, new instructions will be sent.",
+    ),
+  ).toBeVisible();
+  expect(resendBody).toEqual({ identifier: "+91 98765 43210" });
+  await expectNoBlockingAxeViolations(page);
+});
+
 test("hotel sign-in is labelled, keyboard usable, CSRF protected, and prevents duplicate submission", async ({
   page,
 }) => {
@@ -243,8 +318,16 @@ test("password recovery is generic and reset tokens are not rendered or stored",
   ).toBeVisible();
 
   const resetToken = "secret-reset-token-that-must-not-render";
-  await page.goto(`${marketingOrigin}/reset-password?token=${resetToken}`);
+  const documentRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.resourceType() === "document") {
+      documentRequests.push(request.url());
+    }
+  });
+  await page.goto(`${marketingOrigin}/reset-password#token=${resetToken}`);
   await expect(page.locator("#reset-password")).toBeVisible();
+  expect(documentRequests.every((url) => !url.includes(resetToken))).toBe(true);
+  await expect(page).toHaveURL(`${marketingOrigin}/reset-password`);
   expect(await page.locator("body").innerText()).not.toContain(resetToken);
   const stored = await page.evaluate(() =>
     JSON.stringify({

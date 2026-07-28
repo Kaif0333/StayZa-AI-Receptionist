@@ -28,6 +28,7 @@ export default function PilotPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="pilot"
         eyebrow="Configurable launch hypothesis"
         title="A small, supervised pilot with a hard stop button."
         description="The intended first live slice is deliberately narrow: one qualified property, a controlled use case, clear human recovery, measured cost, and evidence reviewed before every expansion."

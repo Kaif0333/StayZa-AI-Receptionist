@@ -134,6 +134,54 @@ def test_public_registration_schema_rejects_internal_role_injection() -> None:
 
 
 @pytest.mark.unit
+@pytest.mark.parametrize(
+    ("email", "phone"),
+    [
+        (None, None),
+        ("owner@example.com", "+919876543210"),
+    ],
+)
+def test_public_registration_schema_requires_exactly_one_identifier(
+    email: str | None,
+    phone: str | None,
+) -> None:
+    with pytest.raises(ValidationError, match="exactly one"):
+        RegistrationRequest.model_validate(
+            {
+                "organization_name": "Ocean View Resort",
+                "email": email,
+                "phone": phone,
+                "password": "a sufficiently long passphrase",
+            }
+        )
+
+
+@pytest.mark.unit
+@pytest.mark.parametrize(
+    ("email", "phone"),
+    [
+        ("owner@example.com", None),
+        (None, "+919876543210"),
+    ],
+)
+def test_public_registration_schema_accepts_one_identifier(
+    email: str | None,
+    phone: str | None,
+) -> None:
+    request = RegistrationRequest.model_validate(
+        {
+            "organization_name": "Ocean View Resort",
+            "email": email,
+            "phone": phone,
+            "password": "a sufficiently long passphrase",
+        }
+    )
+
+    assert request.email == email
+    assert request.phone == phone
+
+
+@pytest.mark.unit
 def test_production_app_fails_closed_without_an_approved_notifier() -> None:
     settings = Settings(
         app_env="production",

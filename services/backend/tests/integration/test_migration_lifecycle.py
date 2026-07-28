@@ -15,6 +15,8 @@ from stayza.infrastructure.database import (
 ROOT = Path(__file__).resolve().parents[4]
 MILESTONE_ONE_TABLES = (
     "audit_events",
+    "auth_verification_outbox",
+    "auth_verification_resend_commands",
     "membership_invitations",
     "membership_roles",
     "memberships",

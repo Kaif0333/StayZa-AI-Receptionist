@@ -1,7 +1,18 @@
 .stayza-auth-page,
 .stayza-protected-shell {
   min-height: 100dvh;
-  background: var(--page);
+  background:
+    radial-gradient(
+      circle at 12% 8%,
+      color-mix(in srgb, var(--primary) 10%, transparent),
+      transparent 26rem
+    ),
+    radial-gradient(
+      circle at 92% 82%,
+      color-mix(in srgb, var(--secondary) 8%, transparent),
+      transparent 24rem
+    ),
+    var(--page);
   color: var(--text-primary);
 }
 
@@ -19,12 +30,14 @@
 }
 
 .stayza-auth-header {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   width: min(100% - 2rem, 74rem);
-  min-height: 5rem;
+  min-height: 4.5rem;
   margin-inline: auto;
   border-bottom: 1px solid var(--border);
 }
@@ -38,6 +51,10 @@
   color: var(--text-primary);
   font-weight: 780;
   text-decoration: none;
+}
+
+.stayza-auth-brand {
+  min-height: 2.75rem;
 }
 
 .stayza-auth-brand__asset,
@@ -62,34 +79,62 @@
 
 .stayza-auth-main {
   display: grid;
-  grid-template-columns: minmax(17rem, 0.88fr) minmax(22rem, 1.12fr);
+  grid-template-columns: minmax(17rem, 0.82fr) minmax(22rem, 1.18fr);
   gap: clamp(1.25rem, 4vw, 4rem);
-  width: min(100% - 2rem, 68rem);
+  width: min(100% - 2rem, 72rem);
   margin-inline: auto;
-  padding-block: clamp(2rem, 6vw, 5.5rem);
+  padding-block: clamp(1.5rem, 4vw, 3.75rem);
 }
 
 .stayza-auth-story {
+  position: relative;
   align-self: center;
+  overflow: hidden;
   padding: clamp(1.5rem, 4vw, 2.75rem);
   border: 1px solid var(--border);
   border-radius: 1.75rem;
-  background: var(--page-secondary);
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--surface) 92%, transparent),
+    color-mix(in srgb, var(--page-secondary) 94%, transparent)
+  );
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--surface) 82%, transparent);
+}
+
+.stayza-auth-story::after {
+  position: absolute;
+  right: -5.5rem;
+  bottom: -6.5rem;
+  width: 13rem;
+  height: 13rem;
+  border: 1px solid color-mix(in srgb, var(--primary) 16%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--primary) 13%, transparent),
+    transparent 66%
+  );
+  content: "";
+  pointer-events: none;
 }
 
 .stayza-auth-story h2 {
-  max-width: 13ch;
+  position: relative;
+  z-index: 1;
+  max-width: 15ch;
   margin: 0;
   font-family:
     "Manrope Variable", Manrope, "Inter Variable", Inter, ui-sans-serif,
     system-ui, sans-serif;
-  font-size: clamp(2rem, 5vw, 3.7rem);
+  font-size: clamp(2rem, 4vw, 3.15rem);
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.045em;
 }
 
 .stayza-auth-story > p:not(.stayza-auth-eyebrow) {
+  position: relative;
+  z-index: 1;
   max-width: 34rem;
   margin: 1.2rem 0 0;
   color: var(--text-secondary);
@@ -98,6 +143,8 @@
 }
 
 .stayza-auth-story ul {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: 0.75rem;
   margin: 2rem 0 0;
@@ -120,14 +167,16 @@
 }
 
 .stayza-auth-card {
+  position: relative;
   align-self: center;
   width: 100%;
   padding: clamp(1.25rem, 4vw, 2.5rem);
   border: 1px solid var(--border);
   border-radius: 1.75rem;
   background: var(--surface);
-  box-shadow: 0 1.4rem 4rem
-    color-mix(in srgb, var(--text-primary) 9%, transparent);
+  box-shadow:
+    0 1.4rem 4rem color-mix(in srgb, var(--text-primary) 9%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 88%, transparent);
 }
 
 .stayza-auth-card__heading h1 {
@@ -160,6 +209,328 @@
   display: grid;
   gap: 1.15rem;
   margin-top: 1.75rem;
+}
+
+.stayza-auth-progress {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.stayza-auth-progress > p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 760;
+}
+
+.stayza-auth-progress ol {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stayza-auth-progress li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.8rem;
+  background: var(--page-secondary);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 720;
+  padding: 0.58rem 0.68rem;
+}
+
+.stayza-auth-progress li > span {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+
+.stayza-auth-progress li[aria-current="step"],
+.stayza-auth-progress li[data-complete="true"] {
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  color: var(--text-primary);
+}
+
+.stayza-auth-progress li[aria-current="step"] > span,
+.stayza-auth-progress li[data-complete="true"] > span {
+  background: var(--primary);
+  color: var(--surface);
+}
+
+.stayza-auth-step {
+  display: grid;
+  gap: 1.05rem;
+  animation: stayza-auth-step-in 260ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+
+.stayza-auth-step__heading {
+  width: fit-content;
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 780;
+}
+
+.stayza-contact-method {
+  display: grid;
+  gap: 0.42rem;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.stayza-contact-method legend {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 740;
+}
+
+.stayza-contact-method > p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.stayza-contact-method__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.18rem;
+}
+
+.stayza-contact-method__options label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.82rem;
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 720;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 150ms ease;
+}
+
+.stayza-contact-method__options label:hover {
+  border-color: color-mix(in srgb, var(--primary) 42%, var(--border));
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.stayza-contact-method__options label:has(input:checked) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  color: var(--primary);
+}
+
+.stayza-contact-method__options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.stayza-contact-method__options label > svg,
+.stayza-contact-method__options label > span {
+  pointer-events: none;
+}
+
+.stayza-contact-method__options label:has(input:focus-visible) {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.stayza-account-review {
+  display: grid;
+  gap: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.95rem;
+  background: var(--page-secondary);
+  padding: 0.9rem 1rem;
+}
+
+.stayza-account-review > p {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.83rem;
+  font-weight: 780;
+}
+
+.stayza-account-review dl {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.stayza-account-review dl > div {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.65fr) minmax(0, 1.35fr);
+  gap: 0.75rem;
+}
+
+.stayza-account-review dt,
+.stayza-account-review dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.stayza-account-review dt {
+  color: var(--text-secondary);
+}
+
+.stayza-account-review dd {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.stayza-auth-payment-note {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.stayza-auth-payment-note svg {
+  flex: 0 0 auto;
+  color: var(--success);
+}
+
+.stayza-auth-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  min-height: 2.5rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 740;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+}
+
+.stayza-auth-back-button:hover {
+  background: var(--page-secondary);
+  color: var(--text-primary);
+}
+
+.stayza-auth-complete {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--success) 34%, var(--border));
+  border-radius: 1.1rem;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--success) 7%, var(--surface)),
+    var(--surface)
+  );
+  padding: clamp(1.15rem, 3vw, 1.6rem);
+  animation: stayza-auth-step-in 300ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+
+.stayza-auth-complete__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--success) 13%, var(--surface));
+  color: var(--success);
+}
+
+.stayza-auth-complete__eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--success);
+  font-size: 0.72rem;
+  font-weight: 820;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stayza-auth-complete h2,
+.stayza-auth-complete > div > p:last-child {
+  margin: 0;
+}
+
+.stayza-auth-complete h2 {
+  font-family:
+    "Manrope Variable", Manrope, "Inter Variable", Inter, ui-sans-serif,
+    system-ui, sans-serif;
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
+  line-height: 1.25;
+}
+
+.stayza-auth-complete > div > p:last-child {
+  margin-top: 0.55rem;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.stayza-auth-complete__resend {
+  display: grid;
+  gap: 0.65rem;
+  border-top: 1px solid var(--border);
+  padding-top: 0.95rem;
+}
+
+.stayza-auth-complete__resend > p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.stayza-auth-complete__feedback {
+  color: var(--success) !important;
+  font-weight: 680;
+}
+
+@keyframes stayza-auth-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.4rem);
+  }
 }
 
 .stayza-form-grid {
@@ -233,8 +604,10 @@
   right: 0.45rem;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.32rem;
-  min-height: 2.35rem;
+  min-width: 4.4rem;
+  min-height: 2.75rem;
   transform: translateY(-50%);
   border: 0;
   border-radius: 0.62rem;
@@ -242,6 +615,7 @@
   color: var(--text-secondary);
   font-size: 0.78rem;
   font-weight: 740;
+  padding-inline: 0.45rem;
   cursor: pointer;
 }
 
@@ -367,6 +741,7 @@
 .stayza-password-control__toggle:focus-visible,
 .stayza-auth-brand:focus-visible,
 .stayza-auth-inline-link:focus-visible,
+.stayza-auth-back-button:focus-visible,
 .stayza-protected-brand:focus-visible,
 .stayza-protected-nav-link:focus-visible,
 .stayza-protected-mobile-nav a:focus-visible,
@@ -769,15 +1144,18 @@
 
 @media (max-width: 42rem) {
   .stayza-auth-header {
-    align-items: stretch;
-    flex-direction: column;
+    align-items: center;
+    flex-direction: row;
     padding-block: 0.75rem;
   }
 
   .stayza-auth-card {
     border-radius: 1.25rem;
+    padding: 1.2rem;
   }
 
+  .stayza-contact-method__options,
+  .stayza-account-review dl > div,
   .stayza-form-grid,
   .stayza-foundation-grid,
   .stayza-detail-list {
@@ -821,6 +1199,27 @@
   }
 }
 
+@media (max-width: 30rem) {
+  .stayza-auth-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .stayza-auth-header .stayza-theme-control,
+  .stayza-auth-header .stayza-theme-selector {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .stayza-auth-header .stayza-theme-option {
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .stayza-button-spinner,
   .stayza-state-spinner {
@@ -828,7 +1227,13 @@
   }
 
   .stayza-field input,
-  .stayza-context-select {
+  .stayza-context-select,
+  .stayza-contact-method__options label {
     transition-duration: 0.01ms;
+  }
+
+  .stayza-auth-step,
+  .stayza-auth-complete {
+    animation: none;
   }
 }

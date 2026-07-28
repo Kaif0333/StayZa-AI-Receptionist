@@ -2,7 +2,15 @@
 
 from stayza.analytics.models import PublicMarketingMetric
 from stayza.audit.models import AuditEvent
-from stayza.auth.models import MfaMethod, PasswordResetToken, Session, User, VerificationToken
+from stayza.auth.models import (
+    AuthVerificationOutbox,
+    AuthVerificationResendCommand,
+    MfaMethod,
+    PasswordResetToken,
+    Session,
+    User,
+    VerificationToken,
+)
 from stayza.leads.models import BusinessLead, BusinessLeadAdminEvent, BusinessLeadSubmissionRecord
 from stayza.properties.models import Property
 from stayza.support.models import SupportAccessGrant, SupportGrantPermission
@@ -18,6 +26,8 @@ from stayza.tenancy.models import (
 
 __all__ = [
     "AuditEvent",
+    "AuthVerificationOutbox",
+    "AuthVerificationResendCommand",
     "BusinessLead",
     "BusinessLeadAdminEvent",
     "BusinessLeadSubmissionRecord",

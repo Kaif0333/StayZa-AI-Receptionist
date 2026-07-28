@@ -60,6 +60,8 @@ export type SupportGrantList = { "items": Array<SupportGrantView>; "next_cursor"
 export type SupportGrantView = { "created_at": string; "created_by_user_id": string; "expires_at": string; "id": string; "organization_id": string; "permissions": Array<PermissionCode>; "property_id": (string) | (null); "reason": string; "revoked_at": (string) | (null); "revoked_by_user_id": (string) | (null); "revoked_reason": (string) | (null); "starts_at": string; "status": string; "support_user_id": string; "updated_at": string; "version": number; };
 export type VerificationCompleted = { "status"?: string; };
 export type VerificationRequest = { "token": string; };
+export type VerificationResendAccepted = { "message"?: string; "status"?: string; };
+export type VerificationResendRequest = { "identifier": string; };
 
 export const permissionCodes = ["audit.view","organization.edit","organization.view","platform.security_audit","platform.support_access","platform.user_admin","property.create","property.edit","property.view","session.manage_organization","session.revoke_own","session.view_own","support.grant_access","support.revoke_access","team.assign_roles","team.invite","team.suspend","team.view"] as const;
 
@@ -400,6 +402,15 @@ export interface ApiOperations {
     body: MembershipRoleUpdate;
     response: MembershipView;
   };
+  "resend_verification_api_v1_auth_verification_resend_post": {
+    method: "POST";
+    path: "/api/v1/auth/verification/resend";
+    pathParams: NoParameters;
+    queryParams: NoParameters;
+    headerParams: NoParameters;
+    body: VerificationResendRequest;
+    response: VerificationResendAccepted;
+  };
   "reset_password_api_v1_auth_reset_password_post": {
     method: "POST";
     path: "/api/v1/auth/reset-password";
@@ -544,6 +555,7 @@ export const operationDefinitions = {
   "refresh_api_v1_auth_refresh_post": { method: "POST", path: "/api/v1/auth/refresh", errorCodes: ["AUTH_RATE_LIMITED","AUTH_REFRESH_REUSE_DETECTED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "register_api_v1_auth_register_post": { method: "POST", path: "/api/v1/auth/register", errorCodes: ["AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "replace_membership_roles_api_v1_memberships__membership_id__roles_put": { method: "PUT", path: "/api/v1/memberships/{membership_id}/roles", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR","VERSION_CONFLICT"] },
+  "resend_verification_api_v1_auth_verification_resend_post": { method: "POST", path: "/api/v1/auth/verification/resend", errorCodes: ["AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "reset_password_api_v1_auth_reset_password_post": { method: "POST", path: "/api/v1/auth/reset-password", errorCodes: ["AUTH_RATE_LIMITED","AUTH_RECOVERY_INVALID","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "revoke_membership_api_v1_memberships__membership_id__delete": { method: "DELETE", path: "/api/v1/memberships/{membership_id}", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR","VERSION_CONFLICT"] },
   "revoke_mfa_enrollment_api_v1_auth_mfa_enrollment_delete": { method: "DELETE", path: "/api/v1/auth/mfa/enrollment", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_MFA_REQUIRED","AUTH_RATE_LIMITED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },

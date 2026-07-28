@@ -16,13 +16,16 @@ export function describeAuthFailure(error: unknown): AuthFailure {
     return {
       fieldErrors: {},
       messages: [
-        "StayZa could not be reached. Check your connection and try again.",
+        "The account service is temporarily unavailable. Your details were not submitted. Keep this page open and try again.",
       ],
     };
   }
 
   const fieldErrors = Object.fromEntries(
-    error.fieldErrors.map((item) => [item.field, item.message]),
+    error.fieldErrors.map((item) => [
+      item.field.split(".").at(-1) ?? item.field,
+      item.message,
+    ]),
   );
   return {
     fieldErrors,

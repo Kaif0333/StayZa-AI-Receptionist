@@ -31,6 +31,7 @@ export default function SecurityPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="security"
         eyebrow="Trust is an engineering boundary"
         title="Hotel truth stays with verified systems and responsible people."
         description="StayZa's requirements make the generated conversation the communication layer—not the authority for inventory, price, payment, booking, permissions, or exceptions."

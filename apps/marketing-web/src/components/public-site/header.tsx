@@ -10,11 +10,23 @@ import { ThemeSelector } from "@stayza/ui/theme/selector";
 
 import { primaryNavigation } from "../../content/site-content";
 
-function isCurrentPath(pathname: string, href: string) {
+const navigationRouteGroups: Readonly<Record<string, readonly string[]>> = {
+  "/product": ["/features", "/how-it-works", "/demo"],
+  "/pricing": ["/pilot"],
+  "/resources": ["/faq", "/help", "/security", "/privacy", "/terms"],
+  "/founding-hotels": ["/contact", "/get-started"],
+};
+
+export function isCurrentPath(pathname: string, href: string) {
   if (href === "/") {
     return pathname === href;
   }
-  return pathname === href || pathname.startsWith(`${href}/`);
+  if (pathname === href || pathname.startsWith(`${href}/`)) return true;
+  return (
+    navigationRouteGroups[href]?.some(
+      (route) => pathname === route || pathname.startsWith(`${route}/`),
+    ) ?? false
+  );
 }
 
 export function PublicHeader() {
@@ -128,7 +140,7 @@ export function PublicHeader() {
               Sign in
             </Link>
             <Link className="marketing-header__cta" href="/demo">
-              Book a demo
+              Explore demo
               <ArrowUpRight aria-hidden="true" size={16} strokeWidth={2.2} />
             </Link>
             <button
@@ -175,7 +187,7 @@ export function PublicHeader() {
               href="/demo"
               onClick={() => setMenuOpen(false)}
             >
-              Book a demo
+              Explore demo
             </Link>
             <Link href="/login" onClick={() => setMenuOpen(false)}>
               Existing hotel sign-in

@@ -11,6 +11,7 @@ export default function NotFound() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="help"
         eyebrow="404 — page not found"
         title="That page is not part of the public StayZa experience."
         description="The address may have changed, or the page may no longer be available. You can return to the public product story or explore how StayZa is being designed."

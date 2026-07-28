@@ -1,5 +1,3 @@
-"use client";
-
 import type { LucideIcon } from "lucide-react";
 import {
   BadgeCheck,
@@ -27,7 +25,6 @@ import {
   UserRoundCheck,
   UsersRound,
 } from "lucide-react";
-import { usePathname } from "next/navigation";
 
 export type RouteHeroVisualVariant =
   | "product"
@@ -800,9 +797,7 @@ export function RouteHeroVisual({
   decorative = false,
   variant: explicitVariant,
 }: RouteHeroVisualProps) {
-  const pathname = usePathname();
-  const variant =
-    explicitVariant ?? resolveRouteHeroVisualVariant(pathname ?? undefined);
+  const variant = explicitVariant ?? "generic";
   const scene = sceneDefinitions[variant];
 
   return (

@@ -62,6 +62,7 @@ export default function ProductPage() {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="product"
         actions={[
           { href: "/demo", label: "Explore the synthetic demo" },
           {

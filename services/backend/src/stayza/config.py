@@ -74,6 +74,19 @@ class Settings(BaseSettings):
     password_pepper: SecretStr = SecretStr(LOCAL_PASSWORD_PEPPER)
     verification_token_pepper: SecretStr = SecretStr(LOCAL_VERIFICATION_TOKEN_PEPPER)
     verification_token_ttl_seconds: int = Field(default=86400, ge=300, le=604800)
+    verification_delivery_poll_interval_seconds: float = Field(
+        default=5.0,
+        ge=0.1,
+        le=300.0,
+    )
+    verification_resend_command_ttl_seconds: int = Field(default=900, ge=60, le=86400)
+    verification_resend_command_retention_seconds: int = Field(
+        default=86400,
+        ge=300,
+        le=604800,
+    )
+    verification_resend_command_max_attempts: int = Field(default=8, ge=1, le=32)
+    verification_resend_command_lease_seconds: int = Field(default=60, ge=10, le=600)
     session_token_pepper: SecretStr = SecretStr(LOCAL_SESSION_TOKEN_PEPPER)
     rate_limit_pepper: SecretStr = SecretStr(LOCAL_RATE_LIMIT_PEPPER)
     mfa_recovery_pepper: SecretStr = SecretStr(LOCAL_MFA_RECOVERY_PEPPER)

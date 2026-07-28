@@ -431,6 +431,10 @@ Required conceptual records:
 - support_access_grants
 - sessions
 - mfa_methods
+- verification_tokens
+- password_reset_tokens
+- auth_verification_outbox
+- auth_verification_resend_commands
 
 ### Property setup
 

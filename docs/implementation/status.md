@@ -225,19 +225,37 @@ do not authorize merge or Milestone 2.
   stores only canonical E.164 values.
 - `POST /api/v1/auth/register` returns an enumeration-safe 202 response and
   atomically creates a pending user, organization, owner membership, noninternal
-  `ORG_OWNER` assignment, hashed verification token, and redacted audit event
-  behind the runtime role and forced RLS.
+  `ORG_OWNER` assignment, hashed verification token, redacted audit event, and
+  encrypted verification-delivery outbox row. Tenant rows remain behind forced
+  RLS; the pre-auth outbox is ciphertext-only and has narrow runtime grants.
 - Registration verification tokens are random, purpose-bound, keyed-hashed,
   expiring, tenant-scoped, and single-use. Successful verification atomically
   activates the user, organization, and membership and consumes all outstanding
   registration-verification tokens for that user.
-- Delivery failure rolls back the full bootstrap. Duplicate email/phone races
-  return the same generic response while unrelated integrity failures remain
-  safe 500s rather than being hidden as duplicates.
+- Provider delivery runs only after the bootstrap transaction commits. A
+  delivery failure leaves the identity and encrypted outbox intent durable for
+  bounded retry and still returns the same generic 202, avoiding contradictory
+  client retries. Duplicate email/phone races return that same response while
+  unrelated registration integrity failures remain safe 500s.
+- `POST /api/v1/auth/verification/resend` is CSRF-protected, pseudonymously
+  rate-limited, and enumeration-safe. Every syntactically accepted request
+  performs the same bounded encrypted command insert and returns one generic 202
+  without querying account state. The queue stores no plaintext identifier and
+  uses distinct AES-256-GCM HKDF/AAD domain separation, rotating key IDs,
+  bounded TTL/retry/lease/retention, and `SKIP LOCKED` claims. Its worker silently
+  completes unknown, active, and invalid commands; a pending account receives a
+  fresh hashed token plus encrypted delivery intent without invalidating
+  existing unexpired links. The first successful verification atomically
+  consumes every outstanding token for that user.
 - Tests use a capturing notifier and local runtime uses an explicitly labelled
-  in-memory non-delivery simulator. Staging/production app creation fails closed
-  unless an explicitly configured production-capable notifier is supplied; no
-  real email/SMS delivery is claimed in Milestone 1 yet.
+  in-memory non-delivery simulator. Its outbox processor runs deterministically
+  after commit in local/test only. Staging/production starts a lifecycle-bound
+  in-process dispatcher that polls configurable intervals, claims bounded
+  batches through PostgreSQL `SKIP LOCKED` leases, retries operational failures
+  without logging delivery payloads, and is cancelled and awaited before
+  database shutdown. App creation still fails closed unless an explicitly
+  configured production-capable notifier is supplied; no real email/SMS
+  delivery is claimed in Milestone 1 yet.
 - Task 4 local gates pass: formatting, lint, strict typing across 56 Python
   files, 78 non-integration tests, 11 live integration tests, all JavaScript
   tests, 6 Chromium checks, all three production builds, dependency/secret
@@ -434,6 +452,9 @@ do not authorize merge or Milestone 2.
   in memory, uses cookie credentials, sends the explicit app audience, keeps
   recovery responses enumeration-safe, validates safe return destinations, and
   never renders or stores raw recovery, MFA, access, or refresh tokens.
+  Verification and password-reset delivery links carry their bearer credential
+  only in a URL fragment (`#token=...`), which is excluded from HTTP requests,
+  proxy logs, and referrer headers; query-token links are rejected and scrubbed.
 - Hotel protected routes revalidate the app session through FastAPI, derive
   organization/property choices only from permitted API responses, redirect
   expired/revoked sessions through a recoverable sign-in path, and provide

@@ -64,6 +64,7 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
   return (
     <PublicSiteLayout>
       <PublicPage
+        visualVariant="solutions"
         actions={[
           {
             href: solution.callToAction.href,

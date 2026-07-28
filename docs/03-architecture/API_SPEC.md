@@ -30,6 +30,7 @@
 - `POST /auth/logout`
 - `POST /auth/refresh`
 - `POST /auth/verify`
+- `POST /auth/verification/resend`
 - `POST /auth/forgot-password`
 - `POST /auth/reset-password`
 - `POST /auth/mfa/challenge`
@@ -48,6 +49,20 @@ confirmed TOTP or single-use recovery code succeeds. App and admin access-token
 audiences are not interchangeable. TOTP enrollment returns a manual-entry key
 once in the response body; secrets and recovery codes must never be placed in
 route/query URLs, logs, audit payloads, or persistent browser storage.
+
+Registration and verification resend return generic `202 Accepted` responses
+for both matching and nonmatching identifiers. Verification delivery intent is
+committed in an encrypted transactional outbox with the pending identity and
+token. Provider calls occur only after that transaction commits. Resend rotates
+the outstanding single-use token and supersedes its queued delivery without
+revealing whether an account exists. Local and test execution uses the labelled
+non-delivery simulator; this contract does not claim production email or SMS.
+Delivery adapters must place verification and password-reset bearer tokens in
+the browser URL fragment (`#token=...`), never in a query parameter or path.
+Fragments are excluded from HTTP requests, proxy/CDN access logs, and referrer
+headers. The browser accepts the credential only from that fragment, removes it
+from history before use, keeps it in memory only, and rejects legacy query-token
+links.
 
 ### Organizations and properties
 
