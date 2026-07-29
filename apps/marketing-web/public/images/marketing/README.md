@@ -192,3 +192,126 @@ Generation prompt:
 > the lower edge uncluttered for code-native labels. No close identifiable
 > people, logos, signage, text, robots, fake UI, watermark, neon, excessive
 > glow, or impossible architecture.
+
+## `company/india-hotel-product-collaboration-v1.webp`
+
+- Generated on 28 July 2026 with the built-in OpenAI image-generation tool,
+  then optimized locally with the repository-installed Sharp `0.35.3`
+  pipeline.
+- Intended use: Company-page visual about hotel-led discovery and responsible
+  product collaboration.
+- Dimensions: 1536 x 960 pixels.
+- Encoding: WebP, quality 84, effort 6, sRGB, no alpha channel.
+- File size: 90,340 bytes.
+- SHA-256:
+  `220eae5bbe43c9e85a799d2fbb46b97b5fd5c9848106c94193d0907e47f46b8d`.
+- The approved vision board was supplied as visual grounding.
+- This is fictional campaign artwork, not a StayZa employee, founder, customer,
+  hotel team, testimonial, product workshop, deployment, or commercial result.
+- It contains no readable text, logo, signage, customer data, product UI, or
+  provider data.
+
+Generation prompt:
+
+> Use case: editorial campaign photography for an existing premium hospitality
+> technology website. Create a wide 16:10 landscape image for StayZa’s Company
+> page, visually consistent with the supplied StayZa frontend vision board:
+> cloud-white and pale-lavender balance, deep navy, restrained cobalt/violet
+> accents, warm Indian hospitality lighting, precise premium art direction,
+> realistic materials and skin tones. Scene: an authentic small Indian startup
+> product team and an independent boutique-hotel owner collaborating around a
+> table in a refined modern hotel lounge, reviewing a service blueprint on a
+> tablet and paper together. Communicate listening, field research, trust,
+> responsible human control, and careful product building—not a staged
+> celebration. Natural candid body language; diverse Indian adults;
+> understated contemporary clothing; no uniforms that imply they are StayZa
+> employees. Composition: people grouped on the right two-thirds, elegant
+> architectural depth, generous clean negative space on the left for
+> code-native heading/copy, safe crop for desktop and mobile. Photorealistic
+> premium editorial campaign photography, subtle cinematic depth, natural
+> daylight mixed with warm practical lights, realistic hands and devices. No
+> readable text, no logos, no StayZa mark, no signage, no fake UI, no robots,
+> no watermark, no stock handshake, no awards, no charts, no payment cards, no
+> exaggerated glow, no neon, no futuristic holograms. This is fictional
+> campaign artwork and must not look like a customer testimonial or
+> deployed-product claim.
+
+## `resources/hotel-operations-learning-v1.webp`
+
+- Generated on 28 July 2026 with the built-in OpenAI image-generation tool,
+  then optimized locally with the repository-installed Sharp `0.35.3`
+  pipeline.
+- Intended use: Resources-page visual about factual hotel-operations learning.
+- Dimensions: 1536 x 960 pixels.
+- Encoding: WebP, quality 84, effort 6, sRGB, no alpha channel.
+- File size: 76,638 bytes.
+- SHA-256:
+  `a0f394d5dd8da0205108f16c329535516a5fc7f37150fd0fdc20813af2be4c10`.
+- The approved vision board was supplied as visual grounding.
+- This is fictional campaign artwork, not a StayZa employee, customer, approved
+  manual, live screen, hotel record, or performance result.
+- It contains no readable text, logo, signage, customer data, product UI, or
+  provider data.
+
+Generation prompt:
+
+> Use case: premium editorial campaign photograph for StayZa’s Resources page,
+> grounded in the supplied frontend vision board. Create a wide 16:10 landscape
+> image with elegant cloud-white, pale-lavender, deep-navy, cobalt and
+> restrained warm-amber accents. Scene: an authentic Indian boutique-hotel
+> operations lead at a quiet front-desk planning table during morning light,
+> thoughtfully reviewing a small set of practical hospitality playbooks, a
+> closed notebook, and a laptop/tablet with the screen angled away and no
+> readable interface. The scene should communicate clarity, evidence, learning,
+> safe operating procedures, and useful guidance rather than generic office
+> productivity. Refined contemporary Indian hotel interior, natural materials,
+> realistic human expression and hands, premium editorial photography, subtly
+> cinematic but believable. Composition: subject and working materials on the
+> left half, clean architectural negative space on the right half for
+> code-native heading and resource cards; crop-safe on desktop and mobile. No
+> readable text, no logos, no StayZa mark, no signage, no fake UI, no customer
+> data, no robots, no watermark, no staged handshake, no charts, no floating
+> graphics, no holograms, no neon, no excessive blur or glow. This is fictional
+> campaign artwork, not a customer, employee, live product, or performance
+> claim.
+
+## `pricing/verified-commercial-review-v1.webp`
+
+- Generated on 28 July 2026 with the built-in OpenAI image-generation tool,
+  then optimized locally with the repository-installed Sharp `0.35.3`
+  pipeline.
+- Intended use: Pricing-page visual about a written commercial offer and
+  verification before payment.
+- Dimensions: 1536 x 960 pixels.
+- Encoding: WebP, quality 84, effort 6, sRGB, no alpha channel.
+- File size: 57,394 bytes.
+- SHA-256:
+  `31a4a034c4351d57229789e65b1daf371b3d5cb91b7d1e9d76fbf2638803fee7`.
+- The approved vision board was supplied as visual grounding.
+- This is fictional campaign artwork, not a StayZa customer, employee, signed
+  offer, payment receipt, activation, or commercial result.
+- It contains no readable text, price, payment identifier, logo, signage,
+  customer data, product UI, or provider data.
+
+Generation prompt:
+
+> Use case: premium editorial campaign photograph for StayZa’s Pricing page,
+> visually grounded in the supplied frontend vision board. Create a wide 16:10
+> landscape composition for a section about transparent pricing, written
+> offers, and payment verification. Scene: an authentic Indian independent-hotel
+> owner and an operations advisor seated at a refined hotel office table,
+> calmly reviewing a concise printed commercial proposal and a tablet together
+> before any payment. Include subtle cues of verification and care through
+> their focused interaction and orderly materials, never through fake UI.
+> Modern Indian boutique-hotel interior, natural daylight, cloud white and pale
+> lavender surfaces, deep navy clothing, restrained cobalt/violet accents and
+> warm sandstone details. Premium realistic editorial photography with
+> accurate hands, paper, and devices; candid, trustworthy, financially
+> responsible, not salesy. Composition: subjects and documents occupy the right
+> two-thirds; generous clean negative space on the left for code-native heading
+> and checklist; safe crop for desktop and mobile. No readable text or numbers,
+> no logos, no StayZa mark, no signage, no payment cards, no cash, no QR code,
+> no fake dashboard, no floating icons, no holograms, no handshake pose, no
+> robots, no watermark, no exaggerated glow or neon. This is fictional
+> campaign artwork, not a customer, employee, contract, payment proof, or live
+> commercial claim.

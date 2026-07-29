@@ -18,7 +18,7 @@ export const primaryNavigation = [
   {
     label: "Solutions",
     href: "/solutions",
-    description: "Explore factual examples for supported property types.",
+    description: "Explore factual examples for candidate property contexts.",
   },
   {
     label: "Pricing",
@@ -32,8 +32,9 @@ export const primaryNavigation = [
   },
   {
     label: "Company",
-    href: "/founding-hotels",
-    description: "See the candidate discovery and pilot-fit criteria.",
+    href: "/company",
+    description:
+      "Learn how StayZa is building with hotel reality, clear authority, and evidence before scale.",
   },
 ] as const satisfies readonly NavigationLink[];
 
@@ -108,6 +109,12 @@ export const footerNavigation = [
     label: "Programs",
     items: [
       primaryNavigation[4],
+      {
+        label: "Founding Hotels",
+        href: "/founding-hotels",
+        description:
+          "See the candidate discovery and supervised pilot-fit criteria.",
+      },
       {
         label: "Pilot",
         href: "/pilot",
@@ -615,7 +622,7 @@ export const featureGroups = [
     ],
     boundary:
       "Public previews expose no authenticated hotel operation, tenant data, guest record, live room state, or customer metric.",
-    href: "/features",
+    href: "/#workspace-title",
   },
   {
     id: "human-recovery",
@@ -630,7 +637,7 @@ export const featureGroups = [
     ],
     boundary:
       "StayZa is not intended to replace physical reception, safety response, dispute handling, cash handling, or unusual negotiation.",
-    href: "/features",
+    href: "/how-it-works#workflow-recovery-title",
   },
 ] as const satisfies readonly FeatureGroup[];
 
@@ -987,7 +994,7 @@ export const helpSummary = {
   manualContact: {
     title: "Manual contact fallback",
     summary:
-      "If secure lead submission is disabled, use the published manual founder-contact path. The browser must not retain, queue, or silently retry form data.",
+      "If secure lead submission is disabled, the contact page shows whether a verified manual business-email route is configured. The browser must not retain, queue, or silently retry form data.",
     action: {
       label: "View contact options",
       href: "/contact",

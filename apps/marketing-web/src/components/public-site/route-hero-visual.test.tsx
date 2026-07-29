@@ -11,7 +11,7 @@ describe("RouteHeroVisual", () => {
   it("renders an explicit semantic product scene without client route state", () => {
     const { container } = render(<RouteHeroVisual variant="product" />);
 
-    const scene = screen.getByRole("img", {
+    const scene = screen.getByRole("figure", {
       name: /synthetic front desk workspace/i,
     });
     expect(scene).toHaveAttribute("data-variant", "product");
@@ -26,6 +26,7 @@ describe("RouteHeroVisual", () => {
     ["/solutions/resorts", "solutions"],
     ["/solutions/service-apartments/", "solutions"],
     ["/how-it-works", "workflow"],
+    ["/company", "company"],
     ["/founding-hotels", "founding-hotels"],
     ["/get-started", "get-started"],
     ["/unknown-route", "generic"],
@@ -54,6 +55,7 @@ describe("RouteHeroVisual", () => {
       "workflow",
       "pricing",
       "demo",
+      "company",
       "founding-hotels",
       "pilot",
       "security",
@@ -69,7 +71,7 @@ describe("RouteHeroVisual", () => {
 
     for (const variant of variants) {
       const { unmount } = render(<RouteHeroVisual variant={variant} />);
-      const scene = screen.getByRole("img");
+      const scene = screen.getByRole("figure");
 
       expect(scene).toHaveAttribute("data-variant", variant);
       expect(scene).toHaveTextContent(

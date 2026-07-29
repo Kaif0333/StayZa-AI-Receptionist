@@ -14,6 +14,7 @@ import {
 } from "../../components/public-site/page-shell";
 import { PublicSiteLayout } from "../../components/public-site/site-layout";
 import { legalSummaries } from "../../content/site-content";
+import { hasPublicConversationChannel } from "../../features/leads/lead-intake-config";
 import { createPublicMetadata } from "../../lib/site-metadata";
 
 export const metadata = createPublicMetadata({
@@ -25,6 +26,11 @@ export const metadata = createPublicMetadata({
 
 export default function TermsPage() {
   const terms = legalSummaries.terms;
+  const conversationAvailable = hasPublicConversationChannel();
+  const termsContactLabel = conversationAvailable
+    ? "Ask a terms question"
+    : "Check contact availability";
+
   return (
     <PublicSiteLayout>
       <PublicPage
@@ -36,7 +42,7 @@ export default function TermsPage() {
           { href: "/demo", label: "Explore the demo" },
           {
             href: "/contact",
-            label: "Ask a terms question",
+            label: termsContactLabel,
             variant: "secondary",
           },
         ]}
@@ -93,7 +99,7 @@ export default function TermsPage() {
           title="Need clarity before a business discussion?"
           description="Read the FAQ or use the verified public contact channel without including sensitive or operational information."
           primary={{ href: "/faq", label: "Read the FAQ" }}
-          secondary={{ href: terms.action.href, label: terms.action.label }}
+          secondary={{ href: terms.action.href, label: termsContactLabel }}
         />
       </PublicPage>
     </PublicSiteLayout>

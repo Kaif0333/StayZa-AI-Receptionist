@@ -33,7 +33,7 @@ describe("public site content contract", () => {
       { label: "Solutions", href: "/solutions" },
       { label: "Pricing", href: "/pricing" },
       { label: "Resources", href: "/resources" },
-      { label: "Company", href: "/founding-hotels" },
+      { label: "Company", href: "/company" },
     ]);
 
     const footerRoutes = footerNavigation.flatMap(({ items }) =>
@@ -54,6 +54,7 @@ describe("public site content contract", () => {
         "/solutions/service-apartments",
         "/pricing",
         "/demo",
+        "/company",
         "/founding-hotels",
         "/pilot",
         "/security",
@@ -67,6 +68,7 @@ describe("public site content contract", () => {
         "/login",
       ]),
     );
+    expect(new Set(footerRoutes).size).toBe(footerRoutes.length);
   });
 
   it("allowlists only the seven Appendix F solution slugs", () => {

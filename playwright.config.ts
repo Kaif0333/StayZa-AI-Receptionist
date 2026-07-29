@@ -9,6 +9,10 @@ const webServers = [
   },
   {
     command: "corepack pnpm --filter @stayza/marketing-web dev",
+    env: {
+      NEXT_PUBLIC_STAYZA_CONTACT_EMAIL: "",
+      NEXT_PUBLIC_STAYZA_LEAD_INTAKE_ENABLED: "false",
+    },
     name: "marketing-web",
     url: "http://localhost:3000",
   },

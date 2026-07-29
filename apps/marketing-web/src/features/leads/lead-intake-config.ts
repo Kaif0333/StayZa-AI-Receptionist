@@ -49,3 +49,9 @@ export function getPublicLeadIntakeConfig(): PublicLeadIntakeConfig {
     enabled,
   };
 }
+
+export function hasPublicConversationChannel(
+  config: PublicLeadIntakeConfig = getPublicLeadIntakeConfig(),
+) {
+  return config.enabled || config.contactEmail !== null;
+}

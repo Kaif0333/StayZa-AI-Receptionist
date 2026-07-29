@@ -15,6 +15,7 @@ import {
 } from "../../components/public-site/page-shell";
 import { PublicSiteLayout } from "../../components/public-site/site-layout";
 import { legalSummaries } from "../../content/site-content";
+import { hasPublicConversationChannel } from "../../features/leads/lead-intake-config";
 import { createPublicMetadata } from "../../lib/site-metadata";
 
 export const metadata = createPublicMetadata({
@@ -26,6 +27,11 @@ export const metadata = createPublicMetadata({
 
 export default function PrivacyPage() {
   const privacy = legalSummaries.privacy;
+  const conversationAvailable = hasPublicConversationChannel();
+  const privacyContactLabel = conversationAvailable
+    ? "Ask a privacy question"
+    : "Check contact availability";
+
   return (
     <PublicSiteLayout>
       <PublicPage
@@ -34,7 +40,7 @@ export default function PrivacyPage() {
         title={privacy.title}
         description={privacy.summary}
         actions={[
-          { href: "/contact", label: "Ask a privacy question" },
+          { href: "/contact", label: privacyContactLabel },
           {
             href: "/security",
             label: "Review the control model",
@@ -108,7 +114,7 @@ export default function PrivacyPage() {
         <CtaBand
           title="Have a business privacy question?"
           description="Use only the verified public contact channel and keep the message free of guest, hotel-operation, payment, identity, credential, and secret data."
-          primary={{ href: privacy.action.href, label: privacy.action.label }}
+          primary={{ href: privacy.action.href, label: privacyContactLabel }}
           secondary={{ href: "/terms", label: "Read website terms" }}
         />
       </PublicPage>

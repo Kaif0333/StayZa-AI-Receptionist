@@ -19,6 +19,7 @@ import {
 } from "../../components/public-site/page-shell";
 import { PublicSiteLayout } from "../../components/public-site/site-layout";
 import { featureGroups } from "../../content/site-content";
+import { hasPublicConversationChannel } from "../../features/leads/lead-intake-config";
 import { createPublicMetadata } from "../../lib/site-metadata";
 
 export const metadata = createPublicMetadata({
@@ -38,6 +39,8 @@ const featureIcons = [
 ] as const;
 
 export default function FeaturesPage() {
+  const conversationAvailable = hasPublicConversationChannel();
+
   return (
     <PublicSiteLayout>
       <PublicPage
@@ -46,7 +49,9 @@ export default function FeaturesPage() {
           { href: "/demo", label: "See the synthetic journey" },
           {
             href: "/contact",
-            label: "Discuss a property",
+            label: conversationAvailable
+              ? "Discuss a property"
+              : "Check contact availability",
             variant: "secondary",
           },
         ]}

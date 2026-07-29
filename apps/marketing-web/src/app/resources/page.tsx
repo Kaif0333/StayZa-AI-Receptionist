@@ -2,13 +2,19 @@ import Link from "next/link";
 import {
   BookOpenCheck,
   CircleHelp,
+  ClipboardCheck,
   FileText,
   FlaskConical,
+  Hotel,
+  Route,
   ShieldCheck,
   WalletCards,
 } from "lucide-react";
 
 import {
+  CtaBand,
+  EditorialStory,
+  FeatureCard,
   PublicPage,
   SectionHeading,
 } from "../../components/public-site/page-shell";
@@ -86,8 +92,30 @@ export default function ResourcesPage() {
           { href: "/faq", label: "Read the FAQ", variant: "secondary" },
         ]}
       >
+        <EditorialStory
+          action={{
+            href: "#resource-library",
+            label: "Browse the resource library",
+            variant: "secondary",
+          }}
+          caption="Generated campaign artwork illustrating careful hotel-operations learning; not a StayZa employee, customer, approved manual, or live product screen."
+          description="Start with the decision in front of you: understand the product, inspect the safeguards, test the synthetic journey, or prepare for a responsible discovery conversation."
+          eyebrow="Useful before persuasive"
+          imageAlt="An Indian hotel operations lead reviewing practical guides and a tablet at a quiet planning table"
+          imagePosition="18% center"
+          imageSrc="/images/marketing/resources/hotel-operations-learning-v1.webp"
+          mediaSide="end"
+          points={[
+            "Every guide identifies what is current, hypothetical, or still gated.",
+            "Synthetic examples stay separate from live hotel and guest data.",
+            "Commercial, security, and product questions have distinct paths.",
+          ]}
+          title="Find the next answer without digging through a sales pitch."
+          tone="info"
+        />
+
         <section className="marketing-section">
-          <div className="marketing-container">
+          <div className="marketing-container" id="resource-library">
             <SectionHeading
               eyebrow="Browse by decision"
               title="Factual starting points for hotel teams"
@@ -112,6 +140,51 @@ export default function ResourcesPage() {
             </div>
           </div>
         </section>
+
+        <section className="marketing-section marketing-section--soft">
+          <div className="marketing-container">
+            <SectionHeading
+              align="center"
+              description="Choose the shortest evidence path for where you are now. Each route stays public and avoids requiring an account."
+              eyebrow="Suggested reading paths"
+              title="Three ways to move from curiosity to a sound decision"
+            />
+            <div className="marketing-feature-grid">
+              <FeatureCard
+                description="Begin with the product model, then follow the complete workflow and try the deterministic synthetic demonstration."
+                href="/product"
+                Icon={Route}
+                note="Best for understanding the experience."
+                title="Evaluate the product"
+                visualVariant="workflow"
+              />
+              <FeatureCard
+                description="Review candidate fit, early disqualifiers, pilot gates, and the property information needed for discovery."
+                href="/founding-hotels"
+                Icon={Hotel}
+                note="Best for an owner or hotel operator."
+                title="Prepare a property"
+                visualVariant="property"
+              />
+              <FeatureCard
+                description="Read the security, privacy, terms, pricing, and public FAQ before sharing business information."
+                href="/security"
+                Icon={ClipboardCheck}
+                note="Best for risk and commercial review."
+                title="Review trust and scope"
+                visualVariant="safe"
+              />
+            </div>
+          </div>
+        </section>
+
+        <CtaBand
+          description="The public demonstration is fictional and deterministic, so you can inspect the intended flow without creating an account or touching a live provider."
+          eyebrow="Start with the experience"
+          primary={{ href: "/demo", label: "Explore the synthetic demo" }}
+          secondary={{ href: "/faq", label: "Read common questions" }}
+          title="See the workflow, then decide what to read next"
+        />
       </PublicPage>
     </PublicSiteLayout>
   );

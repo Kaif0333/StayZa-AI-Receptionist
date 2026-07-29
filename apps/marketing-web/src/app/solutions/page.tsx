@@ -1,8 +1,17 @@
 import Link from "next/link";
-import { ArrowRight, Building2 } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  Building2,
+  Route,
+  UsersRound,
+} from "lucide-react";
 
 import {
+  CtaBand,
   Disclosure,
+  EditorialStory,
+  FeatureCard,
   PublicPage,
   SectionHeading,
 } from "../../components/public-site/page-shell";
@@ -13,7 +22,7 @@ import { createPublicMetadata } from "../../lib/site-metadata";
 export const metadata = createPublicMetadata({
   title: "Hotel Solutions | StayZa",
   description:
-    "Explore factual StayZa product examples for supported hospitality property types without unsupported per-property features.",
+    "Explore illustrative StayZa product examples for candidate hospitality contexts without unsupported per-property promises.",
   path: "/solutions",
 });
 
@@ -34,10 +43,34 @@ export default function SolutionsPage() {
           },
         ]}
       >
+        <EditorialStory
+          action={{
+            href: "#property-contexts",
+            label: "Choose a property context",
+            variant: "secondary",
+          }}
+          caption="Generated campaign artwork showing representative Indian hospitality contexts; not customer properties, integrations, compatibility evidence, or deployed StayZa locations."
+          description="The setting can change—from a city hotel to a villa, lodge, hostel, PG, resort, or service apartment—while the responsibility model stays consistent."
+          eyebrow="Designed for hospitality context"
+          imageAlt="A panoramic sequence of contemporary Indian hotel, villa, lodge, hostel, PG, resort, and service-apartment spaces"
+          imageHeight={821}
+          imagePosition="center"
+          imageSrc="/images/marketing/property-contexts/india-hospitality-property-rail-v1.webp"
+          imageWidth={1915}
+          layout="wide"
+          points={[
+            "Property facts come from approved sources, not model memory.",
+            "Unsupported workflows are identified during discovery, not hidden.",
+            "Exceptions and operational judgement remain with the hotel team.",
+          ]}
+          title="Different properties. One visible authority model."
+          tone="safe"
+        />
+
         <section className="marketing-section">
-          <div className="marketing-container">
+          <div className="marketing-container" id="property-contexts">
             <SectionHeading
-              eyebrow="Supported examples"
+              eyebrow="Illustrative property contexts"
               title="Choose a property context"
               description="These pages adapt factual examples only. They do not promise a provider, integration, feature, or pilot fit for a particular property."
             />
@@ -62,6 +95,51 @@ export default function SolutionsPage() {
             </Disclosure>
           </div>
         </section>
+
+        <section className="marketing-section marketing-section--soft">
+          <div className="marketing-container">
+            <SectionHeading
+              align="center"
+              description="A property page can change the example and vocabulary. It cannot quietly change where truth, permission, or operational responsibility lives."
+              eyebrow="Consistent by design"
+              title="The same three safeguards travel to every context"
+            />
+            <div className="marketing-feature-grid">
+              <FeatureCard
+                description="Rooms, rates, taxes, policies, availability, and approved amenities must come from the property's accepted source of truth."
+                Icon={BadgeCheck}
+                note="The model does not create property facts."
+                title="Approved property truth"
+                visualVariant="safe"
+              />
+              <FeatureCard
+                description="The enquiry moves through explicit clarification, validation, recovery, and confirmation steps instead of one unconstrained response."
+                Icon={Route}
+                note="Unsupported paths stop or hand off."
+                title="A bounded workflow"
+                visualVariant="workflow"
+              />
+              <FeatureCard
+                description="Named hotel staff retain authority over exceptions, disputes, physical operations, unusual arrangements, and readiness decisions."
+                Icon={UsersRound}
+                note="Human control remains visible and revocable."
+                title="Hotel-owned decisions"
+                visualVariant="human-control"
+              />
+            </div>
+          </div>
+        </section>
+
+        <CtaBand
+          description="Explore the product model first, then review whether a tightly bounded discovery conversation makes sense for your property."
+          eyebrow="From context to fit"
+          primary={{ href: "/product", label: "Explore the product" }}
+          secondary={{
+            href: "/founding-hotels",
+            label: "Review candidate fit",
+          }}
+          title="Choose the workflow before choosing the technology"
+        />
       </PublicPage>
     </PublicSiteLayout>
   );

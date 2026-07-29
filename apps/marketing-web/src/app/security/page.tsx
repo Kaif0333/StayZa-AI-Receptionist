@@ -18,6 +18,7 @@ import {
 } from "../../components/public-site/page-shell";
 import { PublicSiteLayout } from "../../components/public-site/site-layout";
 import { claimSafeCopy } from "../../content/site-content";
+import { hasPublicConversationChannel } from "../../features/leads/lead-intake-config";
 import { createPublicMetadata } from "../../lib/site-metadata";
 
 export const metadata = createPublicMetadata({
@@ -28,6 +29,8 @@ export const metadata = createPublicMetadata({
 });
 
 export default function SecurityPage() {
+  const conversationAvailable = hasPublicConversationChannel();
+
   return (
     <PublicSiteLayout>
       <PublicPage
@@ -147,7 +150,9 @@ export default function SecurityPage() {
           primary={{ href: "/demo", label: "Open synthetic demo" }}
           secondary={{
             href: "/contact",
-            label: "Ask a business security question",
+            label: conversationAvailable
+              ? "Ask a business security question"
+              : "Check contact availability",
           }}
         />
       </PublicPage>

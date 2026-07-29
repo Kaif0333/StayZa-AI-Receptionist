@@ -262,7 +262,8 @@ html[data-motion-ready="true"]
   [data-route="/product"],
   [data-route="/features"],
   [data-route="/demo"],
-  [data-route="/how-it-works"]
+  [data-route="/how-it-works"],
+  [data-route="/company"]
 ) {
   --marketing-route-accent: var(--primary);
   --marketing-route-accent-secondary: var(--info);
@@ -739,6 +740,7 @@ html[data-motion-ready="true"]
 }
 
 .marketing-route-visual[data-variant="solutions"]::before,
+.marketing-route-visual[data-variant="company"]::before,
 .marketing-route-visual[data-variant="founding-hotels"]::before {
   background: color-mix(in srgb, var(--success) 9%, transparent);
 }

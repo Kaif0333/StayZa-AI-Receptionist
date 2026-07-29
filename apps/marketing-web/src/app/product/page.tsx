@@ -13,6 +13,7 @@ import {
 import {
   CtaBand,
   Disclosure,
+  EditorialStory,
   FeatureCard,
   PublicPage,
   SectionHeading,
@@ -101,6 +102,30 @@ export default function ProductPage() {
             </div>
           </div>
         </section>
+
+        <EditorialStory
+          action={{
+            href: "/how-it-works#workflow-recovery-title",
+            label: "See the handoff path",
+            variant: "secondary",
+          }}
+          caption="Generated campaign artwork illustrating human ownership; not a StayZa employee, customer property, live handoff, or production result."
+          description="A useful front desk does not pretend uncertainty has disappeared. It makes the right facts visible, preserves context, and gives an authorised hotel teammate a calm way to take over."
+          eyebrow="Human control is part of the product"
+          imageAlt="Indian hotel colleagues reviewing a guest request together at a boutique-hotel front desk"
+          imageHeight={1024}
+          imagePosition="47% center"
+          imageSrc="/images/marketing/human-control/hotel-team-handoff-v1.webp"
+          imageWidth={1536}
+          mediaSide="start"
+          points={[
+            "Uncertainty, exceptions, and unusual requests move to a named person.",
+            "The handoff carries useful context without inventing a decision.",
+            "Hotel staff can pause, correct, or continue the guest journey.",
+          ]}
+          title="A graceful handoff is a feature, not a failure."
+          tone="safe"
+        />
 
         <section className="marketing-section marketing-section--soft">
           <div className="marketing-container">

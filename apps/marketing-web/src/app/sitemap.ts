@@ -12,6 +12,7 @@ const publicRoutes = [
   "/how-it-works",
   "/pricing",
   "/demo",
+  "/company",
   "/founding-hotels",
   "/pilot",
   "/security",

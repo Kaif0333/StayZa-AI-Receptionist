@@ -5,6 +5,7 @@ import {
 } from "../../components/public-site/page-shell";
 import { PublicSiteLayout } from "../../components/public-site/site-layout";
 import { frequentlyAskedQuestions } from "../../content/site-content";
+import { hasPublicConversationChannel } from "../../features/leads/lead-intake-config";
 import { createPublicMetadata } from "../../lib/site-metadata";
 
 export const metadata = createPublicMetadata({
@@ -19,6 +20,8 @@ const categories = [
 ];
 
 export default function FaqPage() {
+  const conversationAvailable = hasPublicConversationChannel();
+
   return (
     <PublicSiteLayout>
       <PublicPage
@@ -28,7 +31,13 @@ export default function FaqPage() {
         description="StayZa is under development. These answers separate the intended product from current public evidence and avoid promises that only a real pilot can prove."
         actions={[
           { href: "/demo", label: "Open synthetic demo" },
-          { href: "/contact", label: "Contact the team", variant: "secondary" },
+          {
+            href: "/contact",
+            label: conversationAvailable
+              ? "Contact the team"
+              : "Check contact availability",
+            variant: "secondary",
+          },
         ]}
       >
         <section className="marketing-section">

@@ -25,6 +25,7 @@ const publicRoutes = [
   "/how-it-works",
   "/pricing",
   "/demo",
+  "/company",
   "/founding-hotels",
   "/pilot",
   "/security",
@@ -35,6 +36,34 @@ const publicRoutes = [
   "/privacy",
   "/terms",
   "/get-started",
+] as const;
+
+const representativeMiddleContent = [
+  {
+    route: "/product",
+    heading: "Three layers, with a visible authority boundary",
+    asset: "hotel-team-handoff-v1",
+  },
+  {
+    route: "/solutions",
+    heading: "Choose a property context",
+    asset: "india-hospitality-property-rail-v1",
+  },
+  {
+    route: "/pricing",
+    heading: "A simple commercial path without payment surprises",
+    asset: "verified-commercial-review-v1",
+  },
+  {
+    route: "/resources",
+    heading: "Factual starting points for hotel teams",
+    asset: "hotel-operations-learning-v1",
+  },
+  {
+    route: "/company",
+    heading: "Three principles that should remain true as the company grows",
+    asset: "india-hotel-product-collaboration-v1",
+  },
 ] as const;
 
 const forbiddenClaims = [
@@ -193,7 +222,7 @@ test("public homepage matches the approved product boundary in all themes", asyn
   expect(consoleProblems).toEqual([]);
 });
 
-test.describe("approved public route contract", () => {
+test.describe("public route candidate contract", () => {
   for (const route of publicRoutes) {
     test(`${route} renders without an account gate or forbidden claim`, async ({
       page,
@@ -245,10 +274,77 @@ test.describe("approved public route contract", () => {
   }
 });
 
+test("primary sub-pages keep meaningful middle content and editorial media visible", async ({
+  page,
+}) => {
+  const scenarios = [
+    {
+      motion: "no-preference" as const,
+      viewport: { width: 1440, height: 900 },
+    },
+    {
+      motion: "reduce" as const,
+      viewport: { width: 390, height: 844 },
+    },
+  ];
+
+  for (const scenario of scenarios) {
+    await page.setViewportSize(scenario.viewport);
+    await page.emulateMedia({ reducedMotion: scenario.motion });
+
+    for (const item of representativeMiddleContent) {
+      const response = await page.goto(`${origin}${item.route}`);
+      expect(response?.status(), item.route).toBe(200);
+
+      const heading = page.getByRole("heading", {
+        name: item.heading,
+      });
+      await heading.scrollIntoViewIfNeeded();
+      await expect(heading, item.route).toBeVisible();
+
+      const middleGeometry = await heading.evaluate((element) => {
+        const section = element.closest("section");
+        const box = section?.getBoundingClientRect();
+        const styles = section ? getComputedStyle(section) : null;
+        return {
+          display: styles?.display ?? null,
+          height: box?.height ?? 0,
+          opacity: styles?.opacity ?? null,
+          visibility: styles?.visibility ?? null,
+        };
+      });
+      expect(middleGeometry.display, item.route).not.toBe("none");
+      expect(middleGeometry.visibility, item.route).toBe("visible");
+      expect(Number(middleGeometry.opacity), item.route).toBeGreaterThan(0);
+      expect(middleGeometry.height, item.route).toBeGreaterThan(120);
+
+      const image = page.locator(`img[src*="${item.asset}"]`);
+      await image.scrollIntoViewIfNeeded();
+      await expect(image, `${item.route} editorial image`).toBeVisible();
+      await expect
+        .poll(() =>
+          image.evaluate(
+            (element: HTMLImageElement) =>
+              element.complete && element.naturalWidth > 0,
+          ),
+        )
+        .toBe(true);
+
+      const dimensions = await page.evaluate(() => ({
+        clientWidth: document.documentElement.clientWidth,
+        scrollWidth: document.documentElement.scrollWidth,
+      }));
+      expect(dimensions.scrollWidth, `${item.route} horizontal overflow`).toBe(
+        dimensions.clientWidth,
+      );
+    }
+  }
+});
+
 test("synthetic demo is deterministic, keyboard-operable, and explicit about limits", async ({
   page,
 }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(`${origin}/demo`);
 
   await expect(page.getByText("Synthetic demonstration only")).toBeVisible();
@@ -264,12 +360,19 @@ test("synthetic demo is deterministic, keyboard-operable, and explicit about lim
   await page.getByRole("button", { name: "Start demo" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByText("Step 1 of 8")).toBeVisible();
+  await page.getByRole("button", { name: "Pause" }).click();
+  await expect(page.getByRole("button", { name: "Resume" })).toBeVisible();
+  await page.getByRole("button", { name: "Resume" }).click();
+  await expect(page.getByRole("button", { name: "Pause" })).toBeVisible();
+  await page.getByRole("button", { name: "Pause" }).click();
   await page.getByRole("button", { name: "Next step" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.getByText("Step 2 of 8")).toBeVisible();
   await expect(
     page.getByText(/I will check the sample property system/i),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Restart" }).click();
+  await expect(page.getByText("Step 1 of 8")).toBeVisible();
 
   await expectNoBlockingAccessibilityViolations(page);
 });
@@ -354,6 +457,91 @@ test("mobile navigation and privacy-safe contact routing work without overflow",
   }
 });
 
+test("Company navigation, resource cards, FAQ controls, and unavailable-contact labels stay actionable", async ({
+  page,
+}) => {
+  const consoleProblems = collectConsoleProblems(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(origin);
+  await page
+    .getByRole("navigation", { name: "Primary navigation" })
+    .getByRole("link", { name: "Company" })
+    .click();
+  await expect(page).toHaveURL(`${origin}/company`);
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: /designed to begin with how hotels really work/i,
+    }),
+  ).toBeVisible();
+
+  await page.goto(`${origin}/resources`);
+  const firstResource = page.getByRole("link", { name: /Product guide/i });
+  await firstResource.focus();
+  await expect(firstResource).toBeFocused();
+  const focusPresentation = await firstResource.evaluate((element) => {
+    const styles = getComputedStyle(element);
+    return {
+      boxShadow: styles.boxShadow,
+      outlineStyle: styles.outlineStyle,
+      outlineWidth: styles.outlineWidth,
+    };
+  });
+  expect(
+    focusPresentation.outlineStyle !== "none" &&
+      focusPresentation.outlineWidth !== "0px",
+  ).toBe(true);
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(`${origin}/product`);
+
+  await page.goto(`${origin}/resources`);
+  await expect(
+    page.getByRole("link", { name: /Evaluate the product/i }),
+  ).toHaveAttribute("href", "/product");
+  await expect(
+    page.getByRole("link", { name: /Prepare a property/i }),
+  ).toHaveAttribute("href", "/founding-hotels");
+  await expect(
+    page.getByRole("link", { name: /Review trust and scope/i }),
+  ).toHaveAttribute("href", "/security");
+
+  await page.goto(`${origin}/faq`);
+  const firstQuestion = page.locator(".marketing-faq-list summary").first();
+  await firstQuestion.focus();
+  await page.keyboard.press("Enter");
+  await expect
+    .poll(() =>
+      firstQuestion.locator("..").evaluate((element: HTMLDetailsElement) => {
+        return element.open;
+      }),
+    )
+    .toBe(true);
+  await expect(firstQuestion.locator("..").locator("p")).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect
+    .poll(() =>
+      firstQuestion.locator("..").evaluate((element: HTMLDetailsElement) => {
+        return element.open;
+      }),
+    )
+    .toBe(false);
+
+  for (const route of [
+    "/features",
+    "/faq",
+    "/security",
+    "/privacy",
+    "/terms",
+  ]) {
+    await page.goto(`${origin}${route}`);
+    await expect(
+      page.getByRole("link", { name: "Check contact availability" }).first(),
+      route,
+    ).toBeVisible();
+  }
+  expect(consoleProblems).toEqual([]);
+});
+
 test("pricing explains the verified commercial path without exposing checkout", async ({
   page,
 }) => {
@@ -382,6 +570,14 @@ test("pricing explains the verified commercial path without exposing checkout", 
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: /pay|checkout|buy/i }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: /\b(pay|checkout|buy)\b/i }),
+  ).toHaveCount(0);
+  await expect(
+    page.locator(
+      'a[href*="checkout"], a[href*="stripe"], a[href*="razorpay"], form[action*="checkout"], form[action*="stripe"], form[action*="razorpay"]',
+    ),
   ).toHaveCount(0);
   await expectNoBlockingAccessibilityViolations(page);
 });
@@ -626,8 +822,12 @@ test("compact route visuals keep every scene above its disclosure", async ({
     for (const route of [
       "/product",
       "/features",
+      "/solutions",
       "/how-it-works",
+      "/pricing",
       "/demo",
+      "/company",
+      "/resources",
       "/terms",
       "/faq",
     ]) {

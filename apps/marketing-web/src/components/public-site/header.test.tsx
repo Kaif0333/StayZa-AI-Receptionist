@@ -9,7 +9,7 @@ import {
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { isCurrentPath, PublicHeader } from "./header";
+import { isCurrentPath, isExactCurrentPath, PublicHeader } from "./header";
 
 vi.mock("next/image", () => ({
   default: ({ alt }: { alt: string }) => <span aria-label={alt || undefined} />,
@@ -31,9 +31,18 @@ describe("PublicHeader", () => {
     expect(isCurrentPath("/demo", "/product")).toBe(true);
     expect(isCurrentPath("/pilot", "/pricing")).toBe(true);
     expect(isCurrentPath("/security", "/resources")).toBe(true);
-    expect(isCurrentPath("/contact", "/founding-hotels")).toBe(true);
+    expect(isCurrentPath("/company", "/company")).toBe(true);
+    expect(isCurrentPath("/founding-hotels", "/company")).toBe(true);
+    expect(isCurrentPath("/contact", "/company")).toBe(true);
     expect(isCurrentPath("/solutions/hotels", "/solutions")).toBe(true);
     expect(isCurrentPath("/pricing", "/product")).toBe(false);
+  });
+
+  it("reserves aria-current semantics for the actual link destination", () => {
+    expect(isExactCurrentPath("/company", "/company")).toBe(true);
+    expect(isExactCurrentPath("/company/", "/company")).toBe(true);
+    expect(isExactCurrentPath("/founding-hotels", "/company")).toBe(false);
+    expect(isExactCurrentPath("/solutions/hotels", "/solutions")).toBe(false);
   });
 
   it("keeps existing-customer sign in and the demo action visible on desktop", () => {

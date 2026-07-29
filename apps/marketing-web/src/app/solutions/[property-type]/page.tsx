@@ -18,6 +18,7 @@ import {
 } from "../../../components/public-site/page-shell";
 import { PublicSiteLayout } from "../../../components/public-site/site-layout";
 import { findSolution, solutions } from "../../../content/site-content";
+import { hasPublicConversationChannel } from "../../../features/leads/lead-intake-config";
 import {
   createPrivateRouteMetadata,
   createPublicMetadata,
@@ -61,14 +62,23 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
     notFound();
   }
 
+  const conversationAvailable = hasPublicConversationChannel();
+  const propertyCallToAction =
+    solution.callToAction.href === "/contact" && !conversationAvailable
+      ? {
+          href: "/founding-hotels",
+          label: "Review candidate fit",
+        }
+      : solution.callToAction;
+
   return (
     <PublicSiteLayout>
       <PublicPage
         visualVariant="solutions"
         actions={[
           {
-            href: solution.callToAction.href,
-            label: solution.callToAction.label,
+            href: propertyCallToAction.href,
+            label: propertyCallToAction.label,
           },
           {
             href: "/demo",
@@ -163,8 +173,8 @@ export default async function SolutionPage({ params }: SolutionPageProps) {
           description="Review the fit criteria before sharing business details. No provider, pilot, or production use is activated from this website."
           eyebrow="Property discovery"
           primary={{
-            href: solution.callToAction.href,
-            label: solution.callToAction.label,
+            href: propertyCallToAction.href,
+            label: propertyCallToAction.label,
           }}
           secondary={{ href: "/how-it-works", label: "See the safe workflow" }}
           title="Discuss the property, workflow, and recovery path"

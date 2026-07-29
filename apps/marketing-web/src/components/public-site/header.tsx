@@ -14,17 +14,36 @@ const navigationRouteGroups: Readonly<Record<string, readonly string[]>> = {
   "/product": ["/features", "/how-it-works", "/demo"],
   "/pricing": ["/pilot"],
   "/resources": ["/faq", "/help", "/security", "/privacy", "/terms"],
-  "/founding-hotels": ["/contact", "/get-started"],
+  "/company": ["/founding-hotels", "/contact", "/get-started"],
 };
 
+function normalizePathname(pathname: string) {
+  if (pathname === "/") return pathname;
+  return pathname.replace(/\/+$/, "");
+}
+
+export function isExactCurrentPath(pathname: string, href: string) {
+  return normalizePathname(pathname) === normalizePathname(href);
+}
+
 export function isCurrentPath(pathname: string, href: string) {
+  const normalizedPathname = normalizePathname(pathname);
+  const normalizedHref = normalizePathname(href);
+
   if (href === "/") {
-    return pathname === href;
+    return normalizedPathname === normalizedHref;
   }
-  if (pathname === href || pathname.startsWith(`${href}/`)) return true;
+  if (
+    normalizedPathname === normalizedHref ||
+    normalizedPathname.startsWith(`${normalizedHref}/`)
+  ) {
+    return true;
+  }
   return (
     navigationRouteGroups[href]?.some(
-      (route) => pathname === route || pathname.startsWith(`${route}/`),
+      (route) =>
+        normalizedPathname === route ||
+        normalizedPathname.startsWith(`${route}/`),
     ) ?? false
   );
 }
@@ -117,7 +136,10 @@ export function PublicHeader() {
             {primaryNavigation.map((item) => (
               <Link
                 aria-current={
-                  isCurrentPath(pathname, item.href) ? "page" : undefined
+                  isExactCurrentPath(pathname, item.href) ? "page" : undefined
+                }
+                data-active={
+                  isCurrentPath(pathname, item.href) ? "true" : undefined
                 }
                 href={item.href}
                 key={item.href}
@@ -172,7 +194,10 @@ export function PublicHeader() {
             {primaryNavigation.map((item) => (
               <Link
                 aria-current={
-                  isCurrentPath(pathname, item.href) ? "page" : undefined
+                  isExactCurrentPath(pathname, item.href) ? "page" : undefined
+                }
+                data-active={
+                  isCurrentPath(pathname, item.href) ? "true" : undefined
                 }
                 href={item.href}
                 key={item.href}

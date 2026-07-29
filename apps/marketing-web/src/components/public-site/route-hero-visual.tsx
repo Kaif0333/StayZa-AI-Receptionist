@@ -33,6 +33,7 @@ export type RouteHeroVisualVariant =
   | "workflow"
   | "pricing"
   | "demo"
+  | "company"
   | "founding-hotels"
   | "pilot"
   | "security"
@@ -242,6 +243,35 @@ const sceneDefinitions: Record<RouteHeroVisualVariant, SceneDefinition> = {
         Icon: BadgeCheck,
         label: "Next",
         value: "Use a verified source",
+        tone: "safe",
+      },
+    ],
+  },
+  company: {
+    Icon: UsersRound,
+    accessibleLabel:
+      "Synthetic company principles view showing hotel listening, bounded product decisions, and evidence-led progress.",
+    kicker: "How StayZa builds",
+    layout: "documents",
+    status: "Human control",
+    title: "Listen, bound, prove",
+    items: [
+      {
+        Icon: Building2,
+        label: "Listen",
+        value: "Hotel workflow",
+        tone: "primary",
+      },
+      {
+        Icon: ShieldCheck,
+        label: "Bound",
+        value: "Clear authority",
+        tone: "info",
+      },
+      {
+        Icon: BadgeCheck,
+        label: "Prove",
+        value: "Evidence first",
         tone: "safe",
       },
     ],
@@ -571,6 +601,7 @@ const exactRouteVariants: Readonly<
   Record<string, Exclude<RouteHeroVisualVariant, "solutions" | "generic">>
 > = {
   "/contact": "contact",
+  "/company": "company",
   "/demo": "demo",
   "/faq": "faq",
   "/features": "features",
@@ -803,19 +834,26 @@ export function RouteHeroVisual({
   return (
     <figure
       aria-hidden={decorative || undefined}
-      aria-label={decorative ? undefined : scene.accessibleLabel}
+      aria-label={
+        decorative
+          ? undefined
+          : `${scene.accessibleLabel}. Synthetic interface with no live hotel, guest, inventory, payment, or booking data.`
+      }
       className="marketing-route-visual"
       data-layout={scene.layout}
       data-motion="route-visual"
       data-variant={variant}
-      role={decorative ? undefined : "img"}
     >
-      <div className="marketing-route-visual__ambient" data-motion-loop>
+      <div
+        aria-hidden="true"
+        className="marketing-route-visual__ambient"
+        data-motion-loop
+      >
         <span />
         <span />
         <span />
       </div>
-      <div className="marketing-route-visual__topbar">
+      <div aria-hidden="true" className="marketing-route-visual__topbar">
         <span className="marketing-route-visual__brand">
           <scene.Icon aria-hidden="true" size={16} strokeWidth={2} />
           <strong>StayZa</strong>
@@ -826,7 +864,7 @@ export function RouteHeroVisual({
           {scene.status}
         </span>
       </div>
-      <div className="marketing-route-visual__canvas">
+      <div aria-hidden="true" className="marketing-route-visual__canvas">
         <div className="marketing-route-visual__canvas-heading">
           <small>{scene.kicker}</small>
           <strong>{scene.title}</strong>
@@ -834,6 +872,9 @@ export function RouteHeroVisual({
         <SceneCanvas scene={scene} />
       </div>
       <figcaption className="marketing-route-visual__caption">
+        <span className="marketing-visually-hidden">
+          {scene.accessibleLabel}.{" "}
+        </span>
         <ShieldCheck aria-hidden="true" size={14} strokeWidth={1.9} />
         Synthetic interface · no live hotel, guest, inventory, payment, or
         booking data

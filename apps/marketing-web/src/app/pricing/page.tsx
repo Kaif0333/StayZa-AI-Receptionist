@@ -11,6 +11,7 @@ import {
 import {
   CtaBand,
   Disclosure,
+  EditorialStory,
   FeatureCard,
   PublicPage,
   SectionHeading,
@@ -203,6 +204,28 @@ export default function PricingPage() {
             </Disclosure>
           </div>
         </section>
+
+        <EditorialStory
+          action={{
+            href: "/security",
+            label: "Review the control model",
+            variant: "secondary",
+          }}
+          caption="Generated campaign artwork illustrating commercial review; not a StayZa customer, employee, signed offer, payment receipt, or activation evidence."
+          description="A price card is useful for planning. It is not enough to authorise money or activate a hotel. The payable scope must remain written, current, traceable, and tied to a verified StayZa-owned destination."
+          eyebrow="Clarity before payment"
+          imageAlt="An Indian hotel owner and advisor carefully reviewing a written commercial proposal and tablet together"
+          imagePosition="68% center"
+          imageSrc="/images/marketing/pricing/verified-commercial-review-v1.webp"
+          mediaSide="start"
+          points={[
+            "Confirm the exact scope, taxes, limits, support, expiry, and cancellation terms.",
+            "Verify the beneficiary and payment reference through an approved channel.",
+            "Treat screenshots and messages as evidence to review—not proof of activation.",
+          ]}
+          title="Review the written offer before money moves."
+          tone="warm"
+        />
 
         <section
           aria-labelledby="pilot-pricing-title"
