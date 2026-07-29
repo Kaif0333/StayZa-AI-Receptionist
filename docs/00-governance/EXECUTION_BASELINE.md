@@ -1,10 +1,10 @@
 # StayZa Execution Baseline
 
-**Effective date:** 22 July 2026
+**Effective date:** 29 July 2026
 **Repository:** `Kaif0333/StayZa-AI-Receptionist`  
-**Stage:** Repository recovery and Milestone 1 acceptance
-**Product implementation:** Milestone 0 accepted; Milestone 1 implemented but
-not accepted; Milestone 2 blocked
+**Stage:** Repository recovery and Milestone 1 accessibility-evidence closure
+**Product implementation:** Milestone 0 accepted; Milestone 1 owner-acceptance
+statement recorded with accessibility evidence pending; Milestone 2 blocked
 
 ## Purpose
 
@@ -57,19 +57,25 @@ The machine-readable files parse successfully, but several are partial mirrors r
 
 ## Current implementation and authorization state
 
-**As of 22 July 2026:**
+**As of 29 July 2026:**
 
 - **Milestone 0** is implemented and accepted. Monorepo, local platform, health
   API, migrations, simulators, brand import, and three Next.js shells are
   complete and CI-green on `codex/milestone-00-local-platform`.
 - **Milestone 1** implementation head is preserved at
   `codex/milestone-01-auth-tenancy-rbac`; its history is also already reachable
-  from `main`. Automated accessibility gates are green. Manual keyboard order,
-  visible focus, 200% zoom, and screen-reader review by the responsible human
-  (`HUM-M1-ACCESSIBILITY`) remain outstanding. Milestone 1 acceptance is
-  pending and must not be inferred from any prior approval or merge state.
+  from `main`. On 29 July 2026 the project owner stated
+  `i accept milestone 1` for the Milestone 1 scope represented by recovery head
+  `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed
+  Milestone 2 tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. Automated
+  accessibility gates are green, but no per-journey keyboard-order,
+  visible-focus, 200% zoom/reflow, or screen-reader observations were supplied.
+  `HUM-M1-ACCESSIBILITY` therefore remains `pending_evidence`; Milestone 1
+  remains awaiting human acceptance.
 - **Milestone 2 product implementation is blocked** until Milestone 1 is
-  explicitly accepted by the responsible human.
+  accepted through the complete `HUM-M1-ACCESSIBILITY` decision. The reviewed
+  Milestone 2 tree's inclusion of the Milestone 1 scope does not authorize a
+  Milestone 2 merge or deployment.
 - **Repository recovery** is active on
   `codex/repository-recovery-and-m1-closure`. `main` contains Milestone 1
   history and a premature Milestone 2 lead-intake slice despite the pending

@@ -3,11 +3,15 @@
 ## Revenue-gated roadmap documentation redesign
 
 Revenue-gated roadmap baseline: awaiting final responsible-human acceptance.
-Milestone 1 acceptance is pending (manual accessibility review outstanding).
-A stacked Milestone 2 public-marketing implementation candidate is locally
-verified, but it may not be accepted, merged through the recovery stack, or
-released until Milestone 1 is explicitly accepted. No production deployment is
-authorized by this documentation program.
+Milestone 1 owner-acceptance statement is recorded;
+`HUM-M1-ACCESSIBILITY` remains pending evidence because the manual
+accessibility observations are outstanding.
+Milestone 2 product implementation is blocked as an accepted delivery while
+that dependency remains unresolved.
+A stacked Milestone 2 public-marketing technical candidate is locally verified,
+but formal acceptance, merge through the recovery stack, and release remain
+blocked until the complete Milestone 1 decision is accepted. No production
+deployment is authorized by this documentation program.
 
 The synchronized candidate is recorded in
 `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`. CR-0001 and
@@ -19,7 +23,8 @@ responsible human explicitly accepts the exact synchronized candidate diff.
 Repository recovery is active on
 `codex/repository-recovery-and-m1-closure`. The current `main` contains the
 Milestone 1 implementation indirectly through later merged history even though
-Milestone 1 remains unaccepted, plus a premature Milestone 2 lead-intake slice.
+Milestone 1 remains awaiting human acceptance, plus a premature Milestone 2
+lead-intake slice.
 The recovery candidate removes that slice, restores truthful roadmap lifecycle
 state, retires unsafe secret-bearing workflows, and revalidates Milestone 1
 before any new product work or merge.
@@ -35,8 +40,8 @@ typography, a default-disabled encrypted business-lead boundary, and
 default-disabled aggregate first-party analytics.
 
 The 29 July current-tree verification passes root lint and strict typecheck,
-the frontend workspace portion of `pnpm test`, 17 marketing test files with
-108/108 tests, the selected Python suite with 362 passed and 53 deselected, and
+the frontend workspace portion of `pnpm test`, 18 marketing test files with
+114/114 tests, the selected Python suite with 362 passed and 53 deselected, and
 38/38 focused public-marketing Playwright checks. A direct marketing production
 build exits cleanly with 36/36 route/page entries. The root Turbo build printed
 14/14 successful workspace tasks and the marketing 36/36 generation result,
@@ -122,13 +127,19 @@ exact-product-commit GitHub CI run. Task 11's deterministic local authentication
 fixtures, fail-closed local-target guards, migration rehearsal, real browser
 journeys, bounded authentication acceptance, and expanded CI/security gates
 pass locally and in exact-product-commit GitHub CI. Task 12's evidence package
-is prepared for responsible-human review. Milestone 1 acceptance is pending.
-The stacked Milestone 2 candidate must not be accepted or merged before that
-explicit acceptance. The recovery plan at
+is prepared for responsible-human review. On 29 July 2026 the project owner
+stated `i accept milestone 1` for the Milestone 1 scope represented by recovery
+head `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed
+tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. Milestone 1
+owner-acceptance statement is recorded; `HUM-M1-ACCESSIBILITY` remains pending
+evidence because no per-journey keyboard-order, visible-focus, 200%
+zoom/reflow, or screen-reader observations were supplied. Milestone 2 must not
+be accepted, merged, or deployed before the complete decision is accepted. The
+recovery plan at
 `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
 governs the next actions and merge path. Merge to `main` remains deferred until
-recovery evidence, exact acceptance, and GitHub server-side protections are
-verified.
+recovery evidence, accepted `HUM-M1-ACCESSIBILITY`, and GitHub server-side
+protections are verified.
 
 Clean detached validation of implementation commit `a8501f0` passes the
 repository, forced no-cache quality/build, migration, 33-test integration,
@@ -546,23 +557,23 @@ do not authorize merge or Milestone 2.
 
 ## Next required action
 
-The responsible human must review the Milestone 1 evidence, perform or record
-the outstanding manual accessibility checks, and explicitly accept or reject
-Milestone 1. Milestone 1 acceptance is pending. The recovery pull request must
-remain the first merge candidate and pass its exact-head validation and
-external GitHub-protection review. The stacked Milestone 2 marketing candidate
-then requires exact-head hosted CI, responsible-human brand/accessibility
-review, verified public contact ownership, legal/privacy approval, production
-lead-key/monitoring/backup/deletion/incident ownership, and the contractual
-discovery, LOI, and performance evidence before acceptance or production
-release.
+The responsible human has supplied the exact statement `i accept milestone 1`.
+The accessibility reviewer or project owner must still record the outstanding
+per-journey keyboard-order, visible-focus, 200% zoom/reflow, and screen-reader
+observations before `HUM-M1-ACCESSIBILITY` or Milestone 1 can be promoted to
+accepted. Milestone 1 owner-acceptance statement is recorded;
+`HUM-M1-ACCESSIBILITY` remains pending evidence. Milestone 2 must not begin as
+accepted, merged, or deployed work before the complete decision is accepted.
+The recovery pull request must pass its exact-head validation and external
+GitHub-protection review before any merge.
 
-Milestone 2 product implementation is blocked as an accepted milestone while
-Milestone 1 acceptance and the listed Milestone 2 release gates remain open.
-The current branch is only the explicitly directed, stacked implementation
-candidate for review. Milestone 2 must not begin as an accepted delivery phase,
-merge to `main`, or production release before the required responsible-human
-decisions and evidence are recorded.
+The stacked Milestone 2 marketing candidate then requires exact-head hosted CI,
+responsible-human brand/accessibility review, verified public contact ownership,
+legal/privacy approval, production lead-key/monitoring/backup/deletion/incident
+ownership, and the contractual discovery, LOI, and performance evidence before
+acceptance or production release. The current branch is only the explicitly
+directed, stacked technical candidate for review; it does not authorize merge
+to `main`, production release, or Milestone 3.
 
 For the separate internal automation workstream, review
 `docs/implementation/plans/STAYZA_AUTOMATED_WORK_TRACKING_IMPLEMENTATION.md`.
@@ -571,7 +582,9 @@ tracking until the trust-boundary requirements are satisfied.
 
 ## Blockers
 
-- `HUM-M1-ACCESSIBILITY` and explicit Milestone 1 acceptance are outstanding.
+- `HUM-M1-ACCESSIBILITY` remains `pending_evidence`: the owner statement is
+  recorded, but per-journey keyboard-order, visible-focus, 200% zoom/reflow,
+  and screen-reader observations are outstanding.
 - Milestone 2 public brand/accessibility, legal/privacy, owned-contact,
   production lead operations, field-performance, discovery, and signed-LOI
   gates remain open.

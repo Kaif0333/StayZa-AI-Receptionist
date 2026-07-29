@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "as_of_date": "2026-07-18",
+  "as_of_date": "2026-07-29",
   "stages": [
     {
       "id": "A",
@@ -94,7 +94,7 @@
       ],
       "security_privacy_tenant_impact": [
         "Tenant and property scope, forced RLS, runtime authorization, immutable redacted audit, secure sessions, and time-limited support grants.",
-        "Manual keyboard order, visible focus, 200% zoom, screen-reader review, and explicit human acceptance remain pending."
+        "The 2026-07-29 owner statement is recorded, but per-journey keyboard order, visible focus, 200% zoom/reflow, and screen-reader observations remain pending evidence; no M02 merge or deployment is authorized."
       ],
       "human_external_decisions": [
         "HUM-M1-ACCESSIBILITY"

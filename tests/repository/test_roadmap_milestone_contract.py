@@ -539,7 +539,10 @@ class RoadmapMilestoneContractTest(unittest.TestCase):
     def test_roadmap_is_dependency_driven_through_m22(self) -> None:
         content = ROADMAP.read_text(encoding="utf-8")
         self.assertIn("Milestone 0 | Accepted", content)
-        self.assertIn("Milestone 1 | Implemented — awaiting human acceptance", content)
+        self.assertIn(
+            "Milestone 1 | Implemented — owner statement recorded; accessibility evidence pending",
+            content,
+        )
         self.assertIn("Milestone 2 product implementation remains blocked", content)
         self.assertIn("HUM-M1-ACCESSIBILITY", content)
         self.assertIn("COM-M2-ICP", content)

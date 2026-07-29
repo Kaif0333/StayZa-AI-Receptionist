@@ -23,9 +23,9 @@ governing human-authority document.
 | Component | Status |
 |---|---|
 | Milestone 0 | Implemented and accepted |
-| Milestone 1 | Implementation complete; `HUM-M1-ACCESSIBILITY` pending acceptance |
-| Milestone 2 | **Blocked** — awaits M1 acceptance |
-| Repository recovery | Active on `codex/repository-recovery-and-m1-closure`; clean local exact-tree validation passed, while hosted CI, GitHub security state, GitGuardian occurrence review, and human M1 gates remain pending |
+| Milestone 1 | Implementation complete; owner statement `i accept milestone 1` recorded on 29 July 2026; `HUM-M1-ACCESSIBILITY` remains `pending_evidence` |
+| Milestone 2 | **Blocked** — awaits accepted M1 accessibility decision and its own gates |
+| Repository recovery | Active on `codex/repository-recovery-and-m1-closure`; clean local exact-tree validation passed, while hosted CI, GitHub security state, GitGuardian occurrence review, and the M1 accessibility evidence gate remain pending |
 | Roadmap redesign (CR-0001 / ADR-0012) | Preserved head `83e4e87`; awaiting distinct final responsible-human candidate acceptance |
 | Production deployment | **Not authorized** |
 

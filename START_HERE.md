@@ -12,9 +12,13 @@ It is **not** a promise that one unattended AI run can produce a flawless produc
 
 ## Current gate
 
-Milestone 0 is accepted. Milestone 1 is implemented but not accepted: its
-responsible-human keyboard, visible-focus, 200% zoom, screen-reader review, and
-explicit decision are pending. A repository recovery is active on
+Milestone 0 is accepted. Milestone 1 is implemented. The project owner's exact
+29 July 2026 statement `i accept milestone 1` is recorded for the Milestone 1
+scope represented by recovery head `422e9e20`, later incorporated in reviewed
+tree `28b4b3c1`. No per-journey keyboard-order, visible-focus, 200% zoom/reflow,
+or screen-reader observations were supplied, so `HUM-M1-ACCESSIBILITY` remains
+`pending_evidence` and Milestone 1 has not been promoted to accepted. A
+repository recovery is active on
 `codex/repository-recovery-and-m1-closure` because Milestone 2 code and unsafe
 secret-backed workflows entered `main` before the documented gates were
 reconciled. Milestone 2 coding remains blocked. Read
@@ -33,8 +37,9 @@ the exact live state.
 7. Inspect the actual repository and current branch before trusting a status
    statement.
 8. Execute only the accepted recovery/Milestone 1 closure scope.
-9. Do not begin Milestone 2 until explicit Milestone 1 acceptance and approval
-   of its exact implementation plan.
+9. Do not merge or deploy Milestone 2 until `HUM-M1-ACCESSIBILITY` is accepted
+   and the exact Milestone 2 implementation plan and evidence satisfy their
+   governing gates.
 
 ## Never do this
 

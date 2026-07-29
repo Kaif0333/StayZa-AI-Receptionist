@@ -11,7 +11,7 @@
     },
     {
       "path": "START_HERE.md",
-      "line_number": 51,
+      "line_number": 56,
       "line_sha256": "9220d5b335f0ee3cb7c7b9c8c3012d54d695ae90537e1e10dab0bccd0a2972fa",
       "rule_ids": ["UNSUPPORTED-COMPLETION"],
       "rationale": "Orientation text explains that the repository is not production-ready.",

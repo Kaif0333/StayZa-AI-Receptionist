@@ -2,7 +2,7 @@
 
 > **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.
 > **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
-> **As of:** 16 July 2026
+> **As of:** 29 July 2026
 > **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.
 > **Purpose:** Define the dependency-gated path from the accepted repository foundation to a safe paid pilot, evidence-controlled scale, and future-module selection.
 
@@ -11,13 +11,16 @@
 ## Current delivery boundary
 
 - Milestone 0 | Accepted
-- Milestone 1 | Implemented — awaiting human acceptance
+- Milestone 1 | Implemented — owner statement recorded; accessibility evidence pending
 - Milestone 2 | Blocked
 
-Milestone 2 product implementation remains blocked until the responsible human
-accepts Milestone 1 through `HUM-M1-ACCESSIBILITY` after reviewing keyboard,
-200% zoom, and screen-reader evidence. This documentation rewrite does not
-accept Milestone 1 or start Milestone 2 product work.
+On 29 July 2026 the project owner stated `i accept milestone 1` for the
+Milestone 1 scope represented by recovery head `422e9e20`, later incorporated
+in reviewed tree `28b4b3c1`. No per-journey keyboard-order, visible-focus, 200%
+zoom/reflow, or screen-reader observations were supplied, so
+`HUM-M1-ACCESSIBILITY` remains `pending_evidence` and Milestone 1 remains
+awaiting human acceptance. Milestone 2 product implementation remains blocked;
+the statement does not authorize a Milestone 2 merge or deployment.
 
 Optional work may run in parallel only where the dependency graph permits it,
 but an acceptance gate cannot be bypassed. A later milestone number is not
@@ -40,7 +43,7 @@ blocking evidence is unresolved, expired, rejected, or stale.
 | ID | Stage | Status | Required dependencies | External and human gates | Environment / provider mode | Spend class | Outcome |
 |---|---|---|---|---|---|---|---|
 | M00 | A | Accepted | None | None | Local platform and repository evidence | Historical accepted baseline | Repository, source of truth, local services, CI, brand, and theme foundation preserved unchanged. |
-| M01 | A | Awaiting human acceptance | M00 | `HUM-M1-ACCESSIBILITY` | Local/CI/preview; deterministic auth and tenancy services | Historical implementation baseline | Authentication, tenancy, RBAC, audit, and support-access foundation implemented but not accepted. |
+| M01 | A | Awaiting human acceptance | M00 | `HUM-M1-ACCESSIBILITY` | Local/CI/preview; deterministic auth and tenancy services | Historical implementation baseline | Authentication, tenancy, RBAC, audit, and support-access foundation implemented; owner statement recorded, manual accessibility evidence incomplete. |
 | M02 | B | Planned — product implementation blocked | M01 | `HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI` | Pre-revenue public; internal/manual lead path and synthetic demo | `zero_recurring` | Founding-hotel discovery evidence, lean public experience, secure business-lead boundary, and unchanged hypothesis pricing. |
 | M03 | B | Planned | M02 | None | Local/CI/preview; deterministic simulators | `zero_recurring` | Property and commercial configuration with fail-closed controlled imports and no provider activation. |
 | M04 | B | Planned | M03 | None | Local/CI; deterministic data | `zero_recurring` | Inventory authority, availability, quotation, tax, rate, policy, timezone, and stale-data truth. |
@@ -75,7 +78,7 @@ begins only in the paid supervised pilot after every applicable gate passes.
 
 ```text
 M00 accepted
-  -> M01 implemented -> HUM-M1-ACCESSIBILITY and explicit M01 acceptance
+  -> M01 implemented -> owner statement recorded + remaining HUM-M1-ACCESSIBILITY evidence
        -> M02 discovery/public experience -> COM-M2-ICP + COM-M2-LOI
             -> M03 property configuration
                  -> M04 availability/quotation truth
