@@ -1,8 +1,9 @@
 # Milestone 2 rollback and disable report
 
 **Evidence date:** 29 July 2026
-**Overall state:** source and local disable paths are bounded and tested;
-production rollback is not applicable or approved because no deployment exists.
+**Overall state:** source and local disable paths are bounded and tested; the
+current pre-revenue Vercel marketing deployment has an explicit removal and
+replacement path.
 
 ## Change boundary
 
@@ -26,8 +27,18 @@ Milestone 1, and teammate work must not be reset or rewritten.
 | Whole candidate | Forward-revert coherent Milestone 2 commits or promote the validated recovery parent. | Migrations remain forward-history artifacts unless a reviewed local-only downgrade is explicitly required. |
 
 The default-disabled lead and analytics paths are browser- and unit-tested.
-Production runtime flags, previous-artifact promotion, cache invalidation, DNS,
-CDN, and hosting rollback are not yet present.
+The public showcase was deployed from exact commit
+`e119012842c837607757a3da9769f010861d8f23` as Vercel deployment
+`dpl_5XM9rfzL6w6b3jYZJwebv5v1pmu8`, with stable alias
+`https://marketing-web-ten-orpin.vercel.app`. No custom production domain,
+hotel-operational backend, live lead intake, provider credential, or guest data
+is attached.
+
+For hosting rollback, remove the stable alias or Vercel deployment, or promote
+the last reviewed marketing deployment. Then verify the public origin returns
+the intended version and that no stale alias remains. This hosting action is
+independent of database migrations because the deployed marketing build uses
+no live hotel-operational data path.
 
 The coherent visual rollback unit is:
 
@@ -63,11 +74,11 @@ brand/rights rejection, serious accessibility regression, performance-budget
 miss, dependency/secret/header regression, corrupted lead data, or
 security/legal/release-owner rejection.
 
-Before deployment, execute and record the actual hosting rollback, previous
-artifact promotion, cache invalidation, environment removal, migration
-compatibility, encrypted-data preservation/deletion, alerting, incident owner,
-and recovery-time expectation.
+Before enabling any live intake or operational backend, execute and record the
+full hosting rollback, previous-artifact promotion, cache invalidation,
+environment removal, migration compatibility, encrypted-data
+preservation/deletion, alerting, incident owner, and recovery-time expectation.
 
-This report does not close Milestone 1 acceptance, human accessibility, legal,
+This report does not close Milestone 2 acceptance, human accessibility, legal,
 contact ownership, lead operations, field performance, discovery, LOI,
-GitHub-security, or production-approval gates.
+GitHub-security, or hotel-product production gates.

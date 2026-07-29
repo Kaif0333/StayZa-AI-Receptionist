@@ -1395,9 +1395,15 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             status,
         )
         normalized_status = " ".join(status.split())
+        normalized_baseline = " ".join(baseline.split())
         self.assertIn("Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted", normalized_status)
         self.assertIn("Milestone 2 remains **NOT ACCEPTED**", normalized_status)
-        self.assertIn("No production deployment is authorized", baseline)
+        self.assertIn(
+            "A pre-revenue public-marketing showcase is authorized and deployed",
+            normalized_baseline,
+        )
+        self.assertIn("not a hotel-product production deployment", normalized_baseline)
+        self.assertIn("final product go-live still requires", normalized_baseline)
 
     def test_redesign_candidate_report_has_required_sections_and_pending_decision(
         self,

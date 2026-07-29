@@ -8,7 +8,7 @@
 | 2 | Master Bible | Product and engineering source of truth |
 | 3 | Approved ADRs | Locked architecture decisions (includes ADR-0012) |
 | 4 | Approved supplements | Controlled specification additions |
-| 5 | Approved change requests | Accepted amendments (includes CR-0001, `Accepted`; not yet `Implemented`) |
+| 5 | Approved change requests | Accepted amendments (CR-0001, CR-0002, and CR-0003 are `Accepted`; not yet `Implemented`) |
 | 6 | Active milestone implementation plan | Exact repository-specific execution plan |
 | 7 | Focused specification documents | Task-specific views of the Bible |
 | 8 | Code and automated tests | Implemented behavior and evidence |
@@ -24,10 +24,10 @@ governing human-authority document.
 |---|---|
 | Milestone 0 | Implemented and accepted |
 | Milestone 1 | Implemented and accepted on 29 July 2026; `HUM-M1-ACCESSIBILITY` accepted by direct project-owner test-and-accept attestation |
-| Milestone 2 | Planned; technical candidate verified, while commercial discovery, M2 human review, legal/privacy, lead operations, field performance, merge, and deployment gates remain open |
-| Repository recovery | Active on `codex/repository-recovery-and-m1-closure`; existing PR heads are CI/GitGuardian green, while the final documentation head still requires hosted validation after commit/push and GitHub branch-protection/security settings remain externally unverified |
+| Milestone 2 | Planned and unaccepted; technical public-marketing candidate verified, with commercial discovery, M2 human review, legal/privacy, lead operations, and field-performance gates still open |
+| Repository recovery | Merged through PR `#17` on 29 July 2026 at `65e29ffaeef1e12a1dc5f42de036e405639f3a27`; PR-only and green-check policy is enforced manually because private-repository protection is unavailable on the current GitHub plan |
 | Roadmap redesign (CR-0001 / ADR-0012) | Preserved head `83e4e87`; awaiting distinct final responsible-human candidate acceptance |
-| Production deployment | **Not authorized** |
+| Public marketing showcase | Vercel deployment authorized for the current pre-revenue marketing site only; no hotel-product production use |
 
 Key redesign artifacts:
 - `docs/00-governance/change-requests/CR-0001-revenue-gated-roadmap-and-launch-sequencing.md`

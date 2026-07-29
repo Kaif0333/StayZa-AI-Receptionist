@@ -179,7 +179,9 @@ class RepositoryContractTest(unittest.TestCase):
         )
 
         for document in (start, readme):
-            self.assertIn("repository-recovery-and-m1-closure", document)
+            self.assertIn("PR `#17`", document)
+            self.assertIn("`CR-0003`", document)
+            self.assertIn("Milestone 2", document)
         self.assertIn("repository-recovery-and-milestone-01-closure", codex_prompt)
         self.assertNotIn("The repository is documentation-only", start)
         self.assertNotIn("implementation plan for Milestone 0 only", codex_prompt)

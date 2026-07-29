@@ -165,8 +165,8 @@ EXPECTED_M02_PUBLIC_ROUTES = (
 
 REQUIRED_SCOPE_MARKERS = {
     "M02": (
-        "`/company` route and its explicit editorial scope are candidate "
-        "amendments proposed under `CR-0002`",
+        "`/company` route and its explicit factual editorial scope are active "
+        "under accepted `CR-0002`",
         "Public route/page set",
         "complete public marketing surface requires no login",
         "Login only routes existing customers",
@@ -490,27 +490,42 @@ class RoadmapMilestoneContractTest(unittest.TestCase):
             scope,
         )
         self.assertIn(
-            "inactive and carry no authority until the change request is accepted",
+            "active under accepted `CR-0002`",
             scope,
         )
-        proposed_cr = (
+        accepted_cr = (
             ROOT
             / "docs/00-governance/change-requests"
             / "CR-0002-public-company-route-and-editorial-scope.md"
         ).read_text(encoding="utf-8")
-        self.assertIn("- Status: `Proposed`", proposed_cr)
+        self.assertIn("- Status: `Accepted`", accepted_cr)
+        self.assertIn("- Calendar date: 29 July 2026", accepted_cr)
+        self.assertIn("- Exact decision wording: `yes i accept`", accepted_cr)
+        self.assertIn("`Accepted`, not `Implemented`", accepted_cr)
         register = (ROOT / "docs/00-governance/change-requests/README.md").read_text(
             encoding="utf-8"
         )
         self.assertIn(
-            "| CR-0002 | Proposed | Public Company route and editorial scope |",
+            "| CR-0002 | Accepted | Public Company route and editorial scope |",
+            register,
+        )
+        integration_cr = (
+            ROOT
+            / "docs/00-governance/change-requests"
+            / "CR-0003-public-marketing-candidate-integration.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("- Status: `Accepted`", integration_cr)
+        self.assertIn("- Exact decision wording: `do it.`", integration_cr)
+        self.assertIn(
+            "| CR-0003 | Accepted | One-time integration of the verified "
+            "public-marketing candidate |",
             register,
         )
         machine = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))
         machine_m02 = next(item for item in machine["milestones"] if item["stable_id"] == "M02")
         self.assertTrue(
             any(
-                "CR-0002" in item and "inactive and carry no authority" in item
+                "CR-0002" in item and "active under accepted" in item
                 for item in machine_m02["scope"]
             )
         )

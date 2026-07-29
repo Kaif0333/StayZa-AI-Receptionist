@@ -148,7 +148,9 @@ class MilestoneOneDeliveryContractTest(unittest.TestCase):
             self.assertIn("Milestone 1", normalized)
             self.assertIn("`HUM-M1-ACCESSIBILITY` are accepted", normalized)
             self.assertIn("Milestone 2 remains", normalized)
-            self.assertIn("Merge to `main` remains deferred", normalized)
+            self.assertIn("Recovery PR `#17` is merged", normalized)
+            self.assertIn("`CR-0003`", normalized)
+            self.assertNotIn("Merge to `main` remains deferred", normalized)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 **Effective date:** 29 July 2026
 **Repository:** `Kaif0333/StayZa-AI-Receptionist`  
-**Stage:** Repository recovery and Milestone 2 founding-hotel discovery/public-experience evidence
+**Stage:** Milestone 2 founding-hotel discovery and public-marketing candidate integration
 **Product implementation:** Milestones 0 and 1 accepted; Milestone 2 planned,
 with a verified technical candidate and its own acceptance gates open
 
@@ -14,7 +14,7 @@ This file records the live repository state that an engineer or agent must use b
 
 The canonical product source is `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md`.
 
-**Current approved Master Bible SHA-256:** `b033843510613220548514af8504cb3ba3f7200e315460519402014085fdfc1d`
+**Current approved Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
 
 Repository normalization did not modify that file. Apply the precedence in `docs/00-governance/SOURCE_OF_TRUTH.md`; do not use this baseline to override a higher-authority rule.
 
@@ -74,23 +74,28 @@ The machine-readable files parse successfully, but several are partial mirrors r
   `7109425dc341c6e6ce3e3057ebe8809080961902`. `HUM-M1-ACCESSIBILITY` and
   Milestone 1 are accepted.
 - **Milestone 2 remains planned and unaccepted.** Its technical candidate is
-  verified, but its commercial discovery, M2-specific human review,
-  legal/privacy, operational, field-performance, hosted-check, merge, and
-  deployment gates remain open.
-- **Repository recovery** is active on
-  `codex/repository-recovery-and-m1-closure`. `main` contains Milestone 1
-  history and a premature Milestone 2 lead-intake slice. The correction
-  proceeds forward through a reviewed pull request; no history rewrite is
-  authorized. Treat `main` as unprotected until GitHub-hosted rules and secret
-  settings are verified.
+  verified and its pre-revenue public-marketing showcase is deployed to Vercel,
+  but its commercial discovery, M2-specific human review, legal/privacy,
+  operational, field-performance, hosted-check, acceptance, and hotel-product
+  production-activation gates remain open.
+- **Repository recovery completed** through PR `#17`, merged into `main` on
+  29 July 2026 at merge commit
+  `65e29ffaeef1e12a1dc5f42de036e405639f3a27`, with the reviewed recovery head
+  preserved in its ancestry. PR `#18` targets the recovered `main`; accepted
+  `CR-0003` permits its exact repository-only integration after fresh CI and
+  GitGuardian checks. No history rewrite or direct push to `main` is
+  authorized. Treat `main` as server-unprotected until GitHub-hosted rules and
+  secret settings are verified.
 - **Revenue-gated roadmap documentation redesign** remains on
   `codex/revenue-gated-roadmap-redesign` at `83e4e87`.
   CR-0001 and ADR-0012 are both `Accepted`; the final synchronized candidate
   diff awaits responsible-human acceptance before CR-0001 may be marked
   `Implemented`.
-- **No production deployment is authorized** by this baseline or by any
-  milestone implementation completed to date. Production deployment requires
-  the explicit `HUM-M16-GO-LIVE` decision gate.
+- **A pre-revenue public-marketing showcase is authorized and deployed.** It is
+  not a hotel-product production deployment. Live guest traffic, lead intake,
+  provider activation, payments, bookings, inventory operations, and hotel
+  production use remain prohibited until their own gates pass; final product
+  go-live still requires the explicit `HUM-M16-GO-LIVE` decision gate.
 - Founder-funded recurring software/provider spend remains ₹0 before revenue
   authorization. No real provider credentials, production secrets, or live
   telephony activations are in use.

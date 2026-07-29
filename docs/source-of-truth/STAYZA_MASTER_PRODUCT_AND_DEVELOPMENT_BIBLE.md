@@ -6026,6 +6026,26 @@ Cover:
 
 Do not claim certification before certification.
 
+#### `/company`
+
+Purpose:
+
+- Explain StayZa's build principles and current staged, pre-revenue position.
+- Distinguish current implementation candidates from production capability.
+- State explicit non-claims and direct visitors to factual public education and
+  contact routes.
+
+Required boundaries:
+
+- The page is public, static, and collects no data.
+- Illustrative media must retain provenance and must not be presented as a
+  customer, employee, partner, or deployed StayZa property.
+- Do not imply customers, deployed hotel operations, certifications, funding,
+  team scale, revenue, provider activation, or production readiness.
+- Revalidate the page whenever actual product capabilities, customers, funding,
+  certifications, team facts, deployment status, or other public claims
+  materially change.
+
 #### `/login`, `/register`, `/forgot-password`, `/verify`
 
 Use simple, non-marketing layouts.

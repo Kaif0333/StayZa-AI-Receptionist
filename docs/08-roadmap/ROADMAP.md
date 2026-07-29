@@ -1,7 +1,7 @@
 # StayZa Development Roadmap
 
 > **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.
-> **Master Bible SHA-256:** `b033843510613220548514af8504cb3ba3f7200e315460519402014085fdfc1d`
+> **Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
 > **As of:** 29 July 2026
 > **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.
 > **Purpose:** Define the dependency-gated path from the accepted repository foundation to a safe paid pilot, evidence-controlled scale, and future-module selection.
@@ -23,6 +23,12 @@ owner then stated `i accept it and i tested it also` for tested tree
 `HUM-M1-ACCESSIBILITY` and accepts Milestone 1. It satisfies the Milestone 2
 entry dependency but does not accept Milestone 2, authorize merge or
 deployment, or close any Milestone 2-specific gate.
+
+Later on 29 July 2026, the owner accepted `CR-0002` for the current factual
+`/company` scope and accepted `CR-0003` for the exact PR `#17` then PR `#18`
+repository-integration sequence. Those later decisions do not accept Milestone
+2, authorize hotel-product production use, or unblock Milestone 3. The
+`/company` page must evolve as verified company and product facts progress.
 
 Optional work may run in parallel only where the dependency graph permits it,
 but an acceptance gate cannot be bypassed. A later milestone number is not

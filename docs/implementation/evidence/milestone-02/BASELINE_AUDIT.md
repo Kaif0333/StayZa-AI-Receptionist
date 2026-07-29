@@ -1,8 +1,8 @@
 # Milestone 2 public experience baseline audit
 
-**Audit date:** 22 July 2026  
-**Audited recovery commit:** `422e9e20efc4b7ac662066622697dcb4de2e54f1`  
-**Implementation branch:** `codex/milestone-02-public-marketing`  
+**Audit date:** 22 July 2026
+**Audited recovery commit:** `422e9e20efc4b7ac662066622697dcb4de2e54f1`
+**Implementation branch:** `codex/milestone-02-public-marketing`
 **Reference:** `docs/02-design/references/stayza-frontend-vision-board.png`
 
 ## Repository and GitHub baseline

@@ -1,10 +1,10 @@
 # Milestone 2 public marketing website implementation plan
 
-**Plan date:** 22 July 2026  
+**Plan date:** 22 July 2026
 **Plan update:** 29 July 2026
 
-**Branch:** `codex/milestone-02-public-marketing`  
-**Milestone contract:** `docs/08-roadmap/milestones/MILESTONE_02_FOUNDING_HOTEL_DISCOVERY_AND_LEAN_PUBLIC_EXPERIENCE.md`  
+**Branch:** `codex/milestone-02-public-marketing`
+**Milestone contract:** `docs/08-roadmap/milestones/MILESTONE_02_FOUNDING_HOTEL_DISCOVERY_AND_LEAN_PUBLIC_EXPERIENCE.md`
 **Visual reference:** `docs/02-design/references/stayza-frontend-vision-board.png`
 
 ## Decision and gate boundary
@@ -20,10 +20,11 @@ Milestone 2 implementation candidate based on the validated Milestone 1
 recovery head. It does not merge Milestone 2 into the recovery pull request or
 claim that Milestone 2 is accepted.
 
-The factual `/company` route is a candidate scope amendment recorded as
-`CR-0002`. That change request remains `Proposed`; neither the route nor its
-derivative contract and machine-record edits carry new source-of-truth
-authority until exact responsible-human acceptance and coherent propagation.
+The factual `/company` route is an accepted scope amendment recorded as
+`CR-0002` on 29 July 2026. Its current factual scope is authoritative, while
+the record remains `Accepted`, not `Implemented`, until the synchronized diff
+is validated and separately accepted. The page must be revalidated as StayZa's
+real capabilities and company facts progress.
 
 The commercial discovery sample, LOI sample, production deployment approval,
 Milestone 2 public brand/accessibility review, and compliant durable lead
@@ -234,8 +235,10 @@ explicit routes above plus the seven allowlisted property-type solution routes.
     brand/accessibility, performance, rollback, and acceptance reports without
     claiming missing discovery, LOI, human, or deployment gates.
 12. **GitHub handoff** — push this branch and open a draft PR stacked on the
-    recovery branch. Do not merge to `main` until the recovery PR, M1 acceptance,
-    branch protections, M2 gates, and explicit release review are current.
+    recovery branch. `CR-0003` later authorizes the exact PR `#17` then PR `#18`
+    integration sequence after fresh exact-head checks. That one-time repository
+    integration does not accept Milestone 2 or bypass its commercial, human,
+    legal, operational, field-performance, provider, or release gates.
 
 Each commit must be coherent, tested for its scope, and must not mix repository
 recovery history with the public-site implementation.

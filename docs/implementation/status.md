@@ -5,11 +5,12 @@
 Revenue-gated roadmap baseline: awaiting final responsible-human acceptance.
 Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted from the project owner's
 direct testing and acceptance attestation on 29 July 2026.
-A stacked Milestone 2 public-marketing technical candidate is locally verified,
-but formal Milestone 2 acceptance, merge through the recovery stack, and
-release remain blocked by Milestone 2's own commercial, human, legal,
-operational, field-performance, and external gates. No production deployment
-is authorized by this documentation program.
+A Milestone 2 public-marketing technical candidate is locally and publicly
+verified. Formal Milestone 2 acceptance and product release remain blocked by
+Milestone 2's commercial, human, legal, operational, field-performance, and
+external gates. The project owner separately authorized the current
+public-marketing repository integration and pre-revenue Vercel showcase; this
+does not authorize hotel production use.
 
 The synchronized candidate is recorded in
 `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`. CR-0001 and
@@ -18,18 +19,15 @@ responsible human explicitly accepts the exact synchronized candidate diff.
 
 ## Current milestone
 
-Repository recovery is active on
-`codex/repository-recovery-and-m1-closure`. The current `main` contains the
-Milestone 1 implementation indirectly through later merged history, plus a
-premature Milestone 2 lead-intake slice.
-The recovery candidate removes that slice, restores truthful roadmap lifecycle
-state, retires unsafe secret-bearing workflows, and revalidates Milestone 1
-before any new product work or merge.
+Repository recovery PR `#17` merged into `main` on 29 July 2026 at merge commit
+`65e29ffaeef1e12a1dc5f42de036e405639f3a27`. Its original head
+`5875d3c1925a1291e1f024f9b96e9b2f513afa8a` remains in the ancestry, preserving
+the validated Milestone 1 and recovery evidence.
 
-The public-marketing candidate is isolated on
-`codex/milestone-02-public-marketing`, stacked on the recovery head rather than
-the unsafe `main` tree. It replaces the placeholder with 25 candidate public
-routes, including the factual `/company` page proposed under `CR-0002`, seven
+The public-marketing candidate remains on
+`codex/milestone-02-public-marketing`; PR `#18` now targets the recovered
+`main`. It replaces the placeholder with 25 candidate public routes, including
+the factual `/company` page accepted under `CR-0002`, seven
 property contexts, three
 semantic themes, a deterministic synthetic demo, truthful pricing hypotheses,
 explicit authority boundaries, SEO/system routes, self-hosted variable
@@ -48,11 +46,12 @@ evidence, not a clean-exit result. The complete current-tree browser matrix is
 disabled, and the current-tree pinned-toolchain integration suite is 53/53.
 Evidence is recorded under
 `docs/implementation/evidence/milestone-02/`. Milestone 2 remains **NOT
-ACCEPTED**, merge authorization is not granted, and none of this candidate
-evidence bypasses the recovery, Milestone 2-specific responsible-human,
-external, or production-release gates.
-`CR-0002` remains `Proposed`; its `/company` contract and machine-scope
-propagation carry no new authority until exact acceptance.
+ACCEPTED**. `CR-0003` records the project owner's one-time authorization to
+integrate the exact technically verified candidate through PR `#18` after fresh
+green checks. That merge authorization does not bypass Milestone 2-specific
+responsible-human, commercial, external, or product-release gates.
+`CR-0002` is `Accepted`, not `Implemented`; its current `/company` factual
+scope is active and must evolve with verified company and product facts.
 
 The refreshed public homepage now matches the approved visual board through the
 v5 resort-assistant hero composition, compact capability grid, and dense
@@ -64,7 +63,7 @@ reviewed locally at 1440 x 1000 desktop, with compact layout coverage at 414,
 Equal-density visual comparisons leave no unresolved P0, P1, or P2
 implementation design defect. This closes local visual QA only;
 responsible-human brand, accessibility, field-performance, legal, hosted-check,
-deployment, and Milestone acceptance gates remain open.
+hotel-product deployment, and Milestone acceptance gates remain open.
 
 The interaction pass keeps the floating navigation sticky without changing its
 desktop or mobile dimensions, restores focus safely when compact navigation
@@ -78,8 +77,8 @@ reduced-motion, slow-update, print, increased-contrast, 320 x 568 compact-menu,
 complete-scroll overflow, and all-theme axe checks pass locally. The focused
 public browser suite passes 38/38 current-tree Playwright checks. The complete
 current-tree browser matrix passes 55 tests with 2 live-conversion checks
-intentionally skipped. This remains candidate evidence, not acceptance, merge
-authorization, or release.
+intentionally skipped. This remains candidate evidence, not Milestone 2
+acceptance or product-release authorization.
 
 The recovery live dependency audit originally found three high-severity
 transitive resolutions (`shell-quote 1.8.4`, `fast-uri 3.1.3`, and
@@ -136,8 +135,10 @@ owner then stated `i accept it and i tested it also` for tested tree
 notes or tooling metadata. Milestone 2 remains unaccepted pending its own
 gates. The recovery plan at
 `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
-governs the next actions and merge path. Merge to `main` remains deferred until
-the recovery stack and GitHub server-side protections are verified.
+governed the recovery merge completed through PR `#17`. GitHub server-side
+branch protection remains unavailable for this private repository on the
+current plan, so PR-only integration and green-check verification are enforced
+manually.
 
 Clean detached validation of implementation commit `a8501f0` passes the
 repository, forced no-cache quality/build, migration, 33-test integration,
@@ -558,17 +559,18 @@ do not authorize merge or Milestone 2.
 Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted. The project owner's two
 exact statements and tested-tree scope are recorded in the Milestone 1
 acceptance report. This satisfies the Milestone 2 entry dependency without
-accepting Milestone 2 or authorizing merge, deployment, or production use.
-The recovery pull request must pass its exact-head validation and external
-GitHub-protection review before any merge.
+accepting Milestone 2 or authorizing hotel-product production use. Recovery PR
+`#17` is merged. Under accepted `CR-0003`, the immediate repository action is to
+push the CR-0002/deployment reconciliation to PR `#18`, require fresh exact-head
+CI and GitGuardian results against `main`, then complete the authorized PR
+merge if every check is green.
 
-The stacked Milestone 2 marketing candidate then requires exact-head hosted CI,
-responsible-human brand/accessibility review, verified public contact ownership,
-legal/privacy approval, production lead-key/monitoring/backup/deletion/incident
-ownership, and the contractual discovery, LOI, and performance evidence before
-acceptance or production release. The current branch is only the explicitly
-directed, stacked technical candidate for review; it does not authorize merge
-to `main`, production release, or Milestone 3.
+After repository integration, Milestone 2 still requires responsible-human
+brand/accessibility review, verified public contact ownership, legal/privacy
+approval, production lead-key/monitoring/backup/deletion/incident ownership,
+and the contractual discovery, LOI, and field-performance evidence before
+Milestone acceptance or hotel-product production release. Milestone 3 remains
+blocked.
 
 For the separate internal automation workstream, review
 `docs/implementation/plans/STAYZA_AUTOMATED_WORK_TRACKING_IMPLEMENTATION.md`.

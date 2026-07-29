@@ -1,5 +1,21 @@
 # Documentation Pack Changelog
 
+## CR-0002 acceptance and governed PR integration — 29 July 2026
+
+- Recorded the project owner's exact `yes i accept` confirmation for the
+  presented CR-0002 acceptance wording and current `/company` implementation at
+  commit `e119012842c837607757a3da9769f010861d8f23`.
+- Accepted the factual Company-route scope without marking CR-0002
+  `Implemented`; the page must be revalidated as verified company and product
+  facts progress.
+- Recorded `CR-0003` from the owner's exact `do it.` response to the PR `#17`
+  then PR `#18` merge sequence. Repository integration remains separate from
+  Milestone 2 acceptance and product activation.
+- Merged recovery PR `#17` into `main` at
+  `65e29ffaeef1e12a1dc5f42de036e405639f3a27`; PR `#18` now targets `main`.
+- Reconciled the existing pre-revenue Vercel marketing deployment and rollback
+  evidence without claiming hotel-product production readiness.
+
 ## Milestone 1 final responsible-human acceptance — 29 July 2026
 
 - In direct response to the requested local visual/manual review and keyboard,

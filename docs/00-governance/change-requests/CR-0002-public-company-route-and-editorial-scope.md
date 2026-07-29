@@ -3,7 +3,7 @@
 ## Stable ID and status
 
 - ID: `CR-0002`
-- Status: `Proposed`
+- Status: `Accepted`
 - Affected authority: StayZa Master Product and Development Bible Appendix F;
   `docs/02-design/INFORMATION_ARCHITECTURE.md`; Milestone 2 public-route scope
 - Coupled ADR or CR: None
@@ -22,8 +22,9 @@ public-route contract.
 - The public website is available without login and must remain truthful,
   accessible, performant, and separate from authenticated hotel operations.
 - Master Bible Appendix F requires `Company` in the marketing header.
-- Appendix F and `docs/02-design/INFORMATION_ARCHITECTURE.md` do not currently
-  define `/company` as an exact route.
+- At proposal time, Appendix F and
+  `docs/02-design/INFORMATION_ARCHITECTURE.md` did not define `/company` as an
+  exact route.
 - Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted. Milestone 2 remains
   planned and unaccepted because its own commercial, human, legal, operational,
   field-performance, merge, and deployment gates remain open.
@@ -41,9 +42,10 @@ Add `/company` to the exact public marketing route contract. The page will:
 The page must not imply customers, deployed hotel operations, certifications,
 funding, team scale, revenue, provider activation, or production readiness.
 
-The candidate implementation and derivative documentation may remain on the
-feature branch for review, but they carry no new source-of-truth authority
-while this record is `Proposed`.
+This accepted decision authorizes coherent propagation of the current route
+and factual editorial boundary. The record remains `Accepted`, not
+`Implemented`, until the synchronized authority and derivative diff is
+validated and separately accepted under change control.
 
 ## Explicit supersessions
 
@@ -103,7 +105,9 @@ continue to apply.
   `EVID-M02-BRAND-ACCESSIBILITY`
 - Evidence owner: Product and commercial owner, with brand and accessibility
   reviewers
-- Due date or milestone-entry boundary: Before Milestone 2 acceptance or merge
+- Due date or milestone-entry boundary: Before Milestone 2 acceptance,
+  hotel-product production activation, or public product release. Accepted
+  `CR-0003` separately governs the one-time repository-only integration.
 - Expiry/revalidation date or trigger: Revalidate whenever Company claims,
   route purpose, public data collection, or deployment status changes
 
@@ -134,15 +138,26 @@ implemented Milestone 1 history.
 
 ## Approval
 
-- Reviewer: Awaiting project owner / responsible human
-- Calendar date: Not recorded
-- Exact decision wording: No exact CR decision has been presented and accepted.
-  The direct request recorded as proposal context was: “what happened to
+- Reviewer: Project owner / responsible human
+- Calendar date: 29 July 2026
+- Exact decision wording: `yes i accept`
+- Original proposal context: The direct request was: “what happened to
   sub-pages like /product, /solutions, /pricing, /Resources, /company and all
   there pages middle part content is totally removed or not visible. middle
   part is completely gone. Fix it.”
-- Exact approval scope: Pending
+- Decision context: The acceptance directly confirmed the presented wording
+  `I accept CR-0002 exactly as written and implemented for the current
+  /company page.`
+- Accepted implementation scope: Current `/company` candidate at commit
+  `e119012842c837607757a3da9769f010861d8f23`.
+- Exact approval scope: Accept the factual `/company` route and editorial
+  boundary as they exist now. Revalidate and update the page whenever actual
+  product capabilities, customers, funding, certifications, team facts,
+  deployment status, or other public claims materially change.
 - Explicit exclusions: No merge, deployment, production use, provider
   activation, public pricing change, lead-schema change, Milestone 1
   acceptance, Milestone 2 acceptance, or Milestone 3 authorization
 - Final synchronized-diff acceptance required: Yes
+- Implementation state: `Accepted`, not `Implemented`
+
+Decision: Accepted by the project owner on 29 July 2026

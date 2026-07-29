@@ -11,15 +11,16 @@ implementation candidate pending responsible-human and commercial evidence
 
 The public marketing implementation has passed its recorded local automated
 and visual implementation checks. This document is an acceptance boundary, not
-self-approval. It does not authorize merge, deployment, production use, or
-Milestone 3.
+self-approval. The project owner separately authorized repository integration
+and the current pre-revenue Vercel showcase; neither decision accepts
+Milestone 2, authorizes hotel production use, or starts Milestone 3.
 
 ## Candidate evidence
 
 | Area | Candidate state |
 |---|---|
 | Public routes and truthful claim boundary | 25 candidate public routes are implemented, including factual `/company`; the current-tree focused public-marketing Playwright suite passed 38/38 |
-| Page-specific editorial-media boundary | Product uses a real code-rendered synthetic StayZa operations workspace; Solutions has separate desktop/mobile Indian-hospitality art direction; Pricing, Resources, and Company use purpose-specific illustrative India-hotel media. All six v2 PNG sources have prompt/capture, dimensions, byte size, and SHA-256 provenance; `/company` remains a proposed scope amendment under `CR-0002` |
+| Page-specific editorial-media boundary | Product uses a real code-rendered synthetic StayZa operations workspace; Solutions has separate desktop/mobile Indian-hospitality art direction; Pricing, Resources, and Company use purpose-specific illustrative India-hotel media. All six v2 PNG sources have prompt/capture, dimensions, byte size, and SHA-256 provenance; the current factual `/company` scope is accepted under `CR-0002` |
 | Responsive editorial delivery | PASS locally; quality `90` is explicitly allowlisted with `[75, 90]`. DPR-1 coverage selected `w=1200` on split desktop, `w=1920` on wide desktop, and `w=640` on compact layouts. The final DPR-2 matrix selected `w=3840` desktop descriptors and `w=1080` compact descriptors while the optimizer preserved each source limit. Product is contained rather than cover-cropped, and compact disclosures sit below rather than over the visual. |
 | Editorial desktop/mobile capture matrix | PASS locally - 10/10 DPR-2 captures returned HTTP 200 with no serious/critical Axe finding, browser-console error, or horizontal overflow |
 | Vision-board implementation QA | PASS locally; no unresolved P0, P1, or P2 implementation design defect |
@@ -40,9 +41,9 @@ Milestone 3.
 
 The table separates current-tree automated evidence from previously recorded
 baselines. Neither category closes the responsible-human, external-system,
-operational, legal, field-performance, hosted-CI, or deployment gates below.
-`CR-0002` also remains `Proposed`, so the candidate `/company` propagation is
-not accepted source-of-truth authority.
+operational, legal, field-performance, or product-release gates below.
+`CR-0002` is `Accepted`, not `Implemented`; its current factual `/company`
+scope is active while final synchronized-diff acceptance remains separate.
 
 The implementation evidence is detailed in:
 
@@ -67,8 +68,7 @@ The implementation evidence is detailed in:
   retention, incident, spend-cap, and contact-response ownership;
 - approved field Core Web Vitals and real-device/constrained-network evidence;
 - exact committed-head GitHub CI and independently verified GitGuardian
-  results; and
-- explicit production deployment approval.
+  results for the final PR `#18` head.
 
 Blank, privacy-scoped interview, observation, baseline, competitor, wedge, LOI,
 pilotability, and provider-feasibility instrument definitions are available under
@@ -90,7 +90,7 @@ machine states.
 
 ## Reviewer decision
 
-- **Reviewer:** Awaiting responsible human / project owner
+- **Reviewer:** Project owner / responsible human
 - **Decision:** Not accepted
 - **Approval date:** Not recorded
 - **Milestone 1 owner decision:** Accepted on 29 July 2026
@@ -100,7 +100,13 @@ machine states.
 - **Legal/privacy/contact decision:** Pending
 - **Lead-operations decision:** Pending
 - **Field-performance decision:** Pending
-- **Committed-head hosted checks:** Pending
-- **Merge authorization:** Not granted
-- **Production deployment authorization:** Not granted
+- **CR-0002 decision:** Accepted on 29 July 2026 for the current factual
+  `/company` scope; final synchronized-diff acceptance remains pending
+- **Committed-head hosted checks:** Pending for the post-acceptance PR `#18`
+  head
+- **Merge authorization:** Granted on 29 July 2026 for the exact PR `#17` then
+  PR `#18` sequence recorded in `CR-0003`; this is not Milestone 2 acceptance
+- **Public showcase deployment authorization:** Granted and executed for the
+  pre-revenue marketing site only; no hotel operations, provider activation,
+  lead intake, or production product use is authorized
 - **Milestone 3 authorization:** Not granted

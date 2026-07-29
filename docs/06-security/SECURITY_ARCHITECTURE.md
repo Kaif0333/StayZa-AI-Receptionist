@@ -1,6 +1,6 @@
 # Security Architecture
 
-**Current approved Master Bible SHA-256:** `b033843510613220548514af8504cb3ba3f7200e315460519402014085fdfc1d`
+**Current approved Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
 
 > **Authority:** Derived from the StayZa Master Product & Development Bible 1.4, ADR-0012, and milestone contracts. The Master Bible wins on conflict.
 > **Deployment truth:** Local/CI foundations exist; this document does not claim that customer-funded staging, paid supervised pilot, revenue-scale, provider accounts, protected environments, or production security services are deployed.

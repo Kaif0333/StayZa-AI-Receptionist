@@ -4,10 +4,10 @@
 > **Important:** Milestone 1 and `HUM-M1-ACCESSIBILITY` were accepted on
 > 29 July 2026. Milestone 2 remains planned and unaccepted until every
 > Milestone 2-specific gate in this contract is satisfied.
-> **Candidate amendment:** The `/company` route and its explicit editorial scope
-> are proposed in `CR-0002`. They remain review-only candidate changes and carry
-> no new source-of-truth authority unless that change request is accepted and
-> propagated.
+> **Accepted amendment:** The `/company` route and its explicit factual
+> editorial scope were accepted in `CR-0002` on 29 July 2026. The route is
+> active scope; CR-0002 remains `Accepted`, not `Implemented`, until its final
+> synchronized diff is separately accepted.
 
 | Field | Value |
 |---|---|
@@ -57,7 +57,7 @@ live inventory.
 
 ## Scope
 
-- The `/company` route and its explicit editorial scope are candidate amendments proposed under `CR-0002`; they are inactive and carry no authority until the change request is accepted and coherently propagated.
+- The `/company` route and its explicit factual editorial scope are active under accepted `CR-0002`; the page must be revalidated as actual product capabilities, customers, funding, certifications, team facts, deployment status, or other public claims change.
 - Public route/page set: `/`, `/product`, `/features`, `/solutions`, `/solutions/[property-type]`, `/how-it-works`, `/pricing`, `/demo`, `/company`, `/founding-hotels`, `/pilot`, `/security`, `/resources`, `/faq`, `/contact`, `/help`, `/privacy`, `/terms`, and `/get-started`.
 - The complete public marketing surface requires no login, including product education, pricing hypotheses, synthetic demonstration, Founding Hotel/pilot applications, resources, help, contact, and legal pages.
 - Login only routes existing customers to the authenticated hotel application; it does not gate public marketing content or expose authenticated hotel operations.

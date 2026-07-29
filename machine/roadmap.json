@@ -134,7 +134,7 @@
       ],
       "optional_dependencies": [],
       "scope": [
-        "The `/company` route and its explicit editorial scope are candidate amendments proposed under `CR-0002`; they are inactive and carry no authority until the change request is accepted and coherently propagated.",
+        "The `/company` route and its explicit factual editorial scope are active under accepted `CR-0002`; the page must be revalidated as actual product capabilities, customers, funding, certifications, team facts, deployment status, or other public claims change.",
         "Public route/page set: `/`, `/product`, `/features`, `/solutions`, `/solutions/[property-type]`, `/how-it-works`, `/pricing`, `/demo`, `/company`, `/founding-hotels`, `/pilot`, `/security`, `/resources`, `/faq`, `/contact`, `/help`, `/privacy`, `/terms`, and `/get-started`.",
         "The complete public marketing surface requires no login, including product education, pricing hypotheses, synthetic demonstration, Founding Hotel/pilot applications, resources, help, contact, and legal pages.",
         "Login only routes existing customers to the authenticated hotel application; it does not gate public marketing content or expose authenticated hotel operations.",
