@@ -1,6 +1,8 @@
 # Milestone 2 public marketing website implementation plan
 
 **Plan date:** 22 July 2026  
+**Plan update:** 29 July 2026
+
 **Branch:** `codex/milestone-02-public-marketing`  
 **Milestone contract:** `docs/08-roadmap/milestones/MILESTONE_02_FOUNDING_HOTEL_DISCOVERY_AND_LEAN_PUBLIC_EXPERIENCE.md`  
 **Visual reference:** `docs/02-design/references/stayza-frontend-vision-board.png`
@@ -12,6 +14,11 @@ and marketing experience for product education and promotion. This branch is a
 stacked implementation candidate based on the validated Milestone 1 recovery
 head. It does not merge Milestone 2 into the recovery pull request and does not
 claim that Milestone 1 or Milestone 2 is accepted.
+
+The factual `/company` route is a candidate scope amendment recorded as
+`CR-0002`. That change request remains `Proposed`; neither the route nor its
+derivative contract and machine-record edits carry new source-of-truth
+authority until exact responsible-human acceptance and coherent propagation.
 
 `HUM-M1-ACCESSIBILITY`, the commercial discovery sample, the LOI sample,
 production deployment approval, public brand review, and compliant durable lead
@@ -34,6 +41,9 @@ accessibility, and no-fake-claims rules. The complete route set will explain the
 product, show an unmistakably synthetic call-to-booking journey, publish the
 unchanged pricing hypotheses, qualify founding-hotel interest, and direct
 existing customers to the separate authenticated experience.
+The 25-route surface also includes a factual Company page and image-led
+editorial sections that restore substantive middle-page storytelling without
+creating customer, deployment, or production claims.
 
 ## Experience principles
 
@@ -51,6 +61,10 @@ existing customers to the separate authenticated experience.
   placeholder boxes, fake waveforms, fake customer logos, or unverified badges.
 - Treat all product screenshots, conversations, calls, room data, payment
   events, and metrics as explicitly labeled synthetic demonstration data.
+- Treat generated editorial photographs as illustrative. Record their prompt,
+  generator, source path, optimized dimensions, file size, and SHA-256 in the
+  marketing asset provenance file, and never identify depicted people or
+  properties as StayZa customers, staff, partners, or deployments.
 
 ## Public information architecture
 
@@ -59,10 +73,12 @@ existing customers to the separate authenticated experience.
 | `/` | Product promise, workflow, capabilities, safety, plans, FAQ preview | Book a demo |
 | `/product` | End-to-end Front Desk product narrative | Explore the demo |
 | `/features` | Capability groups and human-control boundaries | Discuss a property |
-| `/solutions/[property-type]` | Boutique hotel, resort, homestay, and business-hotel scenarios | Check pilot fit |
+| `/solutions` | Overview of candidate property contexts and shared operating safeguards | Explore a property context |
+| `/solutions/[property-type]` | Allowlisted hotel, villa, lodge, hostel, PG, resort, and service-apartment contexts | Check pilot fit |
 | `/how-it-works` | Enquiry to deterministic quote, hold, continuation, verified payment, booking story | See synthetic journey |
 | `/pricing` | Unchanged public commercial hypotheses | Request a plan discussion |
 | `/demo` | Interactive, deterministic, synthetic call-to-booking simulator | Request a guided demo |
+| `/company` | Factual build principles, current pre-revenue position, and explicit non-claims | Review how StayZa is being built |
 | `/founding-hotels` | Candidate wedge, eligibility, disqualifiers, and application | Apply for discovery |
 | `/pilot` | Supervised pilot hypothesis and later gates | Discuss pilot readiness |
 | `/security` | Factual control model and current limitations | Ask a security question |
@@ -78,6 +94,9 @@ No route in this table requires authentication. `/login` and other Milestone 1
 account routes remain separate utilities for existing users and are not part of
 the public conversion funnel.
 
+This candidate information architecture resolves to 25 public routes: the 18
+explicit routes above plus the seven allowlisted property-type solution routes.
+
 ## Implementation map
 
 ### Shared public shell and content
@@ -86,7 +105,8 @@ the public conversion funnel.
   accessible mobile navigation, theme selection, skip link, and existing-hotel
   sign-in routing.
 - Add `apps/marketing-web/src/components/public-site/footer.tsx` for grouped
-  product, program, company/help, and legal links.
+  product, program, company/help, and legal links. Company and Founding Hotels
+  remain separate destinations.
 - Add `apps/marketing-web/src/components/public-site/page-shell.tsx`,
   `section-heading.tsx`, `cta-band.tsx`, `feature-card.tsx`, and
   `disclosure.tsx` for consistent semantic sections.
@@ -104,6 +124,10 @@ the public conversion funnel.
 - Add `apps/marketing-web/src/components/home/hero.tsx`,
   `product-console-preview.tsx`, `capability-grid.tsx`, and
   `workflow-strip.tsx`.
+- Add substantive image-led editorial sections to Product, Solutions, Pricing,
+  Resources, and Company so their middle content remains visible, useful, and
+  route-specific. Use a shared semantic component while varying narrative,
+  media position, tone, caption, and action by route.
 - Store any generated hero illustration under
   `apps/marketing-web/public/images/marketing/` with a documented prompt,
   provenance note, dimensions, and optimized WebP/AVIF delivery through
@@ -111,7 +135,8 @@ the public conversion funnel.
 
 ### Public routes
 
-- Add route files for every route in the information-architecture table.
+- Add route files for every route in the information-architecture table,
+  including the factual `/company` route and the `/solutions` overview.
 - Use shared sections and typed content instead of duplicating claims.
 - Implement `generateStaticParams` and not-found behavior for the allowlisted
   solution slugs only.
@@ -161,6 +186,9 @@ the public conversion funnel.
   only through `machine/design-tokens.json` and the generator if a reusable
   semantic token is genuinely missing.
 - Do not modify official files under `packages/brand/source/drive-originals/`.
+- Store generated editorial derivatives under route-specific
+  `public/images/marketing/` directories and document their illustrative status
+  and full provenance in `public/images/marketing/README.md`.
 
 ## Test-first work packages and commit boundaries
 
@@ -173,8 +201,10 @@ the public conversion funnel.
    sections, themes, typography, focus, and responsive layout.
 4. **Homepage visual slice** — implement and compare the homepage to the
    supplied reference at matched desktop and mobile viewports.
-5. **Product route set** — implement product, features, solutions, how-it-works,
-   pricing, pilot, security, resources, FAQ, help, legal, contact, and get-started.
+5. **Product route set** — implement product, features, solutions,
+   how-it-works, pricing, Company, pilot, security, resources, FAQ, help, legal,
+   contact, and get-started; preserve substantive, image-led middle content on
+   the narrative routes.
 6. **Synthetic demo** — add failing interaction/accessibility tests, then the
    deterministic simulator and no-live-provider disclosure.
 7. **Lead forms** — add failing schema/consent/abuse/deduplication/failure tests,
@@ -203,7 +233,7 @@ recovery history with the public-site implementation.
 
 ### Functional
 
-- Every public route returns 200 and remains usable without cookies or login.
+- All 25 public routes return 200 and remain usable without cookies or login.
 - Desktop and mobile navigation, theme selection, accordions, CTAs, solution
   routing, demo controls, and form states work.
 - Unknown solution slugs return 404.
@@ -259,6 +289,27 @@ recovery history with the public-site implementation.
 
 Screenshots and browser artifacts must be sanitized and must not contain real
 credentials, personal data, or business leads.
+
+## Latest local verification record
+
+The 29 July 2026 current-tree verification record is:
+
+- `pnpm test` completed the frontend workspace suite and the selected Python
+  suite with **362 passed and 53 deselected**;
+- the marketing unit/component workspace passed **17 files and 108 tests**;
+- the focused public-marketing Playwright suite passed **38/38**;
+- root lint and root strict typecheck passed;
+- a direct marketing production build exited successfully and generated
+  **36/36 route/page entries**; and
+- the root Turbo build printed **14/14 successful tasks** and the marketing
+  **36/36** generation result, but its process remained alive after reporting
+  completion and was terminated. That root command is diagnostic evidence, not
+  a clean-exit build result.
+
+The complete current-tree browser matrix passes **55 tests with 2 intentionally
+skipped** because the live public-conversion boundary is disabled.
+Committed-head hosted CI and every responsible-human,
+operational, legal, field-performance, and deployment gate remain open.
 
 ## Rollback and disable plan
 

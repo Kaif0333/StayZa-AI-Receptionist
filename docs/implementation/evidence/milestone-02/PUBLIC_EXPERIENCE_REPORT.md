@@ -1,6 +1,8 @@
 # Milestone 2 public experience report
 
-**Evidence date:** 26 July 2026
+**Evidence date:** 29 July 2026
+
+**Documentation update:** 29 July 2026
 
 **Candidate branch:** `codex/milestone-02-public-marketing`
 **Overall state:** verified local implementation candidate; Milestone 2 is not
@@ -9,11 +11,11 @@ accepted and no production release is authorized.
 ## Delivered public surface
 
 The original one-screen placeholder is replaced by a coherent public product
-experience with these 24 approved routes:
+experience with these 25 candidate routes:
 
 - `/`, `/product`, `/features`, `/solutions`, `/how-it-works`, `/pricing`,
-  `/demo`, `/founding-hotels`, `/pilot`, `/security`, `/resources`, `/faq`,
-  `/contact`, `/help`, `/privacy`, `/terms`, and `/get-started`; and
+  `/demo`, `/company`, `/founding-hotels`, `/pilot`, `/security`, `/resources`,
+  `/faq`, `/contact`, `/help`, `/privacy`, `/terms`, and `/get-started`; and
 - `/solutions/hotels`, `/solutions/villas`, `/solutions/lodges`,
   `/solutions/hostels`, `/solutions/pgs`, `/solutions/resorts`, and
   `/solutions/service-apartments`.
@@ -24,9 +26,31 @@ robots policy, web-app manifest, not-found handling, security headers, three
 semantic themes, self-hosted variable typography, and a deterministic
 eight-step browser demo.
 
-The full production build passed **14/14 workspace tasks** and generated
-**35/35 marketing route/page entries**. The 35 count includes account and system
-routes and must not be represented as 35 public marketing pages.
+A direct current-tree marketing production build exited successfully and
+generated **36/36 route/page entries**. The 36 count includes account and system
+routes and must not be represented as 36 public marketing pages. The root Turbo
+build separately printed **14/14 successful workspace tasks** and the marketing
+**36/36** generation result, but its process remained alive after reporting
+completion and was terminated. The direct marketing command is the clean-exit
+build evidence; the root command is retained only as a diagnostic.
+
+## Company and restored middle-page storytelling
+
+`/company` is a factual public page about StayZa's build principles, staged
+development path, current pre-revenue position, and explicit non-claims. It
+does not claim customers, hotel deployments, certifications, funding, team
+scale, or production readiness. Company and Founding Hotels remain separate
+navigation destinations.
+
+Substantive image-led middle content is present on Product, Solutions, Pricing,
+Resources, and Company. The shared editorial structure preserves route-specific
+copy, captions, actions, media positioning, responsive behavior, and
+reduced-motion behavior instead of leaving visually empty page middles.
+Generated Company, Resources, and Pricing photographs are illustrative only.
+Their prompts, source-generation locations, optimized dimensions, file sizes,
+and SHA-256 hashes are recorded in
+`apps/marketing-web/public/images/marketing/README.md`. They do not represent
+customers, employees, partners, or live StayZa installations.
 
 ## Product and claim boundary
 
@@ -63,18 +87,20 @@ no visitor identifier, form content, IP address, user agent, referrer, or query.
 
 | Check | Result |
 |---|---:|
-| Formatting, lint, strict typing | PASS |
-| Marketing unit/component suite | PASS - 54/54 |
-| Selected Python/repository/security tests | PASS - 351 passed, 41 deselected |
-| Live PostgreSQL/Redis integration suite | PASS - 41/41 |
-| Normal Chromium matrix | PASS - 47 executed, 2 explicit-profile skips |
-| Enabled lead/analytics browser profile | PASS - 2/2 |
-| Public route HTTP/claim/layout/axe matrix | PASS - 24/24 |
-| Focused public marketing browser suite | PASS - 32/32 isolated journey contracts |
+| Root lint and strict typecheck | PASS on current tree |
+| Frontend workspace suite within `pnpm test` | PASS |
+| Marketing unit/component suite | PASS - 17 files / 108 tests |
+| Selected Python/repository/security tests within `pnpm test` | PASS - 362 passed, 53 deselected |
+| Live PostgreSQL/Redis integration suite | PASS on current tree under pinned Node 24.18.0 - 53/53 |
+| Full Chromium matrix | PASS on current tree - 55 passed, 2 intentionally skipped because live public conversion is disabled |
+| Enabled lead/analytics browser profile | Previously recorded baseline - 2/2 |
+| Public route HTTP/claim/layout/Axe matrix | PASS on current tree - 25/25 routes |
+| Focused public marketing browser suite | PASS on current tree - 38/38 Playwright checks |
 | Sticky/motion/mobile browser regression suite | PASS - desktop and 390px sticky geometry, initial no-shift geometry, breakpoint focus recovery, 320 x 568 menu, normal/offscreen motion, preserved hover transitions, reduced motion, 414/390/320 hero collision checks, and six representative compact route-scene layouts |
-| Production build | PASS - 14/14 tasks; 35/35 marketing entries |
+| Direct marketing production build | PASS on current tree - clean exit; 36/36 route/page entries |
+| Root Turbo production-build command | Printed 14/14 successful tasks and marketing 36/36, then lingered and was terminated; not a clean-exit result |
 | Migration lifecycle | PASS - 2/2 |
-| OpenAPI/client drift | PASS — SHA-256 `7b37ff899de1d59fa16120c026f91a51ed797589f447b2bfa1a70f670352b144` |
+| OpenAPI/client drift | PASS — SHA-256 `b28de9616d24a2947f3159223c891079d66725dd36e410f133a9c60e7876fdf0` |
 
 ## Visual evidence
 
@@ -86,7 +112,9 @@ defect. The refreshed evidence inventory includes:
 - Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark captures;
 - the compact capability grid, route-specific product frames, India-first
   voice-quality editorial, human-handoff editorial, and hospitality property
-  rail; and
+  rail;
+- the factual Company page plus illustrative Company, Resources, and Pricing
+  editorial media with recorded provenance; and
 - equal-density vision-board/implementation and focused-dashboard comparison
   artifacts.
 
@@ -103,7 +131,11 @@ uptime, or production claim was introduced.
 The evidence directory also retains baseline, mobile contact, deterministic
 demo, and representative page-system captures. `design-qa.md` records the local
 visual decision and remaining human gates. This is implementation QA evidence,
-not responsible-human brand approval or Milestone 2 acceptance.
+not responsible-human brand approval or Milestone 2 acceptance. Current-tree
+focused browser, unit, lint, typecheck, and direct marketing-build evidence is
+recorded above. The current-tree browser rerun passed 55 tests with 2
+live-conversion checks intentionally skipped. Committed-head hosted CI remains
+open, together with the manual and external gates below.
 
 ## Open acceptance/release gates
 

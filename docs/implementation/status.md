@@ -26,22 +26,31 @@ before any new product work or merge.
 
 The public-marketing candidate is isolated on
 `codex/milestone-02-public-marketing`, stacked on the recovery head rather than
-the unsafe `main` tree. It replaces the placeholder with 24 approved public
-routes, seven property contexts, three semantic themes, a deterministic
-synthetic demo, truthful pricing hypotheses, explicit authority boundaries,
-SEO/system routes, self-hosted variable typography, a default-disabled
-encrypted business-lead boundary, and default-disabled aggregate first-party
-analytics. The final local matrix passes formatting, lint, strict type
-checking across 120 Python source/test files, 13/13 JavaScript workspace test
-tasks, 54/54 marketing tests, 351 non-integration tests with 41 deselected, 41 live
-integration tests, 47/47 executed normal Chromium journeys plus 2/2 enabled
-conversion journeys, all 24 public-route serious/critical axe and overflow
-checks, all three production web builds (including 35 marketing route/page
-entries), two migration lifecycle tests, and deterministic OpenAPI/client
-drift checks. Evidence is recorded under
-`docs/implementation/evidence/milestone-02/`. This is implementation evidence,
-not Milestone 2 acceptance, a production claim, or permission to bypass the
-recovery/Milestone 1 gates.
+the unsafe `main` tree. It replaces the placeholder with 25 candidate public
+routes, including the factual `/company` page proposed under `CR-0002`, seven
+property contexts, three
+semantic themes, a deterministic synthetic demo, truthful pricing hypotheses,
+explicit authority boundaries, SEO/system routes, self-hosted variable
+typography, a default-disabled encrypted business-lead boundary, and
+default-disabled aggregate first-party analytics.
+
+The 29 July current-tree verification passes root lint and strict typecheck,
+the frontend workspace portion of `pnpm test`, 17 marketing test files with
+108/108 tests, the selected Python suite with 362 passed and 53 deselected, and
+38/38 focused public-marketing Playwright checks. A direct marketing production
+build exits cleanly with 36/36 route/page entries. The root Turbo build printed
+14/14 successful workspace tasks and the marketing 36/36 generation result,
+then remained alive and was terminated; that root command is diagnostic
+evidence, not a clean-exit result. The complete current-tree browser matrix is
+55 passed and 2 intentionally skipped because live public conversion is
+disabled, and the current-tree pinned-toolchain integration suite is 53/53.
+Evidence is recorded under
+`docs/implementation/evidence/milestone-02/`. Milestone 2 remains **NOT
+ACCEPTED**, merge authorization is not granted, and none of this candidate
+evidence bypasses the recovery, Milestone 1, responsible-human, external, or
+production-release gates.
+`CR-0002` remains `Proposed`; its `/company` contract and machine-scope
+propagation carry no new authority until exact acceptance.
 
 The refreshed public homepage now matches the approved visual board through the
 v5 resort-assistant hero composition, compact capability grid, and dense
@@ -65,9 +74,10 @@ offscreen ambient-motion pauses without replacing card hover transitions;
 reduced-motion, slow-update, print, increased-contrast, 320 x 568 compact-menu,
 414/390/320 hero collision, six-layout compact-route geometry, 390 x 844
 complete-scroll overflow, and all-theme axe checks pass locally. The focused
-public browser suite passes 32/32 isolated journey contracts, including full
-Axe, claim, layout, and route-visual checks for all 24 approved routes. This remains
-candidate evidence, not acceptance or release.
+public browser suite passes 38/38 current-tree Playwright checks. The complete
+current-tree browser matrix passes 55 tests with 2 live-conversion checks
+intentionally skipped. This remains candidate evidence, not acceptance, merge
+authorization, or release.
 
 The recovery live dependency audit originally found three high-severity
 transitive resolutions (`shell-quote 1.8.4`, `fast-uri 3.1.3`, and

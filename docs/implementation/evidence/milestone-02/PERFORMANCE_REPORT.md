@@ -1,12 +1,13 @@
 # Milestone 2 public performance report
 
-**Evidence date:** 26 July 2026
+**Evidence date:** 29 July 2026
 **Overall state:** local build and performance-oriented implementation checks
 pass; approved preview/field Core Web Vitals remain open.
 
 ## Performance design
 
-- The marketing production build generated 35/35 route/page entries.
+- A direct current-tree marketing production build exited successfully and
+  generated 36/36 route/page entries.
 - The v5 hero uses Next.js `Image`, responsive `sizes`, a stable aspect surface,
   priority loading for the expected LCP image, and runtime image optimization.
 - The supporting dashboard portrait is a 320 x 320, 7,844-byte WebP. The
@@ -17,6 +18,9 @@ pass; approved preview/field Core Web Vitals remain open.
   bytes for human handoff, and 154,322 bytes for the seven-context property
   rail. Next.js keeps them lazy by default. An unused 2.25 MB earlier hero
   generation was removed.
+- Three route-specific editorial images are also optimized WebP assets with
+  explicit dimensions and responsive `sizes`: 90,340 bytes for Company, 76,638
+  bytes for Resources, and 57,394 bytes for Pricing.
 - Variable Manrope and Inter are self-hosted with `font-display: swap` and
   unicode ranges. No runtime font provider is contacted.
 - Sections remain in normal document flow so the page length, scroll progress,
@@ -46,11 +50,13 @@ web.dev's transform-oriented animation guidance.
 
 | Check | Result |
 |---|---:|
-| Production build | PASS - 14/14 workspace tasks |
-| Marketing static generation | PASS - 35/35 |
-| Public route loop | PASS - 24/24 |
-| Focused public marketing browser journeys | PASS - 32/32 isolated journey contracts |
-| Horizontal overflow | PASS on all 24 routes at tested desktop; mobile representative paths pass at 414, 390, and 320px |
+| Direct marketing production build | PASS on current tree - clean exit |
+| Marketing static generation | PASS on current tree - 36/36 route/page entries |
+| Root Turbo production-build command | Printed 14/14 successful tasks and marketing 36/36, then lingered and was terminated; not a clean-exit result |
+| Public route loop | PASS - 25/25 within the current-tree focused browser verification |
+| Focused public marketing browser journeys | PASS on current tree - 38/38 Playwright checks |
+| Full browser matrix | PASS on current tree - 55 passed, 2 intentionally skipped because live public conversion is disabled |
+| Horizontal overflow | PASS on all 25 routes at tested desktop; mobile representative paths pass at 414, 390, and 320px |
 | Complete mobile scroll overflow sample | PASS at 390 x 844; sticky header remained at 8px |
 | Compact menu bounds | PASS at 320 x 568 |
 | Reduced motion | PASS on covered public/auth/theme paths |

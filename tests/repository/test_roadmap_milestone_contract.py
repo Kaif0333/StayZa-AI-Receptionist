@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import unittest
@@ -144,10 +145,12 @@ EXPECTED_M02_PUBLIC_ROUTES = (
     "/",
     "/product",
     "/features",
+    "/solutions",
     "/solutions/[property-type]",
     "/how-it-works",
     "/pricing",
     "/demo",
+    "/company",
     "/founding-hotels",
     "/pilot",
     "/security",
@@ -162,6 +165,8 @@ EXPECTED_M02_PUBLIC_ROUTES = (
 
 REQUIRED_SCOPE_MARKERS = {
     "M02": (
+        "`/company` route and its explicit editorial scope are candidate "
+        "amendments proposed under `CR-0002`",
         "Public route/page set",
         "complete public marketing surface requires no login",
         "Login only routes existing customers",
@@ -483,6 +488,31 @@ class RoadmapMilestoneContractTest(unittest.TestCase):
         self.assertIn(
             "Login only routes existing customers to the authenticated hotel application",
             scope,
+        )
+        self.assertIn(
+            "inactive and carry no authority until the change request is accepted",
+            scope,
+        )
+        proposed_cr = (
+            ROOT
+            / "docs/00-governance/change-requests"
+            / "CR-0002-public-company-route-and-editorial-scope.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("- Status: `Proposed`", proposed_cr)
+        register = (ROOT / "docs/00-governance/change-requests/README.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            "| CR-0002 | Proposed | Public Company route and editorial scope |",
+            register,
+        )
+        machine = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))
+        machine_m02 = next(item for item in machine["milestones"] if item["stable_id"] == "M02")
+        self.assertTrue(
+            any(
+                "CR-0002" in item and "inactive and carry no authority" in item
+                for item in machine_m02["scope"]
+            )
         )
 
     def test_m07_and_m09_own_their_security_evidence(self) -> None:

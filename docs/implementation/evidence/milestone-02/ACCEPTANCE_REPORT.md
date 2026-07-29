@@ -1,6 +1,8 @@
 # Milestone 2 acceptance report
 
-**Evidence date:** 26 July 2026
+**Evidence date:** 29 July 2026
+
+**Documentation update:** 29 July 2026
 
 **Candidate branch:** `codex/milestone-02-public-marketing`
 
@@ -15,19 +17,29 @@ Milestone 3.
 
 | Area | Candidate state |
 |---|---|
-| Public routes and truthful claim boundary | Local implementation checks pass for 24 approved public routes |
+| Public routes and truthful claim boundary | 25 candidate public routes are implemented, including factual `/company`; the current-tree focused public-marketing Playwright suite passed 38/38 |
+| Company and editorial-media boundary | `/company` states build principles, current pre-revenue position, and non-claims; generated Company, Resources, and Pricing media is illustrative and has recorded prompt/source/dimension/hash provenance; the route remains a proposed scope amendment under `CR-0002` |
 | Vision-board implementation QA | PASS locally; no unresolved P0, P1, or P2 implementation design defect |
 | Themes and responsive layout | Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark reviewed at 1440 x 1000 desktop, with compact layout coverage at 414, 390, and 320 CSS pixels |
-| Marketing component suite | PASS - 54/54 |
-| Python non-integration suite | PASS - 351 passed, 41 deselected |
-| Live integration suite | PASS - 41/41 |
-| Browser matrix | PASS - 47 executed with 2 intentional conversion-profile skips; enabled profile PASS - 2/2 |
-| Public marketing browser regression | PASS - 32/32 isolated journey contracts, including full Axe, claim, layout, and route-visual checks for all 24 approved routes |
+| Marketing component suite | PASS - 17 files / 108 tests |
+| `pnpm test` selected Python suite | PASS - 362 passed, 53 deselected |
+| Frontend workspace suite within `pnpm test` | PASS |
+| Root lint and strict typecheck | PASS |
+| Live integration suite | PASS on current tree under pinned Node 24.18.0 - 53/53 |
+| Full browser matrix | PASS on current tree - 55 passed, 2 intentionally skipped because the live public-conversion boundary is disabled |
+| Public marketing browser regression | PASS on current tree - 38/38 focused Playwright checks |
 | Sticky/motion/mobile regression | PASS locally at 1440, 414, 390, and compact 320 CSS-pixel viewports; initial hero geometry, breakpoint focus recovery, offscreen motion pausing, preserved hover transitions, non-overlapping conversation cards, and six compact route-scene layouts are covered |
-| Production build | PASS - 14/14 workspace tasks and 35/35 marketing entries |
+| Direct marketing production build | PASS on current tree - clean exit with 36/36 route/page entries |
+| Root Turbo production-build command | Printed 14/14 successful workspace tasks and the marketing 36/36 generation result, then remained alive and was terminated; this is not recorded as a clean command exit |
 | Migration lifecycle | PASS - 2/2 |
-| OpenAPI/client drift | PASS - SHA-256 `7b37ff899de1d59fa16120c026f91a51ed797589f447b2bfa1a70f670352b144` |
+| OpenAPI/client drift | PASS - SHA-256 `b28de9616d24a2947f3159223c891079d66725dd36e410f133a9c60e7876fdf0` |
 | Candidate secret/dependency evidence | Local current/history secret scans and JavaScript/Python advisory gates pass |
+
+The table separates current-tree automated evidence from previously recorded
+baselines. Neither category closes the responsible-human, external-system,
+operational, legal, field-performance, hosted-CI, or deployment gates below.
+`CR-0002` also remains `Proposed`, so the candidate `/company` propagation is
+not accepted source-of-truth authority.
 
 The implementation evidence is detailed in:
 

@@ -2,6 +2,10 @@
 
 > **Authority:** Planned scope and acceptance contract derived from the StayZa Master Product & Development Bible.
 > **Important:** Milestone 2 product implementation is blocked until Milestone 1 is explicitly accepted.
+> **Candidate amendment:** The `/company` route and its explicit editorial scope
+> are proposed in `CR-0002`. They remain review-only candidate changes and carry
+> no new source-of-truth authority unless that change request is accepted and
+> propagated.
 
 | Field | Value |
 |---|---|
@@ -51,9 +55,11 @@ live inventory.
 
 ## Scope
 
-- Public route/page set: `/`, `/product`, `/features`, `/solutions/[property-type]`, `/how-it-works`, `/pricing`, `/demo`, `/founding-hotels`, `/pilot`, `/security`, `/resources`, `/faq`, `/contact`, `/help`, `/privacy`, `/terms`, and `/get-started`.
+- The `/company` route and its explicit editorial scope are candidate amendments proposed under `CR-0002`; they are inactive and carry no authority until the change request is accepted and coherently propagated.
+- Public route/page set: `/`, `/product`, `/features`, `/solutions`, `/solutions/[property-type]`, `/how-it-works`, `/pricing`, `/demo`, `/company`, `/founding-hotels`, `/pilot`, `/security`, `/resources`, `/faq`, `/contact`, `/help`, `/privacy`, `/terms`, and `/get-started`.
 - The complete public marketing surface requires no login, including product education, pricing hypotheses, synthetic demonstration, Founding Hotel/pilot applications, resources, help, contact, and legal pages.
 - Login only routes existing customers to the authenticated hotel application; it does not gate public marketing content or expose authenticated hotel operations.
+- Publish `/company` as a factual account of the product's build principles, current pre-revenue position, and non-claims. It must not imply a customer base, deployed hotel operations, certifications, funding, team scale, or production readiness.
 - Provide a clearly labeled synthetic demonstration of the call-to-booking, WhatsApp, payment-verification, and room-state story using synthetic data only.
 - Provide Demo and Founding Hotel application forms with server-side validation, spam and abuse controls, consent, deduplication, confirmation, and an internal/manual task path.
 - Keep every existing numeric plan and Founding Hotel value visible only as an unchanged configurable launch hypothesis; do not imply self-service production activation.
@@ -62,6 +68,7 @@ live inventory.
 - Implement consent-aware analytics, SEO essentials, accessibility, reduced motion, low-bandwidth behavior, and low-cost Android performance.
 - Use official StayZa brand assets and the Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark semantic themes.
 - Recover any missing approved derivative or obtain responsible-human visual approval for a vector recreation before using it publicly.
+- Treat generated editorial hotel imagery as illustrative media only. Preserve prompt, generator, source-path, optimization, dimensions, and content-hash provenance; do not present a depicted person or property as a customer, employee, partner, or live StayZa deployment.
 - Complete 15–20 owner or manager interviews and 5–8 front-desk workflow observations.
 - Collect sanitized baseline operational data from at least five candidate properties.
 - Document the current-alternative and competitor comparison plus the baseline method.
@@ -109,7 +116,7 @@ live inventory.
 
 - `EVID-M02-DISCOVERY` — planned: interview, observation, baseline, competitor/current-alternative, wedge, geography, language, buyer, champion, and disqualifier evidence.
 - `EVID-M02-LOI` — planned: three signed same-wedge letters of intent and technical-pilotability review for at least two properties.
-- `EVID-M02-PUBLIC-EXPERIENCE` — planned: route, synthetic-demo label, pricing-hypothesis, SEO, performance, low-bandwidth, mobile, and no-fake-claims evidence.
+- `EVID-M02-PUBLIC-EXPERIENCE` — planned: route, factual Company page, image-led middle-content, illustrative-media provenance, synthetic-demo label, pricing-hypothesis, SEO, performance, low-bandwidth, mobile, and no-fake-claims evidence.
 - `EVID-M02-LEAD-SECURITY` — planned: lead schema, consent, encryption, abuse, retention/deletion, backup/export, monitoring, cap, failure, and manual-recovery evidence.
 - `EVID-M02-BRAND-ACCESSIBILITY` — planned: official asset/derivative approval, semantic-theme, WCAG 2.2 AA, reduced-motion, keyboard, zoom, and screen-reader evidence.
 

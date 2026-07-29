@@ -14,3 +14,4 @@ and Task 14 final acceptance are satisfied.
 | Change request | Status | Decision |
 |---|---|---|
 | CR-0001 | Accepted | Revenue-gated roadmap and launch sequencing |
+| CR-0002 | Proposed | Public Company route and editorial scope |

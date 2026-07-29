@@ -1,6 +1,6 @@
 # Milestone 2 lead and public-analytics security report
 
-**Evidence date:** 26 July 2026
+**Evidence date:** 29 July 2026
 **Overall state:** technical candidate implemented and tested; disabled by
 default; operational/legal/production acceptance remains open.
 
@@ -75,11 +75,11 @@ records 578 JavaScript components and 100 Python components.
 
 | Check | Result |
 |---|---:|
-| Marketing lead/analytics component tests | PASS - 7 focused tests within 54/54 |
-| Backend lead/analytics unit tests | PASS within 351 passed, 41 deselected |
-| Live lead migration/service integration | PASS within 41/41 |
-| Live analytics integration | PASS within 41/41 |
-| Enabled browser conversion profile | PASS - 2/2 |
+| Marketing lead/analytics component tests | PASS - focused coverage within the current-tree 17-file / 108-test marketing suite |
+| Backend lead/analytics unit tests | PASS within the current `pnpm test` selected Python suite - 362 passed, 53 deselected |
+| Live lead migration/service integration | PASS on current tree within the 53/53 integration suite |
+| Live analytics integration | PASS on current tree within the 53/53 integration suite |
+| Enabled browser conversion profile | Previously recorded baseline - PASS 2/2 |
 | Migration lifecycle | PASS - 2/2 |
 | OpenAPI/client drift | PASS |
 | Normal public profile | PASS — forms/analytics fail closed |

@@ -1,6 +1,6 @@
 # Milestone 2 brand and accessibility report
 
-**Evidence date:** 26 July 2026
+**Evidence date:** 29 July 2026
 **Overall state:** automated implementation-candidate checks pass;
 responsible-human brand and assistive-technology acceptance remains pending.
 
@@ -34,17 +34,17 @@ responsible-human brand and assistive-technology acceptance remains pending.
 
 | Check | Result |
 |---|---:|
-| Normal Chromium matrix | PASS - 47 executed, 2 explicit-profile skips |
-| Enabled conversion profile | PASS - 2/2 |
-| Approved public-route axe matrix | PASS - 24/24 |
+| Full Chromium matrix | PASS on current tree - 55 passed, 2 intentionally skipped because live public conversion is disabled |
+| Enabled conversion profile | Previously recorded baseline - 2/2 |
+| Public-route Axe matrix | PASS on current tree - 25/25 routes |
 | Three public themes | PASS |
 | Mobile overflow/reflow at 414, 390, and 320px | PASS |
 | Compact mobile navigation at 320 x 568 | PASS |
 | Reduced-motion representative paths | PASS |
 | Keyboard mobile navigation and demo controls | PASS |
 | Sticky navigation geometry at desktop and mobile | PASS |
-| Marketing component tests | PASS - 54/54 |
-| Focused public marketing browser journeys | PASS - 32/32 isolated journey contracts |
+| Marketing component tests | PASS on current tree - 17 files / 108 tests |
+| Focused public marketing browser journeys | PASS on current tree - 38/38 Playwright checks |
 
 Every public route has one H1, a visible main landmark, no account redirect,
 equal document client/scroll widths at the tested desktop viewport, and no

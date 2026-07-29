@@ -1,5 +1,26 @@
 # Documentation Pack Changelog
 
+## Milestone 2 public-marketing candidate refinement — 29 July 2026
+
+- Restored substantive, responsive middle-page narratives for Product,
+  Solutions, Pricing, Resources, and the candidate Company route, with
+  semantic interactions, reduced-motion behavior, working internal links, and
+  provenance-recorded illustrative editorial media.
+- Added `CR-0002` as a `Proposed` change request for the explicit `/company`
+  route and editorial scope. Its candidate human/machine contract propagation
+  is marked inactive and carries no new authority until exact
+  responsible-human acceptance and coherent propagation.
+- Isolated Next.js development and production caches across the three web
+  applications and added a regression contract so concurrent development,
+  production builds, and type generation cannot corrupt one another.
+- Current-tree evidence records 108/108 marketing unit tests, 362/362 selected
+  non-integration Python tests, 53/53 live integration checks under pinned Node
+  24.18.0, 55 passed/2 intentionally skipped browser journeys, a 25/25
+  public-route Axe/claim/layout matrix, and 36/36 marketing production entries.
+- Milestone 2 remains `NOT ACCEPTED`. This candidate does not authorize merge,
+  deployment, production use, provider activation, public pricing changes,
+  Milestone 1 acceptance, or Milestone 3 work.
+
 ## Revenue-gated roadmap redesign candidate — 21 July 2026
 
 - Accepted CR-0001 (revenue-gated roadmap and launch sequencing) and ADR-0012
