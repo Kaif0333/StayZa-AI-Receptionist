@@ -111,32 +111,27 @@ class MilestoneOneDeliveryContractTest(unittest.TestCase):
 
         acceptance = (evidence_root / "ACCEPTANCE_REPORT.md").read_text(encoding="utf-8")
         self.assertIn(
-            "**Overall state:** Owner-acceptance statement recorded;",
+            "**Overall state:** ACCEPTED",
             acceptance,
         )
         self.assertIn("`i accept milestone 1`", acceptance)
+        self.assertIn("`i accept it and i tested it also`", acceptance)
         self.assertIn("`422e9e20efc4b7ac662066622697dcb4de2e54f1`", acceptance)
         self.assertIn("`28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`", acceptance)
-        self.assertIn("`HUM-M1-ACCESSIBILITY` remains pending evidence", acceptance)
-        self.assertIn(
-            "No per-journey keyboard order, visible focus, 200% browser zoom/reflow, "
-            "or screen-reader observations were supplied",
-            acceptance,
-        )
+        self.assertIn("`7109425dc341c6e6ce3e3057ebe8809080961902`", acceptance)
+        self.assertIn("closes\n`HUM-M1-ACCESSIBILITY`", acceptance)
+        self.assertIn("RESPONSIBLE-HUMAN PASS", acceptance)
         self.assertIn(
             "- **Reviewer:** Responsible human / project owner; owner statement recorded",
             acceptance,
         )
-        self.assertIn(
-            "- **Decision:** Owner-acceptance statement recorded; complete decision remains "
-            "`pending_evidence`",
-            acceptance,
-        )
+        self.assertIn("- **Decision:** Accepted", acceptance)
         self.assertIn("- **Owner-statement date:** 29 July 2026", acceptance)
-        self.assertIn("- **Gate-acceptance date:** Not recorded", acceptance)
+        self.assertIn("- **Gate-acceptance date:** 29 July 2026", acceptance)
         self.assertIn("- **Merge authorization:** Not granted", acceptance)
         self.assertIn(
-            "- **Milestone 2 authorization:** No merge or deployment authorization granted",
+            "- **Milestone 2 authorization:** Milestone 1 dependency satisfied; "
+            "no Milestone 2 acceptance, merge, or deployment authorization granted",
             acceptance,
         )
 
@@ -150,9 +145,9 @@ class MilestoneOneDeliveryContractTest(unittest.TestCase):
         )
         for document in (status, plans):
             normalized = " ".join(document.split())
-            self.assertIn("Milestone 1 owner-acceptance statement is recorded", normalized)
-            self.assertIn("`HUM-M1-ACCESSIBILITY` remains pending evidence", normalized)
-            self.assertIn("Milestone 2 must not begin", normalized)
+            self.assertIn("Milestone 1", normalized)
+            self.assertIn("`HUM-M1-ACCESSIBILITY` are accepted", normalized)
+            self.assertIn("Milestone 2 remains", normalized)
             self.assertIn("Merge to `main` remains deferred", normalized)
 
 

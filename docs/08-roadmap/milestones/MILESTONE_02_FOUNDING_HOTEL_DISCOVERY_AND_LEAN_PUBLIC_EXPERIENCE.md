@@ -1,7 +1,9 @@
 # Milestone 2: Founding-hotel discovery and lean public experience
 
 > **Authority:** Planned scope and acceptance contract derived from the StayZa Master Product & Development Bible.
-> **Important:** Milestone 2 product implementation is blocked until Milestone 1 is explicitly accepted.
+> **Important:** Milestone 1 and `HUM-M1-ACCESSIBILITY` were accepted on
+> 29 July 2026. Milestone 2 remains planned and unaccepted until every
+> Milestone 2-specific gate in this contract is satisfied.
 > **Candidate amendment:** The `/company` route and its explicit editorial scope
 > are proposed in `CR-0002`. They remain review-only candidate changes and carry
 > no new source-of-truth authority unless that change request is accepted and

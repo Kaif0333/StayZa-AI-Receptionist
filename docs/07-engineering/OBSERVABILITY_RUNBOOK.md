@@ -1,6 +1,6 @@
 # Observability runbook
 
-**Current approved Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+**Current approved Master Bible SHA-256:** `b033843510613220548514af8504cb3ba3f7200e315460519402014085fdfc1d`
 
 Observability supports detection and response; it is not an alternate source of booking, payment, identity, or audit truth. Logs, metrics, traces, recordings, prompts, and artifacts follow minimization, tenant scoping, access control, retention, and redaction. Never emit credentials, OTPs, full payment/identity data, raw restricted documents, unrestricted transcripts, or suspected secret values.
 

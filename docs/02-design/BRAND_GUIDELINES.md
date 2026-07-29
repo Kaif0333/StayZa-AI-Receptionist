@@ -1,7 +1,7 @@
 # StayZa Brand Guidelines
 
 > **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
-> **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+> **Master Bible SHA-256:** `b033843510613220548514af8504cb3ba3f7200e315460519402014085fdfc1d`
 > **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
 > **Purpose:** Define official asset handling, identity preservation, derivatives, co-branding, and motion branding.
 

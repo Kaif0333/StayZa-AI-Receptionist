@@ -1,5 +1,21 @@
 # Documentation Pack Changelog
 
+## Milestone 1 final responsible-human acceptance — 29 July 2026
+
+- In direct response to the requested local visual/manual review and keyboard,
+  200% zoom, and screen-reader checks, the project owner stated exactly
+  `i accept it and i tested it also` for tested tree
+  `7109425dc341c6e6ce3e3057ebe8809080961902`.
+- Promoted `HUM-M1-ACCESSIBILITY` to `accepted`,
+  `EVID-M01-ACCEPTANCE` to `verified`, and Milestone 1 to `accepted`.
+- Recorded the attestation without inventing route-by-route observations,
+  browser/device details, assistive-technology versions, or an independent
+  accessibility audit.
+- The decision satisfies the Milestone 2 dependency only. Milestone 2 remains
+  planned and unaccepted pending its own commercial discovery, human review,
+  legal/privacy, operational, field-performance, hosted-check, merge, and
+  deployment gates.
+
 ## Milestone 2 public-marketing candidate refinement — 29 July 2026
 
 - Restored substantive, responsive middle-page narratives for Product,

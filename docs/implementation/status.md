@@ -3,15 +3,13 @@
 ## Revenue-gated roadmap documentation redesign
 
 Revenue-gated roadmap baseline: awaiting final responsible-human acceptance.
-Milestone 1 owner-acceptance statement is recorded;
-`HUM-M1-ACCESSIBILITY` remains pending evidence because the manual
-accessibility observations are outstanding.
-Milestone 2 product implementation is blocked as an accepted delivery while
-that dependency remains unresolved.
+Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted from the project owner's
+direct testing and acceptance attestation on 29 July 2026.
 A stacked Milestone 2 public-marketing technical candidate is locally verified,
-but formal acceptance, merge through the recovery stack, and release remain
-blocked until the complete Milestone 1 decision is accepted. No production
-deployment is authorized by this documentation program.
+but formal Milestone 2 acceptance, merge through the recovery stack, and
+release remain blocked by Milestone 2's own commercial, human, legal,
+operational, field-performance, and external gates. No production deployment
+is authorized by this documentation program.
 
 The synchronized candidate is recorded in
 `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`. CR-0001 and
@@ -22,9 +20,8 @@ responsible human explicitly accepts the exact synchronized candidate diff.
 
 Repository recovery is active on
 `codex/repository-recovery-and-m1-closure`. The current `main` contains the
-Milestone 1 implementation indirectly through later merged history even though
-Milestone 1 remains awaiting human acceptance, plus a premature Milestone 2
-lead-intake slice.
+Milestone 1 implementation indirectly through later merged history, plus a
+premature Milestone 2 lead-intake slice.
 The recovery candidate removes that slice, restores truthful roadmap lifecycle
 state, retires unsafe secret-bearing workflows, and revalidates Milestone 1
 before any new product work or merge.
@@ -52,8 +49,8 @@ disabled, and the current-tree pinned-toolchain integration suite is 53/53.
 Evidence is recorded under
 `docs/implementation/evidence/milestone-02/`. Milestone 2 remains **NOT
 ACCEPTED**, merge authorization is not granted, and none of this candidate
-evidence bypasses the recovery, Milestone 1, responsible-human, external, or
-production-release gates.
+evidence bypasses the recovery, Milestone 2-specific responsible-human,
+external, or production-release gates.
 `CR-0002` remains `Proposed`; its `/company` contract and machine-scope
 propagation carry no new authority until exact acceptance.
 
@@ -131,15 +128,16 @@ is prepared for responsible-human review. On 29 July 2026 the project owner
 stated `i accept milestone 1` for the Milestone 1 scope represented by recovery
 head `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed
 tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. Milestone 1
-owner-acceptance statement is recorded; `HUM-M1-ACCESSIBILITY` remains pending
-evidence because no per-journey keyboard-order, visible-focus, 200%
-zoom/reflow, or screen-reader observations were supplied. Milestone 2 must not
-be accepted, merged, or deployed before the complete decision is accepted. The
-recovery plan at
+owner acceptance is recorded. In direct response to the requested local
+visual/manual review and keyboard, 200% zoom, and screen-reader checks, the
+owner then stated `i accept it and i tested it also` for tested tree
+`7109425dc341c6e6ce3e3057ebe8809080961902`. This closes
+`HUM-M1-ACCESSIBILITY` and accepts Milestone 1 without inventing route-level
+notes or tooling metadata. Milestone 2 remains unaccepted pending its own
+gates. The recovery plan at
 `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
 governs the next actions and merge path. Merge to `main` remains deferred until
-recovery evidence, accepted `HUM-M1-ACCESSIBILITY`, and GitHub server-side
-protections are verified.
+the recovery stack and GitHub server-side protections are verified.
 
 Clean detached validation of implementation commit `a8501f0` passes the
 repository, forced no-cache quality/build, migration, 33-test integration,
@@ -538,9 +536,9 @@ do not authorize merge or Milestone 2.
   security/SBOM, and integration/browser acceptance for exact Task 11 product
   commit `284a404d59b78077bfc33d126c8d04577fed1834`; GitGuardian also passed.
 - Task 12 records the Milestone 1 test, acceptance, API example, security, and
-  rollback reports. Automated accessibility evidence is green; manual
-  keyboard, 200% zoom, and screen-reader review remains a responsible-human
-  acceptance item and is not claimed as complete.
+  rollback reports. Automated accessibility evidence is green; the
+  responsible-human local visual/manual, keyboard, 200% zoom, and screen-reader
+  review is accepted by direct project-owner attestation.
 
 ## Internal operations automation
 
@@ -557,13 +555,10 @@ do not authorize merge or Milestone 2.
 
 ## Next required action
 
-The responsible human has supplied the exact statement `i accept milestone 1`.
-The accessibility reviewer or project owner must still record the outstanding
-per-journey keyboard-order, visible-focus, 200% zoom/reflow, and screen-reader
-observations before `HUM-M1-ACCESSIBILITY` or Milestone 1 can be promoted to
-accepted. Milestone 1 owner-acceptance statement is recorded;
-`HUM-M1-ACCESSIBILITY` remains pending evidence. Milestone 2 must not begin as
-accepted, merged, or deployed work before the complete decision is accepted.
+Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted. The project owner's two
+exact statements and tested-tree scope are recorded in the Milestone 1
+acceptance report. This satisfies the Milestone 2 entry dependency without
+accepting Milestone 2 or authorizing merge, deployment, or production use.
 The recovery pull request must pass its exact-head validation and external
 GitHub-protection review before any merge.
 
@@ -582,9 +577,6 @@ tracking until the trust-boundary requirements are satisfied.
 
 ## Blockers
 
-- `HUM-M1-ACCESSIBILITY` remains `pending_evidence`: the owner statement is
-  recorded, but per-journey keyboard-order, visible-focus, 200% zoom/reflow,
-  and screen-reader observations are outstanding.
 - Milestone 2 public brand/accessibility, legal/privacy, owned-contact,
   production lead operations, field-performance, discovery, and signed-LOI
   gates remain open.

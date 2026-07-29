@@ -882,7 +882,7 @@ Disable.
         milestones = {record["stable_id"]: record for record in roadmap["milestones"]}
         self.assertEqual(set(milestones), {f"M{number:02d}" for number in range(23)})
         self.assertEqual(milestones["M00"]["status"], "accepted")
-        self.assertEqual(milestones["M01"]["status"], "awaiting_human_acceptance")
+        self.assertEqual(milestones["M01"]["status"], "accepted")
         self.assertTrue(
             all(milestones[f"M{number:02d}"]["status"] == "planned" for number in range(2, 23))
         )
@@ -933,20 +933,20 @@ Disable.
                 with self.subTest(stable_id=stable_id, field=field):
                     self.assertEqual(contract[field], records[stable_id][field])
 
-    def test_decisions_and_provider_instances_are_exact_and_open(self) -> None:
+    def test_decisions_and_provider_instances_match_current_state(self) -> None:
         document = json.loads((ROOT / "machine/human-decisions.json").read_text(encoding="utf-8"))
         records = {record["id"]: record for record in document["decisions"]}
         self.assertEqual(set(records), EXPECTED_DECISION_IDS)
         provider = records["PROVIDER-D-ELIGIBILITY"]
         instances = {record["id"]: record for record in provider["instances"]}
         self.assertEqual(set(instances), EXPECTED_PROVIDER_INSTANCE_IDS)
-        self.assertEqual(records["HUM-M1-ACCESSIBILITY"]["status"], "pending_evidence")
+        self.assertEqual(records["HUM-M1-ACCESSIBILITY"]["status"], "accepted")
         self.assertIn(
             "`i accept milestone 1`",
             records["HUM-M1-ACCESSIBILITY"]["decision_wording"],
         )
         self.assertIn(
-            "No per-journey keyboard order",
+            "`i accept it and i tested it also`",
             records["HUM-M1-ACCESSIBILITY"]["decision_wording"],
         )
         self.assertTrue(
@@ -980,8 +980,7 @@ Disable.
         self.assertEqual(len(m00), 2)
         self.assertTrue(all(record["status"] == "verified" for record in m00))
         self.assertEqual(len(m01), 7)
-        self.assertEqual(sum(record["status"] == "verified" for record in m01), 6)
-        self.assertEqual(sum(record["status"] == "pending_human" for record in m01), 1)
+        self.assertTrue(all(record["status"] == "verified" for record in m01))
         self.assertEqual(len(future), 53)
         self.assertTrue(all(record["status"] == "planned" for record in future))
         for record in records.values():

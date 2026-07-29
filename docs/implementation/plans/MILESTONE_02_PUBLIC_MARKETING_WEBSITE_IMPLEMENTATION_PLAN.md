@@ -11,21 +11,22 @@
 
 The project owner has directed the team to prioritize a complete public product
 and marketing experience for product education and promotion. The owner also
-provided an explicit Milestone 1 acceptance decision on 29 July 2026. That
-decision is recorded without inferring the still-missing manual keyboard,
-visible-focus, 200% zoom, or screen-reader observations required by
-`HUM-M1-ACCESSIBILITY`. This branch is a stacked implementation candidate based
-on the validated Milestone 1 recovery head. It does not merge Milestone 2 into
-the recovery pull request and does not claim that the unresolved manual
-accessibility record or Milestone 2 is accepted.
+provided an explicit Milestone 1 acceptance decision on 29 July 2026 and, in
+direct response to the requested local visual/manual, keyboard, 200% zoom, and
+screen-reader checks, stated `i accept it and i tested it also`. This accepts
+`HUM-M1-ACCESSIBILITY` for tested tree
+`7109425dc341c6e6ce3e3057ebe8809080961902`. This branch remains a stacked
+Milestone 2 implementation candidate based on the validated Milestone 1
+recovery head. It does not merge Milestone 2 into the recovery pull request or
+claim that Milestone 2 is accepted.
 
 The factual `/company` route is a candidate scope amendment recorded as
 `CR-0002`. That change request remains `Proposed`; neither the route nor its
 derivative contract and machine-record edits carry new source-of-truth
 authority until exact responsible-human acceptance and coherent propagation.
 
-`HUM-M1-ACCESSIBILITY`, the commercial discovery sample, the LOI sample,
-production deployment approval, public brand review, and compliant durable lead
+The commercial discovery sample, LOI sample, production deployment approval,
+Milestone 2 public brand/accessibility review, and compliant durable lead
 storage remain release gates. Until those gates are recorded:
 
 - the public experience is verified locally with deterministic synthetic data;

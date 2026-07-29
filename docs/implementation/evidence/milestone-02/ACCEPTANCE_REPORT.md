@@ -51,14 +51,11 @@ The implementation evidence is detailed in:
 - [PERFORMANCE_REPORT.md](PERFORMANCE_REPORT.md)
 - [LEAD_SECURITY_REPORT.md](LEAD_SECURITY_REPORT.md)
 - [ROLLBACK_REPORT.md](ROLLBACK_REPORT.md)
+- [FIELDWORK_READINESS_REPORT.md](FIELDWORK_READINESS_REPORT.md)
 - [`design-qa.md`](../../../../design-qa.md)
 
 ## Unresolved acceptance gates
 
-- the project owner's Milestone 1 acceptance decision has been received, but
-  the separate `HUM-M1-ACCESSIBILITY` record remains open because the required
-  manual keyboard, visible-focus, 200% zoom, and screen-reader observations
-  have not been recorded and are not inferred from that decision;
 - responsible-human public brand review and assistive-technology review,
   including 320 CSS-pixel reflow, 200% zoom, screen reader, long-content, and
   real-device checks;
@@ -96,8 +93,8 @@ machine states.
 - **Reviewer:** Awaiting responsible human / project owner
 - **Decision:** Not accepted
 - **Approval date:** Not recorded
-- **Milestone 1 owner decision:** Acceptance received on 29 July 2026
-- **`HUM-M1-ACCESSIBILITY` evidence:** Pending manual observations
+- **Milestone 1 owner decision:** Accepted on 29 July 2026
+- **`HUM-M1-ACCESSIBILITY` evidence:** Accepted by direct responsible-human test-and-accept attestation for tested tree `7109425dc341c6e6ce3e3057ebe8809080961902`
 - **Brand/accessibility decision:** Pending
 - **Discovery/ICP/LOI decision:** Pending
 - **Legal/privacy/contact decision:** Pending

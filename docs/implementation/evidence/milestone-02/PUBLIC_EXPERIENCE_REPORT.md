@@ -172,9 +172,9 @@ open, together with the manual and external gates below.
 
 ## Open acceptance/release gates
 
-- the project owner's Milestone 1 acceptance decision is recorded, while its
-  separate manual keyboard, visible-focus, 200% zoom, and screen-reader
-  evidence remains open under `HUM-M1-ACCESSIBILITY`;
+- Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted; the broader
+  Milestone 2-specific responsible-human public brand, assistive-technology,
+  real-device, and constrained-network review remains open;
 - responsible-human public brand and assistive-technology review;
 - legal/privacy approval and an owned operating contact;
 - production key, monitoring, backup/restore, deletion, incident, and spend-cap

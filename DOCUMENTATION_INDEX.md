@@ -23,9 +23,9 @@ governing human-authority document.
 | Component | Status |
 |---|---|
 | Milestone 0 | Implemented and accepted |
-| Milestone 1 | Implementation complete; owner statement `i accept milestone 1` recorded on 29 July 2026; `HUM-M1-ACCESSIBILITY` remains `pending_evidence` |
-| Milestone 2 | **Blocked** — awaits accepted M1 accessibility decision and its own gates |
-| Repository recovery | Active on `codex/repository-recovery-and-m1-closure`; clean local exact-tree validation passed, while hosted CI, GitHub security state, GitGuardian occurrence review, and the M1 accessibility evidence gate remain pending |
+| Milestone 1 | Implemented and accepted on 29 July 2026; `HUM-M1-ACCESSIBILITY` accepted by direct project-owner test-and-accept attestation |
+| Milestone 2 | Planned; technical candidate verified, while commercial discovery, M2 human review, legal/privacy, lead operations, field performance, merge, and deployment gates remain open |
+| Repository recovery | Active on `codex/repository-recovery-and-m1-closure`; existing PR heads are CI/GitGuardian green, while the final documentation head still requires hosted validation after commit/push and GitHub branch-protection/security settings remain externally unverified |
 | Roadmap redesign (CR-0001 / ADR-0012) | Preserved head `83e4e87`; awaiting distinct final responsible-human candidate acceptance |
 | Production deployment | **Not authorized** |
 
@@ -42,6 +42,11 @@ Active delivery artifacts:
 - `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
 - `docs/implementation/evidence/repository-recovery/`
 - `docs/implementation/evidence/milestone-01/ACCEPTANCE_REPORT.md`
+- `docs/08-roadmap/milestones/MILESTONE_02_FOUNDING_HOTEL_DISCOVERY_AND_LEAN_PUBLIC_EXPERIENCE.md`
+- `docs/implementation/plans/MILESTONE_02_PUBLIC_MARKETING_WEBSITE_IMPLEMENTATION_PLAN.md`
+- `docs/implementation/evidence/milestone-02/ACCEPTANCE_REPORT.md`
+- `docs/implementation/evidence/milestone-02/FIELDWORK_READINESS_REPORT.md`
+- `docs/implementation/templates/milestone-02/README.md`
 
 
 ## Directory map

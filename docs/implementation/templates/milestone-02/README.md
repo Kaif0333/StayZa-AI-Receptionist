@@ -23,6 +23,7 @@ decision.
 
 | Template | Purpose | Gate or decision supported |
 |---|---|---|
+| [Founding-hotel research recruitment script](FOUNDING_HOTEL_RECRUITMENT_SCRIPT.md) | Recruit eligible owner/manager research participants through a truthful, voluntary, privacy-scoped invitation after field-use approval | `QG-M02-DISCOVERY-SAMPLE`, `COM-M2-ICP` |
 | [Interview guide and sanitized note schema](INTERVIEW_GUIDE_AND_SANITIZED_NOTE_SCHEMA.md) | Run consistent owner/manager discovery in the approved restricted evidence system | `QG-M02-DISCOVERY-SAMPLE`, `COM-M2-ICP` |
 | [Front-desk observation guide](FRONT_DESK_OBSERVATION_GUIDE.md) | Observe enquiry and handoff workflows through minimized category-level notes in the restricted system | `QG-M02-DISCOVERY-SAMPLE`, `COM-M2-ICP` |
 | [Candidate-property baseline template](CANDIDATE_PROPERTY_BASELINE_TEMPLATE.md) | Record comparable, reviewed operating baselines in the restricted system | `QG-M02-DISCOVERY-SAMPLE`, `COM-M2-ICP` |

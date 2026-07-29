@@ -4874,19 +4874,28 @@ history.
 
 Dependency: accepted Milestone 0.
 
-Status: implemented and awaiting responsible-human acceptance.
+Status: accepted on 29 July 2026.
 
-Preserve the implementation plan, commits, code, and evidence. Before Milestone
-2 begins:
+Preserve the implementation plan, commits, code, evidence, and acceptance
+record. Acceptance evidence includes:
 
-- Complete keyboard, 200% zoom, and screen-reader review.
-- Record explicit responsible-human Milestone 1 acceptance under
-  `HUM-M1-ACCESSIBILITY`.
+- The project owner's exact statement `i accept milestone 1`.
+- In direct response to the requested local visual/manual review and keyboard,
+  200% zoom, and screen-reader checks, the exact owner statement
+  `i accept it and i tested it also` for tested tree
+  `7109425dc341c6e6ce3e3057ebe8809080961902`.
+- Accepted `HUM-M1-ACCESSIBILITY`, without inferring route-level observations,
+  browser/device details, or assistive-technology versions not supplied by the
+  responsible human.
+
+Before any merge or release:
+
 - Resolve the stacked-branch integration baseline without rewriting accepted
   history.
 
-Milestone 1 remains unaccepted and Milestone 2 product work remains blocked
-until this gate passes.
+Milestone 1 acceptance satisfies the Milestone 2 dependency. It does not accept
+Milestone 2, authorize merge or deployment, or close Milestone 2 commercial,
+human, legal, operational, field-performance, or release gates.
 
 ## Stage B — Pre-revenue demand validation and transactional truth
 

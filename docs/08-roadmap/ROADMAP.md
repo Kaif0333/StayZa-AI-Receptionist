@@ -1,7 +1,7 @@
 # StayZa Development Roadmap
 
 > **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.
-> **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+> **Master Bible SHA-256:** `b033843510613220548514af8504cb3ba3f7200e315460519402014085fdfc1d`
 > **As of:** 29 July 2026
 > **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.
 > **Purpose:** Define the dependency-gated path from the accepted repository foundation to a safe paid pilot, evidence-controlled scale, and future-module selection.
@@ -11,16 +11,18 @@
 ## Current delivery boundary
 
 - Milestone 0 | Accepted
-- Milestone 1 | Implemented — owner statement recorded; accessibility evidence pending
-- Milestone 2 | Blocked
+- Milestone 1 | Accepted
+- Milestone 2 | Planned — technical candidate verified; commercial and M2-specific human gates open
 
 On 29 July 2026 the project owner stated `i accept milestone 1` for the
 Milestone 1 scope represented by recovery head `422e9e20`, later incorporated
-in reviewed tree `28b4b3c1`. No per-journey keyboard-order, visible-focus, 200%
-zoom/reflow, or screen-reader observations were supplied, so
-`HUM-M1-ACCESSIBILITY` remains `pending_evidence` and Milestone 1 remains
-awaiting human acceptance. Milestone 2 product implementation remains blocked;
-the statement does not authorize a Milestone 2 merge or deployment.
+in reviewed tree `28b4b3c1`. In direct response to the requested local
+visual/manual review and keyboard, 200% zoom, and screen-reader checks, the
+owner then stated `i accept it and i tested it also` for tested tree
+`7109425dc341c6e6ce3e3057ebe8809080961902`. This closes
+`HUM-M1-ACCESSIBILITY` and accepts Milestone 1. It satisfies the Milestone 2
+entry dependency but does not accept Milestone 2, authorize merge or
+deployment, or close any Milestone 2-specific gate.
 
 Optional work may run in parallel only where the dependency graph permits it,
 but an acceptance gate cannot be bypassed. A later milestone number is not
@@ -43,8 +45,8 @@ blocking evidence is unresolved, expired, rejected, or stale.
 | ID | Stage | Status | Required dependencies | External and human gates | Environment / provider mode | Spend class | Outcome |
 |---|---|---|---|---|---|---|---|
 | M00 | A | Accepted | None | None | Local platform and repository evidence | Historical accepted baseline | Repository, source of truth, local services, CI, brand, and theme foundation preserved unchanged. |
-| M01 | A | Awaiting human acceptance | M00 | `HUM-M1-ACCESSIBILITY` | Local/CI/preview; deterministic auth and tenancy services | Historical implementation baseline | Authentication, tenancy, RBAC, audit, and support-access foundation implemented; owner statement recorded, manual accessibility evidence incomplete. |
-| M02 | B | Planned — product implementation blocked | M01 | `HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI` | Pre-revenue public; internal/manual lead path and synthetic demo | `zero_recurring` | Founding-hotel discovery evidence, lean public experience, secure business-lead boundary, and unchanged hypothesis pricing. |
+| M01 | A | Accepted | M00 | `HUM-M1-ACCESSIBILITY` | Local/CI/preview; deterministic auth and tenancy services | Historical implementation baseline | Authentication, tenancy, RBAC, audit, support-access, automated evidence, and responsible-human accessibility review accepted. |
+| M02 | B | Planned — technical candidate verified; own gates open | M01 | `HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI` | Pre-revenue public; internal/manual lead path and synthetic demo | `zero_recurring` | Founding-hotel discovery evidence, lean public experience, secure business-lead boundary, and unchanged hypothesis pricing. |
 | M03 | B | Planned | M02 | None | Local/CI/preview; deterministic simulators | `zero_recurring` | Property and commercial configuration with fail-closed controlled imports and no provider activation. |
 | M04 | B | Planned | M03 | None | Local/CI; deterministic data | `zero_recurring` | Inventory authority, availability, quotation, tax, rate, policy, timezone, and stale-data truth. |
 | M05 | B | Planned | M04 | None | Local/CI; PostgreSQL, Redis, Celery, and Celery Beat local services | `zero_recurring` | Holds, reservations, concurrency protection, idempotent commands, outbox, workers, and repair paths. |
@@ -78,7 +80,7 @@ begins only in the paid supervised pilot after every applicable gate passes.
 
 ```text
 M00 accepted
-  -> M01 implemented -> owner statement recorded + remaining HUM-M1-ACCESSIBILITY evidence
+  -> M01 accepted + HUM-M1-ACCESSIBILITY accepted
        -> M02 discovery/public experience -> COM-M2-ICP + COM-M2-LOI
             -> M03 property configuration
                  -> M04 availability/quotation truth

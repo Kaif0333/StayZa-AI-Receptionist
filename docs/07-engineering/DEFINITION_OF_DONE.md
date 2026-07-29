@@ -1,6 +1,6 @@
 # Incremental definition of done
 
-**Current approved Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+**Current approved Master Bible SHA-256:** `b033843510613220548514af8504cb3ba3f7200e315460519402014085fdfc1d`
 
 A milestone is done only when its own contract is accepted; later capabilities are not prerequisites unless declared dependencies. For every applicable surface, the owner records:
 

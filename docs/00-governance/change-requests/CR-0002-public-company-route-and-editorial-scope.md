@@ -24,8 +24,9 @@ public-route contract.
 - Master Bible Appendix F requires `Company` in the marketing header.
 - Appendix F and `docs/02-design/INFORMATION_ARCHITECTURE.md` do not currently
   define `/company` as an exact route.
-- Milestone 2 remains planned and blocked by Milestone 1 acceptance plus its
-  commercial, human, legal, operational, and field-performance gates.
+- Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted. Milestone 2 remains
+  planned and unaccepted because its own commercial, human, legal, operational,
+  field-performance, merge, and deployment gates remain open.
 
 ## Proposed change
 

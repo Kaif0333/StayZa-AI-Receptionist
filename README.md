@@ -2,7 +2,7 @@
 
 **Pack version:** 3.1  
 **Generated:** 14 July 2026  
-**Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+**Master Bible SHA-256:** `b033843510613220548514af8504cb3ba3f7200e315460519402014085fdfc1d`
 **Classification:** Strictly Confidential — StayZa Internal
 
 This repository-ready documentation pack is designed for Codex, Claude Code, and approved human engineers. It converts the StayZa Master Bible into concise persistent instructions, focused specifications, architecture decisions, milestone contracts, prompts, templates, machine-readable references, and brand assets.
@@ -12,11 +12,13 @@ This repository-ready documentation pack is designed for Codex, Claude Code, and
 **Milestone 0** is implemented and accepted. **Milestone 1** implementation is
 complete. On 29 July 2026 the project owner stated `i accept milestone 1` for
 the Milestone 1 scope represented by recovery head `422e9e20`, later
-incorporated in reviewed tree `28b4b3c1`. No per-journey keyboard-order,
-visible-focus, 200% zoom/reflow, or screen-reader observations were supplied,
-so `HUM-M1-ACCESSIBILITY` remains `pending_evidence`, Milestone 1 remains
-awaiting human acceptance, and **Milestone 2 product implementation remains
-blocked**.
+incorporated in reviewed tree `28b4b3c1`. In direct response to the requested
+local visual/manual review and keyboard, 200% zoom, and screen-reader checks,
+the owner then stated `i accept it and i tested it also` for tested tree
+`7109425dc341c6e6ce3e3057ebe8809080961902`. This accepts
+`HUM-M1-ACCESSIBILITY` and **Milestone 1**. **Milestone 2 remains planned and
+unaccepted pending its own commercial, human, legal, operational, and
+field-performance gates.**
 
 Repository recovery is active on
 `codex/repository-recovery-and-m1-closure`. It forward-corrects a premature
@@ -63,8 +65,11 @@ No document pack can guarantee a flawless unattended production build. This pack
 6. `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md`
 7. The active milestone contract in `docs/08-roadmap/milestones/`
 8. The implementation plan generated after inspecting the actual repository
-9. `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
-10. Any closer nested `AGENTS.md` or `AGENTS.override.md`
+9. `docs/implementation/plans/MILESTONE_02_PUBLIC_MARKETING_WEBSITE_IMPLEMENTATION_PLAN.md`
+10. `docs/implementation/evidence/milestone-02/FIELDWORK_READINESS_REPORT.md`
+11. The separate merge path in
+    `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
+12. Any closer nested `AGENTS.md` or `AGENTS.override.md`
 
 ## First action
 
@@ -73,9 +78,11 @@ Use the appropriate master start prompt:
 - Codex: `STAYZA_MASTER_CODEX_START_PROMPT.md` (stable entry point for `docs/09-prompts/CODEX_MASTER_START.md`)
 - Claude Code: `docs/09-prompts/CLAUDE_MASTER_START.md`
 
-The current agent task is the approved repository recovery and Milestone 1
-closure plan. Do not start Milestone 2 coding until Milestone 1 is explicitly
-accepted and its exact file-level plan is approved.
+Milestones 0 and 1 are accepted. The current product task is the approved
+Milestone 2 technical-candidate and founding-hotel discovery scope, while the
+recovery plan continues to govern the separate merge path. Do not represent
+Milestone 2 as accepted, merged, deployed, or commercially validated until its
+own gates pass.
 
 
 ## Version 3.0 additions

@@ -42,24 +42,33 @@ Screenshots alone are never sufficient evidence for transactional correctness.
 
 | Evidence ID | Milestone | Commit | Date | Artifact |
 |---|---|---|---|---|
-| `EVID-M00-LOCAL-PLATFORM` | M0 | `codex/milestone-00-local-platform` | Jul 2026 | `docs/implementation/evidence/milestone-00/` |
+| `EVID-M00-ACCEPTANCE` | M0 acceptance | `codex/milestone-00-local-platform` | 14 Jul 2026 | `docs/implementation/evidence/milestone-00/ACCEPTANCE_REPORT.md` |
+| `EVID-M00-TESTS` | M0 tests | `codex/milestone-00-local-platform` | 14 Jul 2026 | `docs/implementation/evidence/milestone-00/TEST_REPORT.md` |
 
 Milestone 0 is implemented and accepted. Repository integrity, toolchain,
 Docker platform, FastAPI health, migrations, simulators, brand import, three
 Next.js shells, CI, and security gates all pass.
 
-## Implemented evidence — Milestone 1 (owner statement recorded; evidence gate open)
+## Accepted evidence — Milestone 1
 
 | Evidence ID | Milestone | Commit | Date | Artifact |
 |---|---|---|---|---|
-| `EVID-M01-AUTH-TENANCY` | M1 Tasks 1–12 | `codex/milestone-01-auth-tenancy-rbac` | Jul 2026 | `docs/implementation/evidence/milestone-01/` |
+| `EVID-M01-ACCEPTANCE` | M1 responsible-human acceptance | `7109425dc341c6e6ce3e3057ebe8809080961902` | 29 Jul 2026 | `docs/implementation/evidence/milestone-01/ACCEPTANCE_REPORT.md` |
+| `EVID-M01-TASK-10-TESTS` | M1 authentication UI/accessibility automation | `17f75e27bf1c11bbcef948f4dc9fe5b79498f950` | 15 Jul 2026 | `docs/implementation/evidence/milestone-01/TASK_10_TEST_REPORT.md` |
+| `EVID-M01-TESTS` | M1 implementation and acceptance tests | `284a404d59b78077bfc33d126c8d04577fed1834` | 15 Jul 2026 | `docs/implementation/evidence/milestone-01/TEST_REPORT.md` |
+| `EVID-M01-API-EXAMPLES` | M1 redacted API behavior examples | `284a404d59b78077bfc33d126c8d04577fed1834` | 15 Jul 2026 | `docs/implementation/evidence/milestone-01/api-examples.md` |
+| `EVID-M01-DATA-MODEL` | M1 authentication/tenancy data model | `284a404d59b78077bfc33d126c8d04577fed1834` | 15 Jul 2026 | `docs/implementation/evidence/milestone-01/auth-tenancy.dbml` |
+| `EVID-M01-ROLLBACK` | M1 migration rollback/reapply | `284a404d59b78077bfc33d126c8d04577fed1834` | 15 Jul 2026 | `docs/implementation/evidence/milestone-01/rollback-report.md` |
+| `EVID-M01-SECURITY-MATRIX` | M1 security and tenant boundary | `284a404d59b78077bfc33d126c8d04577fed1834` | 15 Jul 2026 | `docs/implementation/evidence/milestone-01/security-matrix.md` |
 
 Milestone 1 implementation is complete. The project owner's exact statement
 `i accept milestone 1` was recorded on 29 July 2026 for recovery head
-`422e9e20`, later incorporated in reviewed tree `28b4b3c1`. No per-journey
-keyboard-order, visible-focus, 200% zoom/reflow, or screen-reader observations
-were supplied. `HUM-M1-ACCESSIBILITY` therefore remains `pending_evidence`;
-Milestone 1 is not marked accepted.
+`422e9e20`, later incorporated in reviewed tree `28b4b3c1`. In direct response
+to the requested local visual/manual review and keyboard, 200% zoom, and
+screen-reader checks, the owner then stated `i accept it and i tested it also`
+for tested tree `7109425dc341c6e6ce3e3057ebe8809080961902`.
+`HUM-M1-ACCESSIBILITY` and Milestone 1 are accepted. Detailed route-level notes
+and tooling versions were not supplied and are not inferred.
 
 ## Candidate evidence — Revenue-gated roadmap redesign
 

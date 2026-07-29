@@ -12,16 +12,19 @@ It is **not** a promise that one unattended AI run can produce a flawless produc
 
 ## Current gate
 
-Milestone 0 is accepted. Milestone 1 is implemented. The project owner's exact
+Milestone 0 and Milestone 1 are accepted. The project owner's exact
 29 July 2026 statement `i accept milestone 1` is recorded for the Milestone 1
 scope represented by recovery head `422e9e20`, later incorporated in reviewed
-tree `28b4b3c1`. No per-journey keyboard-order, visible-focus, 200% zoom/reflow,
-or screen-reader observations were supplied, so `HUM-M1-ACCESSIBILITY` remains
-`pending_evidence` and Milestone 1 has not been promoted to accepted. A
+tree `28b4b3c1`. In direct response to the requested local visual/manual,
+keyboard, 200% zoom, and screen-reader checks, the owner then stated
+`i accept it and i tested it also` for tested tree
+`7109425dc341c6e6ce3e3057ebe8809080961902`, closing
+`HUM-M1-ACCESSIBILITY`. A
 repository recovery is active on
 `codex/repository-recovery-and-m1-closure` because Milestone 2 code and unsafe
 secret-backed workflows entered `main` before the documented gates were
-reconciled. Milestone 2 coding remains blocked. Read
+reconciled. The Milestone 2 technical candidate exists, but Milestone 2 remains
+unaccepted pending its own gates. Read
 `docs/00-governance/EXECUTION_BASELINE.md`, then the active recovery plan, for
 the exact live state.
 
@@ -36,10 +39,11 @@ the exact live state.
    `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`.
 7. Inspect the actual repository and current branch before trusting a status
    statement.
-8. Execute only the accepted recovery/Milestone 1 closure scope.
-9. Do not merge or deploy Milestone 2 until `HUM-M1-ACCESSIBILITY` is accepted
-   and the exact Milestone 2 implementation plan and evidence satisfy their
-   governing gates.
+8. Preserve the accepted recovery/Milestone 1 evidence and execute only the
+   approved Milestone 2 scope.
+9. Do not merge or deploy Milestone 2 until its exact implementation plan,
+   commercial discovery, human review, legal/privacy, operational, performance,
+   hosted-check, and release gates are satisfied.
 
 ## Never do this
 

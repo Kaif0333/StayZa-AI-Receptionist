@@ -120,8 +120,10 @@ disclosure.
 - public approval of the official icon, generated campaign media, typography,
   spacing, motion, themes, and responsive composition.
 
-The project owner's Milestone 1 acceptance decision has been received. Its
-separate manual keyboard, visible-focus, 200% zoom, and screen-reader evidence
-remains open under `HUM-M1-ACCESSIBILITY`; it is not inferred from the owner
-decision. Automated results do not authorize Milestone 2 acceptance or
-production deployment.
+The project owner accepted Milestone 1 and directly attested completion of the
+requested local visual/manual, keyboard, 200% zoom, and screen-reader checks on
+tested tree `7109425dc341c6e6ce3e3057ebe8809080961902`, closing
+`HUM-M1-ACCESSIBILITY`. That Milestone 1 attestation does not close the broader
+Milestone 2-specific human/device checklist above. Automated results and the
+Milestone 1 decision do not authorize Milestone 2 acceptance or production
+deployment.
