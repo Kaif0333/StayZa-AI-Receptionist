@@ -46,11 +46,37 @@ Substantive image-led middle content is present on Product, Solutions, Pricing,
 Resources, and Company. The shared editorial structure preserves route-specific
 copy, captions, actions, media positioning, responsive behavior, and
 reduced-motion behavior instead of leaving visually empty page middles.
-Generated Company, Resources, and Pricing photographs are illustrative only.
-Their prompts, source-generation locations, optimized dimensions, file sizes,
-and SHA-256 hashes are recorded in
-`apps/marketing-web/public/images/marketing/README.md`. They do not represent
-customers, employees, partners, or live StayZa installations.
+
+The final page-specific delivery set contains six high-resolution v2 PNG
+sources:
+
+- Product uses a real code-rendered capture of StayZa's synthetic operations
+  workspace, rather than generic campaign photography. Its
+  `imageKind="product"` presentation disables the editorial image drift so UI
+  text and controls remain optically stable. A contained product frame keeps
+  the complete rail, room-state workspace, call outcomes, and handoff controls
+  visible instead of cover-cropping the interface.
+- Solutions uses separate desktop and mobile art direction so all seven
+  illustrative Indian hospitality contexts remain legible at each layout.
+- Pricing shows transparent written commercial review before payment;
+  Resources shows practical hotel-operations learning; and Company shows
+  hotel-led field discovery and responsible product building.
+
+The generated Solutions, Pricing, Resources, and Company media is illustrative
+only. It does not represent customers, employees, partners, live properties,
+or deployed StayZa installations. Capture/generation prompts, dimensions, file
+sizes, and SHA-256 hashes for all six sources are recorded in
+`apps/marketing-web/public/images/marketing/README.md`.
+
+Next.js delivery explicitly allows qualities `[75, 90]` and requests quality
+`90` for this editorial component. Corrected cover-aware `sizes` produced
+`w=1200` derivatives for the desktop split stories, `w=1920` for the wide
+Solutions story, and `w=640` for mobile in DPR-1 coverage. The final DPR-2
+matrix selected `w=3840` desktop descriptors and `w=1080` compact descriptors
+while the optimizer preserved source limits. Compact disclosures are rendered
+below the visual. These changes remove the under-sized derivative, cover crop,
+and overlaid-caption combination that made earlier inner-page media appear
+soft or visually blocked.
 
 ## Product and claim boundary
 
@@ -89,7 +115,7 @@ no visitor identifier, form content, IP address, user agent, referrer, or query.
 |---|---:|
 | Root lint and strict typecheck | PASS on current tree |
 | Frontend workspace suite within `pnpm test` | PASS |
-| Marketing unit/component suite | PASS - 17 files / 108 tests |
+| Marketing unit/component suite | PASS - 18 files / 114 tests |
 | Selected Python/repository/security tests within `pnpm test` | PASS - 362 passed, 53 deselected |
 | Live PostgreSQL/Redis integration suite | PASS on current tree under pinned Node 24.18.0 - 53/53 |
 | Full Chromium matrix | PASS on current tree - 55 passed, 2 intentionally skipped because live public conversion is disabled |
@@ -101,6 +127,7 @@ no visitor identifier, form content, IP address, user agent, referrer, or query.
 | Root Turbo production-build command | Printed 14/14 successful tasks and marketing 36/36, then lingered and was terminated; not a clean-exit result |
 | Migration lifecycle | PASS - 2/2 |
 | OpenAPI/client drift | PASS — SHA-256 `b28de9616d24a2947f3159223c891079d66725dd36e410f133a9c60e7876fdf0` |
+| Page-specific editorial capture matrix | PASS - Product, Solutions, Pricing, Resources, and Company at desktop and mobile DPR-2; 10/10 returned HTTP 200 with no serious/critical Axe finding, console error, or horizontal overflow |
 
 ## Visual evidence
 
@@ -114,7 +141,13 @@ defect. The refreshed evidence inventory includes:
   voice-quality editorial, human-handoff editorial, and hospitality property
   rail;
 - the factual Company page plus illustrative Company, Resources, and Pricing
-  editorial media with recorded provenance; and
+  editorial media with recorded provenance;
+- the real code-rendered synthetic Product workspace, responsive
+  desktop/mobile Solutions art direction, and quality-90 image delivery for all
+  five editorial routes;
+- the durable DPR-2 page-specific media matrix at
+  [`screenshots/editorial-route-media-contact-sheet.png`](screenshots/editorial-route-media-contact-sheet.png);
+  and
 - equal-density vision-board/implementation and focused-dashboard comparison
   artifacts.
 
@@ -139,7 +172,9 @@ open, together with the manual and external gates below.
 
 ## Open acceptance/release gates
 
-- Milestone 1 explicit acceptance and its manual accessibility checks;
+- the project owner's Milestone 1 acceptance decision is recorded, while its
+  separate manual keyboard, visible-focus, 200% zoom, and screen-reader
+  evidence remains open under `HUM-M1-ACCESSIBILITY`;
 - responsible-human public brand and assistive-technology review;
 - legal/privacy approval and an owned operating contact;
 - production key, monitoring, backup/restore, deletion, incident, and spend-cap

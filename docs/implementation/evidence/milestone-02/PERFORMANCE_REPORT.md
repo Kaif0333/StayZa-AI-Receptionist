@@ -18,9 +18,24 @@ pass; approved preview/field Core Web Vitals remain open.
   bytes for human handoff, and 154,322 bytes for the seven-context property
   rail. Next.js keeps them lazy by default. An unused 2.25 MB earlier hero
   generation was removed.
-- Three route-specific editorial images are also optimized WebP assets with
-  explicit dimensions and responsive `sizes`: 90,340 bytes for Company, 76,638
-  bytes for Resources, and 57,394 bytes for Pricing.
+- Five route-specific editorial experiences use six high-resolution v2 PNG
+  sources with stable intrinsic dimensions. Product uses a real code-rendered
+  synthetic StayZa workspace; Solutions uses separate desktop/mobile art
+  direction; Pricing, Resources, and Company use purpose-specific India-hotel
+  imagery. The original PNGs preserve review and provenance quality, while
+  Next.js supplies responsive optimized derivatives instead of transferring
+  every source at full size.
+- Next.js explicitly allowlists image qualities `[75, 90]`, and the editorial
+  component requests quality `90`. Cover-aware `sizes` selected `w=1200`
+  derivatives for desktop split layouts, `w=1920` for the wide Solutions
+  layout, and `w=640` for mobile in DPR-1 coverage. The final DPR-2 matrix
+  selected `w=3840` desktop descriptors and `w=1080` compact descriptors while
+  the optimizer preserved source limits. This corrects the earlier under-sized
+  derivative request that was subsequently enlarged by the cover crop.
+- `imageKind="product"` disables editorial drift for the Product workspace,
+  uses `object-fit: contain`, and keeps the complete interface in-frame,
+  preserving UI sharpness and avoiding cropping or continuous resampling.
+  Compact disclosures are placed below the image instead of over its pixels.
 - Variable Manrope and Inter are self-hosted with `font-display: swap` and
   unicode ranges. No runtime font provider is contacted.
 - Sections remain in normal document flow so the page length, scroll progress,
@@ -62,6 +77,8 @@ web.dev's transform-oriented animation guidance.
 | Reduced motion | PASS on covered public/auth/theme paths |
 | Slow-update and print motion fallback | Implemented by exact cascade contract; representative device/print review remains a human gate |
 | Console/page errors | none in covered public journeys |
+| Page-specific editorial desktop/mobile matrix | PASS - 10/10 DPR-2 route/viewports returned HTTP 200 with no serious/critical Axe finding, console error, or horizontal overflow |
+| Editorial derivative selection | PASS - DPR-1: `w=1200` desktop split, `w=1920` desktop wide, `w=640` mobile; DPR-2: `w=3840` desktop descriptor and `w=1080` mobile descriptor; quality `90` |
 
 The final visual pass also covered 1440 x 1000 desktop and 414, 390, and 320
 CSS-pixel compact layouts across Cloud Light, Warm Horizon Sunset, and Midnight

@@ -53,11 +53,15 @@ export default function SolutionsPage() {
           description="The setting can change—from a city hotel to a villa, lodge, hostel, PG, resort, or service apartment—while the responsibility model stays consistent."
           eyebrow="Designed for hospitality context"
           imageAlt="A panoramic sequence of contemporary Indian hotel, villa, lodge, hostel, PG, resort, and service-apartment spaces"
-          imageHeight={821}
+          imageHeight={788}
           imagePosition="center"
-          imageSrc="/images/marketing/property-contexts/india-hospitality-property-rail-v1.webp"
-          imageWidth={1915}
+          imageSrc="/images/marketing/solutions/india-hospitality-contexts-desktop-v2.png"
+          imageWidth={1995}
           layout="wide"
+          mobileImageHeight={1086}
+          mobileImagePosition="center"
+          mobileImageSrc="/images/marketing/solutions/india-hospitality-contexts-mobile-v2.png"
+          mobileImageWidth={1448}
           points={[
             "Property facts come from approved sources, not model memory.",
             "Unsupported workflows are identified during discovery, not hidden.",

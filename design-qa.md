@@ -1,11 +1,11 @@
 # StayZa public marketing design QA
 
-**Review date:** 26 July 2026
+**Review date:** 29 July 2026
 **Candidate branch:** `codex/milestone-02-public-marketing`
 **Visual state:** Cloud Light for the matched comparison; Warm Horizon Sunset,
 Midnight Stay Dark, and 414, 390, and 320 px compact layouts were reviewed
 separately.
-**Final result:** passed — implementation visual QA; Milestone 2 acceptance
+**final result: passed** — implementation visual QA; Milestone 2 acceptance
 remains pending responsible-human review.
 
 ## Comparison contract
@@ -166,11 +166,85 @@ Exact prompts, processing details, and restrictions are recorded in
 `apps/marketing-web/public/images/marketing/README.md`.
 
 The below-fold voice-quality, human-control, and property-context editorials
-use optimized WebP deliveries of 43,038, 60,124, and 154,322 bytes
-respectively. They depict no customer, employee, live call, production
-workflow, or deployed property. Their exact prompts, dimensions, hashes,
-processing details, and restrictions are recorded in the same asset README.
-An unused 2.25 MB earlier hero generation was removed.
+use optimized WebP deliveries. They depict no customer, employee, live call,
+production workflow, or deployed property. Their exact prompts, dimensions,
+hashes, processing details, and restrictions are recorded in the same asset
+README.
+
+## Page-specific editorial asset QA — 29 July 2026
+
+The Product, Solutions, Pricing, Resources, and Company routes received a
+separate source-versus-rendered review against the product-interface-led visual
+north star.
+
+### Asset and route fit
+
+- Product uses an actual code-rendered StayZa synthetic operations workspace,
+  not stock photography or a generated dashboard. The complete interface,
+  including the product rail, room state, operational summaries, simulated call
+  outcomes, and human-handoff states, remains visible. The frame uses
+  `object-fit: contain`, disables image drift, and places the full synthetic-data
+  disclosure below the interface.
+- Solutions uses separate desktop and mobile art direction. The desktop
+  panorama and compact seven-context composition represent hotels, villas,
+  lodges, hostels, PGs, resorts, and service apartments without implying
+  deployed properties or integration evidence.
+- Pricing illustrates a careful written commercial review rather than a
+  checkout, receipt, activation, or unsupported price promise.
+- Resources illustrates practical hotel-operations learning, with playbooks,
+  notes, reception context, and a tablet rather than generic office imagery.
+- Company illustrates field discovery with an owner/operator workflow and a
+  product researcher. It does not represent StayZa staff, customers, founders,
+  or a deployed hotel.
+
+### Delivery and crop corrections
+
+The first rendered comparison exposed a real blur mechanism: split-layout
+media requested `384`–`750` pixel derivatives and enlarged them inside
+near-square frames. The corrected contract:
+
+- allows image quality `90` alongside the existing default `75`;
+- requests at least a `1200`-pixel desktop split derivative, `1920` pixels for
+  the wide Solutions composition, and `640` pixels on compact DPR-1 screens;
+- uses a dedicated mobile Solutions source;
+- prevents photographic hover/view drift from being applied to the Product
+  screenshot;
+- preserves the complete Product interface in a dedicated contained frame; and
+- moves compact-view disclosures into a caption band below the image instead
+  of obscuring 25–40% of the visual.
+
+The final high-density QA was rerun at device-pixel-ratio `2`. Each of the ten
+route/viewport states selected a `1080`-pixel compact or `3840`-descriptor
+desktop candidate while the optimizer preserved source limits. Source and
+browser-media screenshots were then compared in a DPR-1 evidence surface at
+their natural rendered size, avoiding the false softness caused by enlarging a
+`368`-CSS-pixel capture to an `860`-pixel comparison frame.
+
+### Final route matrix
+
+| Route | Desktop | Compact | Result |
+|---|---|---|---|
+| `/product` | Complete product UI, contained and sharp | Complete product UI with disclosure below | Pass |
+| `/solutions` | Seven-context panorama | Dedicated seven-context compact composition | Pass |
+| `/pricing` | Commercial-review subject and focal crop | Subject preserved; disclosure below | Pass |
+| `/resources` | Hotel-operations learning subject | Subject and work materials preserved | Pass |
+| `/company` | Hotel field-discovery workflow | All three roles and workflow preserved | Pass |
+
+All ten captures returned HTTP `200`, had no console/page error, no horizontal
+overflow, and no serious or critical Axe finding. The Product image reported
+no animation. The focused-skip-link state seen in an intermediate element
+screenshot was verified as a capture artifact: before final media capture the
+active element was `body`, the skip link did not match `:focus`, and its
+computed transform kept it off-screen. Clean media captures contain no sticky
+header or skip-link overlay.
+
+The generated image prompts, dimensions, SHA-256 hashes, restrictions, and
+truthful non-customer/non-deployment disclosures are recorded in
+`apps/marketing-web/public/images/marketing/README.md`. The durable
+desktop/compact media matrix is
+`docs/implementation/evidence/milestone-02/screenshots/editorial-route-media-contact-sheet.png`.
+Runtime source, implementation, and comparison captures are in
+`.runtime/editorial-design-qa-2026-07-29/` for this local review.
 
 ## Scope of this pass
 
@@ -185,3 +259,5 @@ field-performance, committed-head hosted CI/GitGuardian, production, and
 Milestone acceptance gates remain open. This report does not claim production
 deployment, live hotel use, voice-agent quality, uptime, accuracy, or Milestone
 2 acceptance.
+
+final result: passed

@@ -1,26 +1,46 @@
 import { render, screen } from "@testing-library/react";
 import { Building2 } from "lucide-react";
+import type { CSSProperties } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import { EditorialStory, FeatureCard } from "./page-shell";
 
 vi.mock("next/image", () => ({
-  default: ({
+  getImageProps: ({
     alt,
+    className,
     height,
+    sizes,
+    src,
+    style,
     width,
   }: {
     alt: string;
+    className: string;
     height: number;
+    sizes: string;
+    src: string;
+    style?: CSSProperties;
     width: number;
-  }) => (
-    <span aria-label={alt} data-height={height} data-width={width} role="img" />
-  ),
+  }) => ({
+    props: {
+      alt,
+      className,
+      "data-height": height,
+      "data-width": width,
+      height,
+      sizes,
+      src,
+      srcSet: `${src} 1x`,
+      style,
+      width,
+    },
+  }),
 }));
 
 describe("public page-shell storytelling", () => {
   it("renders an editorial story with truthful media semantics and a working action", () => {
-    render(
+    const { container } = render(
       <EditorialStory
         action={{
           href: "/founding-hotels",
@@ -34,6 +54,9 @@ describe("public page-shell storytelling", () => {
         imageHeight={821}
         imageSrc="/images/example.webp"
         imageWidth={1915}
+        mobileImageHeight={1200}
+        mobileImageSrc="/images/example-mobile.webp"
+        mobileImageWidth={1600}
         points={[
           "Approved property truth remains authoritative.",
           "Hotel staff retain control.",
@@ -57,6 +80,14 @@ describe("public page-shell storytelling", () => {
     expect(
       screen.getByText(/not a customer or deployed property/i),
     ).toBeVisible();
+    expect(container.querySelector("figure")).toBeInTheDocument();
+    expect(container.querySelector("figcaption")).toHaveTextContent(
+      /not a customer or deployed property/i,
+    );
+    expect(container.querySelector("source")).toHaveAttribute(
+      "srcset",
+      "/images/example-mobile.webp 1x",
+    );
   });
 
   it("turns a feature card into a semantic link only when a destination exists", () => {

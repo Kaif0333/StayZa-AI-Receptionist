@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, type LucideIcon } from "lucide-react";
 
@@ -195,6 +195,11 @@ interface EditorialStoryProps {
   imageHeight?: number;
   imagePosition?: string;
   imageWidth?: number;
+  imageKind?: "photo" | "product";
+  mobileImageHeight?: number;
+  mobileImagePosition?: string;
+  mobileImageSrc?: string;
+  mobileImageWidth?: number;
   caption: string;
   points: readonly string[];
   layout?: "split" | "wide";
@@ -212,6 +217,11 @@ export function EditorialStory({
   imageHeight = 960,
   imagePosition = "center",
   imageWidth = 1536,
+  imageKind = "photo",
+  mobileImageHeight = 1200,
+  mobileImagePosition = "center",
+  mobileImageSrc,
+  mobileImageWidth = 1600,
   caption,
   points,
   layout = "split",
@@ -219,34 +229,61 @@ export function EditorialStory({
   action,
   tone = "primary",
 }: EditorialStoryProps) {
+  const desktopSizes =
+    layout === "wide"
+      ? "(max-width: 736px) calc(125vw - 1.5625rem), (max-width: 1216px) calc(100vw - 2rem), 1216px"
+      : "(max-width: 736px) calc(125vw - 1.5625rem), (max-width: 992px) calc(100vw - 2rem), 1200px";
+  const { props: desktopImageProps } = getImageProps({
+    alt: imageAlt,
+    className: "marketing-editorial-story__image",
+    height: imageHeight,
+    quality: 90,
+    sizes: desktopSizes,
+    src: imageSrc,
+    style: { objectPosition: imagePosition },
+    width: imageWidth,
+  });
+  const mobileImageProps = mobileImageSrc
+    ? getImageProps({
+        alt: imageAlt,
+        className: "marketing-editorial-story__image",
+        height: mobileImageHeight,
+        quality: 90,
+        sizes: "(max-width: 736px) calc(125vw - 1.5625rem), calc(100vw - 2rem)",
+        src: mobileImageSrc,
+        style: { objectPosition: mobileImagePosition },
+        width: mobileImageWidth,
+      }).props
+    : null;
+
   return (
     <section className="marketing-section marketing-editorial-story">
       <div
         className="marketing-container marketing-editorial-story__panel"
         data-layout={layout}
         data-media-side={mediaSide}
+        data-image-kind={imageKind}
         data-motion="surface"
         data-tone={tone}
       >
-        <div
+        <figure
           className="marketing-editorial-story__media"
           data-motion="slide-inline"
         >
-          <Image
-            alt={imageAlt}
-            className="marketing-editorial-story__image"
-            height={imageHeight}
-            sizes={
-              layout === "wide"
-                ? "(max-width: 768px) 100vw, 1216px"
-                : "(max-width: 768px) 100vw, 620px"
-            }
-            src={imageSrc}
-            style={{ objectPosition: imagePosition }}
-            width={imageWidth}
-          />
-          <p className="marketing-editorial-story__caption">{caption}</p>
-        </div>
+          <picture className="marketing-editorial-story__picture">
+            {mobileImageProps ? (
+              <source
+                media="(max-width: 62rem)"
+                sizes={mobileImageProps.sizes}
+                srcSet={mobileImageProps.srcSet}
+              />
+            ) : null}
+            <img {...desktopImageProps} alt={imageAlt} />
+          </picture>
+          <figcaption className="marketing-editorial-story__caption">
+            {caption}
+          </figcaption>
+        </figure>
         <div className="marketing-editorial-story__copy" data-motion="heading">
           <p className="marketing-eyebrow">{eyebrow}</p>
           <h2>{title}</h2>

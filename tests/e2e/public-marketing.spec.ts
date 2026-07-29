@@ -42,27 +42,28 @@ const representativeMiddleContent = [
   {
     route: "/product",
     heading: "Three layers, with a visible authority boundary",
-    asset: "hotel-team-handoff-v1",
+    asset: "stayza-synthetic-operations-workspace-v2",
   },
   {
     route: "/solutions",
     heading: "Choose a property context",
-    asset: "india-hospitality-property-rail-v1",
+    asset: "india-hospitality-contexts-desktop-v2",
+    mobileAsset: "india-hospitality-contexts-mobile-v2",
   },
   {
     route: "/pricing",
     heading: "A simple commercial path without payment surprises",
-    asset: "verified-commercial-review-v1",
+    asset: "verified-commercial-review-v2",
   },
   {
     route: "/resources",
     heading: "Factual starting points for hotel teams",
-    asset: "hotel-operations-learning-v1",
+    asset: "hotel-operations-learning-v2",
   },
   {
     route: "/company",
     heading: "Three principles that should remain true as the company grows",
-    asset: "india-hotel-product-collaboration-v1",
+    asset: "india-hotel-field-discovery-v2",
   },
 ] as const;
 
@@ -329,6 +330,36 @@ test("primary sub-pages keep meaningful middle content and editorial media visib
           ),
         )
         .toBe(true);
+      const expectedCurrentAsset =
+        scenario.viewport.width <= 992 &&
+        "mobileAsset" in item &&
+        item.mobileAsset
+          ? item.mobileAsset
+          : item.asset;
+      const imageQuality = await image.evaluate((element: HTMLImageElement) => {
+        const currentUrl = new URL(element.currentSrc);
+        const caption = element.closest("figure")?.querySelector("figcaption");
+        return {
+          animationName: getComputedStyle(element).animationName,
+          captionPosition: caption ? getComputedStyle(caption).position : null,
+          currentSrc: element.currentSrc,
+          objectFit: getComputedStyle(element).objectFit,
+          requestedWidth: Number(currentUrl.searchParams.get("w") ?? 0),
+        };
+      });
+      expect(imageQuality.currentSrc, item.route).toContain(
+        expectedCurrentAsset,
+      );
+      expect(imageQuality.requestedWidth, item.route).toBeGreaterThanOrEqual(
+        scenario.viewport.width <= 992 ? 640 : 1080,
+      );
+      if (item.route === "/product") {
+        expect(imageQuality.animationName, item.route).toBe("none");
+        expect(imageQuality.objectFit, item.route).toBe("contain");
+      }
+      if (scenario.viewport.width <= 992) {
+        expect(imageQuality.captionPosition, item.route).toBe("static");
+      }
 
       const dimensions = await page.evaluate(() => ({
         clientWidth: document.documentElement.clientWidth,
@@ -666,6 +697,7 @@ test("homepage navigation stays sticky without covering the hero on desktop or m
 test("every public internal link resolves and every fragment target exists", async ({
   page,
 }) => {
+  test.setTimeout(180_000);
   const links = new Set<string>();
 
   for (const route of publicRoutes) {
@@ -685,6 +717,7 @@ test("every public internal link resolves and every fragment target exists", asy
     const url = new URL(href);
     const response = await page.request.get(
       `${url.origin}${url.pathname}${url.search}`,
+      { timeout: 15_000 },
     );
     expect(response.status(), href).toBeLessThan(400);
 

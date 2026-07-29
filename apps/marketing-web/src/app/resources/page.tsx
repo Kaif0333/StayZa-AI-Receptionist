@@ -102,8 +102,10 @@ export default function ResourcesPage() {
           description="Start with the decision in front of you: understand the product, inspect the safeguards, test the synthetic journey, or prepare for a responsible discovery conversation."
           eyebrow="Useful before persuasive"
           imageAlt="An Indian hotel operations lead reviewing practical guides and a tablet at a quiet planning table"
-          imagePosition="18% center"
-          imageSrc="/images/marketing/resources/hotel-operations-learning-v1.webp"
+          imageHeight={992}
+          imagePosition="50% center"
+          imageSrc="/images/marketing/resources/hotel-operations-learning-v2.png"
+          imageWidth={1586}
           mediaSide="end"
           points={[
             "Every guide identifies what is current, hypothetical, or still gated.",

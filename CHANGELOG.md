@@ -6,6 +6,12 @@
   Solutions, Pricing, Resources, and the candidate Company route, with
   semantic interactions, reduced-motion behavior, working internal links, and
   provenance-recorded illustrative editorial media.
+- Replaced soft or generic inner-page media with six purpose-built v2 PNG
+  sources: a real code-rendered synthetic StayZa Product workspace,
+  desktop/mobile Solutions art direction, and page-specific Pricing,
+  Resources, and Company India-hotel imagery. Added quality-90, cover-aware
+  responsive delivery and a ten-capture desktop/mobile visual-accessibility
+  matrix.
 - Added `CR-0002` as a `Proposed` change request for the explicit `/company`
   route and editorial scope. Its candidate human/machine contract propagation
   is marked inactive and carries no new authority until exact
@@ -13,7 +19,7 @@
 - Isolated Next.js development and production caches across the three web
   applications and added a regression contract so concurrent development,
   production builds, and type generation cannot corrupt one another.
-- Current-tree evidence records 108/108 marketing unit tests, 362/362 selected
+- Current-tree evidence records 114/114 marketing unit tests, 362/362 selected
   non-integration Python tests, 53/53 live integration checks under pinned Node
   24.18.0, 55 passed/2 intentionally skipped browser journeys, a 25/25
   public-route Axe/claim/layout matrix, and 36/36 marketing production entries.

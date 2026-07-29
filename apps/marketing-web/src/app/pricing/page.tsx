@@ -215,8 +215,10 @@ export default function PricingPage() {
           description="A price card is useful for planning. It is not enough to authorise money or activate a hotel. The payable scope must remain written, current, traceable, and tied to a verified StayZa-owned destination."
           eyebrow="Clarity before payment"
           imageAlt="An Indian hotel owner and advisor carefully reviewing a written commercial proposal and tablet together"
-          imagePosition="68% center"
-          imageSrc="/images/marketing/pricing/verified-commercial-review-v1.webp"
+          imageHeight={992}
+          imagePosition="50% center"
+          imageSrc="/images/marketing/pricing/verified-commercial-review-v2.png"
+          imageWidth={1586}
           mediaSide="start"
           points={[
             "Confirm the exact scope, taxes, limits, support, expiry, and cancellation terms.",

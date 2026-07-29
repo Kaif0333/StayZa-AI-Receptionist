@@ -22,6 +22,21 @@ responsible-human brand and assistive-technology acceptance remains pending.
   hospitality rail. Their prompts, hashes, processing, and non-product
   disclosures are recorded beside the assets. An unused 2.25 MB earlier hero
   generation was removed.
+- Five inner-page editorial experiences now use six purpose-built v2 PNG
+  sources. Product shows a real code-rendered synthetic StayZa operations
+  workspace; Solutions uses separate desktop/mobile Indian-hospitality art
+  direction; Pricing, Resources, and Company use page-specific India-hotel
+  imagery. The Product presentation disables editorial drift to keep its
+  interface text stable. The illustrative sources are not presented as
+  customers, employees, partners, live properties, or deployments.
+- The editorial component requests quality `90` from the explicit Next.js
+  quality allowlist `[75, 90]`. Its cover-aware responsive sizing selected
+  `w=1200` on desktop split layouts, `w=1920` for the wide Solutions layout,
+  and `w=640` on mobile during DPR-1 coverage. The final DPR-2 matrix selected
+  `w=3840` desktop descriptors and `w=1080` compact descriptors while the
+  optimizer preserved source limits. Product uses a contained, motion-free
+  product frame; compact disclosures move below the visual so they do not
+  obscure the page-specific subject.
 - `apps/marketing-web/src/app/vision-board.css` owns the reference-matched
   composition layer. Shared `secondary` and `info` semantic colors are sourced
   from `machine/design-tokens.json` and its regenerated UI token output rather
@@ -43,8 +58,9 @@ responsible-human brand and assistive-technology acceptance remains pending.
 | Reduced-motion representative paths | PASS |
 | Keyboard mobile navigation and demo controls | PASS |
 | Sticky navigation geometry at desktop and mobile | PASS |
-| Marketing component tests | PASS on current tree - 17 files / 108 tests |
+| Marketing component tests | PASS on current tree - 18 files / 114 tests |
 | Focused public marketing browser journeys | PASS on current tree - 38/38 Playwright checks |
+| Page-specific editorial desktop/mobile captures | PASS - 10/10 DPR-2 captures returned HTTP 200; no serious/critical Axe finding, console error, or horizontal overflow |
 
 Every public route has one H1, a visible main landmark, no account redirect,
 equal document client/scroll widths at the tested desktop viewport, and no
@@ -104,6 +120,8 @@ disclosure.
 - public approval of the official icon, generated campaign media, typography,
   spacing, motion, themes, and responsive composition.
 
-Milestone 1's separate manual accessibility gate and explicit acceptance also
-remain open. Automated results do not authorize Milestone 2 acceptance or
+The project owner's Milestone 1 acceptance decision has been received. Its
+separate manual keyboard, visible-focus, 200% zoom, and screen-reader evidence
+remains open under `HUM-M1-ACCESSIBILITY`; it is not inferred from the owner
+decision. Automated results do not authorize Milestone 2 acceptance or
 production deployment.

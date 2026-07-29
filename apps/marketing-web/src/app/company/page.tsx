@@ -88,9 +88,11 @@ export default function CompanyPage() {
           caption="Generated campaign artwork illustrating collaborative product discovery; the people shown are not StayZa employees, customers, or a deployed-hotel team."
           description="The intended discovery path begins by understanding the actual desk: repeat questions, changing inventory, unclear policies, busy handoffs, language needs, payment uncertainty, and the moments where judgement matters."
           eyebrow="Listen before automating"
-          imageAlt="Indian hospitality professionals collaborating around a tablet and service blueprint in a modern hotel lounge"
-          imagePosition="center"
-          imageSrc="/images/marketing/company/india-hotel-product-collaboration-v1.webp"
+          imageAlt="A hotel owner and front-desk operator mapping an enquiry and handoff workflow while a product researcher observes"
+          imageHeight={1001}
+          imagePosition="58% center"
+          imageSrc="/images/marketing/company/india-hotel-field-discovery-v2.png"
+          imageWidth={1572}
           mediaSide="start"
           points={[
             "Map the current hotel workflow and its real source of truth.",

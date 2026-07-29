@@ -105,25 +105,26 @@ export default function ProductPage() {
 
         <EditorialStory
           action={{
-            href: "/how-it-works#workflow-recovery-title",
-            label: "See the handoff path",
+            href: "/demo",
+            label: "Explore the product demo",
             variant: "secondary",
           }}
-          caption="Generated campaign artwork illustrating human ownership; not a StayZa employee, customer property, live handoff, or production result."
-          description="A useful front desk does not pretend uncertainty has disappeared. It makes the right facts visible, preserves context, and gives an authorised hotel teammate a calm way to take over."
-          eyebrow="Human control is part of the product"
-          imageAlt="Indian hotel colleagues reviewing a guest request together at a boutique-hotel front desk"
-          imageHeight={1024}
-          imagePosition="47% center"
-          imageSrc="/images/marketing/human-control/hotel-team-handoff-v1.webp"
-          imageWidth={1536}
+          caption="Actual code-rendered StayZa synthetic workspace using fictional sample data; no live hotel, guest, call, payment, inventory, or provider connection."
+          description="The workspace brings room context, enquiry follow-through, simulated call outcomes, and staff review into one calm view while every authoritative decision remains with verified systems and authorised hotel teammates."
+          eyebrow="The product, not a stock metaphor"
+          imageAlt="StayZa synthetic hotel operations workspace showing room status, simulated voice-call outcomes, and human-handoff controls"
+          imageHeight={1846}
+          imageKind="product"
+          imagePosition="44% center"
+          imageSrc="/images/marketing/product/stayza-synthetic-operations-workspace-v2.png"
+          imageWidth={2560}
           mediaSide="start"
           points={[
-            "Uncertainty, exceptions, and unusual requests move to a named person.",
-            "The handoff carries useful context without inventing a decision.",
-            "Hotel staff can pause, correct, or continue the guest journey.",
+            "Synthetic room and enquiry context stays visibly separate from live hotel truth.",
+            "Call outcomes remain drafts until the deterministic workflow validates them.",
+            "Staff can review, correct, pause, or hand off every sensitive path.",
           ]}
-          title="A graceful handoff is a feature, not a failure."
+          title="See the workspace hotel teams would actually use."
           tone="safe"
         />
 

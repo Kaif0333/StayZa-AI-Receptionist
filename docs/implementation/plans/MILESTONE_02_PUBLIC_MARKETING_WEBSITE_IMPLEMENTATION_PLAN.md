@@ -10,10 +10,14 @@
 ## Decision and gate boundary
 
 The project owner has directed the team to prioritize a complete public product
-and marketing experience for product education and promotion. This branch is a
-stacked implementation candidate based on the validated Milestone 1 recovery
-head. It does not merge Milestone 2 into the recovery pull request and does not
-claim that Milestone 1 or Milestone 2 is accepted.
+and marketing experience for product education and promotion. The owner also
+provided an explicit Milestone 1 acceptance decision on 29 July 2026. That
+decision is recorded without inferring the still-missing manual keyboard,
+visible-focus, 200% zoom, or screen-reader observations required by
+`HUM-M1-ACCESSIBILITY`. This branch is a stacked implementation candidate based
+on the validated Milestone 1 recovery head. It does not merge Milestone 2 into
+the recovery pull request and does not claim that the unresolved manual
+accessibility record or Milestone 2 is accepted.
 
 The factual `/company` route is a candidate scope amendment recorded as
 `CR-0002`. That change request remains `Proposed`; neither the route nor its
@@ -189,6 +193,12 @@ explicit routes above plus the seven allowlisted property-type solution routes.
 - Store generated editorial derivatives under route-specific
   `public/images/marketing/` directories and document their illustrative status
   and full provenance in `public/images/marketing/README.md`.
+- Use purpose-built, high-resolution inner-page media: a real code-rendered
+  synthetic StayZa workspace for Product, desktop/mobile Indian-hospitality art
+  direction for Solutions, and purpose-specific India-hotel imagery for
+  Pricing, Resources, and Company. Request quality `90` from the explicit
+  `[75, 90]` allowlist and size cover-cropped derivatives for the actual
+  rendered footprint rather than the CSS box alone.
 
 ## Test-first work packages and commit boundaries
 
@@ -287,6 +297,16 @@ recovery history with the public-site implementation.
 - `docs/implementation/evidence/milestone-02/ROLLBACK_REPORT.md`
 - `docs/implementation/evidence/milestone-02/ACCEPTANCE_REPORT.md`
 
+Blank, privacy-scoped instrument definitions for the separate commercial-discovery
+and LOI gates are indexed in
+[`docs/implementation/templates/milestone-02/`](../templates/milestone-02/README.md).
+They remain templates, not evidence, and must not be used to infer interviews,
+observations, baselines, signatures, pilotability, provider selection, or
+commercial completion.
+Every real candidate-derived working copy and derivative remains in the
+approved restricted non-synced evidence system. These files do not provide
+blanket field-use, privacy, or legal approval.
+
 Screenshots and browser artifacts must be sanitized and must not contain real
 credentials, personal data, or business leads.
 
@@ -296,7 +316,13 @@ The 29 July 2026 current-tree verification record is:
 
 - `pnpm test` completed the frontend workspace suite and the selected Python
   suite with **362 passed and 53 deselected**;
-- the marketing unit/component workspace passed **17 files and 108 tests**;
+- the marketing unit/component workspace passed **18 files and 114 tests**;
+- ten matched Product, Solutions, Pricing, Resources, and Company
+  desktop/mobile captures returned HTTP 200 with no serious/critical Axe
+  finding, console error, or horizontal overflow;
+- the six page-specific v2 sources selected `w=1200` derivatives for desktop
+  split layouts, `w=1920` for the wide Solutions layout, and `w=640` for
+  mobile, all at requested quality `90`;
 - the focused public-marketing Playwright suite passed **38/38**;
 - root lint and root strict typecheck passed;
 - a direct marketing production build exited successfully and generated

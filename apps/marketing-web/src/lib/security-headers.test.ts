@@ -17,6 +17,7 @@ describe("marketing security headers", () => {
     const { default: nextConfig } = await import("../../next.config");
 
     expect(nextConfig.headers).toBeTypeOf("function");
+    expect(nextConfig.images?.qualities).toEqual([75, 90]);
 
     const routes = await nextConfig.headers!();
 

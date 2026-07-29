@@ -193,8 +193,11 @@ Generation prompt:
 > people, logos, signage, text, robots, fake UI, watermark, neon, excessive
 > glow, or impossible architecture.
 
-## `company/india-hotel-product-collaboration-v1.webp`
+## Retired: `company/india-hotel-product-collaboration-v1.webp`
 
+- Retired from delivery on 29 July 2026 after a sharper, more truthful
+  field-discovery composition replaced it. The binary is no longer tracked;
+  this entry remains only as historical provenance.
 - Generated on 28 July 2026 with the built-in OpenAI image-generation tool,
   then optimized locally with the repository-installed Sharp `0.35.3`
   pipeline.
@@ -236,8 +239,11 @@ Generation prompt:
 > campaign artwork and must not look like a customer testimonial or
 > deployed-product claim.
 
-## `resources/hotel-operations-learning-v1.webp`
+## Retired: `resources/hotel-operations-learning-v1.webp`
 
+- Retired from delivery on 29 July 2026 after a sharper, more
+  hospitality-specific learning composition replaced it. The binary is no
+  longer tracked; this entry remains only as historical provenance.
 - Generated on 28 July 2026 with the built-in OpenAI image-generation tool,
   then optimized locally with the repository-installed Sharp `0.35.3`
   pipeline.
@@ -275,8 +281,11 @@ Generation prompt:
 > campaign artwork, not a customer, employee, live product, or performance
 > claim.
 
-## `pricing/verified-commercial-review-v1.webp`
+## Retired: `pricing/verified-commercial-review-v1.webp`
 
+- Retired from delivery on 29 July 2026 after a sharper commercial-review
+  composition replaced it. The binary is no longer tracked; this entry remains
+  only as historical provenance.
 - Generated on 28 July 2026 with the built-in OpenAI image-generation tool,
   then optimized locally with the repository-installed Sharp `0.35.3`
   pipeline.
@@ -315,3 +324,182 @@ Generation prompt:
 > robots, no watermark, no exaggerated glow or neon. This is fictional
 > campaign artwork, not a customer, employee, contract, payment proof, or live
 > commercial claim.
+
+## `product/stayza-synthetic-operations-workspace-v2.png`
+
+- Captured on 29 July 2026 from the code-rendered
+  `ProductConsolePreview` using Playwright with Microsoft Edge at device scale
+  factor 2 and reduced motion.
+- Intended use: Product-page editorial story showing the actual StayZa
+  synthetic product experience instead of generic campaign photography.
+- Dimensions: 2560 x 1846 pixels.
+- Encoding: RGB PNG.
+- File size: 504,415 bytes.
+- SHA-256:
+  `fc867f44902dc36ce6e1d73756932ac510fad6df10f7080610ff9f131e5e7a5e`.
+- The capture contains deterministic fictional sample rooms, masked sample
+  contact data, simulated call outcomes, and explicit non-live disclosures.
+- It is not a production hotel workspace, live inventory, active voice
+  connection, customer deployment, booking result, payment result, or provider
+  evidence.
+
+Capture method:
+
+> Render the existing public homepage in Cloud Light at a 1600 x 1400 CSS
+> viewport with device scale factor 2, reduced motion, loaded local assets, and
+> all transition/animation effects disabled. Capture only the
+> `.marketing-product-console` element so the asset contains real repository UI
+> rather than generated or reconstructed interface text.
+
+## `solutions/india-hospitality-contexts-desktop-v2.png`
+
+- Generated on 29 July 2026 with the built-in OpenAI image-generation tool.
+- Intended use: desktop Solutions-page wide editorial story.
+- Dimensions: 1995 x 788 pixels (`2.532:1`).
+- Encoding: RGB PNG.
+- File size: 2,669,443 bytes.
+- SHA-256:
+  `608108b6d9e6083c8cbfac3eaa2d2db71ce8268ae581e4e10c359ade4b323fe6`.
+- The approved vision board was supplied as a palette, material, density, and
+  premium-finish reference only.
+- This is fictional architectural campaign artwork, not a customer portfolio,
+  compatibility claim, deployed-property set, or integration result.
+
+Generation prompt:
+
+> Use case: photorealistic-natural. Asset type: final extra-wide desktop
+> editorial-story image for the StayZa `/solutions` page, displayed in a 1216
+> x 480 website slot. Create one coordinated, sharply detailed architectural
+> sequence of seven believable contemporary Indian hospitality contexts:
+> Indian city hotel entrance, private villa courtyard, mountain lodge
+> reception, social hostel common room, professional PG residence lobby,
+> coastal resort front desk, and service-apartment living/reception space.
+> Connect the seven distinct environments with clean intentional architectural
+> transitions or editorial cuts. Use premium photorealistic Indian hospitality
+> photography, natural materials, crisp detail, cohesive daylight, warm
+> practical lighting, cloud white, pale lavender, deep navy, warm sandstone,
+> natural timber, and restrained violet, cobalt/cyan, green, and amber. No
+> fogged blends, haze, readable text, logo, signage, UI, robot, watermark,
+> identifiable close person, guest data, commercial data, impossible geometry,
+> repeated rooms, or AI-smooth surfaces.
+
+## `solutions/india-hospitality-contexts-mobile-v2.png`
+
+- Generated on 29 July 2026 with the built-in OpenAI image-generation tool.
+- Intended use: art-directed mobile/tablet source for the Solutions editorial
+  story.
+- Dimensions: 1448 x 1086 pixels (`4:3`).
+- Encoding: RGB PNG.
+- File size: 2,572,506 bytes.
+- SHA-256:
+  `ec7612e092cc77c1e9cb45e8122428c2b892a261c49ecf272ad4cae2148bb413`.
+- The approved vision board was supplied as a palette, material, density, and
+  premium-finish reference only.
+- This is fictional architectural campaign artwork with the same non-customer
+  and non-deployment boundaries as the desktop source.
+
+Generation prompt:
+
+> Use case: photorealistic-natural. Asset type: final high-resolution 4:3
+> mobile editorial-story image for the StayZa `/solutions` page. Create one
+> clean architectural collage preserving seven contemporary Indian
+> hospitality contexts. Top band: city hotel and private villa. Taller middle
+> band: mountain lodge and social hostel. Lower strip: PG residence, coastal
+> resort, and service apartment. Use crisp intentional divisions, authentic
+> contemporary architecture, realistic material detail, cohesive clear
+> daylight, warm practical hospitality lighting, cloud white, pale lavender,
+> deep navy, warm sandstone, timber, and restrained violet, cobalt/cyan, green,
+> and amber. No readable text, logo, signage, UI, robot, watermark,
+> identifiable close person, impossible geometry, fogged blending, haze,
+> bloom, dreamy blur, neon, holograms, or thick frames.
+
+## `pricing/verified-commercial-review-v2.png`
+
+- Generated on 29 July 2026 with the built-in OpenAI image-generation tool.
+- Intended use: Pricing-page visual about transparent written review before
+  payment.
+- Dimensions: 1586 x 992 pixels.
+- Encoding: RGB PNG.
+- File size: 2,018,895 bytes.
+- SHA-256:
+  `2727a73220c41b037bb9c1a85d0b7a67706885a3d1ca4a7ccc58ec0403d3fc15`.
+- The approved vision board was supplied as a style and palette reference only.
+- This is fictional campaign artwork, not a customer, employee, signed offer,
+  payment receipt, activation, or commercial result.
+
+Generation prompt:
+
+> Use case: photorealistic-natural. Asset type: high-resolution 16:10
+> editorial image for the StayZa Pricing page. Create a genuinely
+> photographic, sharply detailed scene about transparent commercial review
+> before payment: an Indian hotel owner and product advisor calmly reviewing a
+> concise written commercial scope at a refined independent boutique-hotel
+> consultation table, with one closed laptop or tablet angled away, an orderly
+> proposal folder, and a pen. Use premium documentary photography, believable
+> hands, paper, fabric, natural optics, soft Indian morning daylight, warm
+> practical lighting, cloud white, warm sandstone, deep navy, and restrained
+> cobalt/violet accents. No readable words or numbers, logo, signage, payment
+> card, cash, QR code, fake dashboard, floating graphic, hologram, handshake,
+> robot, watermark, malformed anatomy, plastic skin, stock-photo grin, or
+> excessive blur.
+
+## `resources/hotel-operations-learning-v2.png`
+
+- Generated on 29 July 2026 with the built-in OpenAI image-generation tool.
+- Intended use: Resources-page visual about practical hospitality learning and
+  evidence review.
+- Dimensions: 1586 x 992 pixels.
+- Encoding: RGB PNG.
+- File size: 1,852,398 bytes.
+- SHA-256:
+  `f26f4faad1607e5c1e7a9c1b5af0a32b9361130790fd2581f3b1799385f9a8a8`.
+- The approved vision board was supplied as a style and palette reference only.
+- This is fictional campaign artwork, not an employee, customer, approved
+  manual, live product screen, or performance result.
+
+Generation prompt:
+
+> Use case: photorealistic-natural. Asset type: high-resolution 16:10
+> editorial image for the StayZa Resources page. Create a crisp, believable
+> hospitality-operations learning scene at a refined Indian boutique-hotel
+> front-desk planning area. Show an Indian hotel operations lead studying a
+> small organized set of color-tabbed hospitality playbooks, a notebook, and a
+> tablet angled away, with a subtle room-key tray or reception bell making the
+> hotel context unmistakable. Use premium documentary photography, tack-sharp
+> focal detail, realistic skin, hands, fabric and paper, calm daylight, warm
+> practical light, cloud white, pale lavender, deep navy, cobalt, and restrained
+> amber. No readable text, logo, signage, customer data, fake UI, robot,
+> floating cards, charts, holograms, watermark, staged handshake, excessive
+> blur, glow haze, malformed hands, plastic skin, or stock-photo grin.
+
+## `company/india-hotel-field-discovery-v2.png`
+
+- Generated on 29 July 2026 with the built-in OpenAI image-generation tool.
+- Intended use: Company-page visual about hotel-led field discovery and
+  responsible product building.
+- Dimensions: 1572 x 1001 pixels.
+- Encoding: RGB PNG.
+- File size: 2,209,540 bytes.
+- SHA-256:
+  `b4fe911047ef5b069dd848a7e0bc9cdc89e2e2d8e764f3113f4ce2d23d702b71`.
+- The approved vision board was supplied as a palette and finish reference
+  only.
+- This is fictional campaign artwork; the people shown are not StayZa
+  founders, employees, customers, hotel partners, or a deployed team.
+
+Generation prompt:
+
+> Create one high-resolution 16:10 documentary editorial photograph of genuine
+> field discovery inside an authentic Indian boutique-hotel reception. A
+> small, visually secondary product researcher quietly observes while an
+> Indian hotel owner and front-desk operator map a guest
+> enquiry-to-human-handoff workflow using understated paper cards, blank
+> service-blueprint sheets, a pen, and clipboard. Use the vision board only for
+> airy hospitality polish and its cloud-white, pale-lavender, deep-navy,
+> cobalt, and warm-amber palette. Use a side-on or over-shoulder medium-wide
+> composition with the workflow action in the central-right safe crop zone.
+> Use realistic Indian appearance, skin, hair, fabric, hands, paper, timber,
+> brass, natural daylight, and restrained amber practical light. No readable
+> text, logo, UI, screen, signage, hotel branding, uniform, badge, handshake,
+> portrait pose, celebration, sales presentation, robot, sci-fi element,
+> heavy bloom, malformed anatomy, duplicated person, or watermark.
