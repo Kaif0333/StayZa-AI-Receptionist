@@ -25,6 +25,7 @@ Desktop.ini
 node_modules/
 .pnpm-store/
 .next/
+.next-dev/
 .turbo/
 dist/
 build/
