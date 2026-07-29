@@ -1,7 +1,7 @@
 # Product Requirements
 
 > **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
-> **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+> **Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
 > **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
 > **Purpose:** Specify the complete MVP scope, roles, journeys, onboarding, and guest booking experience.
 

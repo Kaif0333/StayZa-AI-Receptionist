@@ -4,7 +4,9 @@ Read `AGENTS.md`, `START_HERE.md`, `DOCUMENTATION_INDEX.md`, the Source of
 Truth document, the execution baseline, the Master Bible, and the active
 milestone/recovery plan.
 
-The current plan is
+The current product plan is
+`docs/implementation/plans/MILESTONE_02_PUBLIC_MARKETING_WEBSITE_IMPLEMENTATION_PLAN.md`.
+The separate merge/recovery path remains governed by
 `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`.
 
 Then:
@@ -22,7 +24,11 @@ Then:
    state, run its gates, record truthful evidence, and stop at its next human or
    external decision.
 
-The current repository state is recovery and Milestone 1 closure; Milestone 2
-remains blocked until explicit Milestone 1 acceptance. Do not invent
+The current repository state has Milestones 0 and 1 accepted. Milestone 2 has a
+verified technical candidate but remains planned and unaccepted while
+commercial discovery, M2 human review, legal/privacy, lead operations,
+field-performance, merge, deployment, and later-milestone gates remain open.
+Use the M2 fieldwork readiness report and blank template pack; do not invent
+participants, candidate facts, interviews, observations, baselines, signatures,
 credentials, provider success, legal approval, completed tests, or external
 GitHub protection.

@@ -13,6 +13,11 @@ from stayza.auth.mfa import MfaCipher, RedisMfaChallengeStore
 from stayza.auth.notifier import AuthNotifier
 from stayza.auth.passwords import PasswordManager
 from stayza.auth.rate_limit import RedisAuthRateLimiter
+from stayza.auth.verification_delivery import (
+    VerificationDeliveryCipher,
+    VerificationDeliveryProcessor,
+)
+from stayza.auth.verification_resend import VerificationResendCommandCipher
 from stayza.common.errors import CSRF_INVALID, APIError
 from stayza.common.request_context import request_id_from_scope, trace_id_from_scope
 from stayza.config import Settings
@@ -57,6 +62,29 @@ def active_auth_rate_limiter(request: Request) -> RedisAuthRateLimiter:
     return cast(RedisAuthRateLimiter, request.app.state.auth_rate_limiter)
 
 
+def active_verification_delivery_cipher(request: Request) -> VerificationDeliveryCipher:
+    return cast(
+        VerificationDeliveryCipher,
+        request.app.state.verification_delivery_cipher,
+    )
+
+
+def active_verification_delivery_processor(request: Request) -> VerificationDeliveryProcessor:
+    return cast(
+        VerificationDeliveryProcessor,
+        request.app.state.verification_delivery_processor,
+    )
+
+
+def active_verification_resend_command_cipher(
+    request: Request,
+) -> VerificationResendCommandCipher:
+    return cast(
+        VerificationResendCommandCipher,
+        request.app.state.verification_resend_command_cipher,
+    )
+
+
 def active_mfa_cipher(request: Request) -> MfaCipher:
     return cast(MfaCipher, request.app.state.mfa_cipher)
 
@@ -84,6 +112,18 @@ PasswordManagerDependency = Annotated[PasswordManager, Depends(active_password_m
 AuthNotifierDependency = Annotated[AuthNotifier, Depends(active_auth_notifier)]
 JwtServiceDependency = Annotated[JwtService, Depends(active_jwt_service)]
 AuthRateLimiterDependency = Annotated[RedisAuthRateLimiter, Depends(active_auth_rate_limiter)]
+VerificationDeliveryCipherDependency = Annotated[
+    VerificationDeliveryCipher,
+    Depends(active_verification_delivery_cipher),
+]
+VerificationDeliveryProcessorDependency = Annotated[
+    VerificationDeliveryProcessor,
+    Depends(active_verification_delivery_processor),
+]
+VerificationResendCommandCipherDependency = Annotated[
+    VerificationResendCommandCipher,
+    Depends(active_verification_resend_command_cipher),
+]
 MfaCipherDependency = Annotated[MfaCipher, Depends(active_mfa_cipher)]
 MfaChallengesDependency = Annotated[RedisMfaChallengeStore, Depends(active_mfa_challenges)]
 DummyPasswordHashDependency = Annotated[str, Depends(active_dummy_password_hash)]

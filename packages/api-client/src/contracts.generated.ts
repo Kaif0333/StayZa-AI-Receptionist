@@ -5,6 +5,12 @@ export type NoParameters = Record<never, never>;
 export type AuditEventList = { "items": Array<AuditEventView>; "next_cursor"?: (string) | (null); };
 export type AuditEventView = { "action": string; "actor_id": (string) | (null); "actor_type": string; "after_state": (Record<string, unknown>) | (null); "before_state": (Record<string, unknown>) | (null); "id": string; "occurred_at": string; "organization_id": (string) | (null); "outcome": string; "property_id": (string) | (null); "reason_code": (string) | (null); "request_id": (string) | (null); "resource_id": (string) | (null); "resource_type": string; "trace_id": (string) | (null); };
 export type AuthenticationCompleted = { "status"?: string; };
+export type BusinessLeadAccepted = { "accepted"?: true; "message"?: "Thanks. If your property is a fit, the StayZa team will follow up."; };
+export type BusinessLeadAdminReason = { "reason": string; };
+export type BusinessLeadExport = { "consent_version": "stayza-business-contact-v1"; "consented_at": string; "data": Record<string, unknown>; "lead_id": string; "lead_type": "demo" | "founding_hotel"; "purpose": "guided_demo_request" | "founding_hotel_discovery"; "retained_until": string; };
+export type BusinessLeadRetentionPurgeRequest = { "limit"?: number; };
+export type BusinessLeadRetentionPurgeResult = { "purged": number; };
+export type BusinessLeadSubmission = { "business_need"?: (string) | (null); "business_phone"?: (string) | (null); "city_state": string; "consent_given": true; "consent_version": "stayza-business-contact-v1"; "contact_name": string; "current_enquiry_channel": "phone" | "whatsapp" | "website" | "ota" | "mixed" | "other"; "lead_type": "demo" | "founding_hotel"; "preferred_contact_method": "email" | "phone" | "whatsapp"; "property_name": string; "property_type": "hotel" | "resort" | "villa" | "lodge" | "hostel" | "pg" | "service_apartment" | "other"; "purpose": "guided_demo_request" | "founding_hotel_discovery"; "room_count_band": "1_14" | "15_30" | "31_50" | "51_100" | "101_plus" | "unknown"; "website"?: string; "work_email": string; };
 export type CheckStatus = { "latency_ms": number; "name": string; "status": "up" | "down"; };
 export type CsrfTokenPayload = { "csrf_token": string; "expires_in": number; };
 export type ErrorBody = { "code": string; "field_errors": Array<FieldError>; "message": string; "retryable": boolean; "support_reference": string; };
@@ -39,6 +45,8 @@ export type PropertyUpdate = { "address"?: (Record<string, unknown>) | (null); "
 export type PropertyView = { "address": Record<string, unknown>; "code": string; "contact": Record<string, unknown>; "created_at": string; "currency": string; "id": string; "name": string; "organization_id": string; "status": string; "timezone": string; "updated_at": string; "version": number; };
 export type ProviderHealth = { "mode": "simulated"; "providers": Array<ProviderKind>; "status": "up"; };
 export type ProviderKind = "telephony" | "stt" | "tts" | "llm" | "whatsapp" | "email" | "sms" | "guest_payment" | "platform_billing" | "object_storage" | "n8n_callback";
+export type PublicAnalyticsAccepted = { "accepted"?: true; };
+export type PublicAnalyticsEvent = { "consent_given": true; "consent_version": "stayza-public-analytics-v1"; "event_name": "page_view" | "primary_cta" | "lead_form_started" | "lead_form_submitted"; "route_path": string; };
 export type ReadinessStatus = { "checks": Array<CheckStatus>; "status": "ready" | "not_ready"; };
 export type RegistrationAccepted = { "message"?: string; "status"?: string; };
 export type RegistrationRequest = { "email"?: (string) | (null); "organization_name": string; "password": string; "phone"?: (string) | (null); };
@@ -52,6 +60,8 @@ export type SupportGrantList = { "items": Array<SupportGrantView>; "next_cursor"
 export type SupportGrantView = { "created_at": string; "created_by_user_id": string; "expires_at": string; "id": string; "organization_id": string; "permissions": Array<PermissionCode>; "property_id": (string) | (null); "reason": string; "revoked_at": (string) | (null); "revoked_by_user_id": (string) | (null); "revoked_reason": (string) | (null); "starts_at": string; "status": string; "support_user_id": string; "updated_at": string; "version": number; };
 export type VerificationCompleted = { "status"?: string; };
 export type VerificationRequest = { "token": string; };
+export type VerificationResendAccepted = { "message"?: string; "status"?: string; };
+export type VerificationResendRequest = { "identifier": string; };
 
 export const permissionCodes = ["audit.view","organization.edit","organization.view","platform.security_audit","platform.support_access","platform.user_admin","property.create","property.edit","property.view","session.manage_organization","session.revoke_own","session.view_own","support.grant_access","support.revoke_access","team.assign_roles","team.invite","team.suspend","team.view"] as const;
 
@@ -203,6 +213,24 @@ export interface ApiOperations {
     body: undefined;
     response: CheckStatus;
   };
+  "delete_business_lead_api_v1_admin_business_leads__lead_id__delete": {
+    method: "DELETE";
+    path: "/api/v1/admin/business-leads/{lead_id}";
+    pathParams: { "lead_id": string; };
+    queryParams: NoParameters;
+    headerParams: NoParameters;
+    body: BusinessLeadAdminReason;
+    response: undefined;
+  };
+  "export_business_lead_api_v1_admin_business_leads__lead_id__export_post": {
+    method: "POST";
+    path: "/api/v1/admin/business-leads/{lead_id}/export";
+    pathParams: { "lead_id": string; };
+    queryParams: NoParameters;
+    headerParams: NoParameters;
+    body: BusinessLeadAdminReason;
+    response: BusinessLeadExport;
+  };
   "forgot_password_api_v1_auth_forgot_password_post": {
     method: "POST";
     path: "/api/v1/auth/forgot-password";
@@ -311,6 +339,15 @@ export interface ApiOperations {
     body: undefined;
     response: ProviderHealth;
   };
+  "purge_expired_business_leads_api_v1_admin_business_leads_retention_purge_post": {
+    method: "POST";
+    path: "/api/v1/admin/business-leads/retention/purge";
+    pathParams: NoParameters;
+    queryParams: NoParameters;
+    headerParams: NoParameters;
+    body: BusinessLeadRetentionPurgeRequest;
+    response: BusinessLeadRetentionPurgeResult;
+  };
   "ready_health_ready_get": {
     method: "GET";
     path: "/health/ready";
@@ -319,6 +356,15 @@ export interface ApiOperations {
     headerParams: NoParameters;
     body: undefined;
     response: ReadinessStatus;
+  };
+  "record_public_analytics_event_api_v1_public_analytics_post": {
+    method: "POST";
+    path: "/api/v1/public/analytics";
+    pathParams: NoParameters;
+    queryParams: NoParameters;
+    headerParams: NoParameters;
+    body: PublicAnalyticsEvent;
+    response: PublicAnalyticsAccepted;
   };
   "redis_health_redis_get": {
     method: "GET";
@@ -355,6 +401,15 @@ export interface ApiOperations {
     headerParams: NoParameters;
     body: MembershipRoleUpdate;
     response: MembershipView;
+  };
+  "resend_verification_api_v1_auth_verification_resend_post": {
+    method: "POST";
+    path: "/api/v1/auth/verification/resend";
+    pathParams: NoParameters;
+    queryParams: NoParameters;
+    headerParams: NoParameters;
+    body: VerificationResendRequest;
+    response: VerificationResendAccepted;
   };
   "reset_password_api_v1_auth_reset_password_post": {
     method: "POST";
@@ -409,6 +464,15 @@ export interface ApiOperations {
     headerParams: NoParameters;
     body: undefined;
     response: SessionList;
+  };
+  "submit_business_lead_api_v1_public_leads_post": {
+    method: "POST";
+    path: "/api/v1/public/leads";
+    pathParams: NoParameters;
+    queryParams: NoParameters;
+    headerParams: { "Idempotency-Key": string; };
+    body: BusinessLeadSubmission;
+    response: BusinessLeadAccepted;
   };
   "support_grants_api_v1_organizations__organization_id__support_grants_get": {
     method: "GET";
@@ -470,6 +534,8 @@ export const operationDefinitions = {
   "current_admin_session_api_v1_auth_admin_session_get": { method: "GET", path: "/api/v1/auth/admin/session", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","INTERNAL_ERROR","VALIDATION_ERROR"] },
   "current_session_api_v1_auth_session_get": { method: "GET", path: "/api/v1/auth/session", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","INTERNAL_ERROR","VALIDATION_ERROR"] },
   "database_health_database_get": { method: "GET", path: "/health/database", errorCodes: [] },
+  "delete_business_lead_api_v1_admin_business_leads__lead_id__delete": { method: "DELETE", path: "/api/v1/admin/business-leads/{lead_id}", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","PROVIDER_TEMPORARILY_UNAVAILABLE","RESOURCE_NOT_FOUND","VALIDATION_ERROR"] },
+  "export_business_lead_api_v1_admin_business_leads__lead_id__export_post": { method: "POST", path: "/api/v1/admin/business-leads/{lead_id}/export", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","PROVIDER_TEMPORARILY_UNAVAILABLE","RESOURCE_NOT_FOUND","VALIDATION_ERROR"] },
   "forgot_password_api_v1_auth_forgot_password_post": { method: "POST", path: "/api/v1/auth/forgot-password", errorCodes: ["AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "live_health_live_get": { method: "GET", path: "/health/live", errorCodes: [] },
   "login_api_v1_auth_login_post": { method: "POST", path: "/api/v1/auth/login", errorCodes: ["AUTH_INVALID_CREDENTIALS","AUTH_MFA_REQUIRED","AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
@@ -482,17 +548,21 @@ export const operationDefinitions = {
   "properties_api_v1_organizations__organization_id__properties_get": { method: "GET", path: "/api/v1/organizations/{organization_id}/properties", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR"] },
   "property_record_api_v1_properties__property_id__get": { method: "GET", path: "/api/v1/properties/{property_id}", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR"] },
   "providers_health_providers_get": { method: "GET", path: "/health/providers", errorCodes: [] },
+  "purge_expired_business_leads_api_v1_admin_business_leads_retention_purge_post": { method: "POST", path: "/api/v1/admin/business-leads/retention/purge", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "ready_health_ready_get": { method: "GET", path: "/health/ready", errorCodes: [] },
+  "record_public_analytics_event_api_v1_public_analytics_post": { method: "POST", path: "/api/v1/public/analytics", errorCodes: ["CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","RATE_LIMITED","REQUEST_REJECTED","VALIDATION_ERROR"] },
   "redis_health_redis_get": { method: "GET", path: "/health/redis", errorCodes: [] },
   "refresh_api_v1_auth_refresh_post": { method: "POST", path: "/api/v1/auth/refresh", errorCodes: ["AUTH_RATE_LIMITED","AUTH_REFRESH_REUSE_DETECTED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "register_api_v1_auth_register_post": { method: "POST", path: "/api/v1/auth/register", errorCodes: ["AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "replace_membership_roles_api_v1_memberships__membership_id__roles_put": { method: "PUT", path: "/api/v1/memberships/{membership_id}/roles", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR","VERSION_CONFLICT"] },
+  "resend_verification_api_v1_auth_verification_resend_post": { method: "POST", path: "/api/v1/auth/verification/resend", errorCodes: ["AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "reset_password_api_v1_auth_reset_password_post": { method: "POST", path: "/api/v1/auth/reset-password", errorCodes: ["AUTH_RATE_LIMITED","AUTH_RECOVERY_INVALID","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "revoke_membership_api_v1_memberships__membership_id__delete": { method: "DELETE", path: "/api/v1/memberships/{membership_id}", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR","VERSION_CONFLICT"] },
   "revoke_mfa_enrollment_api_v1_auth_mfa_enrollment_delete": { method: "DELETE", path: "/api/v1/auth/mfa/enrollment", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_MFA_REQUIRED","AUTH_RATE_LIMITED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "revoke_session_api_v1_auth_sessions__session_id__delete": { method: "DELETE", path: "/api/v1/auth/sessions/{session_id}", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","RESOURCE_NOT_FOUND","VALIDATION_ERROR"] },
   "revoke_support_grant_api_v1_support_grants__grant_id__delete": { method: "DELETE", path: "/api/v1/support-grants/{grant_id}", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR","VERSION_CONFLICT"] },
   "sessions_api_v1_auth_sessions_get": { method: "GET", path: "/api/v1/auth/sessions", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","INTERNAL_ERROR","VALIDATION_ERROR"] },
+  "submit_business_lead_api_v1_public_leads_post": { method: "POST", path: "/api/v1/public/leads", errorCodes: ["CSRF_INVALID","IDEMPOTENCY_CONFLICT","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","RATE_LIMITED","REQUEST_REJECTED","VALIDATION_ERROR"] },
   "support_grants_api_v1_organizations__organization_id__support_grants_get": { method: "GET", path: "/api/v1/organizations/{organization_id}/support-grants", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR"] },
   "update_membership_api_v1_memberships__membership_id__patch": { method: "PATCH", path: "/api/v1/memberships/{membership_id}", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR","VERSION_CONFLICT"] },
   "update_organization_api_v1_organizations__organization_id__patch": { method: "PATCH", path: "/api/v1/organizations/{organization_id}", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR","VERSION_CONFLICT"] },

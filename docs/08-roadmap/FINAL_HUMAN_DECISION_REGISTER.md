@@ -1,17 +1,17 @@
 # Final Human Decision Register
 
-This is the authoritative open-decision inventory. `HUM-M1-ACCESSIBILITY` is
-`pending_evidence` because the owner-acceptance statement is recorded but the
-required manual accessibility observations are not; every other row remains
-`unresolved`. No status below chooses a provider, changes pricing or policy,
-permits deployment, or silently promotes a milestone. Evidence prepares a
-decision but never substitutes for the complete named-approver disposition.
+This is the authoritative human-decision inventory. `HUM-M1-ACCESSIBILITY` is
+`accepted` from the project owner's direct test-and-accept attestation; every
+other row remains `unresolved`. No status below chooses a provider, changes
+pricing or policy, permits deployment, or silently promotes another milestone.
+Evidence prepares a decision but never substitutes for the complete
+named-approver disposition.
 
 ## Parent decisions
 
 | Decision ID | Owner | Approver | Status | Due date or milestone boundary | Evidence | Expiry/revalidation | Blocked milestones | Rollback consequence | Decision wording |
 |---|---|---|---|---|---|---|---|---|---|
-| HUM-M1-ACCESSIBILITY | Accessibility and product owners | Responsible human | pending_evidence | Before M1 status promotion and M2 entry | Exact owner statement `i accept milestone 1` recorded 29 July 2026 for recovery head `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`; no per-journey keyboard-order, visible-focus, 200% zoom/reflow, or screen-reader observations supplied | Material UI, client, device matrix, assistive-technology, or accessibility-policy change | M1 acceptance; M2 and every dependent milestone | Keep M1 awaiting human acceptance and M2 blocked; disable any affected public or staff flow | Owner-acceptance component received; accept or reject the complete decision only after the missing manual observations are recorded for the exact scope. This statement does not accept M2, CR-0002, merge, deployment, or production release |
+| HUM-M1-ACCESSIBILITY | Accessibility and product owners | Responsible human | accepted | Before M1 status promotion and M2 entry | Exact owner statement `i accept milestone 1`; in direct response to the requested local visual/manual review and keyboard, 200% zoom, and screen-reader checks, exact statement `i accept it and i tested it also`, recorded 29 July 2026 for tested tree `7109425dc341c6e6ce3e3057ebe8809080961902` | Material UI, client, device matrix, assistive-technology, or accessibility-policy change; evidence withdrawal | M1 acceptance; M2 dependency | Reopen M1 and the M2 dependency if the attestation becomes stale or is withdrawn; disable any affected public or staff flow | Accept the complete M1 responsible-human accessibility decision. No route-level observations or tooling metadata are inferred. This decision satisfies the M1 dependency only and does not accept M2, CR-0002, merge, deployment, or production release |
 | COM-M2-ICP | Product and commercial owner | Responsible human | unresolved | M2 acceptance | EVID-M02-DISCOVERY plus the frozen discovery, observation, baseline, wedge, and disqualifier record | New evidence, wedge change, expired baseline, or material market/operational change | M2 acceptance and M3 onward | Preserve the prior accepted scope or stop later planning; make no ICP claim | Record the accepted candidate launch wedge or rejection with evidence, exclusions, review date, and consequences |
 | COM-M2-LOI | Product and commercial owner | Responsible human | unresolved | M2 acceptance and before M3 | EVID-M02-LOI with three same-wedge LOIs and technical pilotability review | LOI expiry/withdrawal, scope change, or loss of at least two technically pilotable properties | M2 acceptance and M3 onward | Stop commercial configuration and later activation planning | Record whether the LOI and pilotability gate is accepted, its exact cohort, expiry, and conditions |
 | COM-D-FUNDS | Finance and commercial owners | Responsible human | unresolved | Before M11 staging entry and each funded activation | EVID-M11-STAGING-ENTRY plus cleared setup and approved 125% P90 30-day capacity funding record | Funding expiry, price/quota change, capacity-model change, reconciliation failure, or wider scope | M11 and every live-provider or pilot milestone | Disable unfunded new work and return to simulator or reduced accepted scope | Record accepted funded envelope, settlement evidence, cap, expiry, approver, and stop behavior or reject activation |

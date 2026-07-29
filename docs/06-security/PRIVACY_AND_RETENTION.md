@@ -1,6 +1,6 @@
 # Privacy and Retention
 
-**Current approved Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+**Current approved Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
 
 > **Authority:** Derived from the StayZa Master Product & Development Bible 1.4 and ADR-0012. The Master Bible wins on conflict.
 > **Policy preservation:** This document does not change approved recording, retention, identity, Aadhaar, consent, or legal-review policy and introduces no retention-day value. Any such change requires the separately approved authority described in the Master Bible.

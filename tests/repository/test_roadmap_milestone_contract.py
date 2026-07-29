@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 import unittest
@@ -144,10 +145,12 @@ EXPECTED_M02_PUBLIC_ROUTES = (
     "/",
     "/product",
     "/features",
+    "/solutions",
     "/solutions/[property-type]",
     "/how-it-works",
     "/pricing",
     "/demo",
+    "/company",
     "/founding-hotels",
     "/pilot",
     "/security",
@@ -162,6 +165,8 @@ EXPECTED_M02_PUBLIC_ROUTES = (
 
 REQUIRED_SCOPE_MARKERS = {
     "M02": (
+        "`/company` route and its explicit factual editorial scope are active "
+        "under accepted `CR-0002`",
         "Public route/page set",
         "complete public marketing surface requires no login",
         "Login only routes existing customers",
@@ -484,6 +489,46 @@ class RoadmapMilestoneContractTest(unittest.TestCase):
             "Login only routes existing customers to the authenticated hotel application",
             scope,
         )
+        self.assertIn(
+            "active under accepted `CR-0002`",
+            scope,
+        )
+        accepted_cr = (
+            ROOT
+            / "docs/00-governance/change-requests"
+            / "CR-0002-public-company-route-and-editorial-scope.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("- Status: `Accepted`", accepted_cr)
+        self.assertIn("- Calendar date: 29 July 2026", accepted_cr)
+        self.assertIn("- Exact decision wording: `yes i accept`", accepted_cr)
+        self.assertIn("`Accepted`, not `Implemented`", accepted_cr)
+        register = (ROOT / "docs/00-governance/change-requests/README.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            "| CR-0002 | Accepted | Public Company route and editorial scope |",
+            register,
+        )
+        integration_cr = (
+            ROOT
+            / "docs/00-governance/change-requests"
+            / "CR-0003-public-marketing-candidate-integration.md"
+        ).read_text(encoding="utf-8")
+        self.assertIn("- Status: `Accepted`", integration_cr)
+        self.assertIn("- Exact decision wording: `do it.`", integration_cr)
+        self.assertIn(
+            "| CR-0003 | Accepted | One-time integration of the verified "
+            "public-marketing candidate |",
+            register,
+        )
+        machine = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))
+        machine_m02 = next(item for item in machine["milestones"] if item["stable_id"] == "M02")
+        self.assertTrue(
+            any(
+                "CR-0002" in item and "active under accepted" in item
+                for item in machine_m02["scope"]
+            )
+        )
 
     def test_m07_and_m09_own_their_security_evidence(self) -> None:
         expected = {
@@ -509,11 +554,13 @@ class RoadmapMilestoneContractTest(unittest.TestCase):
     def test_roadmap_is_dependency_driven_through_m22(self) -> None:
         content = ROADMAP.read_text(encoding="utf-8")
         self.assertIn("Milestone 0 | Accepted", content)
+        self.assertIn("Milestone 1 | Accepted", content)
         self.assertIn(
-            "Milestone 1 | Implemented — owner statement recorded; accessibility evidence pending",
+            "Milestone 2 | Planned — technical candidate verified; "
+            "commercial and M2-specific human gates open",
             content,
         )
-        self.assertIn("Milestone 2 product implementation remains blocked", content)
+        self.assertIn("does not accept Milestone 2", content)
         self.assertIn("HUM-M1-ACCESSIBILITY", content)
         self.assertIn("COM-M2-ICP", content)
         self.assertIn("COM-M2-LOI", content)

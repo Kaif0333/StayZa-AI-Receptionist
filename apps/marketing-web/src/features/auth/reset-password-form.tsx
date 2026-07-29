@@ -1,11 +1,11 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 
 import { en } from "@stayza/i18n";
 import {
   FormErrorSummary,
+  FoundationState,
   FormStatus,
   PasswordField,
   SubmitButton,
@@ -13,10 +13,11 @@ import {
 } from "@stayza/ui";
 
 import { authClient, describeAuthFailure } from "./api";
+import { useSensitiveUrlToken } from "./use-sensitive-url-token";
 
 export function ResetPasswordForm() {
   const hydrated = useHydrated();
-  const token = useSearchParams().get("token");
+  const { clearToken, readToken, status } = useSensitiveUrlToken();
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [messages, setMessages] = useState<string[]>([]);
   const [pending, setPending] = useState(false);
@@ -24,14 +25,18 @@ export function ResetPasswordForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending || token === null) return;
+    if (pending) return;
     const formElement = event.currentTarget;
     setMessages([]);
     setFieldErrors({});
     setSuccess(false);
     const form = new FormData(formElement);
     const password = String(form.get("password") ?? "");
-    if (password.length < 15) {
+    if (
+      password.length < 15 ||
+      password.length > 128 ||
+      /[\u0000-\u001f\u007f]/.test(password)
+    ) {
       setFieldErrors({ password: en.auth.passwordHint });
       setMessages([en.auth.passwordHint]);
       return;
@@ -39,6 +44,12 @@ export function ResetPasswordForm() {
     if (password !== String(form.get("confirm_password") ?? "")) {
       setFieldErrors({ confirm_password: "The passwords do not match." });
       setMessages(["The passwords do not match."]);
+      return;
+    }
+
+    const token = readToken();
+    if (token === null) {
+      setMessages([en.auth.reset.missingToken]);
       return;
     }
 
@@ -51,6 +62,7 @@ export function ResetPasswordForm() {
         },
       );
       formElement.reset();
+      clearToken();
       setSuccess(true);
     } catch (error) {
       const failure = describeAuthFailure(error);
@@ -61,7 +73,28 @@ export function ResetPasswordForm() {
     }
   }
 
-  if (token === null) {
+  if (status === "pending") {
+    return (
+      <FoundationState
+        description={en.auth.reset.description}
+        title={en.auth.reset.title}
+        tone="loading"
+      />
+    );
+  }
+
+  if (success) {
+    return (
+      <div className="stayza-auth-form">
+        <FormStatus message={en.auth.reset.success} tone="success" />
+        <a className="stayza-primary-button" href="/login">
+          {en.auth.verify.signIn}
+        </a>
+      </div>
+    );
+  }
+
+  if (status === "missing") {
     return <FormStatus message={en.auth.reset.missingToken} tone="error" />;
   }
 
@@ -73,10 +106,6 @@ export function ResetPasswordForm() {
       onSubmit={handleSubmit}
     >
       <FormErrorSummary errors={messages} title={en.auth.errorTitle} />
-      <FormStatus
-        message={success ? en.auth.reset.success : undefined}
-        tone="success"
-      />
       <PasswordField
         autoComplete="new-password"
         error={fieldErrors.password}
@@ -84,6 +113,7 @@ export function ResetPasswordForm() {
         hint={en.auth.passwordHint}
         id="reset-password"
         label={en.auth.passwordLabel}
+        maxLength={128}
         minLength={15}
         name="password"
         required
@@ -95,6 +125,7 @@ export function ResetPasswordForm() {
         hideLabel={en.auth.hidePassword}
         id="reset-password-confirmation"
         label={en.auth.reset.confirmLabel}
+        maxLength={128}
         minLength={15}
         name="confirm_password"
         required

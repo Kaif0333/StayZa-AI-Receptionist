@@ -93,7 +93,7 @@ a {
 }
 
 .stayza-hero h1,
-.stayza-theme-preview h2 {
+.stayza-theme-preview h1 {
   max-width: 17ch;
   margin: 0;
   font-size: clamp(2.2rem, 7vw, 5.5rem);
@@ -101,7 +101,7 @@ a {
   letter-spacing: -0.055em;
 }
 
-.stayza-theme-preview h2 {
+.stayza-theme-preview h1 {
   font-size: clamp(1.8rem, 4vw, 3.2rem);
 }
 
@@ -151,7 +151,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   border: 0;
   border-radius: 0.62rem;
   padding-inline: 0.7rem;

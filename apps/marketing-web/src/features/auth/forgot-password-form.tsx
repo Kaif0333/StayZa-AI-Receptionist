@@ -45,6 +45,24 @@ export function ForgotPasswordForm() {
     }
   }
 
+  if (success) {
+    return (
+      <div className="stayza-auth-form">
+        <FormStatus message={en.auth.forgot.success} tone="success" />
+        <a className="stayza-primary-button" href="/login">
+          {en.auth.forgot.successSignIn}
+        </a>
+        <button
+          className="stayza-secondary-button"
+          onClick={() => setSuccess(false)}
+          type="button"
+        >
+          {en.auth.forgot.successRetry}
+        </button>
+      </div>
+    );
+  }
+
   return (
     <form
       className="stayza-auth-form"
@@ -53,10 +71,6 @@ export function ForgotPasswordForm() {
       onSubmit={handleSubmit}
     >
       <FormErrorSummary errors={messages} title={en.auth.errorTitle} />
-      <FormStatus
-        message={success ? en.auth.forgot.success : undefined}
-        tone="success"
-      />
       <TextField
         autoComplete="username"
         error={fieldError}

@@ -5,6 +5,9 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./theme/preview": "./src/theme/theme-preview.tsx",
+    "./theme/provider": "./src/theme/theme-provider.tsx",
+    "./theme/selector": "./src/theme/theme-selector.tsx",
     "./styles/foundation.css": "./src/styles/foundation.css",
     "./styles/shell.css": "./src/styles/shell.css",
     "./styles/tokens.css": "./src/styles/tokens.css"

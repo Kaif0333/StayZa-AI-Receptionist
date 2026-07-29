@@ -1,6 +1,6 @@
 # Deployment and infrastructure
 
-**Current approved Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+**Current approved Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
 
 > **Current state:** No customer-funded staging, pilot, or production deployment has yet been completed or evidenced by this document.
 

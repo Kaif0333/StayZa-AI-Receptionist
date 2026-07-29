@@ -18,6 +18,7 @@ export default defineConfig([
   },
   globalIgnores([
     "**/.next/**",
+    "**/.next-dev/**",
     "**/.turbo/**",
     "**/coverage/**",
     "**/dist/**",

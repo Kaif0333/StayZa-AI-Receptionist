@@ -8,7 +8,7 @@
 | 2 | Master Bible | Product and engineering source of truth |
 | 3 | Approved ADRs | Locked architecture decisions (includes ADR-0012) |
 | 4 | Approved supplements | Controlled specification additions |
-| 5 | Approved change requests | Accepted amendments (includes CR-0001, `Accepted`; not yet `Implemented`) |
+| 5 | Approved change requests | Accepted amendments (CR-0001, CR-0002, and CR-0003 are `Accepted`; not yet `Implemented`) |
 | 6 | Active milestone implementation plan | Exact repository-specific execution plan |
 | 7 | Focused specification documents | Task-specific views of the Bible |
 | 8 | Code and automated tests | Implemented behavior and evidence |
@@ -23,11 +23,11 @@ governing human-authority document.
 | Component | Status |
 |---|---|
 | Milestone 0 | Implemented and accepted |
-| Milestone 1 | Implementation complete; owner statement `i accept milestone 1` recorded on 29 July 2026; `HUM-M1-ACCESSIBILITY` remains `pending_evidence` |
-| Milestone 2 | **Blocked** — awaits accepted M1 accessibility decision and its own gates |
-| Repository recovery | Active on `codex/repository-recovery-and-m1-closure`; clean local exact-tree validation passed, while hosted CI, GitHub security state, GitGuardian occurrence review, and the M1 accessibility evidence gate remain pending |
+| Milestone 1 | Implemented and accepted on 29 July 2026; `HUM-M1-ACCESSIBILITY` accepted by direct project-owner test-and-accept attestation |
+| Milestone 2 | Planned and unaccepted; technical public-marketing candidate verified, with commercial discovery, M2 human review, legal/privacy, lead operations, and field-performance gates still open |
+| Repository recovery | Merged through PR `#17` on 29 July 2026 at `65e29ffaeef1e12a1dc5f42de036e405639f3a27`; PR-only and green-check policy is enforced manually because private-repository protection is unavailable on the current GitHub plan |
 | Roadmap redesign (CR-0001 / ADR-0012) | Preserved head `83e4e87`; awaiting distinct final responsible-human candidate acceptance |
-| Production deployment | **Not authorized** |
+| Public marketing showcase | Vercel deployment authorized for the current pre-revenue marketing site only; no hotel-product production use |
 
 Key redesign artifacts:
 - `docs/00-governance/change-requests/CR-0001-revenue-gated-roadmap-and-launch-sequencing.md`
@@ -42,6 +42,11 @@ Active delivery artifacts:
 - `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
 - `docs/implementation/evidence/repository-recovery/`
 - `docs/implementation/evidence/milestone-01/ACCEPTANCE_REPORT.md`
+- `docs/08-roadmap/milestones/MILESTONE_02_FOUNDING_HOTEL_DISCOVERY_AND_LEAN_PUBLIC_EXPERIENCE.md`
+- `docs/implementation/plans/MILESTONE_02_PUBLIC_MARKETING_WEBSITE_IMPLEMENTATION_PLAN.md`
+- `docs/implementation/evidence/milestone-02/ACCEPTANCE_REPORT.md`
+- `docs/implementation/evidence/milestone-02/FIELDWORK_READINESS_REPORT.md`
+- `docs/implementation/templates/milestone-02/README.md`
 
 
 ## Directory map

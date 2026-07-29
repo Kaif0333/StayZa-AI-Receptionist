@@ -17,6 +17,9 @@ from stayza.api.dependencies import (
     MfaCipherDependency,
     PasswordManagerDependency,
     SettingsDependency,
+    VerificationDeliveryCipherDependency,
+    VerificationDeliveryProcessorDependency,
+    VerificationResendCommandCipherDependency,
 )
 from stayza.auth.cookies import (
     clear_mfa_challenge_cookie,
@@ -44,6 +47,8 @@ from stayza.auth.schemas import (
     SessionView,
     VerificationCompleted,
     VerificationRequest,
+    VerificationResendAccepted,
+    VerificationResendRequest,
 )
 from stayza.auth.service import (
     AuthenticatedPrincipal,
@@ -68,6 +73,9 @@ def auth_service(
     settings: SettingsDependency,
     password_manager: PasswordManagerDependency,
     notifier: AuthNotifierDependency,
+    verification_delivery_cipher: VerificationDeliveryCipherDependency,
+    verification_delivery_processor: VerificationDeliveryProcessorDependency,
+    verification_resend_command_cipher: VerificationResendCommandCipherDependency,
     jwt_service: JwtServiceDependency,
     rate_limiter: AuthRateLimiterDependency,
     mfa_cipher: MfaCipherDependency,
@@ -79,6 +87,9 @@ def auth_service(
         settings=settings,
         password_manager=password_manager,
         notifier=notifier,
+        verification_delivery_cipher=verification_delivery_cipher,
+        verification_delivery_processor=verification_delivery_processor,
+        verification_resend_command_cipher=verification_resend_command_cipher,
         jwt_service=jwt_service,
         rate_limiter=rate_limiter,
         mfa_cipher=mfa_cipher,
@@ -178,6 +189,19 @@ async def register(
     service: AuthServiceDependency,
 ) -> RegistrationAccepted:
     return await service.register(body, client_context(request))
+
+
+@router.post(
+    "/verification/resend",
+    response_model=VerificationResendAccepted,
+    status_code=status.HTTP_202_ACCEPTED,
+)
+async def resend_verification(
+    body: VerificationResendRequest,
+    request: Request,
+    service: AuthServiceDependency,
+) -> VerificationResendAccepted:
+    return await service.resend_verification(body.identifier, client_context(request))
 
 
 @router.post("/verify", response_model=VerificationCompleted)

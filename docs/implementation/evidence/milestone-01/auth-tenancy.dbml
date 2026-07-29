@@ -1,6 +1,6 @@
 // StayZa Milestone 1 authentication, tenancy, RBAC, support, and audit schema.
 // Generated/reviewed with migrations 0002_auth_tenancy_rbac through
-// 0005_support_audit_boundary.
+// 0008_auth_verification_outbox.
 // Forced-RLS tables are marked in their table notes.
 
 Table users [note: 'Global identity table; intentionally RLS-exempt per ADR-0011'] {
@@ -179,11 +179,54 @@ Table mfa_methods [note: 'Encrypted TOTP and hashed recovery material; RLS-exemp
 Table verification_tokens [note: 'Hashed, purpose-bound, single-use verification challenges'] {
   id uuid [pk]
   user_id uuid [not null, ref: > users.id]
+  organization_id uuid [not null, ref: > organizations.id]
   identifier_kind text [not null]
   token_hash bytea [not null, unique]
   expires_at timestamptz [not null]
   consumed_at timestamptz
   created_at timestamptz [not null]
+}
+
+Table auth_verification_outbox [note: 'Encrypted pre-auth delivery intent; intentionally RLS-exempt per ADR-0011; runtime has no delete grant'] {
+  id uuid [pk]
+  verification_token_id uuid [not null, unique, ref: > verification_tokens.id]
+  user_id uuid [not null, ref: > users.id]
+  organization_id uuid [not null, ref: > organizations.id]
+  identifier_kind text [not null]
+  encrypted_payload bytea [not null]
+  encryption_key_id text [not null]
+  status text [not null]
+  attempt_count int [not null]
+  available_at timestamptz [not null]
+  lease_expires_at timestamptz
+  delivered_at timestamptz
+  last_error_code text
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  indexes {
+    (status, available_at, created_at)
+  }
+}
+
+Table auth_verification_resend_commands [note: 'Opaque encrypted pre-auth resend command; bounded TTL/retry/lease/retention; intentionally RLS-exempt per ADR-0011'] {
+  id uuid [pk]
+  encrypted_payload bytea [not null]
+  encryption_key_id text [not null]
+  status text [not null]
+  attempt_count int [not null]
+  available_at timestamptz [not null]
+  lease_expires_at timestamptz
+  expires_at timestamptz [not null]
+  finished_at timestamptz
+  last_error_code text
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  indexes {
+    (status, available_at, created_at)
+    (finished_at, expires_at)
+  }
 }
 
 Table password_reset_tokens [note: 'Hashed, purpose-bound, single-use recovery challenges'] {

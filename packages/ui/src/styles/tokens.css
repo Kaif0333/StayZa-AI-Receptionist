@@ -12,6 +12,8 @@
   --border-strong: #c8d5e8;
   --primary: #0a3dff;
   --primary-hover: #0632d6;
+  --secondary: #067647;
+  --info: #0369a1;
   --success: #067647;
   --warning: #b54708;
   --danger: #b42318;
@@ -33,6 +35,8 @@
   --border-strong: #dbc7bb;
   --primary: #164aef;
   --primary-hover: #0a3dcc;
+  --secondary: #067647;
+  --info: #0369a1;
   --success: #067647;
   --warning: #b54708;
   --danger: #b42318;
@@ -54,6 +58,8 @@
   --border-strong: #344963;
   --primary: #587cff;
   --primary-hover: #6e8bff;
+  --secondary: #49d17d;
+  --info: #38bdf8;
   --success: #49d17d;
   --warning: #f7b955;
   --danger: #ff7a70;

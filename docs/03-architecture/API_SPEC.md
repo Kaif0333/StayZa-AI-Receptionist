@@ -1,7 +1,7 @@
 # API Architecture and Endpoint Catalogue
 
 > **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
-> **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+> **Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
 > **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
 > **Purpose:** Define REST, webhooks, internal services, idempotency, errors, and endpoint groups.
 
@@ -30,6 +30,7 @@
 - `POST /auth/logout`
 - `POST /auth/refresh`
 - `POST /auth/verify`
+- `POST /auth/verification/resend`
 - `POST /auth/forgot-password`
 - `POST /auth/reset-password`
 - `POST /auth/mfa/challenge`
@@ -48,6 +49,20 @@ confirmed TOTP or single-use recovery code succeeds. App and admin access-token
 audiences are not interchangeable. TOTP enrollment returns a manual-entry key
 once in the response body; secrets and recovery codes must never be placed in
 route/query URLs, logs, audit payloads, or persistent browser storage.
+
+Registration and verification resend return generic `202 Accepted` responses
+for both matching and nonmatching identifiers. Verification delivery intent is
+committed in an encrypted transactional outbox with the pending identity and
+token. Provider calls occur only after that transaction commits. Resend rotates
+the outstanding single-use token and supersedes its queued delivery without
+revealing whether an account exists. Local and test execution uses the labelled
+non-delivery simulator; this contract does not claim production email or SMS.
+Delivery adapters must place verification and password-reset bearer tokens in
+the browser URL fragment (`#token=...`), never in a query parameter or path.
+Fragments are excluded from HTTP requests, proxy/CDN access logs, and referrer
+headers. The browser accepts the credential only from that fragment, removes it
+from history before use, keeps it in memory only, and rejects legacy query-token
+links.
 
 ### Organizations and properties
 

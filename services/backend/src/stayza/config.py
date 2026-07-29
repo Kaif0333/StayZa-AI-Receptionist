@@ -32,11 +32,15 @@ LOCAL_JWT_PRIVATE_KEY_PATH = Path(".runtime/auth/ed25519-private.pem")
 LOCAL_JWT_PUBLIC_KEY_PATH = Path(".runtime/auth/ed25519-public.pem")
 LOCAL_MFA_KEY_ID = "stayza-local-mfa-2026-07"
 LOCAL_MFA_KEY_PATH = Path(".runtime/auth/mfa-aes.key")
+LOCAL_LEAD_KEY_ID = "stayza-local-leads-2026-07"
+LOCAL_LEAD_KEY_PATH = Path(".runtime/leads/aes-gcm.key")
+LOCAL_LEAD_LOOKUP_KEY_PATH = Path(".runtime/leads/lookup-hmac.key")
 LOCAL_CORS_ORIGINS = (
     "http://localhost:3000",
     "http://localhost:3001",
     "http://localhost:3002",
 )
+LOCAL_LEAD_ALLOWED_HOSTS = ("localhost:8000", "127.0.0.1:8000", "test")
 
 
 def normalize_origin(origin: str) -> str:
@@ -70,6 +74,19 @@ class Settings(BaseSettings):
     password_pepper: SecretStr = SecretStr(LOCAL_PASSWORD_PEPPER)
     verification_token_pepper: SecretStr = SecretStr(LOCAL_VERIFICATION_TOKEN_PEPPER)
     verification_token_ttl_seconds: int = Field(default=86400, ge=300, le=604800)
+    verification_delivery_poll_interval_seconds: float = Field(
+        default=5.0,
+        ge=0.1,
+        le=300.0,
+    )
+    verification_resend_command_ttl_seconds: int = Field(default=900, ge=60, le=86400)
+    verification_resend_command_retention_seconds: int = Field(
+        default=86400,
+        ge=300,
+        le=604800,
+    )
+    verification_resend_command_max_attempts: int = Field(default=8, ge=1, le=32)
+    verification_resend_command_lease_seconds: int = Field(default=60, ge=10, le=600)
     session_token_pepper: SecretStr = SecretStr(LOCAL_SESSION_TOKEN_PEPPER)
     rate_limit_pepper: SecretStr = SecretStr(LOCAL_RATE_LIMIT_PEPPER)
     mfa_recovery_pepper: SecretStr = SecretStr(LOCAL_MFA_RECOVERY_PEPPER)
@@ -105,6 +122,36 @@ class Settings(BaseSettings):
     )
     redis_url: str = "redis://:stayza-local-redis-only@localhost:6379/0"
     provider_mode: Literal["simulated"] = "simulated"
+    public_lead_intake_enabled: bool = False
+    public_lead_operational_ready: bool = False
+    public_lead_allowed_hosts: tuple[str, ...] = LOCAL_LEAD_ALLOWED_HOSTS
+    public_lead_max_body_bytes: int = Field(default=8192, ge=1024, le=16384)
+    public_lead_rate_limit_ip_requests: int = Field(default=5, ge=1, le=100)
+    public_lead_rate_limit_contact_requests: int = Field(default=3, ge=1, le=50)
+    public_lead_rate_limit_window_seconds: int = Field(default=3600, ge=60, le=86400)
+    public_lead_monthly_submission_cap: int | None = Field(default=None, ge=1, le=100000)
+    public_lead_retention_days: int | None = Field(default=None, ge=1, le=3650)
+    public_lead_active_key_id: str = LOCAL_LEAD_KEY_ID
+    public_lead_key_paths: dict[str, Path] = Field(
+        default_factory=lambda: {LOCAL_LEAD_KEY_ID: LOCAL_LEAD_KEY_PATH}
+    )
+    public_lead_lookup_key_path: Path = LOCAL_LEAD_LOOKUP_KEY_PATH
+    public_analytics_enabled: bool = False
+    public_analytics_operational_ready: bool = False
+    public_analytics_allowed_hosts: tuple[str, ...] = LOCAL_LEAD_ALLOWED_HOSTS
+    public_analytics_max_body_bytes: int = Field(default=1024, ge=256, le=2048)
+    public_analytics_rate_limit_requests: int = Field(default=60, ge=1, le=500)
+    public_analytics_rate_limit_window_seconds: int = Field(
+        default=3600,
+        ge=60,
+        le=86400,
+    )
+    public_analytics_monthly_event_cap: int | None = Field(
+        default=None,
+        ge=1,
+        le=10000000,
+    )
+    public_analytics_retention_days: int | None = Field(default=None, ge=1, le=730)
 
     @field_validator("cors_allowed_origins")
     @classmethod
@@ -137,8 +184,46 @@ class Settings(BaseSettings):
             raise ValueError("Authentication peppers must contain at least 32 bytes")
         return pepper
 
+    @field_validator("public_lead_allowed_hosts", "public_analytics_allowed_hosts")
+    @classmethod
+    def validate_public_lead_hosts(cls, hosts: tuple[str, ...]) -> tuple[str, ...]:
+        normalized = tuple(host.strip().lower() for host in hosts)
+        if (
+            not normalized
+            or len(normalized) != len(set(normalized))
+            or any(
+                not host
+                or host == "*"
+                or "://" in host
+                or "/" in host
+                or "?" in host
+                or "#" in host
+                or "@" in host
+                or any(ord(character) < 33 or ord(character) > 126 for character in host)
+                for host in normalized
+            )
+        ):
+            raise ValueError("Public lead hosts must be explicit, unique host values")
+        return normalized
+
     @model_validator(mode="after")
     def validate_environment_security(self) -> Self:
+        if self.public_lead_operational_ready and not self.public_lead_intake_enabled:
+            raise ValueError("Operational lead readiness requires lead intake to be enabled")
+        if self.public_analytics_operational_ready and not self.public_analytics_enabled:
+            raise ValueError("Operational analytics readiness requires analytics to be enabled")
+        if self.public_lead_intake_enabled and self.public_lead_operational_ready:
+            if self.public_lead_retention_days is None:
+                raise ValueError("Enabled lead intake requires an approved retention period")
+            if self.public_lead_monthly_submission_cap is None:
+                raise ValueError("Enabled lead intake requires a hard monthly submission cap")
+            if self.public_lead_active_key_id not in self.public_lead_key_paths:
+                raise ValueError("The active lead encryption key ID must be configured")
+        if self.public_analytics_enabled and self.public_analytics_operational_ready:
+            if self.public_analytics_monthly_event_cap is None:
+                raise ValueError("Enabled analytics requires a hard monthly event cap")
+            if self.public_analytics_retention_days is None:
+                raise ValueError("Enabled analytics requires an approved retention period")
         if self.app_env in {"staging", "production"}:
             if self.csrf_signing_key == LOCAL_CSRF_SIGNING_KEY:
                 raise ValueError("Non-local environments require a dedicated CSRF signing key")
@@ -173,6 +258,31 @@ class Settings(BaseSettings):
                 raise ValueError("Non-local environments cannot use local JWT key files")
             if any(not origin.startswith("https://") for origin in self.cors_allowed_origins):
                 raise ValueError("Non-local CORS origins must use HTTPS")
+            if self.public_lead_intake_enabled and self.public_lead_operational_ready:
+                if self.public_lead_active_key_id == LOCAL_LEAD_KEY_ID:
+                    raise ValueError(
+                        "Non-local lead intake requires a dedicated lead encryption key"
+                    )
+                if (
+                    self.public_lead_key_paths[self.public_lead_active_key_id]
+                    == LOCAL_LEAD_KEY_PATH
+                ):
+                    raise ValueError("Non-local lead intake cannot use the local lead key file")
+                if self.public_lead_lookup_key_path == LOCAL_LEAD_LOOKUP_KEY_PATH:
+                    raise ValueError(
+                        "Non-local lead intake cannot use the local lead lookup key file"
+                    )
+                if any(
+                    host in LOCAL_LEAD_ALLOWED_HOSTS or host.startswith("localhost:")
+                    for host in self.public_lead_allowed_hosts
+                ):
+                    raise ValueError("Non-local lead intake requires dedicated API hosts")
+            if self.public_analytics_enabled and self.public_analytics_operational_ready:
+                if any(
+                    host in LOCAL_LEAD_ALLOWED_HOSTS or host.startswith("localhost:")
+                    for host in self.public_analytics_allowed_hosts
+                ):
+                    raise ValueError("Non-local analytics requires dedicated API hosts")
         if self.refresh_idle_ttl_seconds > self.refresh_absolute_ttl_seconds:
             raise ValueError("Refresh idle expiry cannot exceed absolute expiry")
         if self.internal_refresh_absolute_ttl_seconds > self.refresh_absolute_ttl_seconds:
@@ -180,6 +290,14 @@ class Settings(BaseSettings):
         if self.mfa_active_key_id not in self.mfa_key_paths:
             raise ValueError("The active MFA encryption key ID must be configured")
         return self
+
+    @property
+    def public_lead_intake_ready(self) -> bool:
+        return self.public_lead_intake_enabled and self.public_lead_operational_ready
+
+    @property
+    def public_analytics_ready(self) -> bool:
+        return self.public_analytics_enabled and self.public_analytics_operational_ready
 
     @property
     def secure_cookies(self) -> bool:

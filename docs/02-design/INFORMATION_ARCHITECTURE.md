@@ -1,7 +1,7 @@
 # Information and Navigation Architecture
 
 > **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
-> **Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+> **Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
 > **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
 > **Purpose:** Define subdomains, application areas, routes, navigation, room workspace, and guest experience.
 
@@ -22,6 +22,7 @@ Public marketing website:
 - How It Works
 - Pricing
 - Demo
+- Company
 - Security
 - Resources
 - FAQ
@@ -45,12 +46,18 @@ The minimum public route contract is:
 | `/pricing` | Unchanged numeric commercial hypotheses; no activation promise |
 | `/demo` | Consented business-contact demo application and Synthetic demonstration |
 | `/founding-hotels` | Candidate-program application without implied acceptance |
+| `/company` | Factual build principles, current pre-revenue position, and explicit non-claims |
 | `/security` | Factual controls without unsupported certification claims |
 | `/privacy` and `/terms` | Public legal information |
 | `/contact` and `/help` | Public contact, assistance, and manual fallback |
 
 Additional `/features`, `/how-it-works`, `/pilot`, `/resources`, `/faq`, and
 `/get-started` routes may remain public. No marketing route requires an account.
+
+The factual `/company` route collects no data and must not imply customers,
+deployed hotel operations, certifications, funding, team scale, revenue,
+provider activation, or production readiness. Its claims must be revalidated
+as the product and company progress.
 
 The public site must never expose internal operational endpoints, production
 secrets, guest data, or hotel-operational data. Application intake is separately

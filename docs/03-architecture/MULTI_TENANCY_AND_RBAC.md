@@ -1,6 +1,6 @@
 # Multi-tenancy, RBAC, and Audit Architecture
 
-**Current approved Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+**Current approved Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
 
 > **Authority:** Derived from the StayZa Master Product & Development Bible 1.4 and M01-M22 contracts. The Master Bible wins on conflict.
 > **Purpose:** Define the canonical organization/property, permission, step-up, RLS, storage, event, provider, support, audit, and cross-tenant denial boundary.

@@ -74,7 +74,7 @@
       "stable_id": "M01",
       "title": "Authentication, tenancy, and RBAC",
       "stage": "A",
-      "status": "awaiting_human_acceptance",
+      "status": "accepted",
       "type": "security_and_tenancy_foundation",
       "critical_path": true,
       "environment": "local_ci",
@@ -94,7 +94,7 @@
       ],
       "security_privacy_tenant_impact": [
         "Tenant and property scope, forced RLS, runtime authorization, immutable redacted audit, secure sessions, and time-limited support grants.",
-        "The 2026-07-29 owner statement is recorded, but per-journey keyboard order, visible focus, 200% zoom/reflow, and screen-reader observations remain pending evidence; no M02 merge or deployment is authorized."
+        "On 2026-07-29 the project owner accepted M01 and directly attested completion of the requested local visual/manual, keyboard, 200% zoom, and screen-reader checks on tested tree 7109425dc341c6e6ce3e3057ebe8809080961902. This satisfies the M01 dependency only; no M02 acceptance, merge, deployment, or production use is authorized."
       ],
       "human_external_decisions": [
         "HUM-M1-ACCESSIBILITY"
@@ -134,9 +134,11 @@
       ],
       "optional_dependencies": [],
       "scope": [
-        "Public route/page set: `/`, `/product`, `/features`, `/solutions/[property-type]`, `/how-it-works`, `/pricing`, `/demo`, `/founding-hotels`, `/pilot`, `/security`, `/resources`, `/faq`, `/contact`, `/help`, `/privacy`, `/terms`, and `/get-started`.",
+        "The `/company` route and its explicit factual editorial scope are active under accepted `CR-0002`; the page must be revalidated as actual product capabilities, customers, funding, certifications, team facts, deployment status, or other public claims change.",
+        "Public route/page set: `/`, `/product`, `/features`, `/solutions`, `/solutions/[property-type]`, `/how-it-works`, `/pricing`, `/demo`, `/company`, `/founding-hotels`, `/pilot`, `/security`, `/resources`, `/faq`, `/contact`, `/help`, `/privacy`, `/terms`, and `/get-started`.",
         "The complete public marketing surface requires no login, including product education, pricing hypotheses, synthetic demonstration, Founding Hotel/pilot applications, resources, help, contact, and legal pages.",
         "Login only routes existing customers to the authenticated hotel application; it does not gate public marketing content or expose authenticated hotel operations.",
+        "Publish `/company` as a factual account of the product's build principles, current pre-revenue position, and non-claims. It must not imply a customer base, deployed hotel operations, certifications, funding, team scale, or production readiness.",
         "Provide a clearly labeled synthetic demonstration of the call-to-booking, WhatsApp, payment-verification, and room-state story using synthetic data only.",
         "Provide Demo and Founding Hotel application forms with server-side validation, spam and abuse controls, consent, deduplication, confirmation, and an internal/manual task path.",
         "Keep every existing numeric plan and Founding Hotel value visible only as an unchanged configurable launch hypothesis; do not imply self-service production activation.",
@@ -145,6 +147,7 @@
         "Implement consent-aware analytics, SEO essentials, accessibility, reduced motion, low-bandwidth behavior, and low-cost Android performance.",
         "Use official StayZa brand assets and the Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark semantic themes.",
         "Recover any missing approved derivative or obtain responsible-human visual approval for a vector recreation before using it publicly.",
+        "Treat generated editorial hotel imagery as illustrative media only. Preserve prompt, generator, source-path, optimization, dimensions, and content-hash provenance; do not present a depicted person or property as a customer, employee, partner, or live StayZa deployment.",
         "Complete 15–20 owner or manager interviews and 5–8 front-desk workflow observations.",
         "Collect sanitized baseline operational data from at least five candidate properties.",
         "Document the current-alternative and competitor comparison plus the baseline method.",

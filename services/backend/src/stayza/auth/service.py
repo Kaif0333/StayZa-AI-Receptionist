@@ -47,6 +47,8 @@ from stayza.auth.repository import (
     AuthRepository,
     NewPasswordResetToken,
     NewSession,
+    NewVerificationDelivery,
+    NewVerificationResendCommand,
     NewVerificationToken,
     RegistrationBootstrap,
 )
@@ -60,6 +62,7 @@ from stayza.auth.schemas import (
     SessionList,
     SessionView,
     VerificationCompleted,
+    VerificationResendAccepted,
 )
 from stayza.auth.sessions import create_refresh_token, hash_refresh_token, refresh_token_session_id
 from stayza.auth.tokens import (
@@ -69,6 +72,11 @@ from stayza.auth.tokens import (
     password_reset_token_user,
     verification_token_organization,
 )
+from stayza.auth.verification_delivery import (
+    VerificationDeliveryCipher,
+    VerificationDeliveryProcessor,
+)
+from stayza.auth.verification_resend import VerificationResendCommandCipher
 from stayza.common.errors import (
     AUTH_INVALID_CREDENTIALS,
     AUTH_MFA_REQUIRED,
@@ -127,6 +135,9 @@ class AuthService:
         settings: Settings,
         password_manager: PasswordManager,
         notifier: AuthNotifier,
+        verification_delivery_cipher: VerificationDeliveryCipher,
+        verification_delivery_processor: VerificationDeliveryProcessor,
+        verification_resend_command_cipher: VerificationResendCommandCipher,
         jwt_service: JwtService,
         rate_limiter: RedisAuthRateLimiter,
         mfa_cipher: MfaCipher,
@@ -137,6 +148,9 @@ class AuthService:
         self._settings = settings
         self._password_manager = password_manager
         self._notifier = notifier
+        self._verification_delivery_cipher = verification_delivery_cipher
+        self._verification_delivery_processor = verification_delivery_processor
+        self._verification_resend_command_cipher = verification_resend_command_cipher
         self._jwt = jwt_service
         self._rate_limiter = rate_limiter
         self._mfa_cipher = mfa_cipher
@@ -174,12 +188,10 @@ class AuthService:
         user_id = uuid.uuid4()
         organization_id = uuid.uuid4()
         membership_id = uuid.uuid4()
-        expires_at = datetime.now(UTC) + timedelta(
-            seconds=self._settings.verification_token_ttl_seconds
-        )
-        deliveries: list[VerificationDelivery] = []
+        now = datetime.now(UTC)
+        expires_at = now + timedelta(seconds=self._settings.verification_token_ttl_seconds)
         pending_tokens: list[NewVerificationToken] = []
-        token_pepper = self._settings.verification_token_pepper.get_secret_value()
+        pending_deliveries: list[NewVerificationDelivery] = []
         identifier_destinations: tuple[tuple[IdentifierKind, str | None], ...] = (
             ("email", email),
             ("phone", phone),
@@ -187,22 +199,16 @@ class AuthService:
         for identifier_kind, destination in identifier_destinations:
             if destination is None:
                 continue
-            raw_token = create_verification_token(organization_id)
-            pending_tokens.append(
-                NewVerificationToken(
-                    identifier_kind=identifier_kind,
-                    token_hash=hash_token(raw_token, VERIFICATION_TOKEN_PURPOSE, token_pepper),
-                    expires_at=expires_at,
-                )
+            pending_token, pending_delivery = self._new_verification_delivery(
+                user_id=user_id,
+                organization_id=organization_id,
+                identifier_kind=identifier_kind,
+                destination=destination,
+                expires_at=expires_at,
+                available_at=now,
             )
-            deliveries.append(
-                VerificationDelivery(
-                    identifier_kind=identifier_kind,
-                    destination=destination,
-                    token=raw_token,
-                    expires_at=expires_at,
-                )
-            )
+            pending_tokens.append(pending_token)
+            pending_deliveries.append(pending_delivery)
 
         bootstrap = RegistrationBootstrap(
             user_id=user_id,
@@ -214,21 +220,53 @@ class AuthService:
             phone_canonical=phone,
             password_hash=password_hash,
             tokens=tuple(pending_tokens),
+            deliveries=tuple(pending_deliveries),
         )
         try:
             async with self._session.begin():
                 await self._repository.create_owner_bootstrap(bootstrap)
-                for delivery in deliveries:
-                    await self._notifier.send_verification(delivery)
         except IntegrityError as error:
             constraint_name = self._integrity_constraint_name(error)
             if constraint_name in _IDENTIFIER_UNIQUE_CONSTRAINTS:
                 return RegistrationAccepted()
             logger.error("Unexpected registration integrity failure constraint=%s", constraint_name)
             raise
-        except NotificationDeliveryError as error:
-            raise APIError(PROVIDER_UNAVAILABLE) from error
+        await self._process_verification_deliveries(
+            tuple(delivery.delivery_id for delivery in pending_deliveries)
+        )
         return RegistrationAccepted()
+
+    async def resend_verification(
+        self,
+        identifier: str,
+        client: ClientContext,
+    ) -> VerificationResendAccepted:
+        canonical = self._login_identifier(identifier)
+        rate_identifier = canonical or unicodedata.normalize("NFKC", identifier).casefold().strip()
+        rate_identifier = rate_identifier or "invalid-identifier"
+        await self._enforce_rate_limit(
+            "verification-resend",
+            rate_identifier,
+            client.ip_address,
+        )
+        now = datetime.now(UTC)
+        command_id = uuid.uuid4()
+        encrypted = self._verification_resend_command_cipher.encrypt(
+            identifier,
+            command_id=command_id,
+        )
+        async with self._session.begin():
+            await self._repository.enqueue_verification_resend_command(
+                NewVerificationResendCommand(
+                    command_id=command_id,
+                    encrypted_payload=encrypted.envelope,
+                    encryption_key_id=encrypted.key_id,
+                    available_at=now,
+                    expires_at=now
+                    + timedelta(seconds=self._settings.verification_resend_command_ttl_seconds),
+                )
+            )
+        return VerificationResendAccepted()
 
     async def verify(
         self,
@@ -1023,6 +1061,72 @@ class AuthService:
             # Authentication has already succeeded and the durable session is committed.
             # A Redis cleanup outage must not turn that success into an orphaned-session 503.
             logger.warning("Unable to clear authentication backoff state operation=%s", operation)
+
+    def _new_verification_delivery(
+        self,
+        *,
+        user_id: uuid.UUID,
+        organization_id: uuid.UUID,
+        identifier_kind: IdentifierKind,
+        destination: str,
+        expires_at: datetime,
+        available_at: datetime,
+    ) -> tuple[NewVerificationToken, NewVerificationDelivery]:
+        token_id = uuid.uuid4()
+        delivery_id = uuid.uuid4()
+        raw_token = create_verification_token(organization_id)
+        encrypted = self._verification_delivery_cipher.encrypt(
+            VerificationDelivery(
+                delivery_id=delivery_id,
+                identifier_kind=identifier_kind,
+                destination=destination,
+                token=raw_token,
+                expires_at=expires_at,
+            ),
+            token_id=token_id,
+            user_id=user_id,
+            organization_id=organization_id,
+        )
+        return (
+            NewVerificationToken(
+                token_id=token_id,
+                organization_id=organization_id,
+                identifier_kind=identifier_kind,
+                token_hash=hash_token(
+                    raw_token,
+                    VERIFICATION_TOKEN_PURPOSE,
+                    self._settings.verification_token_pepper.get_secret_value(),
+                ),
+                expires_at=expires_at,
+            ),
+            NewVerificationDelivery(
+                delivery_id=delivery_id,
+                verification_token_id=token_id,
+                user_id=user_id,
+                organization_id=organization_id,
+                identifier_kind=identifier_kind,
+                encrypted_payload=encrypted.envelope,
+                encryption_key_id=encrypted.key_id,
+                available_at=available_at,
+            ),
+        )
+
+    async def _process_verification_deliveries(
+        self,
+        delivery_ids: tuple[uuid.UUID, ...],
+    ) -> None:
+        if not self._verification_delivery_processor.process_inline:
+            return
+        for delivery_id in delivery_ids:
+            try:
+                await self._verification_delivery_processor.process_event(delivery_id)
+            except Exception:
+                # Identity and delivery intent are already committed. Returning a
+                # contradictory failure would encourage duplicate registration.
+                logger.error(
+                    "Inline verification delivery processing deferred delivery_id=%s",
+                    delivery_id,
+                )
 
     async def _append_session_audit(
         self,

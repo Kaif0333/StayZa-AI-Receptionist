@@ -5,13 +5,13 @@
     {
       "id": "HUM-M1-ACCESSIBILITY",
       "scope": "Manual accessibility evidence and the recorded Milestone 1 owner-acceptance statement.",
-      "status": "pending_evidence",
+      "status": "accepted",
       "owner": "Project owner / responsible human",
       "approver_role": "Responsible human / project owner",
       "evidence_ids": ["EVID-M01-ACCEPTANCE"],
       "blocked_milestones": ["M01", "M02"],
-      "decision_wording": "On 2026-07-29 the project owner stated `i accept milestone 1` for M01 scope represented by recovery head `422e9e20efc4b7ac662066622697dcb4de2e54f1` and later incorporated in reviewed M02 tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. No per-journey keyboard order, visible focus, 200% zoom/reflow, or screen-reader observations were supplied, so this decision remains pending_evidence; automated checks do not substitute and no M02 merge or deployment is authorized.",
-      "rollback_consequence": "Keep M01 awaiting human acceptance and M02 blocked; do not rewrite M01 evidence history.",
+      "decision_wording": "On 2026-07-29 the project owner stated `i accept milestone 1`. In direct response to the requested local visual/manual review and keyboard, 200% zoom, and screen-reader checks, the owner then stated `i accept it and i tested it also`. The manual-review attestation is bound to tested tree `7109425dc341c6e6ce3e3057ebe8809080961902` and closes HUM-M1-ACCESSIBILITY without inventing route-level observations or tooling metadata. It satisfies the M01 dependency for M02 but does not accept M02 or CR-0002, authorize merge/deployment, or approve production use.",
+      "rollback_consequence": "Reopen M01 and the M02 dependency if this attestation is withdrawn or becomes stale; disable any affected public or staff flow and preserve the underlying M01 evidence history.",
       "revalidation_triggers": [
         "Evidence expiry or withdrawal",
         "Material scope, policy, provider, architecture, security, legal, funding, or operational change"

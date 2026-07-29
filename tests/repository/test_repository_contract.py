@@ -171,7 +171,7 @@ class RepositoryContractTest(unittest.TestCase):
         self.assertTrue(reference.is_file())
         self.assertIn("non-authoritative", notes.read_text(encoding="utf-8").lower())
 
-    def test_root_orientation_matches_the_active_recovery_gate(self) -> None:
+    def test_root_orientation_matches_the_active_milestone_two_gate(self) -> None:
         start = (ROOT / "START_HERE.md").read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         codex_prompt = (ROOT / "docs" / "09-prompts" / "CODEX_MASTER_START.md").read_text(
@@ -179,12 +179,16 @@ class RepositoryContractTest(unittest.TestCase):
         )
 
         for document in (start, readme):
-            self.assertIn("repository-recovery-and-m1-closure", document)
+            self.assertIn("PR `#17`", document)
+            self.assertIn("`CR-0003`", document)
+            self.assertIn("Milestone 2", document)
         self.assertIn("repository-recovery-and-milestone-01-closure", codex_prompt)
         self.assertNotIn("The repository is documentation-only", start)
         self.assertNotIn("implementation plan for Milestone 0 only", codex_prompt)
         self.assertIn("Milestone 2", start)
-        self.assertIn("explicit Milestone 1 acceptance", codex_prompt)
+        self.assertIn("Milestones 0 and 1 accepted", codex_prompt)
+        self.assertIn("FIELDWORK_READINESS_REPORT.md", readme)
+        self.assertIn("planned and unaccepted", codex_prompt)
 
     def test_required_lockfiles_exist(self) -> None:
         self.assertTrue((ROOT / "pnpm-lock.yaml").is_file())

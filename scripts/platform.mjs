@@ -292,44 +292,7 @@ function integrationTest() {
   ensureLocalAuthKeys();
   startDependencies();
   migrateAndSeed();
-  const api = spawn(
-    uv,
-    [
-      "run",
-      "uvicorn",
-      "stayza.main:app",
-      "--app-dir",
-      "services/backend/src",
-      "--host",
-      "127.0.0.1",
-      "--port",
-      "8000",
-    ],
-    {
-      cwd: ROOT,
-      detached: process.platform !== "win32",
-      env: environment,
-      shell: false,
-      stdio: "inherit",
-    },
-  );
-  try {
-    const readinessProbe = [
-      "import sys, time, httpx",
-      "for attempt in range(60):",
-      "    try:",
-      "        if httpx.get('http://127.0.0.1:8000/health/live', timeout=1).status_code == 200:",
-      "            sys.exit(0)",
-      "    except httpx.HTTPError:",
-      "        pass",
-      "    time.sleep(0.25)",
-      "sys.exit(1)",
-    ].join("\n");
-    run(uv, ["run", "python", "-c", readinessProbe]);
-    run(uv, ["run", "pytest", "-m", "integration"]);
-  } finally {
-    stopProcessTree(api.pid);
-  }
+  run(uv, ["run", "pytest", "-m", "integration"]);
 }
 
 function migrationCheck() {
@@ -449,7 +412,7 @@ function createMigration(args) {
 
 function securityScan() {
   run(uv, ["run", "python", "scripts/security/scan-secrets.py"]);
-  runPnpm(["audit", "--audit-level", "high"]);
+  run(process.execPath, ["scripts/security/audit-javascript.mjs", "high"]);
   run(uv, ["run", "pip-audit"]);
   if (process.platform === "win32") {
     const systemRoot = process.env.SystemRoot ?? "C:\\Windows";

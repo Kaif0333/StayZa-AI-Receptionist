@@ -61,13 +61,22 @@ class ApplicationContractTest(unittest.TestCase):
                 self.assertIn("<ThemeProvider>{children}</ThemeProvider>", layout)
                 self.assertIn('@stayza/ui/styles/tokens.css"', layout)
 
-                page = (app_root / "src/app/page.tsx").read_text(encoding="utf-8")
+                application_sources = "\n".join(
+                    source_path.read_text(encoding="utf-8")
+                    for source_path in (app_root / "src").rglob("*")
+                    if source_path.suffix in {".ts", ".tsx"}
+                )
                 for workspace_package in (
                     "@stayza/brand",
                     "@stayza/i18n",
                     "@stayza/ui",
                 ):
-                    self.assertIn(f'from "{workspace_package}"', page)
+                    self.assertIn(
+                        f'from "{workspace_package}"',
+                        application_sources,
+                        f"{app_name} must consume {workspace_package} through its "
+                        "application source, not necessarily its route entrypoint.",
+                    )
 
                 for starter_asset in (
                     "file.svg",

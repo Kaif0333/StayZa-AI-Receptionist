@@ -10,20 +10,26 @@
 
 **Reviewed Milestone 1 scope:** recovery head `422e9e20efc4b7ac662066622697dcb4de2e54f1`,
 later incorporated in reviewed Milestone 2 tree
-`28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`
+`28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`; final manual-review attestation
+bound to tested tree `7109425dc341c6e6ce3e3057ebe8809080961902`
 
-**Overall state:** Owner-acceptance statement recorded;
-`HUM-M1-ACCESSIBILITY` remains pending evidence and Milestone 1 is not promoted
-to accepted.
+**Overall state:** ACCEPTED — `HUM-M1-ACCESSIBILITY` and the Milestone 1
+responsible-human decision are recorded.
 
 Implementation and automated verification are complete for the approved
 Milestone 1 scope. On 29 July 2026 the project owner stated exactly
-`i accept milestone 1`. This records the owner-acceptance component for the
-reviewed Milestone 1 scope above. It does not supply per-journey keyboard-order,
-visible-focus, 200% zoom/reflow, or screen-reader observations; accept
-Milestone 2 or CR-0002; authorize a merge or deployment; or approve production
-use. Milestone 2 remains blocked while the complete human decision is
-`pending_evidence`.
+`i accept milestone 1`. In direct response to the requested local
+visual/manual review and keyboard, 200% zoom, and screen-reader checks, the
+project owner then stated exactly `i accept it and i tested it also`. The
+second statement is recorded as the responsible-human attestation for tested
+tree `7109425dc341c6e6ce3e3057ebe8809080961902`; it closes
+`HUM-M1-ACCESSIBILITY` without inventing route-by-route observations, browser
+or assistive-technology versions, or an independent accessibility audit.
+
+This acceptance satisfies the Milestone 1 dependency for Milestone 2. It does
+not accept Milestone 2 or `CR-0002`, authorize a merge or deployment, approve
+production use, or close any Milestone 2 commercial, legal, operational,
+field-performance, brand, or accessibility gate.
 
 ## Exit-criterion matrix
 
@@ -36,7 +42,7 @@ use. Milestone 2 remains blocked while the complete human decision is
 | Owner access | AUTOMATED PASS | A verified owner creates, reads, and updates only its organization/properties/team foundation. Cross-tenant UUIDs remain hidden, role escalation is rejected, versions are enforced, and browser login sees one API-derived organization. |
 | Admin protection | AUTOMATED PASS | Internal administrator login requires TOTP MFA and an `admin` audience. App/admin cookies are not interchangeable, and the real tenant-property API denies the admin session without a support grant. |
 | Migration safety | AUTOMATED PASS | Fresh local reset applied `0001`-`0005`; downgrade to `0001` removed all 16 Milestone 1 tables/boundaries; reapply restored identical tables, grants, and catalog counts; rerun was idempotent. Unsafe migration targets fail before Alembic/Docker. |
-| Accessibility | AUTOMATION PASS / HUMAN PENDING | Fifteen Chromium journeys cover keyboard submission, linked errors, pending states, 320-pixel reflow, reduced motion, three themes, and serious/critical Axe checks. No per-journey keyboard order, visible focus, 200% browser zoom/reflow, or screen-reader observations were supplied with the owner statement. |
+| Accessibility | AUTOMATION PASS / RESPONSIBLE-HUMAN PASS | Fifteen Chromium journeys cover keyboard submission, linked errors, pending states, 320-pixel reflow, reduced motion, three themes, and serious/critical Axe checks. The project owner attested that the requested local visual/manual review and keyboard, 200% zoom, and screen-reader checks were tested and accepted on exact tree `7109425dc341c6e6ce3e3057ebe8809080961902`. |
 | CI and repository integrity | IMPLEMENTATION PASS | Exact implementation commit passed all four GitHub CI jobs and GitGuardian in [run 29437375079](https://github.com/Kaif0333/StayZa-AI-Receptionist/actions/runs/29437375079). Documentation manifest and evidence-head CI must remain green before review/merge. |
 
 ## Security, privacy, and tenant impact
@@ -80,12 +86,12 @@ destructive reset command must never be used as a production procedure.
 - [DBML data model](auth-tenancy.dbml)
 - [GitHub Actions run 29437375079](https://github.com/Kaif0333/StayZa-AI-Receptionist/actions/runs/29437375079)
 
-## Known limitations and pending human checks
+## Known limitations
 
-- Per-journey manual keyboard-order, visible-focus, 200% browser-zoom/reflow,
-  and screen-reader observations remain pending. None were supplied with the
-  owner statement, and automated checks are not presented as an independent
-  assistive-technology audit.
+- The responsible-human accessibility gate is closed by the project owner's
+  direct testing and acceptance attestation. Detailed per-journey notes,
+  browser/device versions, and assistive-technology versions were not supplied,
+  so this report does not represent an independent accessibility audit.
 - Chromium is the only automated browser in the current approved matrix.
 - Real email/SMS delivery, production infrastructure, production secrets,
   legal approval, native-language activation, pilot hotel accounts, and
@@ -99,10 +105,10 @@ destructive reset command must never be used as a production procedure.
 ## Reviewer decision
 
 - **Reviewer:** Responsible human / project owner; owner statement recorded
-- **Decision:** Owner-acceptance statement recorded; complete decision remains `pending_evidence`
+- **Decision:** Accepted
 - **Owner-statement date:** 29 July 2026
-- **Gate-acceptance date:** Not recorded
-- **Manual accessibility review:** Pending; no per-journey keyboard-order, visible-focus, 200% zoom/reflow, or screen-reader observations supplied
+- **Gate-acceptance date:** 29 July 2026
+- **Manual accessibility review:** Responsible-human pass by direct attestation for the requested local visual/manual, keyboard, 200% zoom, and screen-reader checks on tested tree `7109425dc341c6e6ce3e3057ebe8809080961902`
 - **Merge authorization:** Not granted; the project owner's one-to-two-phase deferral remains active
-- **Milestone 2 authorization:** No merge or deployment authorization granted
-- **Review notes:** Exact statement: `i accept milestone 1`. Scope: recovery head `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. This record excludes Milestone 2 scope, CR-0002, merge, deployment, provider activation, and production release. Record the missing manual observations before promoting `HUM-M1-ACCESSIBILITY` or Milestone 1.
+- **Milestone 2 authorization:** Milestone 1 dependency satisfied; no Milestone 2 acceptance, merge, or deployment authorization granted
+- **Review notes:** Exact statements: `i accept milestone 1` and, in direct response to the requested manual checks, `i accept it and i tested it also`. Scope: recovery head `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`, with the manual attestation bound to tested tree `7109425dc341c6e6ce3e3057ebe8809080961902`. No route-by-route observations or tooling metadata are inferred. This record excludes Milestone 2 acceptance, CR-0002, merge, deployment, provider activation, and production release.

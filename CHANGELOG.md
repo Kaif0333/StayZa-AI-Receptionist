@@ -1,5 +1,64 @@
 # Documentation Pack Changelog
 
+## CR-0002 acceptance and governed PR integration — 29 July 2026
+
+- Recorded the project owner's exact `yes i accept` confirmation for the
+  presented CR-0002 acceptance wording and current `/company` implementation at
+  commit `e119012842c837607757a3da9769f010861d8f23`.
+- Accepted the factual Company-route scope without marking CR-0002
+  `Implemented`; the page must be revalidated as verified company and product
+  facts progress.
+- Recorded `CR-0003` from the owner's exact `do it.` response to the PR `#17`
+  then PR `#18` merge sequence. Repository integration remains separate from
+  Milestone 2 acceptance and product activation.
+- Merged recovery PR `#17` into `main` at
+  `65e29ffaeef1e12a1dc5f42de036e405639f3a27`; PR `#18` now targets `main`.
+- Reconciled the existing pre-revenue Vercel marketing deployment and rollback
+  evidence without claiming hotel-product production readiness.
+
+## Milestone 1 final responsible-human acceptance — 29 July 2026
+
+- In direct response to the requested local visual/manual review and keyboard,
+  200% zoom, and screen-reader checks, the project owner stated exactly
+  `i accept it and i tested it also` for tested tree
+  `7109425dc341c6e6ce3e3057ebe8809080961902`.
+- Promoted `HUM-M1-ACCESSIBILITY` to `accepted`,
+  `EVID-M01-ACCEPTANCE` to `verified`, and Milestone 1 to `accepted`.
+- Recorded the attestation without inventing route-by-route observations,
+  browser/device details, assistive-technology versions, or an independent
+  accessibility audit.
+- The decision satisfies the Milestone 2 dependency only. Milestone 2 remains
+  planned and unaccepted pending its own commercial discovery, human review,
+  legal/privacy, operational, field-performance, hosted-check, merge, and
+  deployment gates.
+
+## Milestone 2 public-marketing candidate refinement — 29 July 2026
+
+- Restored substantive, responsive middle-page narratives for Product,
+  Solutions, Pricing, Resources, and the candidate Company route, with
+  semantic interactions, reduced-motion behavior, working internal links, and
+  provenance-recorded illustrative editorial media.
+- Replaced soft or generic inner-page media with six purpose-built v2 PNG
+  sources: a real code-rendered synthetic StayZa Product workspace,
+  desktop/mobile Solutions art direction, and page-specific Pricing,
+  Resources, and Company India-hotel imagery. Added quality-90, cover-aware
+  responsive delivery and a ten-capture desktop/mobile visual-accessibility
+  matrix.
+- Added `CR-0002` as a `Proposed` change request for the explicit `/company`
+  route and editorial scope. Its candidate human/machine contract propagation
+  is marked inactive and carries no new authority until exact
+  responsible-human acceptance and coherent propagation.
+- Isolated Next.js development and production caches across the three web
+  applications and added a regression contract so concurrent development,
+  production builds, and type generation cannot corrupt one another.
+- Current-tree evidence records 114/114 marketing unit tests, 362/362 selected
+  non-integration Python tests, 53/53 live integration checks under pinned Node
+  24.18.0, 55 passed/2 intentionally skipped browser journeys, a 25/25
+  public-route Axe/claim/layout matrix, and 36/36 marketing production entries.
+- Milestone 2 remains `NOT ACCEPTED`. This candidate does not authorize merge,
+  deployment, production use, provider activation, public pricing changes,
+  Milestone 1 acceptance, or Milestone 3 work.
+
 ## Milestone 1 owner-acceptance statement recorded — 29 July 2026
 
 - Recorded the project owner's exact statement `i accept milestone 1` for the

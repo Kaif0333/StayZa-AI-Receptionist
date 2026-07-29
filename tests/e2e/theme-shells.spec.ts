@@ -11,17 +11,20 @@ const applications = [
   {
     name: "marketing",
     origin: "http://localhost:3000",
-    title: "StayZa | AI Receptionist for Hospitality",
+    title: "StayZa | A careful AI front desk for Indian hotels",
+    homeMarker: "Synthetic product preview",
   },
   {
     name: "hotel",
     origin: "http://localhost:3001",
     title: "StayZa Hotel",
+    homeMarker: "Synthetic demo data",
   },
   {
     name: "admin",
     origin: "http://localhost:3002",
     title: "StayZa Admin",
+    homeMarker: "Synthetic demo data",
   },
 ] as const;
 
@@ -82,7 +85,7 @@ for (const application of applications) {
     await expect(page).toHaveTitle(application.title);
     await expect(
       page.getByRole("heading", {
-        level: 2,
+        level: 1,
         name: "A stable shell across every appearance.",
       }),
     ).toBeVisible();
@@ -124,7 +127,7 @@ for (const application of applications) {
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(
-      page.getByText("Synthetic demo data", { exact: true }),
+      page.getByText(application.homeMarker, { exact: true }),
     ).toBeVisible();
     await expectHydrated(page);
     await page.getByRole("radio", { name: "Dark" }).click();

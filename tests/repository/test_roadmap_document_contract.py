@@ -87,11 +87,11 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIn(text, bible)
 
-    def test_milestone_one_owner_statement_does_not_promote_status(self) -> None:
+    def test_milestone_one_owner_attestation_promotes_status(self) -> None:
         status = (ROOT / "docs/implementation/status.md").read_text(encoding="utf-8")
         normalized = " ".join(status.split())
-        self.assertIn("Milestone 1 owner-acceptance statement is recorded", normalized)
-        self.assertIn("`HUM-M1-ACCESSIBILITY` remains pending evidence", normalized)
+        self.assertIn("Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted", normalized)
+        self.assertIn("`i accept it and i tested it also`", normalized)
 
     def test_public_experience_is_no_login_and_lead_data_is_minimized(self) -> None:
         ia = (ROOT / "docs/02-design/INFORMATION_ARCHITECTURE.md").read_text(encoding="utf-8")
@@ -1074,7 +1074,7 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertEqual({row["Decision ID"] for row in parent_rows}, expected_parents)
         self.assertEqual({row["Decision ID"] for row in provider_rows}, expected_provider_instances)
         status_by_id = {row["Decision ID"]: row["Status"] for row in [*parent_rows, *provider_rows]}
-        self.assertEqual(status_by_id["HUM-M1-ACCESSIBILITY"], "pending_evidence")
+        self.assertEqual(status_by_id["HUM-M1-ACCESSIBILITY"], "accepted")
         self.assertTrue(
             all(
                 status == "unresolved"
@@ -1089,7 +1089,8 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             row for row in parent_rows if row["Decision ID"] == "HUM-M1-ACCESSIBILITY"
         )
         self.assertIn("i accept milestone 1", accessibility["Evidence"])
-        self.assertIn("no per-journey", accessibility["Evidence"])
+        self.assertIn("i accept it and i tested it also", accessibility["Evidence"])
+        self.assertIn("No route-level observations", accessibility["Decision wording"])
         self.assertIn("does not accept M2", accessibility["Decision wording"])
 
         security = next(
@@ -1353,11 +1354,10 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertEqual(positions, sorted(positions))
         normalized_plans = " ".join(plans.split())
         self.assertIn(
-            "Milestone 1 owner-acceptance statement is recorded",
+            "Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted",
             normalized_plans,
         )
-        self.assertIn("`HUM-M1-ACCESSIBILITY` remains pending evidence", normalized_plans)
-        self.assertIn("Milestone 2 remains blocked", plans)
+        self.assertIn("Milestone 2 remains planned and unaccepted", normalized_plans)
         self.assertIn("dependency-driven", plans)
 
     def test_task10_docs_have_no_placeholder_or_completion_claims(self) -> None:
@@ -1387,7 +1387,7 @@ class RoadmapDocumentContractTest(unittest.TestCase):
                 self.assertNotIn("M1 accepted", document)
                 self.assertNotIn("M2 started", document)
 
-    def test_redesign_candidate_status_does_not_advance_milestone_one_or_two(self) -> None:
+    def test_current_status_accepts_milestone_one_but_not_milestone_two(self) -> None:
         status = (ROOT / "docs/implementation/status.md").read_text(encoding="utf-8")
         baseline = (ROOT / "docs/00-governance/EXECUTION_BASELINE.md").read_text(encoding="utf-8")
         self.assertIn(
@@ -1395,10 +1395,15 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             status,
         )
         normalized_status = " ".join(status.split())
-        self.assertIn("Milestone 1 owner-acceptance statement is recorded", normalized_status)
-        self.assertIn("`HUM-M1-ACCESSIBILITY` remains pending evidence", normalized_status)
-        self.assertIn("Milestone 2 product implementation is blocked", status)
-        self.assertIn("No production deployment is authorized", baseline)
+        normalized_baseline = " ".join(baseline.split())
+        self.assertIn("Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted", normalized_status)
+        self.assertIn("Milestone 2 remains **NOT ACCEPTED**", normalized_status)
+        self.assertIn(
+            "A pre-revenue public-marketing showcase is authorized and deployed",
+            normalized_baseline,
+        )
+        self.assertIn("not a hotel-product production deployment", normalized_baseline)
+        self.assertIn("final product go-live still requires", normalized_baseline)
 
     def test_redesign_candidate_report_has_required_sections_and_pending_decision(
         self,
@@ -1418,18 +1423,32 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             self.assertIn(heading, report)
         self.assertIn("Pending final responsible-human acceptance", report)
 
-    def test_milestone_two_runtime_is_absent_while_milestone_one_is_pending(self) -> None:
+    def test_milestone_two_candidate_runtime_fails_closed_while_milestone_two_is_unaccepted(
+        self,
+    ) -> None:
         roadmap = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))
         milestones = {item["stable_id"]: item for item in roadmap["milestones"]}
-        self.assertEqual(milestones["M01"]["status"], "awaiting_human_acceptance")
+        self.assertEqual(milestones["M01"]["status"], "accepted")
+        self.assertEqual(milestones["M02"]["status"], "planned")
 
-        pre_gate_product_paths = (
+        candidate_paths = (
             ROOT / "services/backend/src/stayza/leads",
             ROOT / "services/backend/alembic/versions/0006_business_leads.py",
         )
-        for path in pre_gate_product_paths:
+        for path in candidate_paths:
             with self.subTest(path=path.relative_to(ROOT).as_posix()):
-                self.assertFalse(path.exists())
+                self.assertTrue(path.exists())
+
+        config = (ROOT / "services/backend/src/stayza/config.py").read_text(encoding="utf-8")
+        service = (ROOT / "services/backend/src/stayza/leads/service.py").read_text(
+            encoding="utf-8"
+        )
+        router = (ROOT / "services/backend/src/stayza/leads/router.py").read_text(encoding="utf-8")
+        self.assertIn("public_lead_intake_enabled: bool = False", config)
+        self.assertIn("public_lead_operational_ready: bool = False", config)
+        self.assertIn("not self._settings.public_lead_intake_ready", service)
+        self.assertNotIn("n8n", service.casefold())
+        self.assertNotIn("n8n", router.casefold())
 
 
 if __name__ == "__main__":

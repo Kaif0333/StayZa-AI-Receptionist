@@ -471,7 +471,7 @@
         "EVID-M01-SECURITY-MATRIX"
       ],
       "implementation_state": "implemented",
-      "evidence_state": "pending_human"
+      "evidence_state": "verified"
     },
     {
       "milestone_id": "M02",

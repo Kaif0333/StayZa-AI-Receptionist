@@ -2,9 +2,9 @@
 
 **Effective date:** 29 July 2026
 **Repository:** `Kaif0333/StayZa-AI-Receptionist`  
-**Stage:** Repository recovery and Milestone 1 accessibility-evidence closure
-**Product implementation:** Milestone 0 accepted; Milestone 1 owner-acceptance
-statement recorded with accessibility evidence pending; Milestone 2 blocked
+**Stage:** Milestone 2 founding-hotel discovery and public-marketing candidate integration
+**Product implementation:** Milestones 0 and 1 accepted; Milestone 2 planned,
+with a verified technical candidate and its own acceptance gates open
 
 ## Purpose
 
@@ -14,7 +14,7 @@ This file records the live repository state that an engineer or agent must use b
 
 The canonical product source is `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md`.
 
-**Current approved Master Bible SHA-256:** `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`
+**Current approved Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
 
 Repository normalization did not modify that file. Apply the precedence in `docs/00-governance/SOURCE_OF_TRUTH.md`; do not use this baseline to override a higher-authority rule.
 
@@ -67,29 +67,35 @@ The machine-readable files parse successfully, but several are partial mirrors r
   from `main`. On 29 July 2026 the project owner stated
   `i accept milestone 1` for the Milestone 1 scope represented by recovery head
   `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed
-  Milestone 2 tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. Automated
-  accessibility gates are green, but no per-journey keyboard-order,
-  visible-focus, 200% zoom/reflow, or screen-reader observations were supplied.
-  `HUM-M1-ACCESSIBILITY` therefore remains `pending_evidence`; Milestone 1
-  remains awaiting human acceptance.
-- **Milestone 2 product implementation is blocked** until Milestone 1 is
-  accepted through the complete `HUM-M1-ACCESSIBILITY` decision. The reviewed
-  Milestone 2 tree's inclusion of the Milestone 1 scope does not authorize a
-  Milestone 2 merge or deployment.
-- **Repository recovery** is active on
-  `codex/repository-recovery-and-m1-closure`. `main` contains Milestone 1
-  history and a premature Milestone 2 lead-intake slice despite the pending
-  Milestone 1 gate. The correction proceeds forward through a reviewed pull
-  request; no history rewrite is authorized. Treat `main` as unprotected until
-  GitHub-hosted rules and secret settings are verified.
+  Milestone 2 tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. In direct
+  response to the requested local visual/manual review and keyboard, 200% zoom,
+  and screen-reader checks, the owner then stated
+  `i accept it and i tested it also` for tested tree
+  `7109425dc341c6e6ce3e3057ebe8809080961902`. `HUM-M1-ACCESSIBILITY` and
+  Milestone 1 are accepted.
+- **Milestone 2 remains planned and unaccepted.** Its technical candidate is
+  verified and its pre-revenue public-marketing showcase is deployed to Vercel,
+  but its commercial discovery, M2-specific human review, legal/privacy,
+  operational, field-performance, hosted-check, acceptance, and hotel-product
+  production-activation gates remain open.
+- **Repository recovery completed** through PR `#17`, merged into `main` on
+  29 July 2026 at merge commit
+  `65e29ffaeef1e12a1dc5f42de036e405639f3a27`, with the reviewed recovery head
+  preserved in its ancestry. PR `#18` targets the recovered `main`; accepted
+  `CR-0003` permits its exact repository-only integration after fresh CI and
+  GitGuardian checks. No history rewrite or direct push to `main` is
+  authorized. Treat `main` as server-unprotected until GitHub-hosted rules and
+  secret settings are verified.
 - **Revenue-gated roadmap documentation redesign** remains on
   `codex/revenue-gated-roadmap-redesign` at `83e4e87`.
   CR-0001 and ADR-0012 are both `Accepted`; the final synchronized candidate
   diff awaits responsible-human acceptance before CR-0001 may be marked
   `Implemented`.
-- **No production deployment is authorized** by this baseline or by any
-  milestone implementation completed to date. Production deployment requires
-  the explicit `HUM-M16-GO-LIVE` decision gate.
+- **A pre-revenue public-marketing showcase is authorized and deployed.** It is
+  not a hotel-product production deployment. Live guest traffic, lead intake,
+  provider activation, payments, bookings, inventory operations, and hotel
+  production use remain prohibited until their own gates pass; final product
+  go-live still requires the explicit `HUM-M16-GO-LIVE` decision gate.
 - Founder-funded recurring software/provider spend remains ₹0 before revenue
   authorization. No real provider credentials, production secrets, or live
   telephony activations are in use.

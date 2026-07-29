@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import uuid
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Literal, Protocol
@@ -9,6 +10,7 @@ IdentifierKind = Literal["email", "phone"]
 
 @dataclass(frozen=True, slots=True, repr=False)
 class VerificationDelivery:
+    delivery_id: uuid.UUID
     identifier_kind: IdentifierKind
     destination: str
     token: str

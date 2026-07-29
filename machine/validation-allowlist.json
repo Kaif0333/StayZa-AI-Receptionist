@@ -11,7 +11,7 @@
     },
     {
       "path": "START_HERE.md",
-      "line_number": 56,
+      "line_number": 61,
       "line_sha256": "9220d5b335f0ee3cb7c7b9c8c3012d54d695ae90537e1e10dab0bccd0a2972fa",
       "rule_ids": ["UNSUPPORTED-COMPLETION"],
       "rationale": "Orientation text explains that the repository is not production-ready.",
@@ -35,15 +35,6 @@
       "rationale": "Provider policy says candidates are not production-ready by documentation alone.",
       "owner": "Security governance owner",
       "revalidation_trigger": "Provider lifecycle policy changes."
-    },
-    {
-      "path": "docs/implementation/status.md",
-      "line_number": 195,
-      "line_sha256": "bca81d081f65b67270f0bf2f8c8904cc712933f6e41c2c9b2463bc72dbe6e8f0",
-      "rule_ids": ["UNSUPPORTED-COMPLETION"],
-      "rationale": "Status explicitly records that production readiness has not been claimed.",
-      "owner": "Delivery owner",
-      "revalidation_trigger": "Verified production-readiness status changes."
     },
     {
       "path": "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md",

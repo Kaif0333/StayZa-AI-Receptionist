@@ -91,7 +91,7 @@ overrides:
   tar: 7.5.22
 
 patchedDependencies:
-  minimatch@3.1.5: 1abd1f036c24a4b8fa1c9cbc78de1e166d345d4af1ab012660f0bc0cdfdad798
+  minimatch@3.1.5: eccb9ecd4c288fb40991dd0c1a03b94699748424d4a15ace8b25facb539e27dc
   minimatch@9.0.9: e858d53834256fa09cd319ae298aee40b25c966169dcdd7c429a122e033ffd27
 
 importers:
@@ -238,6 +238,12 @@ importers:
 
   apps/marketing-web:
     dependencies:
+      '@fontsource-variable/inter':
+        specifier: 5.3.0
+        version: 5.3.0
+      '@fontsource-variable/manrope':
+        specifier: 5.3.0
+        version: 5.3.0
       '@stayza/api-client':
         specifier: workspace:*
         version: link:../../packages/api-client
@@ -250,6 +256,9 @@ importers:
       '@stayza/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.24.0(react@19.2.7)
       next:
         specifier: 'catalog:'
         version: 16.2.12(@babel/core@7.29.7)(@playwright/test@1.61.1)(@types/node@24.13.3)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -263,6 +272,15 @@ importers:
       '@tailwindcss/postcss':
         specifier: 'catalog:'
         version: 4.3.2
+      '@testing-library/jest-dom':
+        specifier: 'catalog:'
+        version: 6.9.1
+      '@testing-library/react':
+        specifier: 'catalog:'
+        version: 16.3.2(@testing-library/dom@10.4.1)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@testing-library/user-event':
+        specifier: 'catalog:'
+        version: 14.6.1(@testing-library/dom@10.4.1)
       '@types/node':
         specifier: 'catalog:'
         version: 24.13.3
@@ -278,12 +296,18 @@ importers:
       eslint-config-next:
         specifier: 'catalog:'
         version: 16.2.12(@typescript-eslint/parser@8.63.0(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3))(eslint@9.39.5(jiti@2.7.0))(typescript@6.0.3)
+      jsdom:
+        specifier: 'catalog:'
+        version: 29.1.1
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.2
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 4.1.10(@types/node@24.13.3)(jsdom@29.1.1)(vite@8.1.4(@types/node@24.13.3)(jiti@2.7.0))
 
   packages/api-client:
     devDependencies:
@@ -608,6 +632,12 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource-variable/inter@5.3.0':
+    resolution: {integrity: sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA==}
+
+  '@fontsource-variable/manrope@5.3.0':
+    resolution: {integrity: sha512-6D5dgokHsWDDMtmXHznKa0hK229NN+1a4BLPmUCLqcO1Pw5EEhWY5RFt0AcXnVRAljFFPfRtLkJePQj6LSsV6g==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -3901,7 +3931,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 2.1.7
       debug: 4.4.3
-      minimatch: 3.1.5(patch_hash=1abd1f036c24a4b8fa1c9cbc78de1e166d345d4af1ab012660f0bc0cdfdad798)
+      minimatch: 3.1.5(patch_hash=eccb9ecd4c288fb40991dd0c1a03b94699748424d4a15ace8b25facb539e27dc)
     transitivePeerDependencies:
       - supports-color
 
@@ -3922,7 +3952,7 @@ snapshots:
       ignore: 5.3.2
       import-fresh: 3.3.1
       js-yaml: 4.3.0
-      minimatch: 3.1.5(patch_hash=1abd1f036c24a4b8fa1c9cbc78de1e166d345d4af1ab012660f0bc0cdfdad798)
+      minimatch: 3.1.5(patch_hash=eccb9ecd4c288fb40991dd0c1a03b94699748424d4a15ace8b25facb539e27dc)
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
       - supports-color
@@ -3937,6 +3967,10 @@ snapshots:
       levn: 0.4.1
 
   '@exodus/bytes@1.15.1': {}
+
+  '@fontsource-variable/inter@5.3.0': {}
+
+  '@fontsource-variable/manrope@5.3.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -5333,7 +5367,7 @@ snapshots:
       hasown: 2.0.4
       is-core-module: 2.16.2
       is-glob: 4.0.3
-      minimatch: 3.1.5(patch_hash=1abd1f036c24a4b8fa1c9cbc78de1e166d345d4af1ab012660f0bc0cdfdad798)
+      minimatch: 3.1.5(patch_hash=eccb9ecd4c288fb40991dd0c1a03b94699748424d4a15ace8b25facb539e27dc)
       object.fromentries: 2.0.8
       object.groupby: 1.0.3
       object.values: 1.2.1
@@ -5361,7 +5395,7 @@ snapshots:
       hasown: 2.0.4
       jsx-ast-utils: 3.3.5
       language-tags: 1.0.9
-      minimatch: 3.1.5(patch_hash=1abd1f036c24a4b8fa1c9cbc78de1e166d345d4af1ab012660f0bc0cdfdad798)
+      minimatch: 3.1.5(patch_hash=eccb9ecd4c288fb40991dd0c1a03b94699748424d4a15ace8b25facb539e27dc)
       object.fromentries: 2.0.8
       safe-regex-test: 1.1.0
       string.prototype.includes: 2.0.1
@@ -5389,7 +5423,7 @@ snapshots:
       estraverse: 5.3.0
       hasown: 2.0.4
       jsx-ast-utils: 3.3.5
-      minimatch: 3.1.5(patch_hash=1abd1f036c24a4b8fa1c9cbc78de1e166d345d4af1ab012660f0bc0cdfdad798)
+      minimatch: 3.1.5(patch_hash=eccb9ecd4c288fb40991dd0c1a03b94699748424d4a15ace8b25facb539e27dc)
       object.entries: 1.1.9
       object.fromentries: 2.0.8
       object.values: 1.2.1
@@ -5443,7 +5477,7 @@ snapshots:
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
       lodash.merge: 4.6.2
-      minimatch: 3.1.5(patch_hash=1abd1f036c24a4b8fa1c9cbc78de1e166d345d4af1ab012660f0bc0cdfdad798)
+      minimatch: 3.1.5(patch_hash=eccb9ecd4c288fb40991dd0c1a03b94699748424d4a15ace8b25facb539e27dc)
       natural-compare: 1.4.0
       optionator: 0.9.4
     optionalDependencies:
@@ -6077,7 +6111,7 @@ snapshots:
     dependencies:
       brace-expansion: 5.0.8
 
-  minimatch@3.1.5(patch_hash=1abd1f036c24a4b8fa1c9cbc78de1e166d345d4af1ab012660f0bc0cdfdad798):
+  minimatch@3.1.5(patch_hash=eccb9ecd4c288fb40991dd0c1a03b94699748424d4a15ace8b25facb539e27dc):
     dependencies:
       brace-expansion: 5.0.8
 

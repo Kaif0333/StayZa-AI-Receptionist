@@ -118,6 +118,27 @@ class CommandContractTest(unittest.TestCase):
         self.assertIn('return run("pnpm", args, options);', platform)
         self.assertNotIn("execSync", platform)
 
+    def test_integration_runner_does_not_start_a_competing_api_worker(self) -> None:
+        platform = (ROOT / "scripts/platform.mjs").read_text(encoding="utf-8")
+        integration_body = platform.split("function integrationTest()", maxsplit=1)[1].split(
+            "function migrationCheck()", maxsplit=1
+        )[0]
+
+        self.assertNotIn("uvicorn", integration_body)
+        self.assertNotIn("spawn(", integration_body)
+        self.assertIn('run(uv, ["run", "pytest", "-m", "integration"])', integration_body)
+
+    def test_security_command_uses_the_fail_closed_javascript_audit(self) -> None:
+        platform = (ROOT / "scripts/platform.mjs").read_text(encoding="utf-8")
+        audit = (ROOT / "scripts/security/audit-javascript.mjs").read_text(encoding="utf-8")
+
+        self.assertIn('["scripts/security/audit-javascript.mjs", "high"]', platform)
+        self.assertIn("-/npm/v1/security/advisories/bulk", audit)
+        self.assertIn("AbortSignal.timeout(30_000)", audit)
+        self.assertIn("gunzipSync", audit)
+        self.assertIn("failed closed", audit)
+        self.assertNotIn('runPnpm(["audit"', platform)
+
     @unittest.skipIf(
         os.environ.get("STAYZA_SKIP_TOOLCHAIN_DOCTOR") == "1",
         "documentation-only CI explicitly skipped the local toolchain doctor",

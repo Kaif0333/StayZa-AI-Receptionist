@@ -196,6 +196,269 @@
         "title": "AuthenticationCompleted",
         "type": "object"
       },
+      "BusinessLeadAccepted": {
+        "properties": {
+          "accepted": {
+            "const": true,
+            "default": true,
+            "title": "Accepted",
+            "type": "boolean"
+          },
+          "message": {
+            "const": "Thanks. If your property is a fit, the StayZa team will follow up.",
+            "default": "Thanks. If your property is a fit, the StayZa team will follow up.",
+            "title": "Message",
+            "type": "string"
+          }
+        },
+        "title": "BusinessLeadAccepted",
+        "type": "object"
+      },
+      "BusinessLeadAdminReason": {
+        "additionalProperties": false,
+        "properties": {
+          "reason": {
+            "maxLength": 300,
+            "minLength": 8,
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "title": "BusinessLeadAdminReason",
+        "type": "object"
+      },
+      "BusinessLeadExport": {
+        "properties": {
+          "consent_version": {
+            "const": "stayza-business-contact-v1",
+            "title": "Consent Version",
+            "type": "string"
+          },
+          "consented_at": {
+            "title": "Consented At",
+            "type": "string"
+          },
+          "data": {
+            "additionalProperties": true,
+            "title": "Data",
+            "type": "object"
+          },
+          "lead_id": {
+            "title": "Lead Id",
+            "type": "string"
+          },
+          "lead_type": {
+            "enum": [
+              "demo",
+              "founding_hotel"
+            ],
+            "title": "Lead Type",
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "guided_demo_request",
+              "founding_hotel_discovery"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "retained_until": {
+            "title": "Retained Until",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lead_id",
+          "lead_type",
+          "purpose",
+          "consent_version",
+          "consented_at",
+          "retained_until",
+          "data"
+        ],
+        "title": "BusinessLeadExport",
+        "type": "object"
+      },
+      "BusinessLeadRetentionPurgeRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "limit": {
+            "default": 50,
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "BusinessLeadRetentionPurgeRequest",
+        "type": "object"
+      },
+      "BusinessLeadRetentionPurgeResult": {
+        "properties": {
+          "purged": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Purged",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "purged"
+        ],
+        "title": "BusinessLeadRetentionPurgeResult",
+        "type": "object"
+      },
+      "BusinessLeadSubmission": {
+        "additionalProperties": false,
+        "properties": {
+          "business_need": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Need"
+          },
+          "business_phone": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Business Phone"
+          },
+          "city_state": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "City State",
+            "type": "string"
+          },
+          "consent_given": {
+            "const": true,
+            "title": "Consent Given",
+            "type": "boolean"
+          },
+          "consent_version": {
+            "const": "stayza-business-contact-v1",
+            "title": "Consent Version",
+            "type": "string"
+          },
+          "contact_name": {
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Contact Name",
+            "type": "string"
+          },
+          "current_enquiry_channel": {
+            "enum": [
+              "phone",
+              "whatsapp",
+              "website",
+              "ota",
+              "mixed",
+              "other"
+            ],
+            "title": "Current Enquiry Channel",
+            "type": "string"
+          },
+          "lead_type": {
+            "enum": [
+              "demo",
+              "founding_hotel"
+            ],
+            "title": "Lead Type",
+            "type": "string"
+          },
+          "preferred_contact_method": {
+            "enum": [
+              "email",
+              "phone",
+              "whatsapp"
+            ],
+            "title": "Preferred Contact Method",
+            "type": "string"
+          },
+          "property_name": {
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Property Name",
+            "type": "string"
+          },
+          "property_type": {
+            "enum": [
+              "hotel",
+              "resort",
+              "villa",
+              "lodge",
+              "hostel",
+              "pg",
+              "service_apartment",
+              "other"
+            ],
+            "title": "Property Type",
+            "type": "string"
+          },
+          "purpose": {
+            "enum": [
+              "guided_demo_request",
+              "founding_hotel_discovery"
+            ],
+            "title": "Purpose",
+            "type": "string"
+          },
+          "room_count_band": {
+            "enum": [
+              "1_14",
+              "15_30",
+              "31_50",
+              "51_100",
+              "101_plus",
+              "unknown"
+            ],
+            "title": "Room Count Band",
+            "type": "string"
+          },
+          "website": {
+            "default": "",
+            "maxLength": 120,
+            "title": "Website",
+            "type": "string"
+          },
+          "work_email": {
+            "format": "email",
+            "title": "Work Email",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lead_type",
+          "contact_name",
+          "work_email",
+          "property_name",
+          "city_state",
+          "property_type",
+          "room_count_band",
+          "current_enquiry_channel",
+          "preferred_contact_method",
+          "consent_given",
+          "purpose",
+          "consent_version"
+        ],
+        "title": "BusinessLeadSubmission",
+        "type": "object"
+      },
       "CheckStatus": {
         "properties": {
           "latency_ms": {
@@ -1233,6 +1496,57 @@
         "title": "ProviderKind",
         "type": "string"
       },
+      "PublicAnalyticsAccepted": {
+        "properties": {
+          "accepted": {
+            "const": true,
+            "default": true,
+            "title": "Accepted",
+            "type": "boolean"
+          }
+        },
+        "title": "PublicAnalyticsAccepted",
+        "type": "object"
+      },
+      "PublicAnalyticsEvent": {
+        "additionalProperties": false,
+        "properties": {
+          "consent_given": {
+            "const": true,
+            "title": "Consent Given",
+            "type": "boolean"
+          },
+          "consent_version": {
+            "const": "stayza-public-analytics-v1",
+            "title": "Consent Version",
+            "type": "string"
+          },
+          "event_name": {
+            "enum": [
+              "page_view",
+              "primary_cta",
+              "lead_form_started",
+              "lead_form_submitted"
+            ],
+            "title": "Event Name",
+            "type": "string"
+          },
+          "route_path": {
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Route Path",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_name",
+          "route_path",
+          "consent_given",
+          "consent_version"
+        ],
+        "title": "PublicAnalyticsEvent",
+        "type": "object"
+      },
       "ReadinessStatus": {
         "properties": {
           "checks": {
@@ -1705,6 +2019,38 @@
         ],
         "title": "VerificationRequest",
         "type": "object"
+      },
+      "VerificationResendAccepted": {
+        "properties": {
+          "message": {
+            "default": "If the account still needs verification, new instructions will be sent.",
+            "title": "Message",
+            "type": "string"
+          },
+          "status": {
+            "default": "accepted",
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "title": "VerificationResendAccepted",
+        "type": "object"
+      },
+      "VerificationResendRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "identifier": {
+            "maxLength": 254,
+            "minLength": 3,
+            "title": "Identifier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier"
+        ],
+        "title": "VerificationResendRequest",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -1865,6 +2211,513 @@
         ],
         "x-stayza-idempotency-key": false,
         "x-stayza-permissions": [],
+        "x-stayza-tenant-scope": "none"
+      }
+    },
+    "/api/v1/admin/business-leads/retention/purge": {
+      "post": {
+        "operationId": "purge_expired_business_leads_api_v1_admin_business_leads_retention_purge_post",
+        "parameters": [
+          {
+            "description": "Signed double-submit CSRF token issued by the CSRF endpoint.",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessLeadRetentionPurgeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessLeadRetentionPurgeResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "CookieSession": []
+          }
+        ],
+        "summary": "Purge Expired Business Leads",
+        "tags": [
+          "api-v1",
+          "business-leads"
+        ],
+        "x-stayza-authentication": "session-cookie",
+        "x-stayza-error-codes": [
+          "AUTHENTICATION_REQUIRED",
+          "AUTH_SESSION_EXPIRED",
+          "AUTH_SESSION_REVOKED",
+          "CSRF_INVALID",
+          "INTERNAL_ERROR",
+          "PERMISSION_DENIED",
+          "PROVIDER_TEMPORARILY_UNAVAILABLE",
+          "VALIDATION_ERROR"
+        ],
+        "x-stayza-idempotency-key": false,
+        "x-stayza-permissions": [
+          "platform.user_admin"
+        ],
+        "x-stayza-tenant-scope": "none"
+      }
+    },
+    "/api/v1/admin/business-leads/{lead_id}": {
+      "delete": {
+        "operationId": "delete_business_lead_api_v1_admin_business_leads__lead_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lead_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lead Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Signed double-submit CSRF token issued by the CSRF endpoint.",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessLeadAdminReason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "CookieSession": []
+          }
+        ],
+        "summary": "Delete Business Lead",
+        "tags": [
+          "api-v1",
+          "business-leads"
+        ],
+        "x-stayza-authentication": "session-cookie",
+        "x-stayza-error-codes": [
+          "AUTHENTICATION_REQUIRED",
+          "AUTH_SESSION_EXPIRED",
+          "AUTH_SESSION_REVOKED",
+          "CSRF_INVALID",
+          "INTERNAL_ERROR",
+          "PERMISSION_DENIED",
+          "PROVIDER_TEMPORARILY_UNAVAILABLE",
+          "RESOURCE_NOT_FOUND",
+          "VALIDATION_ERROR"
+        ],
+        "x-stayza-idempotency-key": false,
+        "x-stayza-permissions": [
+          "platform.user_admin"
+        ],
+        "x-stayza-tenant-scope": "none"
+      }
+    },
+    "/api/v1/admin/business-leads/{lead_id}/export": {
+      "post": {
+        "operationId": "export_business_lead_api_v1_admin_business_leads__lead_id__export_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lead_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Lead Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Signed double-submit CSRF token issued by the CSRF endpoint.",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessLeadAdminReason"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessLeadExport"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "CookieSession": []
+          }
+        ],
+        "summary": "Export Business Lead",
+        "tags": [
+          "api-v1",
+          "business-leads"
+        ],
+        "x-stayza-authentication": "session-cookie",
+        "x-stayza-error-codes": [
+          "AUTHENTICATION_REQUIRED",
+          "AUTH_SESSION_EXPIRED",
+          "AUTH_SESSION_REVOKED",
+          "CSRF_INVALID",
+          "INTERNAL_ERROR",
+          "PERMISSION_DENIED",
+          "PROVIDER_TEMPORARILY_UNAVAILABLE",
+          "RESOURCE_NOT_FOUND",
+          "VALIDATION_ERROR"
+        ],
+        "x-stayza-idempotency-key": false,
+        "x-stayza-permissions": [
+          "platform.user_admin"
+        ],
         "x-stayza-tenant-scope": "none"
       }
     },
@@ -4130,6 +4983,161 @@
           "CSRF_INVALID",
           "INTERNAL_ERROR",
           "RESOURCE_NOT_FOUND",
+          "VALIDATION_ERROR"
+        ],
+        "x-stayza-idempotency-key": false,
+        "x-stayza-permissions": [],
+        "x-stayza-tenant-scope": "none"
+      }
+    },
+    "/api/v1/auth/verification/resend": {
+      "post": {
+        "operationId": "resend_verification_api_v1_auth_verification_resend_post",
+        "parameters": [
+          {
+            "description": "Signed double-submit CSRF token issued by the CSRF endpoint.",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerificationResendRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationResendAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [],
+        "summary": "Resend Verification",
+        "tags": [
+          "api-v1",
+          "authentication"
+        ],
+        "x-stayza-authentication": "public",
+        "x-stayza-error-codes": [
+          "AUTH_RATE_LIMITED",
+          "CSRF_INVALID",
+          "INTERNAL_ERROR",
+          "PROVIDER_TEMPORARILY_UNAVAILABLE",
           "VALIDATION_ERROR"
         ],
         "x-stayza-idempotency-key": false,
@@ -7067,6 +8075,328 @@
         "x-stayza-tenant-scope": "property"
       }
     },
+    "/api/v1/public/analytics": {
+      "post": {
+        "operationId": "record_public_analytics_event_api_v1_public_analytics_post",
+        "parameters": [
+          {
+            "description": "Signed double-submit CSRF token issued by the CSRF endpoint.",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicAnalyticsEvent"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicAnalyticsAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [],
+        "summary": "Record Public Analytics Event",
+        "tags": [
+          "api-v1",
+          "public-analytics"
+        ],
+        "x-stayza-authentication": "public",
+        "x-stayza-error-codes": [
+          "CSRF_INVALID",
+          "INTERNAL_ERROR",
+          "PROVIDER_TEMPORARILY_UNAVAILABLE",
+          "RATE_LIMITED",
+          "REQUEST_REJECTED",
+          "VALIDATION_ERROR"
+        ],
+        "x-stayza-idempotency-key": false,
+        "x-stayza-permissions": [],
+        "x-stayza-tenant-scope": "none"
+      }
+    },
+    "/api/v1/public/leads": {
+      "post": {
+        "operationId": "submit_business_lead_api_v1_public_leads_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "title": "Idempotency-Key",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Signed double-submit CSRF token issued by the CSRF endpoint.",
+            "in": "header",
+            "name": "X-CSRF-Token",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BusinessLeadSubmission"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessLeadAccepted"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "405": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Method Not Allowed"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Content"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [],
+        "summary": "Submit Business Lead",
+        "tags": [
+          "api-v1",
+          "business-leads"
+        ],
+        "x-stayza-authentication": "public",
+        "x-stayza-error-codes": [
+          "CSRF_INVALID",
+          "IDEMPOTENCY_CONFLICT",
+          "INTERNAL_ERROR",
+          "PROVIDER_TEMPORARILY_UNAVAILABLE",
+          "RATE_LIMITED",
+          "REQUEST_REJECTED",
+          "VALIDATION_ERROR"
+        ],
+        "x-stayza-idempotency-key": true,
+        "x-stayza-permissions": [],
+        "x-stayza-tenant-scope": "none"
+      }
+    },
     "/api/v1/security/csrf": {
       "get": {
         "operationId": "csrf_token_api_v1_security_csrf_get",
@@ -7495,7 +8825,7 @@
     }
   },
   "x-stayza-client-tenant-ids-authoritative": false,
-  "x-stayza-contract-version": "milestone-1",
+  "x-stayza-contract-version": "milestone-2-candidate",
   "x-stayza-implemented-error-codes": [
     "AUTHENTICATION_REQUIRED",
     "AUTH_INVALID_CREDENTIALS",

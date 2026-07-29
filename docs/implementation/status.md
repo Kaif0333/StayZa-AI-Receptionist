@@ -3,11 +3,14 @@
 ## Revenue-gated roadmap documentation redesign
 
 Revenue-gated roadmap baseline: awaiting final responsible-human acceptance.
-Milestone 1 owner-acceptance statement is recorded;
-`HUM-M1-ACCESSIBILITY` remains pending evidence because the manual
-accessibility observations are outstanding.
-Milestone 2 product implementation is blocked until Milestone 1 is explicitly
-accepted. No production deployment is authorized by this documentation program.
+Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted from the project owner's
+direct testing and acceptance attestation on 29 July 2026.
+A Milestone 2 public-marketing technical candidate is locally and publicly
+verified. Formal Milestone 2 acceptance and product release remain blocked by
+Milestone 2's commercial, human, legal, operational, field-performance, and
+external gates. The project owner separately authorized the current
+public-marketing repository integration and pre-revenue Vercel showcase; this
+does not authorize hotel production use.
 
 The synchronized candidate is recorded in
 `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`. CR-0001 and
@@ -16,23 +19,81 @@ responsible human explicitly accepts the exact synchronized candidate diff.
 
 ## Current milestone
 
-Repository recovery is active on
-`codex/repository-recovery-and-m1-closure`. The current `main` contains the
-Milestone 1 implementation indirectly through later merged history even though
-Milestone 1 remains awaiting human acceptance, plus a premature Milestone 2
-lead-intake slice.
-The recovery candidate removes that slice, restores truthful roadmap lifecycle
-state, retires unsafe secret-bearing workflows, and revalidates Milestone 1
-before any new product work or merge.
+Repository recovery PR `#17` merged into `main` on 29 July 2026 at merge commit
+`65e29ffaeef1e12a1dc5f42de036e405639f3a27`. Its original head
+`5875d3c1925a1291e1f024f9b96e9b2f513afa8a` remains in the ancestry, preserving
+the validated Milestone 1 and recovery evidence.
 
-The recovery live dependency audit found three high-severity transitive
-resolutions (`shell-quote 1.8.4`, `fast-uri 3.1.3`, and `sharp 0.34.5`). Exact
-workspace overrides now pin `shell-quote 1.10.0`, `fast-uri 3.1.4`, and
-`sharp 0.35.3`; the corrected live npm/Python audits report no known resolved
-external-package vulnerabilities, all three production web builds pass, a
-Sharp/libvips image smoke passes, and regenerated SBOMs contain 577 JavaScript
-and 100 Python components. The local StayZa project remains correctly excluded
-from PyPI advisory lookup because it is unpublished repository source.
+The public-marketing candidate remains on
+`codex/milestone-02-public-marketing`; PR `#18` now targets the recovered
+`main`. It replaces the placeholder with 25 candidate public routes, including
+the factual `/company` page accepted under `CR-0002`, seven
+property contexts, three
+semantic themes, a deterministic synthetic demo, truthful pricing hypotheses,
+explicit authority boundaries, SEO/system routes, self-hosted variable
+typography, a default-disabled encrypted business-lead boundary, and
+default-disabled aggregate first-party analytics.
+
+The 29 July current-tree verification passes root lint and strict typecheck,
+the frontend workspace portion of `pnpm test`, 18 marketing test files with
+114/114 tests, the selected Python suite with 362 passed and 53 deselected, and
+38/38 focused public-marketing Playwright checks. A direct marketing production
+build exits cleanly with 36/36 route/page entries. The root Turbo build printed
+14/14 successful workspace tasks and the marketing 36/36 generation result,
+then remained alive and was terminated; that root command is diagnostic
+evidence, not a clean-exit result. The complete current-tree browser matrix is
+55 passed and 2 intentionally skipped because live public conversion is
+disabled, and the current-tree pinned-toolchain integration suite is 53/53.
+Evidence is recorded under
+`docs/implementation/evidence/milestone-02/`. Milestone 2 remains **NOT
+ACCEPTED**. `CR-0003` records the project owner's one-time authorization to
+integrate the exact technically verified candidate through PR `#18` after fresh
+green checks. That merge authorization does not bypass Milestone 2-specific
+responsible-human, commercial, external, or product-release gates.
+`CR-0002` is `Accepted`, not `Implemented`; its current `/company` factual
+scope is active and must evolve with verified company and product facts.
+
+The refreshed public homepage now matches the approved visual board through the
+v5 resort-assistant hero composition, compact capability grid, and dense
+synthetic hotel-console preview. The optimized listening portrait, decorative
+waveform, India-first voice editorial, human-handoff editorial, and
+seven-context hospitality rail have recorded provenance. All three themes were
+reviewed locally at 1440 x 1000 desktop, with compact layout coverage at 414,
+390, and 320 CSS pixels and no horizontal overflow or browser-console error.
+Equal-density visual comparisons leave no unresolved P0, P1, or P2
+implementation design defect. This closes local visual QA only;
+responsible-human brand, accessibility, field-performance, legal, hosted-check,
+hotel-product deployment, and Milestone acceptance gates remain open.
+
+The interaction pass keeps the floating navigation sticky without changing its
+desktop or mobile dimensions, restores focus safely when compact navigation
+crosses the desktop breakpoint, and gives every homepage region a distinct
+code-native visual and motion treatment. Every inner route now receives a
+claim-safe product frame through 18 route variants and six compact scene
+layouts. One shared observer controls finite transform-only entry states and
+offscreen ambient-motion pauses without replacing card hover transitions;
+reduced-motion, slow-update, print, increased-contrast, 320 x 568 compact-menu,
+414/390/320 hero collision, six-layout compact-route geometry, 390 x 844
+complete-scroll overflow, and all-theme axe checks pass locally. The focused
+public browser suite passes 38/38 current-tree Playwright checks. The complete
+current-tree browser matrix passes 55 tests with 2 live-conversion checks
+intentionally skipped. This remains candidate evidence, not Milestone 2
+acceptance or product-release authorization.
+
+The recovery live dependency audit originally found three high-severity
+transitive resolutions (`shell-quote 1.8.4`, `fast-uri 3.1.3`, and
+`sharp 0.34.5`). Exact workspace overrides pin `shell-quote 1.10.0`,
+`fast-uri 3.1.4`, and `sharp 0.35.3`. A 26 July re-audit then detected newly
+published advisories affecting Next.js `16.2.10`, brace-expansion `<=5.0.7`,
+and tar `<=7.5.20`. The candidate now pins Next.js and `eslint-config-next`
+`16.2.12`, brace-expansion `5.0.8`, and tar `7.5.22`; two reviewable pnpm
+compatibility patches adapt legacy minimatch imports to the secure
+brace-expansion API. The fail-closed live npm audit covers 674 package names and
+717 locked versions with no known findings, the Python audit reports no
+known external-package vulnerabilities, all three production web builds pass,
+and regenerated SBOMs contain 578 JavaScript and 100 Python components. The
+local StayZa project remains correctly excluded from PyPI advisory lookup
+because it is unpublished repository source.
 
 Milestone 0 is implemented and accepted. Local gates and GitHub CI previously
 passed. The responsible human approved the Milestone 1 implementation plan and
@@ -66,15 +127,18 @@ is prepared for responsible-human review. On 29 July 2026 the project owner
 stated `i accept milestone 1` for the Milestone 1 scope represented by recovery
 head `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed
 tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. Milestone 1
-owner-acceptance statement is recorded; `HUM-M1-ACCESSIBILITY` remains pending
-evidence because no per-journey keyboard-order, visible-focus, 200%
-zoom/reflow, or screen-reader observations were supplied. Milestone 2 must not
-begin as accepted, merged, or deployed work before the complete decision is
-accepted. The recovery plan at
+owner acceptance is recorded. In direct response to the requested local
+visual/manual review and keyboard, 200% zoom, and screen-reader checks, the
+owner then stated `i accept it and i tested it also` for tested tree
+`7109425dc341c6e6ce3e3057ebe8809080961902`. This closes
+`HUM-M1-ACCESSIBILITY` and accepts Milestone 1 without inventing route-level
+notes or tooling metadata. Milestone 2 remains unaccepted pending its own
+gates. The recovery plan at
 `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
-governs the next actions and merge path. Merge to `main` remains deferred until
-recovery evidence, accepted `HUM-M1-ACCESSIBILITY`, and GitHub server-side
-protections are verified.
+governed the recovery merge completed through PR `#17`. GitHub server-side
+branch protection remains unavailable for this private repository on the
+current plan, so PR-only integration and green-check verification are enforced
+manually.
 
 Clean detached validation of implementation commit `a8501f0` passes the
 repository, forced no-cache quality/build, migration, 33-test integration,
@@ -181,19 +245,37 @@ do not authorize merge or Milestone 2.
   stores only canonical E.164 values.
 - `POST /api/v1/auth/register` returns an enumeration-safe 202 response and
   atomically creates a pending user, organization, owner membership, noninternal
-  `ORG_OWNER` assignment, hashed verification token, and redacted audit event
-  behind the runtime role and forced RLS.
+  `ORG_OWNER` assignment, hashed verification token, redacted audit event, and
+  encrypted verification-delivery outbox row. Tenant rows remain behind forced
+  RLS; the pre-auth outbox is ciphertext-only and has narrow runtime grants.
 - Registration verification tokens are random, purpose-bound, keyed-hashed,
   expiring, tenant-scoped, and single-use. Successful verification atomically
   activates the user, organization, and membership and consumes all outstanding
   registration-verification tokens for that user.
-- Delivery failure rolls back the full bootstrap. Duplicate email/phone races
-  return the same generic response while unrelated integrity failures remain
-  safe 500s rather than being hidden as duplicates.
+- Provider delivery runs only after the bootstrap transaction commits. A
+  delivery failure leaves the identity and encrypted outbox intent durable for
+  bounded retry and still returns the same generic 202, avoiding contradictory
+  client retries. Duplicate email/phone races return that same response while
+  unrelated registration integrity failures remain safe 500s.
+- `POST /api/v1/auth/verification/resend` is CSRF-protected, pseudonymously
+  rate-limited, and enumeration-safe. Every syntactically accepted request
+  performs the same bounded encrypted command insert and returns one generic 202
+  without querying account state. The queue stores no plaintext identifier and
+  uses distinct AES-256-GCM HKDF/AAD domain separation, rotating key IDs,
+  bounded TTL/retry/lease/retention, and `SKIP LOCKED` claims. Its worker silently
+  completes unknown, active, and invalid commands; a pending account receives a
+  fresh hashed token plus encrypted delivery intent without invalidating
+  existing unexpired links. The first successful verification atomically
+  consumes every outstanding token for that user.
 - Tests use a capturing notifier and local runtime uses an explicitly labelled
-  in-memory non-delivery simulator. Staging/production app creation fails closed
-  unless an explicitly configured production-ready notifier is supplied; no
-  real email/SMS delivery is claimed in Milestone 1 yet.
+  in-memory non-delivery simulator. Its outbox processor runs deterministically
+  after commit in local/test only. Staging/production starts a lifecycle-bound
+  in-process dispatcher that polls configurable intervals, claims bounded
+  batches through PostgreSQL `SKIP LOCKED` leases, retries operational failures
+  without logging delivery payloads, and is cancelled and awaited before
+  database shutdown. App creation still fails closed unless an explicitly
+  configured production-capable notifier is supplied; no real email/SMS
+  delivery is claimed in Milestone 1 yet.
 - Task 4 local gates pass: formatting, lint, strict typing across 56 Python
   files, 78 non-integration tests, 11 live integration tests, all JavaScript
   tests, 6 Chromium checks, all three production builds, dependency/secret
@@ -390,6 +472,9 @@ do not authorize merge or Milestone 2.
   in memory, uses cookie credentials, sends the explicit app audience, keeps
   recovery responses enumeration-safe, validates safe return destinations, and
   never renders or stores raw recovery, MFA, access, or refresh tokens.
+  Verification and password-reset delivery links carry their bearer credential
+  only in a URL fragment (`#token=...`), which is excluded from HTTP requests,
+  proxy logs, and referrer headers; query-token links are rejected and scrubbed.
 - Hotel protected routes revalidate the app session through FastAPI, derive
   organization/property choices only from permitted API responses, redirect
   expired/revoked sessions through a recoverable sign-in path, and provide
@@ -452,9 +537,9 @@ do not authorize merge or Milestone 2.
   security/SBOM, and integration/browser acceptance for exact Task 11 product
   commit `284a404d59b78077bfc33d126c8d04577fed1834`; GitGuardian also passed.
 - Task 12 records the Milestone 1 test, acceptance, API example, security, and
-  rollback reports. Automated accessibility evidence is green; manual
-  keyboard, 200% zoom, and screen-reader review remains a responsible-human
-  acceptance item and is not claimed as complete.
+  rollback reports. Automated accessibility evidence is green; the
+  responsible-human local visual/manual, keyboard, 200% zoom, and screen-reader
+  review is accepted by direct project-owner attestation.
 
 ## Internal operations automation
 
@@ -471,15 +556,21 @@ do not authorize merge or Milestone 2.
 
 ## Next required action
 
-The responsible human has supplied the exact statement `i accept milestone 1`.
-The accessibility reviewer or project owner must still record the outstanding
-per-journey keyboard-order, visible-focus, 200% zoom/reflow, and screen-reader
-observations before `HUM-M1-ACCESSIBILITY` or Milestone 1 can be promoted to
-accepted. Milestone 1 owner-acceptance statement is recorded;
-`HUM-M1-ACCESSIBILITY` remains pending evidence. Milestone 2 must not begin as
-accepted, merged, or deployed work before the complete decision is accepted.
-The recovery pull request must pass its exact-head validation and external
-GitHub-protection review before any merge.
+Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted. The project owner's two
+exact statements and tested-tree scope are recorded in the Milestone 1
+acceptance report. This satisfies the Milestone 2 entry dependency without
+accepting Milestone 2 or authorizing hotel-product production use. Recovery PR
+`#17` is merged. Under accepted `CR-0003`, the immediate repository action is to
+push the CR-0002/deployment reconciliation to PR `#18`, require fresh exact-head
+CI and GitGuardian results against `main`, then complete the authorized PR
+merge if every check is green.
+
+After repository integration, Milestone 2 still requires responsible-human
+brand/accessibility review, verified public contact ownership, legal/privacy
+approval, production lead-key/monitoring/backup/deletion/incident ownership,
+and the contractual discovery, LOI, and field-performance evidence before
+Milestone acceptance or hotel-product production release. Milestone 3 remains
+blocked.
 
 For the separate internal automation workstream, review
 `docs/implementation/plans/STAYZA_AUTOMATED_WORK_TRACKING_IMPLEMENTATION.md`.
@@ -488,17 +579,14 @@ tracking until the trust-boundary requirements are satisfied.
 
 ## Blockers
 
-- `HUM-M1-ACCESSIBILITY` remains `pending_evidence`: the owner statement is
-  recorded, but per-journey keyboard-order, visible-focus, 200% zoom/reflow,
-  and screen-reader observations are outstanding.
+- Milestone 2 public brand/accessibility, legal/privacy, owned-contact,
+  production lead operations, field-performance, discovery, and signed-LOI
+  gates remain open.
 - GitHub-hosted `main` protection, required checks, secret inventory, security
   settings, and protected environments need dated external verification.
-- The active OneDrive checkout is not an approved runtime/secrets boundary;
-  credentialed and destructive validation must use the guarded local targets
-  and an unsynchronized runtime or clean validation clone.
-- External dependency-advisory coverage that needs registry access remains
-  unverified whenever the network boundary blocks it; a lockfile alone is not
-  vulnerability evidence.
+- Active development moved to `C:\StayZa-AI-Receptionist` on 26 July 2026. The
+  OneDrive checkout is retained only as a temporary migration backup and must
+  not be used for runtime secrets or parallel edits.
 - Five approved brand derivatives referenced by the received v3.1 manifest are
   unavailable. Do not fabricate or claim them; obtain approved replacements
   when an active visual requirement needs them.
