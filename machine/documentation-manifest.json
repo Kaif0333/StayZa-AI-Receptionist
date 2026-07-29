@@ -2935,8 +2935,8 @@
     },
     {
       "path": "scripts/platform.mjs",
-      "size_bytes": 12952,
-      "sha256": "b770fffb44082fdd493ec107968601b83fd158c121c646507216873c9293cc44"
+      "size_bytes": 12106,
+      "sha256": "05dd5eabfe296418926207309d313757cabf1333d3cfc82724910fe71e4e4c3a"
     },
     {
       "path": "scripts/postgres/bootstrap-local-app-role.sql",
@@ -3560,8 +3560,8 @@
     },
     {
       "path": "services/backend/tests/integration/test_health_dependencies.py",
-      "size_bytes": 551,
-      "sha256": "1f23ed8fc273db97c8499a1c3ecbc2b0ade9fcf4a5c9e21ba3bdf62bc4db6dde"
+      "size_bytes": 887,
+      "sha256": "d650394e17a7191c89a609ea055a7807f26c94a766c2a58f22183f6d113c9c2e"
     },
     {
       "path": "services/backend/tests/integration/test_local_auth_fixtures_integration.py",
@@ -3770,8 +3770,8 @@
     },
     {
       "path": "tests/repository/test_command_contract.py",
-      "size_bytes": 9622,
-      "sha256": "f17289e3087d34791d14a50c90c14c0e9adedf8b4cdd7b5212f8f7c4da78e5f7"
+      "size_bytes": 10145,
+      "sha256": "4f2eb1aee3668bcabc472f3919745568cc8b937637cb9cdf3b73e4c6c6e22da1"
     },
     {
       "path": "tests/repository/test_compose_contract.py",
