@@ -5,7 +5,7 @@
   "last_verified": "2026-07-29",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 591,
+  "file_count_excluding_manifest": 593,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -2234,19 +2234,29 @@
       "sha256": "93eb63463d18258d3fec7912a31e07f2a7ce2cb3ec362efd3461940b12aa808b"
     },
     {
+      "path": "patches/minimatch@3.1.5.patch",
+      "size_bytes": 337,
+      "sha256": "1abd1f036c24a4b8fa1c9cbc78de1e166d345d4af1ab012660f0bc0cdfdad798"
+    },
+    {
+      "path": "patches/minimatch@9.0.9.patch",
+      "size_bytes": 1652,
+      "sha256": "e858d53834256fa09cd319ae298aee40b25c966169dcdd7c429a122e033ffd27"
+    },
+    {
       "path": "playwright.config.ts",
       "size_bytes": 1302,
       "sha256": "00950a86173c527d8e3ba393baadd041ab22fa6fea3c305d3a8841b01972fee5"
     },
     {
       "path": "pnpm-lock.yaml",
-      "size_bytes": 236390,
-      "sha256": "18e9d862b9afd7b5a7c6f502dde27dc01b000c554100363822c5e5ddeb4391b7"
+      "size_bytes": 236466,
+      "sha256": "08a02811c73d10449b4275aa15891ff79e8a5104ad1a74df1663b00dcb1191c0"
     },
     {
       "path": "pnpm-workspace.yaml",
-      "size_bytes": 1161,
-      "sha256": "77803897b328b611c1f0d464c1cc517f36ba3a7373b93f73140a6fff3f51dbf7"
+      "size_bytes": 1741,
+      "sha256": "123884d5b738d9e0fa23c60b2cdfb284aea94e9a0e75fde177e118e3192eca52"
     },
     {
       "path": "pyproject.toml",
@@ -2320,13 +2330,13 @@
     },
     {
       "path": "scripts/security/generate-sbom.ps1",
-      "size_bytes": 4308,
-      "sha256": "bf574a650936fc88d9e3fcb8db0995faed2279f4e75ff185168de1c8ade202e2"
+      "size_bytes": 4611,
+      "sha256": "ad739f656f966ecb4313a839a56bd3b3192f0008b56e2aaa5d9b278b2cf171f9"
     },
     {
       "path": "scripts/security/generate-sbom.sh",
-      "size_bytes": 1995,
-      "sha256": "7e48125cd72d8f0ed6946c80985a354da268fb39f0c01c2c16b7d2bcda65f8a6"
+      "size_bytes": 2295,
+      "sha256": "a28a6d6885918a2e29e6f5423787c58bec12f93d078b8baf68cfc29a9a4673e6"
     },
     {
       "path": "scripts/security/run-cyclonedx-npm.mjs",
