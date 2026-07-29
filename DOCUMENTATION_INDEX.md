@@ -23,9 +23,10 @@ governing human-authority document.
 | Component | Status |
 |---|---|
 | Milestone 0 | Implemented and accepted |
-| Milestone 1 | Implementation complete; `HUM-M1-ACCESSIBILITY` pending acceptance |
-| Milestone 2 | **Blocked** — awaits M1 acceptance |
-| Roadmap redesign (CR-0001 / ADR-0012) | Candidate `16d32e1`; awaiting final responsible-human acceptance |
+| Milestone 1 | Implementation complete; owner statement `i accept milestone 1` recorded on 29 July 2026; `HUM-M1-ACCESSIBILITY` remains `pending_evidence` |
+| Milestone 2 | **Blocked** — awaits accepted M1 accessibility decision and its own gates |
+| Repository recovery | Active on `codex/repository-recovery-and-m1-closure`; clean local exact-tree validation passed, while hosted CI, GitHub security state, GitGuardian occurrence review, and the M1 accessibility evidence gate remain pending |
+| Roadmap redesign (CR-0001 / ADR-0012) | Preserved head `83e4e87`; awaiting distinct final responsible-human candidate acceptance |
 | Production deployment | **Not authorized** |
 
 Key redesign artifacts:
@@ -35,6 +36,12 @@ Key redesign artifacts:
 - `machine/roadmap.json` — machine-readable stage/dependency catalog
 - `machine/quality-gates.json`, `machine/human-decisions.json`, `machine/evidence-index.json`
 - `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`
+
+Active delivery artifacts:
+
+- `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
+- `docs/implementation/evidence/repository-recovery/`
+- `docs/implementation/evidence/milestone-01/ACCEPTANCE_REPORT.md`
 
 
 ## Directory map

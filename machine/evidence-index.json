@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "as_of_date": "2026-07-18",
+  "as_of_date": "2026-07-29",
   "evidence": [
     {
       "id": "EVID-M00-ACCEPTANCE",
@@ -48,8 +48,8 @@
       "id": "EVID-M01-ACCEPTANCE",
       "status": "pending_human",
       "path": "docs/implementation/evidence/milestone-01/ACCEPTANCE_REPORT.md",
-      "sha256": "7f3d96651f9defe8c716f3031dc86fed71d1da87031c067bc1298e68611219de",
-      "source": "M01 acceptance request with manual accessibility and owner review still pending.",
+      "sha256": "d3a96694a8480a883935ec4f662168d8ce488c2de3f8637d4b12b172a006eae4",
+      "source": "M01 owner-acceptance statement recorded on 2026-07-29 for recovery head 422e9e20; manual accessibility evidence remains pending.",
       "verified_at": null,
       "verified_by": null,
       "owner": "Responsible milestone evidence owner",
@@ -59,7 +59,7 @@
         "Evidence file, implementation scope, reviewed commit, or milestone status changes"
       ],
       "rollback_disable_consequence": "Reopen or block M01 and invoke its documented rollback/disable path.",
-      "status_reason": "Responsible-human accessibility and explicit M01 acceptance remain pending.",
+      "status_reason": "Owner statement `i accept milestone 1` is recorded, but no per-journey keyboard-order, visible-focus, 200% zoom/reflow, or screen-reader observations were supplied; HUM-M1-ACCESSIBILITY remains pending_evidence.",
       "superseded_by": null,
       "milestone_ids": ["M01"],
       "gate_ids": [],
@@ -1397,22 +1397,22 @@
       "decision_ids": []
     },
     {
-      "id": "EVID-ROADMAP-REDESIGN",
-      "status": "verified",
-      "path": "docs/implementation/evidence/roadmap-redesign/FINAL_ACCEPTANCE.md",
-      "sha256": "ab1c2f7602d6b5315632d0ac31b0893292b51690dfba5b097df59a6047f647ce",
-      "source": "Revenue-gated roadmap redesign program final acceptance record.",
-      "verified_at": "2026-07-18",
-      "verified_by": "Responsible human / project owner",
+      "id": "EVID-ROADMAP-REDESIGN-CANDIDATE",
+      "status": "pending_human",
+      "path": "docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md",
+      "sha256": "fbd66bba617abe18c95b26cbacf42340684356b4e099c96df5bb5138029ea5c2",
+      "source": "Task 13 Step 5 validation — 184 Python tests, 291 pytest tests, format/lint/type/build pass. Pre-existing shell-quote vuln noted. Pending responsible-human acceptance.",
+      "verified_at": null,
+      "verified_by": null,
       "owner": "Responsible milestone evidence owner",
       "expires_at": null,
-      "current_as_of": "2026-07-18",
+      "current_as_of": null,
       "revalidation_triggers": [
         "Evidence file, validation results, or candidate commit changes",
         "Responsible human accepts or rejects the candidate diff"
       ],
       "rollback_disable_consequence": "Retain branch codex/revenue-gated-roadmap-redesign; revert CR-0001 and ADR-0012 to Proposed; remove candidate machine catalogs.",
-      "status_reason": "CR-0001 and ADR-0012 fully accepted and implemented.",
+      "status_reason": "Awaiting final responsible-human acceptance of CR-0001 and ADR-0012 synchronized candidate diff. 184 Python tests and 291 pytest tests pass.",
       "superseded_by": null,
       "milestone_ids": [],
       "gate_ids": [],

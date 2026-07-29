@@ -9,17 +9,28 @@ This repository-ready documentation pack is designed for Codex, Claude Code, and
 
 ## Current repository state
 
-**Milestone 0** is implemented and accepted (branch
-`codex/milestone-00-local-platform`). **Milestone 1** implementation is
-complete (branch `codex/milestone-01-auth-tenancy-rbac`); manual
-accessibility review (`HUM-M1-ACCESSIBILITY`) is the outstanding gate before
-acceptance. **Milestone 2 product implementation is blocked** until M1 is
-explicitly accepted.
+**Milestone 0** is implemented and accepted. **Milestone 1** implementation is
+complete. On 29 July 2026 the project owner stated `i accept milestone 1` for
+the Milestone 1 scope represented by recovery head `422e9e20`, later
+incorporated in reviewed tree `28b4b3c1`. No per-journey keyboard-order,
+visible-focus, 200% zoom/reflow, or screen-reader observations were supplied,
+so `HUM-M1-ACCESSIBILITY` remains `pending_evidence`, Milestone 1 remains
+awaiting human acceptance, and **Milestone 2 product implementation remains
+blocked**.
 
-The **revenue-gated roadmap documentation redesign** (CR-0001 / ADR-0012) is
-a candidate on `codex/revenue-gated-roadmap-redesign`, commit `16d32e1`. It
-awaits final responsible-human acceptance. The evidence report is at
-`docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`.
+Repository recovery is active on
+`codex/repository-recovery-and-m1-closure`. It forward-corrects a premature
+Milestone 2 slice that reached `main`, retires unsafe secret-bearing automation
+workflows, reconciles roadmap evidence, fixes current high-severity dependency
+advisories, and preserves the separate Milestone 2 and Milestone 3 feature
+branches for their proper gates. Treat `main` as unprotected until its GitHub
+rules and secret settings have dated external evidence.
+
+The **revenue-gated roadmap documentation redesign** (CR-0001 / ADR-0012) is an
+accepted design with a synchronized candidate on
+`codex/revenue-gated-roadmap-redesign`. Its distinct final candidate acceptance
+is still pending, so CR-0001 remains `Accepted`, not `Implemented`. Evidence is
+at `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`.
 
 **No production deployment is authorized.** The Master Bible SHA-256 after the
 redesign is `22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`.
@@ -52,7 +63,8 @@ No document pack can guarantee a flawless unattended production build. This pack
 6. `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md`
 7. The active milestone contract in `docs/08-roadmap/milestones/`
 8. The implementation plan generated after inspecting the actual repository
-9. Any closer nested `AGENTS.md` or `AGENTS.override.md`
+9. `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
+10. Any closer nested `AGENTS.md` or `AGENTS.override.md`
 
 ## First action
 
@@ -61,7 +73,9 @@ Use the appropriate master start prompt:
 - Codex: `STAYZA_MASTER_CODEX_START_PROMPT.md` (stable entry point for `docs/09-prompts/CODEX_MASTER_START.md`)
 - Claude Code: `docs/09-prompts/CLAUDE_MASTER_START.md`
 
-The first agent task must plan **Milestone 0 only** and stop for review.
+The current agent task is the approved repository recovery and Milestone 1
+closure plan. Do not start Milestone 2 coding until Milestone 1 is explicitly
+accepted and its exact file-level plan is approved.
 
 
 ## Version 3.0 additions

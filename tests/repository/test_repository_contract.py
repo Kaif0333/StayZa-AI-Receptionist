@@ -5,10 +5,82 @@ import pathlib
 import re
 import unittest
 
+import yaml
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 class RepositoryContractTest(unittest.TestCase):
+    def test_repository_has_no_secret_bearing_contribution_workflows(self) -> None:
+        def mapping_nodes(node: object) -> list[dict[object, object]]:
+            if isinstance(node, dict):
+                return [node, *[item for value in node.values() for item in mapping_nodes(value)]]
+            if isinstance(node, list):
+                return [item for value in node for item in mapping_nodes(value)]
+            return []
+
+        def action_references(node: object) -> list[str]:
+            return [str(mapping["uses"]) for mapping in mapping_nodes(node) if "uses" in mapping]
+
+        workflows = ROOT / ".github" / "workflows"
+        retired = (
+            workflows / "stayza-contribution-tracker.yml",
+            workflows / "stayza-contribution-history-backfill.yml",
+        )
+        for path in retired:
+            with self.subTest(path=path.name):
+                self.assertFalse(
+                    path.exists(),
+                    "Contribution automation must remain local/secretless until a "
+                    "protected external trust boundary is configured.",
+                )
+
+        secret_expression = re.compile(
+            r"\$\{\{(?:(?!\}\})[\s\S])*?\bsecrets\b",
+            re.IGNORECASE,
+        )
+        for unsafe_expression in (
+            "${{ secrets.PROVIDER_TOKEN }}",
+            "${{secrets.PROVIDER_TOKEN}}",
+            "${{\n secrets.PROVIDER_TOKEN }}",
+            "${{ secrets ['PROVIDER_TOKEN'] }}",
+            "${{ toJSON(secrets) }}",
+        ):
+            self.assertRegex(unsafe_expression, secret_expression)
+
+        quoted_mutable = yaml.safe_load(
+            'jobs:\n  test:\n    steps:\n      - uses : "actions/checkout@v4"\n'
+        )
+        self.assertEqual(action_references(quoted_mutable), ["actions/checkout@v4"])
+        inherited_secrets = yaml.safe_load(
+            "jobs:\n  caller:\n    uses: owner/repository/.github/workflows/job.yml@main\n"
+            "    secrets: inherit\n"
+        )
+        self.assertTrue(
+            any(mapping.get("secrets") == "inherit" for mapping in mapping_nodes(inherited_secrets))
+        )
+
+        workflow_paths = (*workflows.glob("*.yml"), *workflows.glob("*.yaml"))
+        for path in workflow_paths:
+            workflow = path.read_text(encoding="utf-8")
+            with self.subTest(path=path.name):
+                self.assertNotRegex(workflow, secret_expression)
+                parsed_workflow = yaml.safe_load(workflow)
+                mappings = mapping_nodes(parsed_workflow)
+                for mapping in mappings:
+                    self.assertNotIn("secrets", mapping)
+                for action in action_references(parsed_workflow):
+                    self.assertRegex(action, r"^[^@\s]+@[0-9a-f]{40}$")
+                checkout_steps = [
+                    mapping
+                    for mapping in mappings
+                    if str(mapping.get("uses", "")).startswith("actions/checkout@")
+                ]
+                for step in checkout_steps:
+                    with_config = step.get("with")
+                    self.assertIsInstance(with_config, dict)
+                    self.assertIs(with_config.get("persist-credentials"), False)
+
     def test_ci_workflow_pins_actions_and_runs_required_commands(self) -> None:
         workflow = (ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
 
@@ -35,7 +107,7 @@ class RepositoryContractTest(unittest.TestCase):
 
         self.assertIn("permissions:\n  contents: read", workflow)
         self.assertIn("group: ci-stayza", workflow)
-        self.assertIn("cancel-in-progress: false", workflow)
+        self.assertIn("cancel-in-progress: true", workflow)
         self.assertEqual(workflow.count("package-manager-cache: false"), 4)
         self.assertNotIn("contents: write", workflow)
         for action in re.findall(r"uses:\s+(\S+)", workflow):
@@ -59,9 +131,68 @@ class RepositoryContractTest(unittest.TestCase):
         pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         self.assertIn('requires-python = "==3.13.14"', pyproject)
 
+    def test_high_severity_transitive_dependency_fixes_remain_pinned(self) -> None:
+        workspace = (ROOT / "pnpm-workspace.yaml").read_text(encoding="utf-8")
+        lockfile = (ROOT / "pnpm-lock.yaml").read_text(encoding="utf-8")
+
+        patched = {
+            "fast-uri": "3.1.4",
+            "sharp": "0.35.3",
+            "shell-quote": "1.10.0",
+        }
+        for package, version in patched.items():
+            with self.subTest(package=package):
+                self.assertIn(f"  {package}: {version}", workspace)
+                self.assertIn(f"  {package}@{version}:", lockfile)
+
+        for vulnerable_resolution in (
+            "fast-uri@3.1.3:",
+            "sharp@0.34.5:",
+            "shell-quote@1.8.4:",
+        ):
+            with self.subTest(vulnerable_resolution=vulnerable_resolution):
+                self.assertNotIn(vulnerable_resolution, lockfile)
+
+    def test_frontend_concept_is_not_misclassified_as_an_official_brand_original(
+        self,
+    ) -> None:
+        misplaced = (
+            ROOT
+            / "packages"
+            / "brand"
+            / "source"
+            / "drive-originals"
+            / "Reference for Frontend.png"
+        )
+        reference = ROOT / "docs" / "02-design" / "references" / "stayza-frontend-vision-board.png"
+        notes = ROOT / "docs" / "02-design" / "references" / "README.md"
+
+        self.assertFalse(misplaced.exists())
+        self.assertTrue(reference.is_file())
+        self.assertIn("non-authoritative", notes.read_text(encoding="utf-8").lower())
+
+    def test_root_orientation_matches_the_active_recovery_gate(self) -> None:
+        start = (ROOT / "START_HERE.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        codex_prompt = (ROOT / "docs" / "09-prompts" / "CODEX_MASTER_START.md").read_text(
+            encoding="utf-8"
+        )
+
+        for document in (start, readme):
+            self.assertIn("repository-recovery-and-m1-closure", document)
+        self.assertIn("repository-recovery-and-milestone-01-closure", codex_prompt)
+        self.assertNotIn("The repository is documentation-only", start)
+        self.assertNotIn("implementation plan for Milestone 0 only", codex_prompt)
+        self.assertIn("Milestone 2", start)
+        self.assertIn("explicit Milestone 1 acceptance", codex_prompt)
+
     def test_required_lockfiles_exist(self) -> None:
         self.assertTrue((ROOT / "pnpm-lock.yaml").is_file())
         self.assertTrue((ROOT / "uv.lock").is_file())
+
+    def test_internal_automation_security_tests_are_in_the_root_suite(self) -> None:
+        pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn('"automation/tests"', pyproject)
 
     def test_sbom_scripts_create_the_ignored_artifact_directory(self) -> None:
         powershell = (ROOT / "scripts/security/generate-sbom.ps1").read_text(encoding="utf-8")

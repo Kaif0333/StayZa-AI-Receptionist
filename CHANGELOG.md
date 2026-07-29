@@ -1,9 +1,26 @@
 # Documentation Pack Changelog
 
-## Revenue-gated roadmap redesign — 21 July 2026
+## Milestone 1 owner-acceptance statement recorded — 29 July 2026
 
-- Implemented CR-0001 (revenue-gated roadmap and launch sequencing) and ADR-0012
-  (revenue-gated environment and provider promotion).
+- Recorded the project owner's exact statement `i accept milestone 1` for the
+  Milestone 1 scope represented by recovery head
+  `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed
+  Milestone 2 tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`.
+- The statement supplies the owner-acceptance component only. No per-journey
+  keyboard-order, visible-focus, 200% zoom/reflow, or screen-reader observations
+  were supplied, so `HUM-M1-ACCESSIBILITY` remains `pending_evidence`,
+  Milestone 1 remains awaiting human acceptance, and Milestone 2 remains
+  blocked.
+- No Milestone 2 scope, CR-0002 state, merge, deployment, provider activation,
+  or production release was accepted or authorized. Historical dated reports
+  and the Master Bible remain unchanged.
+
+## Revenue-gated roadmap redesign candidate — 21 July 2026
+
+- Accepted CR-0001 (revenue-gated roadmap and launch sequencing) and ADR-0012
+  (revenue-gated environment and provider promotion). Both remain at their
+  current statuses (`Accepted`); CR-0001 may be marked `Implemented` only after
+  the responsible human accepts the final synchronized candidate diff.
 - Rewrote the Master Bible's roadmap narrative, delivery sequencing, milestone
   descriptions, and provider notes to reflect the revenue-gated M0–M22 model.
   The Bible's SHA-256 changed; the previous hash is recorded in

@@ -8,7 +8,8 @@ It must never control product-critical decisions.
 
 ### GitHub
 
-The GitHub Actions workflow records approved activity from `Kaif0333/StayZa-AI-Receptionist`:
+The local export scripts can record approved activity from
+`Kaif0333/StayZa-AI-Receptionist`:
 
 - commits from every branch
 - pull requests opened, updated, and merged
@@ -23,7 +24,7 @@ The actor is mapped to Airtable **Team Members** through the exact `GitHub Usern
 Contribution records form a permanent evidence ledger:
 
 - tomorrow's contribution creates a new record; it never replaces yesterday's record
-- the live workflow listens to pushes on every repository branch
+- a trusted operator may run the exporter from a clean, reviewed revision
 - each commit uses its repository and SHA as the stable external event ID
 - duplicate delivery of the same GitHub event is skipped
 - a one-time history backfill scans every current branch and imports commits that existed before automation was enabled
@@ -52,26 +53,22 @@ The collector stores activity metadata and evidence links. It does not copy docu
 
 Do not store tokens, OAuth credentials, webhook secrets, private keys, or service-account JSON in Airtable or in the repository.
 
-## Activate the GitHub tracker
+## GitHub tracker security state
 
-Create a least-privilege Airtable Personal Access Token with record read/write access only to the StayZa Team Workspace base.
+GitHub-hosted contribution workflows are not approved. The recovery candidate
+deletes them, but affected stale remote refs remain frozen until GitHub-side
+disablement and secret review are proven. A workflow that checks out
+same-repository teammate branches and then receives Airtable or chat webhook
+secrets creates an avoidable secret-exfiltration path before review. Do not add
+those credentials as repository-level Actions secrets and do not re-enable the
+workflows until a protected external trust boundary has been designed,
+configured, and independently verified.
 
-In GitHub, open:
-
-`Settings -> Secrets and variables -> Actions -> New repository secret`
-
-Create:
-
-| Secret | Value |
-|---|---|
-| `AIRTABLE_TOKEN` | Airtable Personal Access Token |
-| `GOOGLE_CHAT_WEBHOOK_URL` | Optional approved Google Chat incoming webhook |
-
-The Airtable base and table IDs are already configured in the private workflows. `GITHUB_TOKEN` is supplied automatically by GitHub Actions and must not be manually copied into the repository.
-
-Use **Actions -> StayZa Contribution Tracker -> Run workflow** to verify the token. A manual run validates configuration but intentionally does not create a contribution record.
-
-The **StayZa Contribution History Backfill** workflow runs automatically when its implementation is first merged into `main`. It can also be run manually. It is idempotent, so rerunning it does not duplicate or replace historical contributions.
+The Python exporters and their tests remain available for a trusted operator to
+run locally from a reviewed revision. Store credentials only in the operator's
+approved secret store, never in this repository, command history, logs,
+evidence, or Airtable. Network error reporting deliberately uses safe provider
+labels and never includes request URLs or response bodies.
 
 ## Add developers
 
@@ -149,4 +146,9 @@ A large number of commits does not prove strong work. Founder reports must prese
 
 ## Current activation state
 
-The Airtable database, daily history dashboard, and branch explorer are active. The live GitHub tracker records future events after `AIRTABLE_TOKEN` is configured. The history backfill imports existing commits from every current branch when merged into `main`. Organization-wide Google tracking begins after Google Workspace administrator configuration.
+The Airtable database, daily history dashboard, and branch explorer exist. The
+recovery candidate removes the GitHub-hosted tracker and history backfill;
+server-side disablement is not yet verified, so affected refs remain frozen
+pending a protected external trust boundary. Organization-wide Google tracking
+also remains gated by explicit Google Workspace administrator configuration
+and review.

@@ -4,13 +4,26 @@
 
 **CI-validated implementation commit:** `284a404d59b78077bfc33d126c8d04577fed1834`
 
-**Overall state:** Awaiting responsible-human review and explicit Milestone 1 acceptance.
+**Original Milestone 1 evidence head:** `52920e5344226e1d2c598ba6ee41d9a217e2416d`
+
+**Owner-acceptance statement date:** 29 July 2026
+
+**Reviewed Milestone 1 scope:** recovery head `422e9e20efc4b7ac662066622697dcb4de2e54f1`,
+later incorporated in reviewed Milestone 2 tree
+`28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`
+
+**Overall state:** Owner-acceptance statement recorded;
+`HUM-M1-ACCESSIBILITY` remains pending evidence and Milestone 1 is not promoted
+to accepted.
 
 Implementation and automated verification are complete for the approved
-Milestone 1 scope. This document is an acceptance request, not self-approval.
-Milestone 2 must not begin, the pull request must remain draft, and `main` must
-remain unchanged until the responsible human records a decision and separately
-changes the merge deferral.
+Milestone 1 scope. On 29 July 2026 the project owner stated exactly
+`i accept milestone 1`. This records the owner-acceptance component for the
+reviewed Milestone 1 scope above. It does not supply per-journey keyboard-order,
+visible-focus, 200% zoom/reflow, or screen-reader observations; accept
+Milestone 2 or CR-0002; authorize a merge or deployment; or approve production
+use. Milestone 2 remains blocked while the complete human decision is
+`pending_evidence`.
 
 ## Exit-criterion matrix
 
@@ -23,7 +36,7 @@ changes the merge deferral.
 | Owner access | AUTOMATED PASS | A verified owner creates, reads, and updates only its organization/properties/team foundation. Cross-tenant UUIDs remain hidden, role escalation is rejected, versions are enforced, and browser login sees one API-derived organization. |
 | Admin protection | AUTOMATED PASS | Internal administrator login requires TOTP MFA and an `admin` audience. App/admin cookies are not interchangeable, and the real tenant-property API denies the admin session without a support grant. |
 | Migration safety | AUTOMATED PASS | Fresh local reset applied `0001`-`0005`; downgrade to `0001` removed all 16 Milestone 1 tables/boundaries; reapply restored identical tables, grants, and catalog counts; rerun was idempotent. Unsafe migration targets fail before Alembic/Docker. |
-| Accessibility | AUTOMATION PASS / HUMAN PENDING | Fifteen Chromium journeys cover keyboard submission, linked errors, pending states, 320-pixel reflow, reduced motion, three themes, and serious/critical Axe checks. Manual keyboard order, visible focus, 200% browser zoom, and screen-reader review are not yet recorded. |
+| Accessibility | AUTOMATION PASS / HUMAN PENDING | Fifteen Chromium journeys cover keyboard submission, linked errors, pending states, 320-pixel reflow, reduced motion, three themes, and serious/critical Axe checks. No per-journey keyboard order, visible focus, 200% browser zoom/reflow, or screen-reader observations were supplied with the owner statement. |
 | CI and repository integrity | IMPLEMENTATION PASS | Exact implementation commit passed all four GitHub CI jobs and GitGuardian in [run 29437375079](https://github.com/Kaif0333/StayZa-AI-Receptionist/actions/runs/29437375079). Documentation manifest and evidence-head CI must remain green before review/merge. |
 
 ## Security, privacy, and tenant impact
@@ -69,8 +82,9 @@ destructive reset command must never be used as a production procedure.
 
 ## Known limitations and pending human checks
 
-- Manual keyboard-order, visible-focus, 200% browser-zoom, and screen-reader
-  evidence is pending. Automated checks are not presented as an independent
+- Per-journey manual keyboard-order, visible-focus, 200% browser-zoom/reflow,
+  and screen-reader observations remain pending. None were supplied with the
+  owner statement, and automated checks are not presented as an independent
   assistive-technology audit.
 - Chromium is the only automated browser in the current approved matrix.
 - Real email/SMS delivery, production infrastructure, production secrets,
@@ -84,10 +98,11 @@ destructive reset command must never be used as a production procedure.
 
 ## Reviewer decision
 
-- **Reviewer:** Awaiting responsible human / project owner
-- **Decision:** Pending
-- **Approval date:** Not recorded
-- **Manual accessibility review:** Pending; no responsible-human transcript recorded
+- **Reviewer:** Responsible human / project owner; owner statement recorded
+- **Decision:** Owner-acceptance statement recorded; complete decision remains `pending_evidence`
+- **Owner-statement date:** 29 July 2026
+- **Gate-acceptance date:** Not recorded
+- **Manual accessibility review:** Pending; no per-journey keyboard-order, visible-focus, 200% zoom/reflow, or screen-reader observations supplied
 - **Merge authorization:** Not granted; the project owner's one-to-two-phase deferral remains active
-- **Milestone 2 authorization:** Not granted before explicit Milestone 1 acceptance
-- **Review notes:** The responsible human should run or inspect the local surfaces, complete the manual accessibility checklist, review the linked evidence, and then explicitly accept, reject, or request corrections.
+- **Milestone 2 authorization:** No merge or deployment authorization granted
+- **Review notes:** Exact statement: `i accept milestone 1`. Scope: recovery head `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. This record excludes Milestone 2 scope, CR-0002, merge, deployment, provider activation, and production release. Record the missing manual observations before promoting `HUM-M1-ACCESSIBILITY` or Milestone 1.

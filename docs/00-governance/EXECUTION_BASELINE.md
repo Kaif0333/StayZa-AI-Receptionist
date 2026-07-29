@@ -1,9 +1,10 @@
 # StayZa Execution Baseline
 
-**Effective date:** 14 July 2026  
+**Effective date:** 29 July 2026
 **Repository:** `Kaif0333/StayZa-AI-Receptionist`  
-**Stage:** Pre-implementation documentation baseline  
-**Product implementation:** Not started
+**Stage:** Repository recovery and Milestone 1 accessibility-evidence closure
+**Product implementation:** Milestone 0 accepted; Milestone 1 owner-acceptance
+statement recorded with accessibility evidence pending; Milestone 2 blocked
 
 ## Purpose
 
@@ -21,11 +22,11 @@ Repository normalization did not modify that file. Apply the precedence in `docs
 
 | Path | Current role |
 |---|---|
-| `apps/` | Frontend instruction boundary; no application implementation yet |
-| `services/backend/` | Backend instruction boundary; no backend implementation yet |
+| `apps/` | Three Next.js Milestone 0 shells plus Milestone 1 authentication, hotel tenancy/session, and separate admin-MFA foundations; not final product websites |
+| `services/backend/` | FastAPI modular-monolith foundation with Milestone 0 health/simulators and Milestone 1 authentication, tenancy, RBAC, support grants, and audit |
 | `services/voice-agent/` | Voice instruction boundary; no runtime implementation yet |
-| `infra/` | Infrastructure instruction boundary; no infrastructure implementation yet |
-| `n8n/` | Automation instruction boundary; no workflows implemented yet |
+| `infra/` | Local platform/infrastructure boundary; no production environment is approved |
+| `n8n/` | Automation boundary; no product-critical authority and no production workflow activation |
 | `docs/00-governance/` through `docs/12-future/` | Approved focused documentation taxonomy |
 | `docs/implementation/` | Status, handoff checklist, and future repository-specific plans |
 | `docs/source-of-truth/` | Canonical Master Bible and current repository review |
@@ -56,20 +57,33 @@ The machine-readable files parse successfully, but several are partial mirrors r
 
 ## Current implementation and authorization state
 
-**As of 21 July 2026:**
+**As of 29 July 2026:**
 
 - **Milestone 0** is implemented and accepted. Monorepo, local platform, health
   API, migrations, simulators, brand import, and three Next.js shells are
   complete and CI-green on `codex/milestone-00-local-platform`.
-- **Milestone 1** implementation is complete on the stacked branch
-  `codex/milestone-01-auth-tenancy-rbac`. Automated accessibility gates are
-  green. Manual keyboard navigation, 200% zoom, and screen-reader review by the
-  responsible human (`HUM-M1-ACCESSIBILITY`) remains outstanding. Milestone 1
-  acceptance is pending and must not be inferred from any prior approval.
+- **Milestone 1** implementation head is preserved at
+  `codex/milestone-01-auth-tenancy-rbac`; its history is also already reachable
+  from `main`. On 29 July 2026 the project owner stated
+  `i accept milestone 1` for the Milestone 1 scope represented by recovery head
+  `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed
+  Milestone 2 tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. Automated
+  accessibility gates are green, but no per-journey keyboard-order,
+  visible-focus, 200% zoom/reflow, or screen-reader observations were supplied.
+  `HUM-M1-ACCESSIBILITY` therefore remains `pending_evidence`; Milestone 1
+  remains awaiting human acceptance.
 - **Milestone 2 product implementation is blocked** until Milestone 1 is
-  explicitly accepted by the responsible human.
-- **Revenue-gated roadmap documentation redesign** is on
-  `codex/revenue-gated-roadmap-redesign`, candidate commit `16d32e1`.
+  accepted through the complete `HUM-M1-ACCESSIBILITY` decision. The reviewed
+  Milestone 2 tree's inclusion of the Milestone 1 scope does not authorize a
+  Milestone 2 merge or deployment.
+- **Repository recovery** is active on
+  `codex/repository-recovery-and-m1-closure`. `main` contains Milestone 1
+  history and a premature Milestone 2 lead-intake slice despite the pending
+  Milestone 1 gate. The correction proceeds forward through a reviewed pull
+  request; no history rewrite is authorized. Treat `main` as unprotected until
+  GitHub-hosted rules and secret settings are verified.
+- **Revenue-gated roadmap documentation redesign** remains on
+  `codex/revenue-gated-roadmap-redesign` at `83e4e87`.
   CR-0001 and ADR-0012 are both `Accepted`; the final synchronized candidate
   diff awaits responsible-human acceptance before CR-0001 may be marked
   `Implemented`.

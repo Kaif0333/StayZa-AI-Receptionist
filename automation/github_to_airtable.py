@@ -10,19 +10,47 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 AIRTABLE_API = "https://api.airtable.com/v0"
 GITHUB_API = "https://api.github.com"
+SENSITIVE_ENV_NAMES = (
+    "AIRTABLE_TOKEN",
+    "GITHUB_TOKEN",
+    "GOOGLE_CHAT_WEBHOOK_URL",
+)
 
 
 def utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    return datetime.now(UTC).isoformat().replace("+00:00", "Z")
+
+
+def redact_sensitive_text(message: str, *sensitive_values: str | None) -> str:
+    """Remove known credentials and secret-bearing webhook/query data from text."""
+    sanitized = str(message)
+    values = [*sensitive_values, *(os.getenv(name) for name in SENSITIVE_ENV_NAMES)]
+    for value in sorted(
+        {item for item in values if item and len(item) >= 4}, key=len, reverse=True
+    ):
+        sanitized = sanitized.replace(value, "[REDACTED]")
+    sanitized = re.sub(
+        r"https://chat\.googleapis\.com/[^\s]+",
+        "Google Chat webhook [REDACTED]",
+        sanitized,
+        flags=re.IGNORECASE,
+    )
+    return re.sub(
+        r"([?&](?:key|token|access_token|api_key)=)[^&\s]+",
+        r"\1[REDACTED]",
+        sanitized,
+        flags=re.IGNORECASE,
+    )
 
 
 def request_json(
@@ -32,26 +60,40 @@ def request_json(
     headers: dict[str, str] | None = None,
     body: dict[str, Any] | None = None,
     timeout: int = 30,
+    endpoint_label: str = "remote service",
 ) -> dict[str, Any]:
+    parsed_url = urllib.parse.urlsplit(url)
+    if (
+        parsed_url.scheme != "https"
+        or not parsed_url.netloc
+        or parsed_url.username is not None
+        or parsed_url.password is not None
+    ):
+        raise RuntimeError(f"Refusing unsafe URL for {endpoint_label}")
+
     data = None if body is None else json.dumps(body).encode("utf-8")
     request_headers = {"Accept": "application/json", **(headers or {})}
     if data is not None:
         request_headers["Content-Type"] = "application/json"
-    request = urllib.request.Request(
+    request = urllib.request.Request(  # noqa: S310 - HTTPS is enforced above.
         url=url,
         data=data,
         headers=request_headers,
         method=method,
     )
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with urllib.request.urlopen(  # noqa: S310 - HTTPS is enforced above.
+            request, timeout=timeout
+        ) as response:
             payload = response.read().decode("utf-8")
-            return json.loads(payload) if payload else {}
+            try:
+                return json.loads(payload) if payload else {}
+            except json.JSONDecodeError:
+                raise RuntimeError(f"Invalid JSON received from {endpoint_label}") from None
     except urllib.error.HTTPError as exc:
-        error_body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"HTTP {exc.code} for {url}: {error_body[:1000]}") from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"Network error for {url}: {exc.reason}") from exc
+        raise RuntimeError(f"HTTP {exc.code} from {endpoint_label}") from None
+    except urllib.error.URLError:
+        raise RuntimeError(f"Network error contacting {endpoint_label}") from None
 
 
 def airtable_headers(token: str) -> dict[str, str]:
@@ -79,7 +121,12 @@ def list_airtable_records(
         url = airtable_url(base_id, table_id)
         if query:
             url += "?" + urllib.parse.urlencode(query)
-        response = request_json("GET", url, headers=airtable_headers(token))
+        response = request_json(
+            "GET",
+            url,
+            headers=airtable_headers(token),
+            endpoint_label="Airtable API",
+        )
         records.extend(response.get("records", []))
         offset = response.get("offset")
         if not offset:
@@ -118,6 +165,7 @@ def create_airtable_record(
         airtable_url(base_id, table_id),
         headers=airtable_headers(token),
         body={"fields": fields, "typecast": True},
+        endpoint_label="Airtable API",
     )
 
 
@@ -133,6 +181,7 @@ def update_airtable_record(
         airtable_url(base_id, table_id, f"/{record_id}"),
         headers=airtable_headers(token),
         body={"fields": fields, "typecast": True},
+        endpoint_label="Airtable API",
     )
 
 
@@ -174,6 +223,7 @@ def fetch_commit_details(
         "GET",
         f"{GITHUB_API}/repos/{repository}/commits/{sha}",
         headers=github_headers(token),
+        endpoint_label="GitHub API",
     )
 
 
@@ -333,7 +383,8 @@ def build_contributions(
                 summary=f"{action.replace('_', ' ').title()}: {title}",
                 evidence_link=str(issue.get("html_url") or ""),
                 external_event_id=(
-                    f"github:issue:{repository}:{number}:{action}:{issue.get('updated_at', occurred)}"
+                    "github:issue:"
+                    f"{repository}:{number}:{action}:{issue.get('updated_at', occurred)}"
                 ),
             )
         ]
@@ -412,7 +463,11 @@ def update_integration_health(
             "Last Error": "",
         }
     else:
-        fields = {"Enabled": False, "Readiness": "Error", "Last Error": error[:9000]}
+        fields = {
+            "Enabled": False,
+            "Readiness": "Error",
+            "Last Error": redact_sensitive_text(error, token)[:9000],
+        }
     update_airtable_record(
         token,
         base_id,
@@ -425,7 +480,12 @@ def update_integration_health(
 def notify_google_chat(webhook_url: str | None, message: str) -> None:
     if not webhook_url:
         return
-    request_json("POST", webhook_url, body={"text": message[:4000]})
+    request_json(
+        "POST",
+        webhook_url,
+        body={"text": message[:4000]},
+        endpoint_label="Google Chat webhook",
+    )
 
 
 def required_env(name: str) -> str:
@@ -453,7 +513,7 @@ def main() -> int:
     chat_webhook = os.getenv("GOOGLE_CHAT_WEBHOOK_URL", "").strip() or None
     dry_run = os.getenv("DRY_RUN", "false").lower() == "true"
 
-    with open(event_path, "r", encoding="utf-8") as file:
+    with open(event_path, encoding="utf-8") as file:
         payload = json.load(file)
 
     try:
@@ -486,12 +546,18 @@ def main() -> int:
         if created:
             notify_google_chat(
                 chat_webhook,
-                f"StayZa tracker recorded {created} GitHub contribution event(s) from {repository}.",
+                "StayZa tracker recorded "
+                f"{created} GitHub contribution event(s) from {repository}.",
             )
         print(f"Recorded {created} new contribution event(s).")
         return 0
     except Exception as exc:  # noqa: BLE001 - workflow must report integration failures
-        error = f"{type(exc).__name__}: {exc}"
+        error = redact_sensitive_text(
+            f"{type(exc).__name__}: {exc}",
+            token,
+            github_token,
+            chat_webhook,
+        )
         print(error, file=sys.stderr)
         try:
             update_integration_health(
@@ -503,7 +569,13 @@ def main() -> int:
             )
             notify_google_chat(chat_webhook, f"StayZa GitHub tracker failed: {error}")
         except Exception as reporting_exc:  # noqa: BLE001
-            print(f"Failed to report integration error: {reporting_exc}", file=sys.stderr)
+            reporting_error = redact_sensitive_text(
+                f"Failed to report integration error: {reporting_exc}",
+                token,
+                github_token,
+                chat_webhook,
+            )
+            print(reporting_error, file=sys.stderr)
         return 1
 
 

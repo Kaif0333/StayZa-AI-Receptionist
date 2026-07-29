@@ -19,6 +19,14 @@ for relative_path in package.json pnpm-lock.yaml pnpm-workspace.yaml apps/*/pack
   mkdir -p "$staging_directory/$(dirname "$relative_path")"
   cp "$repository_root/$relative_path" "$staging_directory/$relative_path"
 done
+if [ -d "$repository_root/patches" ]; then
+  for patch in "$repository_root"/patches/*.patch; do
+    [ -f "$patch" ] || continue
+    relative_path=${patch#"$repository_root/"}
+    mkdir -p "$staging_directory/$(dirname "$relative_path")"
+    cp "$patch" "$staging_directory/$relative_path"
+  done
+fi
 
 # cyclonedx-npm is npm-specific. A temporary hoisted install, resolved from
 # the committed pnpm lockfile, avoids traversing pnpm's isolated symlink graph.

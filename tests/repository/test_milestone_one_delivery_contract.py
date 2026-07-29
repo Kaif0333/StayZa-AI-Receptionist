@@ -111,14 +111,34 @@ class MilestoneOneDeliveryContractTest(unittest.TestCase):
 
         acceptance = (evidence_root / "ACCEPTANCE_REPORT.md").read_text(encoding="utf-8")
         self.assertIn(
-            "**Overall state:** Awaiting responsible-human review and explicit "
-            "Milestone 1 acceptance.",
+            "**Overall state:** Owner-acceptance statement recorded;",
             acceptance,
         )
-        self.assertIn("- **Reviewer:** Awaiting responsible human / project owner", acceptance)
-        self.assertIn("- **Decision:** Pending", acceptance)
-        self.assertIn("- **Approval date:** Not recorded", acceptance)
+        self.assertIn("`i accept milestone 1`", acceptance)
+        self.assertIn("`422e9e20efc4b7ac662066622697dcb4de2e54f1`", acceptance)
+        self.assertIn("`28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`", acceptance)
+        self.assertIn("`HUM-M1-ACCESSIBILITY` remains pending evidence", acceptance)
+        self.assertIn(
+            "No per-journey keyboard order, visible focus, 200% browser zoom/reflow, "
+            "or screen-reader observations were supplied",
+            acceptance,
+        )
+        self.assertIn(
+            "- **Reviewer:** Responsible human / project owner; owner statement recorded",
+            acceptance,
+        )
+        self.assertIn(
+            "- **Decision:** Owner-acceptance statement recorded; complete decision remains "
+            "`pending_evidence`",
+            acceptance,
+        )
+        self.assertIn("- **Owner-statement date:** 29 July 2026", acceptance)
+        self.assertIn("- **Gate-acceptance date:** Not recorded", acceptance)
         self.assertIn("- **Merge authorization:** Not granted", acceptance)
+        self.assertIn(
+            "- **Milestone 2 authorization:** No merge or deployment authorization granted",
+            acceptance,
+        )
 
         api_examples = (evidence_root / "api-examples.md").read_text(encoding="utf-8")
         self.assertIn("illustrative and redacted", api_examples)
@@ -129,9 +149,11 @@ class MilestoneOneDeliveryContractTest(unittest.TestCase):
             encoding="utf-8"
         )
         for document in (status, plans):
-            self.assertIn("Milestone 1 acceptance is pending", document)
-            self.assertIn("Milestone 2 must not begin", document)
-            self.assertIn("Merge to `main` remains deferred", document)
+            normalized = " ".join(document.split())
+            self.assertIn("Milestone 1 owner-acceptance statement is recorded", normalized)
+            self.assertIn("`HUM-M1-ACCESSIBILITY` remains pending evidence", normalized)
+            self.assertIn("Milestone 2 must not begin", normalized)
+            self.assertIn("Merge to `main` remains deferred", normalized)
 
 
 if __name__ == "__main__":

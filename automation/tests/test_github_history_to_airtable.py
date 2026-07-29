@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import unittest
+from unittest import mock
 
+from automation import github_history_to_airtable as history_module
 from automation.github_history_to_airtable import (
     accumulate_commit,
     merge_branch_text,
@@ -44,6 +46,38 @@ class GithubHistoryBackfillTests(unittest.TestCase):
 
         self.assertEqual(set(history), {"one"})
         self.assertEqual(history["one"]["branches"], {"feature/one", "main"})
+
+    def test_history_health_error_is_redacted_at_storage_boundary(self) -> None:
+        token = "synthetic-airtable-token"  # noqa: S105 - synthetic fixture.
+        webhook = (
+            "https://chat.googleapis.com/v1/spaces/private/messages"
+            "?key=synthetic-key&token=synthetic-chat-token"
+        )
+        with (
+            mock.patch.dict(
+                history_module.os.environ,
+                {"GOOGLE_CHAT_WEBHOOK_URL": webhook},
+                clear=False,
+            ),
+            mock.patch.object(
+                history_module,
+                "list_airtable_records",
+                return_value=[{"id": "rec-health"}],
+            ),
+            mock.patch.object(history_module, "update_airtable_record") as update,
+        ):
+            history_module.update_named_health(
+                token,
+                "app-base",
+                "tbl-health",
+                success=False,
+                error=f"failed with {token} through {webhook}",
+            )
+
+        stored_error = update.call_args.args[4]["Last Error"]
+        self.assertNotIn(token, stored_error)
+        self.assertNotIn(webhook, stored_error)
+        self.assertIn("[REDACTED]", stored_error)
 
 
 if __name__ == "__main__":

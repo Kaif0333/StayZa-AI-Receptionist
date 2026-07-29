@@ -41,7 +41,7 @@ packages = ["services/backend/src/stayza"]
 [tool.pytest.ini_options]
 addopts = "-ra --strict-config --strict-markers"
 asyncio_mode = "auto"
-testpaths = ["services/backend/tests", "tests"]
+testpaths = ["services/backend/tests", "tests", "automation/tests"]
 pythonpath = ["."]
 markers = [
   "unit: isolated tests without network or containers",

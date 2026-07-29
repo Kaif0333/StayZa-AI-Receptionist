@@ -26,6 +26,10 @@ Unavailable required coverage blocks activation. A tool being planned is not evi
 ## Workflow rules
 
 - Lockfiles, tool versions, model IDs, container bases, and third-party actions are pinned.
+- Repository workflows must not give repository-level secrets to code checked
+  out from teammate branches. Internal contribution exporters remain local and
+  secretless in GitHub Actions until a separately protected trust boundary is
+  configured and verified.
 - Only the history job fetches full history; ordinary PR jobs remain shallow and credential-free.
 - Logs and artifacts are redacted, named with run/revision identity, retained minimally, and never treated as proof of trusted provenance by themselves.
 - Changes to workflows, security policy, migration surfaces, machine contracts, or release controls require CODEOWNERS review where external rules enforce it.

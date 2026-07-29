@@ -2,22 +2,41 @@
 
 ## Revenue-gated roadmap documentation redesign
 
-Revenue-gated roadmap baseline: accepted and implemented.
-Milestone 1 acceptance is pending (manual accessibility review outstanding).
+Revenue-gated roadmap baseline: awaiting final responsible-human acceptance.
+Milestone 1 owner-acceptance statement is recorded;
+`HUM-M1-ACCESSIBILITY` remains pending evidence because the manual
+accessibility observations are outstanding.
 Milestone 2 product implementation is blocked until Milestone 1 is explicitly
 accepted. No production deployment is authorized by this documentation program.
 
-CR-0001 is `Implemented`; ADR-0012 is `Accepted` and `Implemented`. All 184
-Python repository tests pass and all 291 pytest tests pass. The final acceptance
-record is at `docs/implementation/evidence/roadmap-redesign/FINAL_ACCEPTANCE.md`.
+The synchronized candidate is recorded in
+`docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`. CR-0001 and
+ADR-0012 are both `Accepted`; CR-0001 must not be marked `Implemented` until the
+responsible human explicitly accepts the exact synchronized candidate diff.
 
 ## Current milestone
 
-Milestone 0 is implemented and accepted on
-`codex/milestone-00-local-platform`. Local gates and GitHub CI pass. The
-responsible human approved the Milestone 1 implementation plan and ADR-0011 on
-14 July 2026. Milestone 1 implementation is active on the stacked branch
-`codex/milestone-01-auth-tenancy-rbac`. Task 1's accepted architecture,
+Repository recovery is active on
+`codex/repository-recovery-and-m1-closure`. The current `main` contains the
+Milestone 1 implementation indirectly through later merged history even though
+Milestone 1 remains awaiting human acceptance, plus a premature Milestone 2
+lead-intake slice.
+The recovery candidate removes that slice, restores truthful roadmap lifecycle
+state, retires unsafe secret-bearing workflows, and revalidates Milestone 1
+before any new product work or merge.
+
+The recovery live dependency audit found three high-severity transitive
+resolutions (`shell-quote 1.8.4`, `fast-uri 3.1.3`, and `sharp 0.34.5`). Exact
+workspace overrides now pin `shell-quote 1.10.0`, `fast-uri 3.1.4`, and
+`sharp 0.35.3`; the corrected live npm/Python audits report no known resolved
+external-package vulnerabilities, all three production web builds pass, a
+Sharp/libvips image smoke passes, and regenerated SBOMs contain 577 JavaScript
+and 100 Python components. The local StayZa project remains correctly excluded
+from PyPI advisory lookup because it is unpublished repository source.
+
+Milestone 0 is implemented and accepted. Local gates and GitHub CI previously
+passed. The responsible human approved the Milestone 1 implementation plan and
+ADR-0011 on 14 July 2026. Task 1's accepted architecture,
 dependency, lockfile, license, audit, and SBOM gates pass locally and in GitHub
 CI. Task 2's schema, database-role, forced-RLS, context-isolation, schema-diff,
 and migration lifecycle gates pass locally and in GitHub CI. Task 3's
@@ -43,9 +62,28 @@ exact-product-commit GitHub CI run. Task 11's deterministic local authentication
 fixtures, fail-closed local-target guards, migration rehearsal, real browser
 journeys, bounded authentication acceptance, and expanded CI/security gates
 pass locally and in exact-product-commit GitHub CI. Task 12's evidence package
-is prepared for responsible-human review. Milestone 1 acceptance is pending.
-Milestone 2 must not begin before explicit acceptance. Merge to `main` remains
-deferred until the project owner separately authorizes it.
+is prepared for responsible-human review. On 29 July 2026 the project owner
+stated `i accept milestone 1` for the Milestone 1 scope represented by recovery
+head `422e9e20efc4b7ac662066622697dcb4de2e54f1`, later incorporated in reviewed
+tree `28b4b3c1266db91aec2f5582ff1f8819b1ff6beb`. Milestone 1
+owner-acceptance statement is recorded; `HUM-M1-ACCESSIBILITY` remains pending
+evidence because no per-journey keyboard-order, visible-focus, 200%
+zoom/reflow, or screen-reader observations were supplied. Milestone 2 must not
+begin as accepted, merged, or deployed work before the complete decision is
+accepted. The recovery plan at
+`docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
+governs the next actions and merge path. Merge to `main` remains deferred until
+recovery evidence, accepted `HUM-M1-ACCESSIBILITY`, and GitHub server-side
+protections are verified.
+
+Clean detached validation of implementation commit `a8501f0` passes the
+repository, forced no-cache quality/build, migration, 33-test integration,
+15-journey browser, bounded authentication, 250-request health-load,
+current/history secret-scan, production image-optimizer, and SBOM gates. The
+exact results and the local Python advisory-service network failure are recorded
+in `docs/implementation/evidence/repository-recovery/TEST_REPORT.md`. Exact-head
+hosted CI and every external/human blocker remain pending; these local results
+do not authorize merge or Milestone 2.
 
 ## Completed
 
@@ -418,33 +456,54 @@ deferred until the project owner separately authorizes it.
   keyboard, 200% zoom, and screen-reader review remains a responsible-human
   acceptance item and is not claimed as complete.
 
-## Parallel internal operations automation
+## Internal operations automation
 
 - Founder approval was received on 16 July 2026 to prepare a privacy-respecting automated work-tracking system for internal company operations.
 - The Airtable Team Hub now has Automated Contributions and Automation Health data structures and a dashboard.
-- A review branch contains GitHub Actions tracking, deterministic event processing, tests, Google Workspace Admin audit/Calendar collectors, Google Chat founder digests, privacy boundaries, and activation instructions.
+- Deterministic GitHub export scripts and tests remain. The recovery candidate
+  deletes the GitHub-hosted workflows because branch-controlled code must not
+  receive Airtable or Google Chat secrets; stale affected refs remain frozen
+  until GitHub-side disablement and secret review are proven.
 - This workstream is internal operations tooling only. It does not begin product implementation, change booking/payment/inventory logic, or satisfy the Milestone 0 product gate.
-- Live tracking remains disabled until least-privilege secrets and Google Workspace administrator approvals are configured.
+- Live tracking remains unapproved. It may not resume until a protected
+  external trust boundary, least-privilege credentials, and applicable Google
+  Workspace administrator approvals are configured and independently verified.
 
 ## Next required action
 
-The responsible human must review the Milestone 1 evidence, perform or record
-the outstanding manual accessibility checks, and explicitly accept or reject
-Milestone 1. Milestone 1 acceptance is pending. Milestone 2 must not begin
-before explicit acceptance. Merge to `main` remains deferred until the project
-owner explicitly ends the current merge deferral.
+The responsible human has supplied the exact statement `i accept milestone 1`.
+The accessibility reviewer or project owner must still record the outstanding
+per-journey keyboard-order, visible-focus, 200% zoom/reflow, and screen-reader
+observations before `HUM-M1-ACCESSIBILITY` or Milestone 1 can be promoted to
+accepted. Milestone 1 owner-acceptance statement is recorded;
+`HUM-M1-ACCESSIBILITY` remains pending evidence. Milestone 2 must not begin as
+accepted, merged, or deployed work before the complete decision is accepted.
+The recovery pull request must pass its exact-head validation and external
+GitHub-protection review before any merge.
 
 For the separate internal automation workstream, review
-`docs/implementation/plans/STAYZA_AUTOMATED_WORK_TRACKING_IMPLEMENTATION.md`,
-configure the documented secrets and Workspace approvals, then merge the automation pull request.
+`docs/implementation/plans/STAYZA_AUTOMATED_WORK_TRACKING_IMPLEMENTATION.md`.
+Do not configure repository-level tracker secrets or restore GitHub-hosted
+tracking until the trust-boundary requirements are satisfied.
 
 ## Blockers
 
-- Five approved brand derivative files referenced by the original v3.1 manifest were not present in the received workspace; Milestone 0 does not depend on them.
-- No independent assistive-technology audit transcript accompanies the responsible-human Milestone 0 acceptance; later milestones must retain their own accessibility gates.
-- Production accounts, credentials, native-language evaluation, legal approval, and pilot properties are external gates, not Milestone 0 blockers.
-- Environment bootstrap scripts and `.env.example` remain Milestone 0 deliverables; they were not fabricated during documentation reorganization.
-- The local workstation currently has Docker and Corepack, but its Node.js and
-  Python patch versions do not match the plan pins; pnpm, uv, and Make are not
-  currently installed. Task 1 and Task 9 explicitly handle these prerequisites.
-- Automated work tracking additionally requires an Airtable Personal Access Token and, for organization-wide Google activity, a company-controlled Google Workspace domain with appropriate Admin SDK access.
+- `HUM-M1-ACCESSIBILITY` remains `pending_evidence`: the owner statement is
+  recorded, but per-journey keyboard-order, visible-focus, 200% zoom/reflow,
+  and screen-reader observations are outstanding.
+- GitHub-hosted `main` protection, required checks, secret inventory, security
+  settings, and protected environments need dated external verification.
+- The active OneDrive checkout is not an approved runtime/secrets boundary;
+  credentialed and destructive validation must use the guarded local targets
+  and an unsynchronized runtime or clean validation clone.
+- External dependency-advisory coverage that needs registry access remains
+  unverified whenever the network boundary blocks it; a lockfile alone is not
+  vulnerability evidence.
+- Five approved brand derivatives referenced by the received v3.1 manifest are
+  unavailable. Do not fabricate or claim them; obtain approved replacements
+  when an active visual requirement needs them.
+- Production accounts, credentials, provider eligibility, native-language
+  evaluation, legal decisions, pilot properties, and production deployment
+  remain later explicit gates.
+- Automated work tracking requires a protected external trust boundary before
+  any Airtable or chat credentials may be activated.

@@ -27,8 +27,10 @@ def load_scanner() -> object:
 
 class SecretScannerContractTest(unittest.TestCase):
     @staticmethod
-    def high_entropy_secret() -> str:
-        return "v9K2xQ7mP4sN8cR5" + "tY1uL6wB3dF0hJ8z"
+    def high_entropy_secret(marker: str = "") -> str:
+        # Assemble the synthetic detector fixture at runtime so hosted secret
+        # scanners do not mistake a committed test literal for a credential.
+        return "".join(("v9K2xQ7m", "P4sN8cR5", marker, "tY1uL6wB", "3dF0hJ8z"))
 
     def test_generalized_high_entropy_assignment_is_detected_without_value_output(self) -> None:
         scanner = load_scanner()
@@ -54,7 +56,7 @@ class SecretScannerContractTest(unittest.TestCase):
             "local",
             "excluded",
         ):
-            secret = f"v9K2xQ7mP4sN8cR5{marker}Y1uL6wB3dF0hJ8z"
+            secret = self.high_entropy_secret(marker)
             with self.subTest(marker=marker):
                 findings = scanner.scan_text(
                     pathlib.Path("fixture.env"), f"service_secret={secret}\n"
@@ -157,7 +159,9 @@ class SecretScannerContractTest(unittest.TestCase):
 
     def test_exact_allowlist_does_not_hide_a_different_same_line_secret(self) -> None:
         scanner = load_scanner()
-        reviewed_fixture = "ghp_" + "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8"
+        reviewed_fixture = "ghp_" + "".join(
+            ("A1b2C3d4", "E5f6G7h8", "I9j0K1l2", "M3n4O5p6", "Q7r8")
+        )
         unreviewed_secret = self.high_entropy_secret()
         findings = scanner.scan_text(
             pathlib.Path("config.txt"),
@@ -218,7 +222,7 @@ class SecretScannerContractTest(unittest.TestCase):
         scanner = load_scanner()
         git = scanner.shutil.which("git")
         self.assertIsNotNone(git, "Git is required for the baseline scanner contract")
-        secret = "v9K2xQ7mP4sN8cR5" + "testL6wB3dF0hJ8z"
+        secret = self.high_entropy_secret("test")
         with tempfile.TemporaryDirectory() as temporary_directory:
             root = pathlib.Path(temporary_directory)
 

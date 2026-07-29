@@ -4,6 +4,14 @@
 **Scope:** Internal company operations only  
 **Product milestone impact:** None; this does not authorize or begin StayZa product implementation
 
+> **Security supersession (22 July 2026):** The GitHub Actions tracker and
+> history-backfill topology below is not approved for activation because it can
+> combine teammate-controlled branch code with repository secrets. The recovery
+> candidate deletes the tracked workflows, while affected stale refs remain
+> frozen until GitHub-side disablement and secret review are proven. The
+> exporters may run only from a reviewed revision in a trusted external/local
+> boundary until a replacement design is separately approved and verified.
+
 ## Objective
 
 Create an evidence-linked, privacy-respecting system that records approved company work from GitHub and Google Workspace into the StayZa Airtable Team Hub with minimal manual reporting.
