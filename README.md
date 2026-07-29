@@ -10,9 +10,13 @@ This repository-ready documentation pack is designed for Codex, Claude Code, and
 ## Current repository state
 
 **Milestone 0** is implemented and accepted. **Milestone 1** implementation is
-complete; manual keyboard, visible-focus, 200% zoom, and screen-reader review
-(`HUM-M1-ACCESSIBILITY`) plus explicit project-owner acceptance remain open.
-**Milestone 2 product implementation is blocked** until that decision.
+complete. On 29 July 2026 the project owner stated `i accept milestone 1` for
+the Milestone 1 scope represented by recovery head `422e9e20`, later
+incorporated in reviewed tree `28b4b3c1`. No per-journey keyboard-order,
+visible-focus, 200% zoom/reflow, or screen-reader observations were supplied,
+so `HUM-M1-ACCESSIBILITY` remains `pending_evidence`, Milestone 1 remains
+awaiting human acceptance, and **Milestone 2 product implementation remains
+blocked**.
 
 Repository recovery is active on
 `codex/repository-recovery-and-m1-closure`. It forward-corrects a premature

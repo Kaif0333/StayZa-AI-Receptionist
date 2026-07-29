@@ -875,7 +875,7 @@ Disable.
         )
         self.assertTrue(
             all(
-                document["as_of_date"] == "2026-07-18"
+                document["as_of_date"] == "2026-07-29"
                 for document in (roadmap, quality, decisions, evidence)
             )
         )
@@ -933,15 +933,31 @@ Disable.
                 with self.subTest(stable_id=stable_id, field=field):
                     self.assertEqual(contract[field], records[stable_id][field])
 
-    def test_decisions_and_provider_instances_are_exact_and_unresolved(self) -> None:
+    def test_decisions_and_provider_instances_are_exact_and_open(self) -> None:
         document = json.loads((ROOT / "machine/human-decisions.json").read_text(encoding="utf-8"))
         records = {record["id"]: record for record in document["decisions"]}
         self.assertEqual(set(records), EXPECTED_DECISION_IDS)
         provider = records["PROVIDER-D-ELIGIBILITY"]
         instances = {record["id"]: record for record in provider["instances"]}
         self.assertEqual(set(instances), EXPECTED_PROVIDER_INSTANCE_IDS)
+        self.assertEqual(records["HUM-M1-ACCESSIBILITY"]["status"], "pending_evidence")
+        self.assertIn(
+            "`i accept milestone 1`",
+            records["HUM-M1-ACCESSIBILITY"]["decision_wording"],
+        )
+        self.assertIn(
+            "No per-journey keyboard order",
+            records["HUM-M1-ACCESSIBILITY"]["decision_wording"],
+        )
+        self.assertTrue(
+            all(
+                record["status"] == "unresolved"
+                for decision_id, record in records.items()
+                if decision_id != "HUM-M1-ACCESSIBILITY"
+            )
+        )
+        self.assertTrue(all(record["status"] == "unresolved" for record in instances.values()))
         for record in [*records.values(), *instances.values()]:
-            self.assertEqual(record["status"], "unresolved")
             self.assertIsNone(record["expires_at"])
             self.assertTrue(record["owner"])
             self.assertTrue(record["approver_role"])

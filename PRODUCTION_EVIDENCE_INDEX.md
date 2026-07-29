@@ -48,15 +48,18 @@ Milestone 0 is implemented and accepted. Repository integrity, toolchain,
 Docker platform, FastAPI health, migrations, simulators, brand import, three
 Next.js shells, CI, and security gates all pass.
 
-## Implemented evidence — Milestone 1 (pending acceptance)
+## Implemented evidence — Milestone 1 (owner statement recorded; evidence gate open)
 
 | Evidence ID | Milestone | Commit | Date | Artifact |
 |---|---|---|---|---|
 | `EVID-M01-AUTH-TENANCY` | M1 Tasks 1–12 | `codex/milestone-01-auth-tenancy-rbac` | Jul 2026 | `docs/implementation/evidence/milestone-01/` |
 
-Milestone 1 implementation is complete. Manual accessibility review
-(`HUM-M1-ACCESSIBILITY`) is the outstanding responsible-human gate; acceptance
-is pending.
+Milestone 1 implementation is complete. The project owner's exact statement
+`i accept milestone 1` was recorded on 29 July 2026 for recovery head
+`422e9e20`, later incorporated in reviewed tree `28b4b3c1`. No per-journey
+keyboard-order, visible-focus, 200% zoom/reflow, or screen-reader observations
+were supplied. `HUM-M1-ACCESSIBILITY` therefore remains `pending_evidence`;
+Milestone 1 is not marked accepted.
 
 ## Candidate evidence — Revenue-gated roadmap redesign
 

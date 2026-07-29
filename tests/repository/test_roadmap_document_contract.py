@@ -87,9 +87,11 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertIn(text, bible)
 
-    def test_historical_milestone_status_is_not_rewritten(self) -> None:
+    def test_milestone_one_owner_statement_does_not_promote_status(self) -> None:
         status = (ROOT / "docs/implementation/status.md").read_text(encoding="utf-8")
-        self.assertIn("Milestone 1 acceptance is pending", status)
+        normalized = " ".join(status.split())
+        self.assertIn("Milestone 1 owner-acceptance statement is recorded", normalized)
+        self.assertIn("`HUM-M1-ACCESSIBILITY` remains pending evidence", normalized)
 
     def test_public_experience_is_no_login_and_lead_data_is_minimized(self) -> None:
         ia = (ROOT / "docs/02-design/INFORMATION_ARCHITECTURE.md").read_text(encoding="utf-8")
@@ -1027,7 +1029,7 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertIn("separate from the guest payment merchant", checklist)
         self.assertIn("verified settlement", checklist)
 
-    def test_final_decision_register_has_only_authoritative_unresolved_decisions(self) -> None:
+    def test_final_decision_register_has_only_authoritative_open_decisions(self) -> None:
         register = (ROOT / "docs/08-roadmap/FINAL_HUMAN_DECISION_REGISTER.md").read_text(
             encoding="utf-8"
         )
@@ -1071,10 +1073,24 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         }
         self.assertEqual({row["Decision ID"] for row in parent_rows}, expected_parents)
         self.assertEqual({row["Decision ID"] for row in provider_rows}, expected_provider_instances)
+        status_by_id = {row["Decision ID"]: row["Status"] for row in [*parent_rows, *provider_rows]}
+        self.assertEqual(status_by_id["HUM-M1-ACCESSIBILITY"], "pending_evidence")
+        self.assertTrue(
+            all(
+                status == "unresolved"
+                for decision_id, status in status_by_id.items()
+                if decision_id != "HUM-M1-ACCESSIBILITY"
+            )
+        )
         for row in [*parent_rows, *provider_rows]:
-            self.assertEqual(row["Status"], "unresolved")
             for column in required_columns[1:]:
                 self.assertTrue(row[column], f"{row['Decision ID']} has no {column}")
+        accessibility = next(
+            row for row in parent_rows if row["Decision ID"] == "HUM-M1-ACCESSIBILITY"
+        )
+        self.assertIn("i accept milestone 1", accessibility["Evidence"])
+        self.assertIn("no per-journey", accessibility["Evidence"])
+        self.assertIn("does not accept M2", accessibility["Decision wording"])
 
         security = next(
             row for row in parent_rows if row["Decision ID"] == "HUM-M16-SECURITY-ACCEPTANCE"
@@ -1335,10 +1351,12 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         )
         positions = [prompt.index(item) for item in precedence]
         self.assertEqual(positions, sorted(positions))
+        normalized_plans = " ".join(plans.split())
         self.assertIn(
-            "Milestone 1 implementation is complete but human acceptance is pending",
-            plans,
+            "Milestone 1 owner-acceptance statement is recorded",
+            normalized_plans,
         )
+        self.assertIn("`HUM-M1-ACCESSIBILITY` remains pending evidence", normalized_plans)
         self.assertIn("Milestone 2 remains blocked", plans)
         self.assertIn("dependency-driven", plans)
 
@@ -1376,7 +1394,9 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             "Revenue-gated roadmap baseline: awaiting final responsible-human acceptance",
             status,
         )
-        self.assertIn("Milestone 1 acceptance is pending", status)
+        normalized_status = " ".join(status.split())
+        self.assertIn("Milestone 1 owner-acceptance statement is recorded", normalized_status)
+        self.assertIn("`HUM-M1-ACCESSIBILITY` remains pending evidence", normalized_status)
         self.assertIn("Milestone 2 product implementation is blocked", status)
         self.assertIn("No production deployment is authorized", baseline)
 

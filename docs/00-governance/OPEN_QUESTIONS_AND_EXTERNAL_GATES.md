@@ -1,12 +1,13 @@
 # Open Questions and External Validation Gates
 
-These are not missing product requirements. They are unresolved decisions or
-evidence controlled by external systems or responsible humans. A gate remains
-open until its evidence is accepted; no row below is marked resolved.
+These are not missing product requirements. They are unresolved or
+pending-evidence decisions controlled by external systems or responsible
+humans. A gate remains open until its complete evidence is accepted; no row
+below is marked resolved.
 
 | Gate ID | Owner | Due boundary | Required evidence | Expiry/revalidation | Blocked state or rollback consequence |
 |---|---|---|---|---|---|
-| `HUM-M1-ACCESSIBILITY` | Project owner / responsible human | Before Milestone 2 entry | Keyboard, 200% zoom, screen-reader evidence and explicit Milestone 1 acceptance | Revalidate if the reviewed Milestone 1 UI changes materially | Milestone 2 remains blocked; do not rewrite Milestone 1 history |
+| `HUM-M1-ACCESSIBILITY` | Project owner / responsible human | Before Milestone 1 status promotion and Milestone 2 entry | Owner statement `i accept milestone 1` recorded 29 July 2026 for recovery head `422e9e20`, later incorporated in reviewed tree `28b4b3c1`; per-journey keyboard order, visible focus, 200% zoom/reflow, and screen-reader observations remain required | Revalidate if the reviewed Milestone 1 UI changes materially | Milestone 1 remains awaiting human acceptance and Milestone 2 remains blocked; do not rewrite Milestone 1 history |
 | `COM-M2-ICP` | Product/commercial owner | Before Milestone 2 acceptance | 15–20 owner/manager interviews, 5–8 observations, sanitized baseline data from at least five properties, selected wedge/geography/language/buyer/champion/disqualifiers and baseline method | Revalidate on wedge, geography, buyer, or language-focus change | Milestone 2 remains unaccepted; revert public ICP claims to hypothesis language |
 | `COM-M2-LOI` | Product/commercial owner | Before Milestone 2 acceptance and therefore before Milestone 3 entry | Three signed same-wedge LOIs, including at least two properties pilotable without a new complex inventory integration | Revalidate if an LOI expires, is withdrawn, or the wedge changes | Milestone 2 remains unaccepted and Milestone 3 entry remains blocked |
 | `COM-D-FUNDS` | Finance/commercial owner | Before Milestone 11 entry | Executed paid-pilot order, cleared eligible funding, setup charges, 125% of the P90 30-day forecast, hard minute cap, settlement/reconciliation evidence | Revalidate before each funded activation and when forecast, liability, refund, or funding changes | Customer-funded staging/live provider activation remains blocked; disable paid capacity if funding falls below the gate |
