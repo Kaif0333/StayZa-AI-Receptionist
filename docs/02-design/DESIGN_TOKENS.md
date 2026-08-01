@@ -31,7 +31,14 @@ All components use semantic variables such as:
 - `--room-available`
 - `--room-held`
 - `--room-occupied`
+- `--ambient-accent`
+- `--ambient-soft`
 
 Use the machine-readable file at `machine/design-tokens.json`.
+
+Warm Horizon Sunset intentionally uses a visibly warm peach page field,
+coral ambient accent, warm surface hierarchy, and deep blue-violet action
+color. It must be immediately distinguishable from Cloud Light without
+reducing text, control, or focus contrast.
 
 Never encode theme hex values directly inside feature components.

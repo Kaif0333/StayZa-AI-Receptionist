@@ -5,6 +5,11 @@
 .marketing-site {
   background:
     radial-gradient(
+      circle at 90% 3%,
+      color-mix(in srgb, var(--ambient-accent) 12%, transparent),
+      transparent 28rem
+    ),
+    radial-gradient(
       circle at 12% 2%,
       color-mix(in srgb, var(--primary) 6%, transparent),
       transparent 22rem
@@ -154,12 +159,16 @@
   background:
     linear-gradient(
       90deg,
-      rgb(255 247 241 / 90%) 0%,
-      rgb(255 247 241 / 68%) 25%,
-      rgb(255 227 210 / 20%) 48%,
+      color-mix(in srgb, var(--surface) 92%, transparent) 0%,
+      color-mix(in srgb, var(--surface) 72%, transparent) 25%,
+      color-mix(in srgb, var(--ambient-soft) 28%, transparent) 48%,
       transparent 62%
     ),
-    linear-gradient(0deg, rgb(255 247 241 / 82%) 0%, transparent 19%);
+    linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--surface) 86%, transparent) 0%,
+      transparent 19%
+    );
 }
 
 [data-theme="midnight-stay-dark"] .marketing-home-hero__media::after {
@@ -220,7 +229,7 @@
   text-wrap: balance;
 }
 
-.marketing-home-hero__content h1 span {
+.marketing-home-hero__content h1 > span {
   display: block;
   color: var(--text-primary);
 }
@@ -876,6 +885,159 @@
 
   .marketing-feature-card {
     min-height: 0;
+  }
+}
+
+/*
+ * Phones preserve the desktop hero's visual hierarchy at a readable native
+ * width. Browser-level "desktop site" emulation would shrink controls and
+ * text, so the same media, copy, conversation, and proof planes reflow here.
+ */
+@media (max-width: 40rem) {
+  .marketing-home-hero__frame {
+    display: grid;
+    grid-template-areas:
+      "media"
+      "content"
+      "conversation"
+      "note"
+      "proof";
+    min-height: 0;
+    aspect-ratio: auto;
+    background: var(--surface);
+  }
+
+  .marketing-home-hero__media {
+    position: relative;
+    inset: auto;
+    grid-area: media;
+    min-height: clamp(16rem, 72vw, 18rem);
+    overflow: hidden;
+  }
+
+  .marketing-home-hero__image {
+    object-position: 67% 48%;
+  }
+
+  .marketing-home-hero__media::after,
+  [data-theme="warm-horizon-sunset"] .marketing-home-hero__media::after,
+  [data-theme="midnight-stay-dark"] .marketing-home-hero__media::after {
+    background: linear-gradient(
+      0deg,
+      var(--surface) 0%,
+      color-mix(in srgb, var(--surface) 82%, transparent) 10%,
+      transparent 38%
+    );
+  }
+
+  .marketing-home-hero__content {
+    position: relative;
+    inset: auto;
+    grid-area: content;
+    width: auto;
+    min-height: 0;
+    margin-top: -1.4rem;
+    padding: 0 1.2rem 1.3rem;
+  }
+
+  .marketing-home-hero__content h1 {
+    max-width: 32rem;
+    font-size: clamp(2.4rem, 11.5vw, 3rem);
+    line-height: 0.99;
+  }
+
+  .marketing-home-hero__description {
+    margin-top: 0.95rem;
+    font-size: 0.94rem;
+    line-height: 1.62;
+  }
+
+  .marketing-home-hero__content .marketing-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .marketing-home-hero__content .marketing-button {
+    width: 100%;
+    min-height: 3rem;
+    justify-content: center;
+  }
+
+  .marketing-home-hero__conversation {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-area: conversation;
+    width: auto;
+    height: auto;
+    gap: 0.65rem;
+    padding: 0 1rem 1rem;
+  }
+
+  .marketing-hero-chat,
+  .marketing-hero-chat[data-sequence="one"],
+  .marketing-hero-chat[data-sequence="two"] {
+    position: relative;
+    inset: auto;
+    width: calc(100% - 1.4rem);
+    max-width: none;
+    padding: 0.72rem 0.8rem;
+  }
+
+  .marketing-hero-chat[data-sequence="one"] {
+    justify-self: start;
+  }
+
+  .marketing-hero-chat[data-sequence="two"] {
+    justify-self: end;
+  }
+
+  .marketing-hero-chat p {
+    font-size: 0.78rem;
+  }
+
+  .marketing-hero-voice {
+    position: relative;
+    inset: auto;
+    grid-template-columns: auto 2.75rem minmax(0, 1fr) auto;
+    width: 100%;
+    max-width: none;
+    min-height: 4.5rem;
+  }
+
+  .marketing-hero-note {
+    position: relative;
+    inset: auto;
+    grid-area: note;
+    max-width: none;
+    margin: 0;
+    padding: 0 1.2rem 1.2rem;
+    font-size: 0.72rem;
+  }
+
+  .marketing-hero-proof {
+    position: relative;
+    inset: auto;
+    grid-area: proof;
+    min-height: 0;
+    border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--page-secondary) 72%, var(--surface));
+    padding: 0.55rem 0.7rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .marketing-home-hero__content .marketing-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .marketing-hero-voice {
+    grid-template-columns: auto 2.5rem minmax(0, 1fr);
+  }
+
+  .marketing-hero-voice__duration {
+    display: none;
   }
 }
 

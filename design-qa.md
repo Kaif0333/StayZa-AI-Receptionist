@@ -1,18 +1,51 @@
 # StayZa public marketing design QA
 
-**Review date:** 29 July 2026
-**Candidate branch:** `codex/milestone-02-public-marketing`
+**Review date:** 1 August 2026
+**Merged baseline:** PR `#18` at `b2931df`
+**Premium candidate branch:** `codex/premium-marketing-motion-polish`
 **Visual state:** Cloud Light for the matched comparison; Warm Horizon Sunset,
 Midnight Stay Dark, and 414, 390, and 320 px compact layouts were reviewed
 separately.
 **final result: passed** — implementation visual QA; Milestone 2 acceptance
 remains pending responsible-human review.
 
+## Premium interaction follow-up
+
+The 30 July pass keeps the accepted visual composition while making the
+experience more tactile: finite kinetic headings, an operating-signal rail,
+sticky authority stories, shallow pointer-responsive decorative depth, and
+magnetic feedback on primary calls to action. Home, Product, and How It Works
+use distinct semantic narratives rather than decorative empty space.
+
+The system remains progressive and device-aware. Native scrolling is
+unchanged; content is server rendered in reading order; `lite` and `reduced`
+profiles suppress optional pointer and ambient work; hidden and offscreen
+surfaces pause; unsupported scroll timelines receive a complete static
+fallback; and 390/320 layouts keep the signal sequence and actions inside the
+viewport. Scroll-jacking, cursor replacement, spatial audio, WebGPU/Three.js,
+and a competing smooth-scroll runtime were not introduced.
+
+The 1 August spatial pass adds perspective and scroll-scrubbed Z-depth only to
+selected downstream visual planes: route illustrations, editorial media, the
+synthetic dashboard, and authority cards. The homepage hero is intentionally a
+stable two-dimensional composition: its artwork and conversation surfaces do
+not tilt, scale, or recede during pointer or scroll interaction. Downstream
+rotation is capped at four degrees and settles into the approved flat
+composition. Reduced motion, slow update, Save-Data, coarse/no-hover input, and
+widths at or below 62rem remain static. Navigation, text, controls, forms, focus
+targets, and document scrolling are never transformed or intercepted.
+
 ## Comparison contract
 
 - Full visual north star:
   `docs/02-design/references/stayza-frontend-vision-board.png`
   (`1536 x 1024`).
+- Premium follow-up captures:
+  `premium-home-desktop-1440.png`, `premium-product-desktop-1440.png`,
+  `premium-how-it-works-desktop-1440.png`, `premium-home-mobile-390.png`,
+  `premium-home-mobile-320.png`, and the three
+  `premium-*-authority-story.png` files under
+  `docs/implementation/evidence/milestone-02/screenshots/`.
 - Marketing reference crop:
   `docs/implementation/evidence/milestone-02/screenshots/vision-board-marketing-reference-crop.png`
   (`1280 x 687`, normalized from the board's approximately `626 x 336`
@@ -53,9 +86,11 @@ fidelity defects.
 - Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark preserve the same
   hierarchy while recoloring semantic surfaces, borders, type, status fills,
   and shadows.
-- The mobile experience is a faithful reflow rather than a device-frame copy:
-  compact navigation and theme control, copy before media, full-width artwork,
-  conversation overlays within the media area, and a `2 x 2` proof grid.
+- The mobile experience is a faithful, readable reflow rather than a forced
+  desktop viewport or device-frame copy: compact navigation and theme control,
+  full-width artwork first, copy and actions next, conversation surfaces in
+  normal document flow, and a compact proof grid. No content is washed over the
+  assistant artwork and no horizontal scrolling is required.
 - The floating navigation is now genuinely sticky on the homepage as well as
   every inner route. Its desktop and mobile width/height remain invariant when
   it moves from the opening composition to its scrolled glass state.
@@ -137,6 +172,10 @@ Automated regressions found during final browser QA were corrected:
   reduced motion; all three themes; zero horizontal overflow throughout a
   complete mobile scroll; no console error; and zero observed layout shift in
   the local 390 x 844 session.
+- Browser QA also verified that native `scrollY` progresses without scroll
+  snapping, spatial transforms advance on the desktop `full` profile, and every
+  spatial plane resolves to `animation-name: none` and `transform: none` under
+  reduced motion.
 
 ## Generated asset provenance
 

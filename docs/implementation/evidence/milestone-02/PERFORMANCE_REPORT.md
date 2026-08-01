@@ -1,6 +1,6 @@
 # Milestone 2 public performance report
 
-**Evidence date:** 29 July 2026
+**Evidence date:** 1 August 2026
 **Overall state:** local build and performance-oriented implementation checks
 pass; approved preview/field Core Web Vitals remain open.
 
@@ -41,13 +41,30 @@ pass; approved preview/field Core Web Vitals remain open.
 - Sections remain in normal document flow so the page length, scroll progress,
   focus targets, and evidence captures do not change as offscreen content
   approaches the viewport.
-- Scroll progress and hero depth retain CSS scroll-driven enhancement where
-  supported. One shared `IntersectionObserver` controls the transform-only
-  finite surface entries and pauses ambient decorative motion offscreen. The
-  same controller supplies a route presentation hook; route frames are
-  code-native React and CSS and add no route-specific observer or animation
-  loop. One passive scroll listener schedules at most one paint-aligned boolean
-  header-state update; it is not a requestAnimationFrame loop.
+- Scroll progress for downstream authority and route visuals retains CSS
+  scroll-driven enhancement where supported. The homepage hero remains flat and
+  registers no pointer-depth or scroll-depth transform. One shared
+  `IntersectionObserver` controls the transform-only finite surface entries and
+  pauses ambient decorative motion offscreen. The same controller supplies a
+  route presentation hook; route frames are code-native React and CSS and add no
+  route-specific observer or animation loop. One passive scroll listener
+  schedules at most one paint-aligned boolean header-state update; it is not a
+  requestAnimationFrame loop.
+- The premium controller retains one delegated pointer listener. Pointer work
+  runs only in the `full` profile and coalesces movement to at most one
+  paint-aligned update. Reduced motion, slow update, coarse pointer, no hover,
+  Save-Data, hidden documents, and offscreen loop state disable the
+  corresponding optional work.
+- Kinetic headings are finite CSS reveals; authority progress uses native CSS
+  scroll timelines where available and a complete static fallback elsewhere.
+  No continuous JavaScript animation loop or new heavy animation dependency
+  was introduced.
+- The 3D-feel pass uses compositor-oriented `translate3d`, `rotateX`,
+  `rotateY`, and scale on selected downstream visual planes through native view
+  timelines. It adds no canvas, WebGL/WebGPU context, animation package, network
+  request, or JavaScript scroll loop. Desktop `full` profiles receive at most
+  four degrees of downstream rotation; the homepage hero plus narrow, reduced,
+  slow-update, coarse/no-hover, and Save-Data profiles stay flat.
 - Reduced-motion disables smooth scrolling and animation. Increased-contrast
   preferences replace translucent presentation with solid semantic surfaces.
 - Dense below-fold links avoid unnecessary automatic prefetching.
@@ -67,7 +84,7 @@ web.dev's transform-oriented animation guidance.
 |---|---:|
 | Direct marketing production build | PASS on current tree - clean exit |
 | Marketing static generation | PASS on current tree - 36/36 route/page entries |
-| Root Turbo production-build command | Printed 14/14 successful tasks and marketing 36/36, then lingered and was terminated; not a clean-exit result |
+| Root Turbo production-build command | PASS on the premium candidate - clean exit; 14/14 successful workspace tasks and marketing 36/36 |
 | Public route loop | PASS - 25/25 within the current-tree focused browser verification |
 | Focused public marketing browser journeys | PASS on current tree - 38/38 Playwright checks |
 | Full browser matrix | PASS on current tree - 55 passed, 2 intentionally skipped because live public conversion is disabled |

@@ -1,11 +1,50 @@
 # Milestone 2 public marketing website implementation plan
 
 **Plan date:** 22 July 2026
-**Plan update:** 29 July 2026
+**Plan update:** 1 August 2026
 
-**Branch:** `codex/milestone-02-public-marketing`
+**Historical delivery branch:** `codex/milestone-02-public-marketing`
+**Premium interaction follow-up:** `codex/premium-marketing-motion-polish`
 **Milestone contract:** `docs/08-roadmap/milestones/MILESTONE_02_FOUNDING_HOTEL_DISCOVERY_AND_LEAN_PUBLIC_EXPERIENCE.md`
 **Visual reference:** `docs/02-design/references/stayza-frontend-vision-board.png`
+
+## 30 July premium interaction addendum
+
+PR `#18` merged the public-marketing baseline into `main` at `b2931df`.
+The follow-up branch strengthens the experiential layer without changing the
+approved information architecture, claims, provider boundaries, account
+journeys, or Milestone 2 gates.
+
+The selected architecture uses semantic word reveals, a kinetic operating
+signal rail, native sticky authority stories, CSS scroll-driven enhancement
+where supported, shallow pointer depth on decorative layers, and magnetic
+feedback limited to primary calls to action. A shared controller provides
+`full`, `lite`, and `reduced` profiles and pauses optional ambient work when a
+surface is offscreen or the document is hidden.
+
+Native browser scrolling and static server-rendered content remain the
+baseline. Scroll-jacking, cursor replacement, spatial audio, WebGPU/Three.js,
+global smooth-scroll interception, and a combined animation-library stack are
+deliberately excluded because they add interaction risk, bundle cost, and
+competing scroll ownership without improving the current product story.
+
+## 1 August progressive spatial-depth addendum
+
+The premium candidate now adds native CSS perspective, `translate3d`,
+`rotateX`, and `rotateY` to selected downstream visual planes: shared route-hero
+visuals, editorial media, the synthetic product console, and authority-story
+cards. The homepage hero artwork and conversation media remain on a stable
+two-dimensional plane after visual review showed that scroll depth exposed an
+unwanted pale frame. View timelines scrub only shallow downstream depth and
+rotation, with a four-degree maximum. Copy, navigation, forms, focus targets,
+buttons, and document flow remain on stable two-dimensional planes.
+
+This is progressive CSS 3D, not a WebGL scene. It adds no dependency, canvas,
+continuous JavaScript render loop, global smooth-scroll override, snapping, or
+scroll interception. The approved composition remains flat at its settled
+state. Widths at or below 62rem and `lite` or `reduced` profiles receive a
+complete static presentation, covering reduced motion, slow update, coarse or
+no-hover input, and Save-Data clients.
 
 ## Decision and gate boundary
 

@@ -126,7 +126,7 @@ export function SyntheticCallDemo() {
         </div>
         <div className="synthetic-demo__controls">
           {!started ? (
-            <button onClick={start} type="button">
+            <button key="start-demo" onClick={start} type="button">
               <CirclePlay aria-hidden="true" size={18} />
               Start demo
             </button>
@@ -134,6 +134,7 @@ export function SyntheticCallDemo() {
             <>
               {!complete && !reducedMotion ? (
                 <button
+                  key="playback-control"
                   onClick={() => setPlaying((current) => !current)}
                   type="button"
                 >

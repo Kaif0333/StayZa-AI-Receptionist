@@ -3,7 +3,11 @@ import { Building2 } from "lucide-react";
 import type { CSSProperties } from "react";
 import { describe, expect, it, vi } from "vitest";
 
-import { EditorialStory, FeatureCard } from "./page-shell";
+import { EditorialStory, FeatureCard, PublicPage } from "./page-shell";
+
+vi.mock("./route-hero-visual", () => ({
+  RouteHeroVisual: () => <div data-testid="route-hero-visual" />,
+}));
 
 vi.mock("next/image", () => ({
   getImageProps: ({
@@ -39,6 +43,38 @@ vi.mock("next/image", () => ({
 }));
 
 describe("public page-shell storytelling", () => {
+  it("keeps route-hero copy and actions flat while marking only its visual plane for depth", () => {
+    const { container } = render(
+      <PublicPage
+        actions={[{ href: "/demo", label: "Explore demo" }]}
+        description="A truthful route introduction."
+        eyebrow="Product"
+        title="A careful product story"
+        visualVariant="product"
+      >
+        <section>Complete route content</section>
+      </PublicPage>,
+    );
+
+    expect(
+      screen.getByRole("heading", { name: "A careful product story" }),
+    ).toBeVisible();
+    expect(screen.getByRole("link", { name: /Explore demo/i })).toHaveAttribute(
+      "href",
+      "/demo",
+    );
+    expect(screen.getByText("Complete route content")).toBeVisible();
+    expect(
+      container.querySelector(".marketing-page-hero__grid"),
+    ).toHaveAttribute("data-spatial-stage", "route-hero");
+    expect(
+      container.querySelector(".marketing-page-hero__media"),
+    ).toHaveAttribute("data-spatial-scroll", "route-hero");
+    expect(
+      container.querySelector(".marketing-page-hero__grid > div:first-child"),
+    ).not.toHaveAttribute("data-spatial-scroll");
+  });
+
   it("renders an editorial story with truthful media semantics and a working action", () => {
     const { container } = render(
       <EditorialStory
@@ -81,6 +117,20 @@ describe("public page-shell storytelling", () => {
       screen.getByText(/not a customer or deployed property/i),
     ).toBeVisible();
     expect(container.querySelector("figure")).toBeInTheDocument();
+    expect(container.querySelector("figure")).toHaveAttribute(
+      "data-motion",
+      "slide-inline",
+    );
+    expect(container.querySelector("figure")).toHaveAttribute(
+      "data-spatial-scroll",
+      "editorial-media",
+    );
+    expect(container.querySelector("figure")).not.toHaveAttribute(
+      "data-motion-loop",
+    );
+    expect(
+      container.querySelector(".marketing-editorial-story__panel"),
+    ).toHaveAttribute("data-pointer-field");
     expect(container.querySelector("figcaption")).toHaveTextContent(
       /not a customer or deployed property/i,
     );
@@ -103,6 +153,9 @@ describe("public page-shell storytelling", () => {
     expect(
       screen.getByRole("link", { name: /Evaluate the product/i }),
     ).toHaveAttribute("href", "/product");
+    expect(
+      screen.getByRole("link", { name: /Evaluate the product/i }),
+    ).toHaveAttribute("data-pointer-field");
 
     rerender(
       <FeatureCard

@@ -18,6 +18,7 @@ import {
   PublicPage,
   SectionHeading,
 } from "../../components/public-site/page-shell";
+import { AuthorityNarrative } from "../../components/public-site/authority-narrative";
 import { PublicSiteLayout } from "../../components/public-site/site-layout";
 import { claimSafeCopy, featureGroups } from "../../content/site-content";
 import { createPublicMetadata } from "../../lib/site-metadata";
@@ -40,18 +41,24 @@ const featureIcons = [
 
 const authorityLayers = [
   {
+    id: "conversation",
+    step: 1,
     Icon: Bot,
     title: "Conversation layer",
     description:
       "The AI asks focused questions, explains validated results, confirms important details, and recognises when a person should take over.",
   },
   {
+    id: "deterministic-truth",
+    step: 2,
     Icon: ShieldCheck,
     title: "Deterministic truth layer",
     description:
       "Backend services, approved hotel data, and verified provider events establish availability, quote, hold, payment, and booking state.",
   },
   {
+    id: "hotel-control",
+    step: 3,
     Icon: UserRoundCheck,
     title: "Hotel control layer",
     description:
@@ -82,24 +89,22 @@ export default function ProductPage() {
         eyebrow="Product under development"
         title="One careful path from hotel enquiry to booking follow-through"
       >
-        <section className="marketing-section">
+        <section
+          aria-labelledby="product-authority-title"
+          className="marketing-section"
+        >
           <div className="marketing-container">
             <SectionHeading
               align="center"
               description="A language model is useful for communication. It is not the source of truth for rooms, money, permissions, or booking state."
               eyebrow="Clear responsibility"
+              id="product-authority-title"
               title="Three layers, with a visible authority boundary"
             />
-            <div className="marketing-feature-grid">
-              {authorityLayers.map(({ Icon, description, title }) => (
-                <FeatureCard
-                  description={description}
-                  Icon={Icon}
-                  key={title}
-                  title={title}
-                />
-              ))}
-            </div>
+            <AuthorityNarrative
+              id="product-authority"
+              items={authorityLayers}
+            />
           </div>
         </section>
 

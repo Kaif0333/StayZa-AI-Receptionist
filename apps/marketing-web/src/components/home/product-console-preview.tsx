@@ -131,6 +131,7 @@ export function ProductConsolePreview() {
       className="marketing-product-console"
       data-motion="console"
       data-motion-loop
+      data-spatial-scroll="product-console"
       data-visual="verified-workspace"
     >
       <header className="marketing-product-console__header">

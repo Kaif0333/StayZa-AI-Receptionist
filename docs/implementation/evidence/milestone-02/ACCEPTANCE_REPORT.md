@@ -1,10 +1,12 @@
 # Milestone 2 acceptance report
 
-**Evidence date:** 29 July 2026
+**Evidence date:** 1 August 2026
 
-**Documentation update:** 29 July 2026
+**Documentation update:** 1 August 2026
 
-**Candidate branch:** `codex/milestone-02-public-marketing`
+**Merged baseline:** PR `#18` at `b2931df`
+
+**Premium candidate branch:** `codex/premium-marketing-motion-polish`
 
 **Overall state:** IN PROGRESS / NOT ACCEPTED — technically verified
 implementation candidate pending responsible-human and commercial evidence
@@ -25,16 +27,17 @@ Milestone 2, authorizes hotel production use, or starts Milestone 3.
 | Editorial desktop/mobile capture matrix | PASS locally - 10/10 DPR-2 captures returned HTTP 200 with no serious/critical Axe finding, browser-console error, or horizontal overflow |
 | Vision-board implementation QA | PASS locally; no unresolved P0, P1, or P2 implementation design defect |
 | Themes and responsive layout | Cloud Light, Warm Horizon Sunset, and Midnight Stay Dark reviewed at 1440 x 1000 desktop, with compact layout coverage at 414, 390, and 320 CSS pixels |
-| Marketing component suite | PASS - 18 files / 114 tests |
-| `pnpm test` selected Python suite | PASS - 362 passed, 53 deselected |
+| Marketing component suite | PASS - 21 files / 128 tests |
+| `pnpm test` selected Python suite | PASS - 363 passed, 53 deselected |
 | Frontend workspace suite within `pnpm test` | PASS |
 | Root lint and strict typecheck | PASS |
 | Live integration suite | PASS on current tree under pinned Node 24.18.0 - 53/53 |
 | Full browser matrix | PASS on current tree - 55 passed, 2 intentionally skipped because the live public-conversion boundary is disabled |
 | Public marketing browser regression | PASS on current tree - 38/38 focused Playwright checks |
-| Sticky/motion/mobile regression | PASS locally at 1440, 414, 390, and compact 320 CSS-pixel viewports; initial hero geometry, breakpoint focus recovery, offscreen motion pausing, preserved hover transitions, non-overlapping conversation cards, and six compact route-scene layouts are covered |
+| Sticky/motion/mobile regression | PASS locally at 1440, 414, 390, and compact 320 CSS-pixel viewports; flat-hero transform invariance, downstream spatial-scroll progression without snapping, initial hero geometry, breakpoint focus recovery, offscreen motion pausing, preserved hover transitions, media-first compact reflow, non-overlapping normal-flow conversation cards, and six compact route-scene layouts are covered |
+| Premium interaction architecture | Semantic kinetic H1 treatment, signal rail, ordered authority stories, shallow native CSS 3D scroll and pointer depth on selected downstream visuals, a deliberately flat homepage hero, primary-CTA magnetic feedback, and full/lite/reduced profiles are implemented without a new animation runtime or changed claim boundary |
 | Direct marketing production build | PASS on current tree - clean exit with 36/36 route/page entries |
-| Root Turbo production-build command | Printed 14/14 successful workspace tasks and the marketing 36/36 generation result, then remained alive and was terminated; this is not recorded as a clean command exit |
+| Root Turbo production-build command | PASS on the premium candidate - clean exit with 14/14 successful workspace tasks and marketing 36/36 |
 | Migration lifecycle | PASS - 2/2 |
 | OpenAPI/client drift | PASS - SHA-256 `b28de9616d24a2947f3159223c891079d66725dd36e410f133a9c60e7876fdf0` |
 | Candidate secret/dependency evidence | Local current/history secret scans and JavaScript/Python advisory gates pass |
@@ -68,7 +71,7 @@ The implementation evidence is detailed in:
   retention, incident, spend-cap, and contact-response ownership;
 - approved field Core Web Vitals and real-device/constrained-network evidence;
 - exact committed-head GitHub CI and independently verified GitGuardian
-  results for the final PR `#18` head.
+  results for the premium follow-up pull request.
 
 Blank, privacy-scoped interview, observation, baseline, competitor, wedge, LOI,
 pilotability, and provider-feasibility instrument definitions are available under
@@ -102,8 +105,8 @@ machine states.
 - **Field-performance decision:** Pending
 - **CR-0002 decision:** Accepted on 29 July 2026 for the current factual
   `/company` scope; final synchronized-diff acceptance remains pending
-- **Committed-head hosted checks:** Pending for the post-acceptance PR `#18`
-  head
+- **Committed-head hosted checks:** PR `#18` baseline merged; pending for the
+  premium follow-up head
 - **Merge authorization:** Granted on 29 July 2026 for the exact PR `#17` then
   PR `#18` sequence recorded in `CR-0003`; this is not Milestone 2 acceptance
 - **Public showcase deployment authorization:** Granted and executed for the

@@ -10,6 +10,8 @@ import {
   UserRoundCheck,
 } from "lucide-react";
 
+import { KineticHeading } from "../public-site/kinetic-heading";
+
 const proofItems = [
   {
     Icon: PhoneCall,
@@ -63,9 +65,12 @@ export function HomeHero() {
             <Sparkles aria-hidden="true" size={12} strokeWidth={2.1} />
             AI front desk for modern hotels
           </p>
-          <h1>
-            Answer Every Call. <span>Capture Every Opportunity.</span>
-          </h1>
+          <KineticHeading
+            lines={[
+              { text: "Answer Every Call." },
+              { text: "Capture Every Opportunity." },
+            ]}
+          />
           <p className="marketing-home-hero__description">
             StayZa is being built to answer hotel calls, check rooms, handle
             enquiries, and continue suitable bookings through WhatsApp.
@@ -74,6 +79,7 @@ export function HomeHero() {
             <Link
               className="marketing-button marketing-button--primary"
               data-analytics-event="primary_cta"
+              data-magnetic
               href="/demo"
             >
               Explore demo

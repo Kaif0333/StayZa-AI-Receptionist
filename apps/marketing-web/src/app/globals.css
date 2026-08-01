@@ -98,6 +98,11 @@ a {
   min-height: 100dvh;
   background:
     radial-gradient(
+      circle at 92% 4%,
+      color-mix(in srgb, var(--ambient-accent) 11%, transparent),
+      transparent 28rem
+    ),
+    radial-gradient(
       circle at 8% 3%,
       color-mix(in srgb, var(--primary) 7%, transparent),
       transparent 24rem
@@ -484,7 +489,7 @@ a {
   line-height: 0.96;
 }
 
-.marketing-home-hero__content h1 span {
+.marketing-home-hero__content h1 > span {
   color: var(--primary);
 }
 

@@ -29,29 +29,33 @@
       "roomAvailable": "#067647",
       "roomHeld": "#B54708",
       "roomOccupied": "#0A3DFF",
-      "focusRing": "#0A3DFF"
+      "focusRing": "#0A3DFF",
+      "ambientAccent": "#0A3DFF",
+      "ambientSoft": "#EAF0FF"
     },
     "warmHorizonSunset": {
-      "page": "#FFF7F1",
-      "pageSecondary": "#F9EFE8",
-      "surface": "#FFFDFC",
-      "surfaceRaised": "#FFF4EC",
-      "textPrimary": "#182039",
-      "textSecondary": "#655F68",
-      "textMuted": "#847A7B",
-      "border": "#EADBD2",
-      "borderStrong": "#DBC7BB",
-      "primary": "#164AEF",
-      "primaryHover": "#0A3DCC",
-      "secondary": "#067647",
-      "info": "#0369A1",
-      "success": "#067647",
-      "warning": "#B54708",
-      "danger": "#B42318",
-      "roomAvailable": "#067647",
-      "roomHeld": "#B54708",
-      "roomOccupied": "#164AEF",
-      "focusRing": "#164AEF"
+      "page": "#FFF0E6",
+      "pageSecondary": "#F8DED1",
+      "surface": "#FFFAF6",
+      "surfaceRaised": "#FFE8DC",
+      "textPrimary": "#21182C",
+      "textSecondary": "#66505C",
+      "textMuted": "#7D626D",
+      "border": "#E7BEAB",
+      "borderStrong": "#D5A28A",
+      "primary": "#3246D3",
+      "primaryHover": "#2435B7",
+      "secondary": "#087653",
+      "info": "#075E8F",
+      "success": "#087653",
+      "warning": "#A84608",
+      "danger": "#AA2922",
+      "roomAvailable": "#087653",
+      "roomHeld": "#A84608",
+      "roomOccupied": "#3246D3",
+      "focusRing": "#3246D3",
+      "ambientAccent": "#E56A3A",
+      "ambientSoft": "#FFDCC9"
     },
     "midnightStayDark": {
       "page": "#07101F",
@@ -73,7 +77,9 @@
       "roomAvailable": "#49D17D",
       "roomHeld": "#F7B955",
       "roomOccupied": "#6E8BFF",
-      "focusRing": "#27DDF4"
+      "focusRing": "#27DDF4",
+      "ambientAccent": "#27DDF4",
+      "ambientSoft": "#162A58"
     }
   }
 }

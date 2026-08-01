@@ -1,6 +1,6 @@
 # Milestone 2 rollback and disable report
 
-**Evidence date:** 29 July 2026
+**Evidence date:** 1 August 2026
 **Overall state:** source and local disable paths are bounded and tested; the
 current pre-revenue Vercel marketing deployment has an explicit removal and
 replacement path.
@@ -23,6 +23,7 @@ Milestone 1, and teammate work must not be reset or rewritten.
 | Business lead intake | Set `PUBLIC_LEAD_INTAKE_ENABLED=false`, `PUBLIC_LEAD_OPERATIONAL_READY=false`, and `NEXT_PUBLIC_STAYZA_LEAD_INTAKE_ENABLED=false`; rebuild the web app. | New forms and writes fail closed. Existing encrypted records remain governed by export/deletion/retention policy. |
 | Public analytics | Set `PUBLIC_ANALYTICS_ENABLED=false`, `PUBLIC_ANALYTICS_OPERATIONAL_READY=false`, and `NEXT_PUBLIC_STAYZA_ANALYTICS_ENABLED=false`; rebuild. | New consent UI/events stop. Existing aggregate rows remain until approved purge/retention. |
 | Synthetic demo | Remove its navigation/route in a focused forward revert or replace it with a factual unavailable notice. | Browser-only state disappears; no provider/server state needs reconciliation. |
+| Premium interaction layer | Forward-revert the kinetic heading, signal rail, authority-story components, native CSS spatial-depth attributes/keyframes, shared motion-controller changes, premium CSS, and their focused/browser tests as one unit. | Native scrolling and the merged static public content remain; no provider, database, payment, booking, or customer state requires reconciliation. |
 | Hero/media/design tokens | Forward-revert the v5 hero, supporting homepage media, six page-specific v2 editorial sources, responsive art direction/quality configuration, route product frames, `vision-board.css`, `motion.css`, semantic token source, regenerated UI tokens, and their source references/provenance as one reviewed unit; rebuild. | No official logo or customer data changes. |
 | Whole candidate | Forward-revert coherent Milestone 2 commits or promote the validated recovery parent. | Migrations remain forward-history artifacts unless a reviewed local-only downgrade is explicitly required. |
 
@@ -42,6 +43,12 @@ no live hotel-operational data path.
 
 The coherent visual rollback unit is:
 
+- `apps/marketing-web/src/components/public-site/kinetic-heading.tsx`;
+- `apps/marketing-web/src/components/home/signal-marquee.tsx`;
+- `apps/marketing-web/src/components/home/authority-scroll-story.tsx`;
+- `apps/marketing-web/src/components/public-site/authority-narrative.tsx`;
+- `apps/marketing-web/src/components/public-site/motion-controller.tsx`;
+- their component and Playwright regression tests;
 - `apps/marketing-web/public/images/marketing/stayza-resort-assistant-hero-v5.png`;
 - `apps/marketing-web/public/images/marketing/stayza-assistant-listening-v1-320.webp`;
 - `apps/marketing-web/public/images/marketing/stayza-voice-waveform-v1.webp`;

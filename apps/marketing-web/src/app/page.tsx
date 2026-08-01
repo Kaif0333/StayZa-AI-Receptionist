@@ -17,8 +17,10 @@ import {
 } from "lucide-react";
 
 import { HomeHero } from "../components/home/hero";
+import { AuthorityScrollStory } from "../components/home/authority-scroll-story";
 import { GuestJourneyPreview } from "../components/home/guest-journey-preview";
 import { ProductConsolePreview } from "../components/home/product-console-preview";
+import { SignalMarquee } from "../components/home/signal-marquee";
 import {
   CtaBand,
   Disclosure,
@@ -61,6 +63,7 @@ export default function HomePage() {
   return (
     <PublicSiteLayout>
       <HomeHero />
+      <SignalMarquee />
 
       <section
         className="marketing-section marketing-home-capabilities"
@@ -297,18 +300,7 @@ export default function HomePage() {
           </Disclosure>
         </div>
         <div className="marketing-container">
-          <ol className="marketing-workflow" data-motion="rail">
-            {workflowSteps.slice(0, 5).map((step) => (
-              <li data-motion="slide-inline" key={step.id}>
-                <span className="marketing-workflow__number">{step.step}</span>
-                <div>
-                  <span className="marketing-pill">{step.authority}</span>
-                  <h3>{step.title}</h3>
-                  <p>{step.description}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <AuthorityScrollStory steps={workflowSteps.slice(0, 5)} />
           <div className="marketing-section__action">
             <Link
               className="marketing-button marketing-button--secondary"

@@ -7,6 +7,7 @@ import {
   RouteHeroVisual,
   type RouteHeroVisualVariant,
 } from "./route-hero-visual";
+import { KineticHeading } from "./kinetic-heading";
 
 export interface PageHeroAction {
   href: string;
@@ -41,10 +42,12 @@ export function PublicPage({
           data-has-aside="true"
           data-has-disclosure={Boolean(aside)}
           data-motion="page-hero"
+          data-pointer-field
+          data-spatial-stage="route-hero"
         >
           <div>
             <p className="marketing-eyebrow">{eyebrow}</p>
-            <h1>{title}</h1>
+            <KineticHeading lines={[{ text: title }]} />
             <p className="marketing-page-hero__description">{description}</p>
             {actions.length > 0 ? (
               <div className="marketing-actions">
@@ -58,6 +61,9 @@ export function PublicPage({
                     data-analytics-event={
                       action.variant === "secondary" ? undefined : "primary_cta"
                     }
+                    data-magnetic={
+                      action.variant === "secondary" ? undefined : true
+                    }
                     href={action.href}
                     key={`${action.href}-${action.label}`}
                   >
@@ -68,7 +74,10 @@ export function PublicPage({
               </div>
             ) : null}
           </div>
-          <div className="marketing-page-hero__media">
+          <div
+            className="marketing-page-hero__media"
+            data-spatial-scroll="route-hero"
+          >
             <RouteHeroVisual variant={visualVariant} />
             {aside ? (
               <div className="marketing-page-hero__aside">{aside}</div>
@@ -149,6 +158,7 @@ export function FeatureCard({
       <Link
         className="marketing-feature-card marketing-feature-card--link"
         data-motion="surface"
+        data-pointer-field
         data-visual={visualVariant ?? "ambient"}
         href={href}
       >
@@ -161,6 +171,7 @@ export function FeatureCard({
     <article
       className="marketing-feature-card"
       data-motion="surface"
+      data-pointer-field
       data-visual={visualVariant ?? "ambient"}
     >
       {content}
@@ -264,11 +275,14 @@ export function EditorialStory({
         data-media-side={mediaSide}
         data-image-kind={imageKind}
         data-motion="surface"
+        data-pointer-field
+        data-spatial-stage="editorial"
         data-tone={tone}
       >
         <figure
           className="marketing-editorial-story__media"
           data-motion="slide-inline"
+          data-spatial-scroll="editorial-media"
         >
           <picture className="marketing-editorial-story__picture">
             {mobileImageProps ? (
@@ -303,6 +317,7 @@ export function EditorialStory({
                   ? "marketing-button marketing-button--secondary"
                   : "marketing-button marketing-button--primary"
               }
+              data-magnetic={action.variant === "secondary" ? undefined : true}
               href={action.href}
             >
               {action.label}
@@ -336,6 +351,7 @@ export function CtaBand({
         className="marketing-container marketing-cta-band__inner"
         data-motion="cta"
         data-motion-loop
+        data-pointer-field
       >
         <div>
           {eyebrow ? <p className="marketing-eyebrow">{eyebrow}</p> : null}
@@ -346,6 +362,7 @@ export function CtaBand({
           <Link
             className="marketing-button marketing-button--on-dark"
             data-analytics-event="primary_cta"
+            data-magnetic
             href={primary.href}
           >
             {primary.label}

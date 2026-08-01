@@ -673,14 +673,34 @@ test("homepage navigation stays sticky without covering the hero on desktop or m
   await page.goto(origin);
   const mobileHeader = page.locator(".marketing-header");
   const mobileHero = page.locator(".marketing-home-hero__frame");
+  const mobileHeroMedia = page.locator(".marketing-home-hero__media");
+  const mobileHeroContent = page.locator(".marketing-home-hero__content");
   const mobileHeaderBefore = await mobileHeader.boundingBox();
   const mobileHeroBefore = await mobileHero.boundingBox();
+  const mobileHeroMediaBefore = await mobileHeroMedia.boundingBox();
+  const mobileHeroContentBefore = await mobileHeroContent.boundingBox();
   expect(mobileHeaderBefore).not.toBeNull();
   expect(mobileHeroBefore).not.toBeNull();
+  expect(mobileHeroMediaBefore).not.toBeNull();
+  expect(mobileHeroContentBefore).not.toBeNull();
   expect(
     (mobileHeaderBefore?.y ?? 0) + (mobileHeaderBefore?.height ?? 0),
     "390px header overlaps the intentionally scrollable mobile hero",
   ).toBeLessThanOrEqual(mobileHeroBefore?.y ?? 0);
+  expect(
+    mobileHeroContentBefore?.y ?? 0,
+    "390px content should follow the image instead of being washed out over it",
+  ).toBeGreaterThanOrEqual(
+    (mobileHeroMediaBefore?.y ?? 0) + (mobileHeroMediaBefore?.height ?? 0) - 56,
+  );
+  expect(
+    await page
+      .locator(".marketing-home-hero__content h1")
+      .evaluate((element) =>
+        Number.parseFloat(getComputedStyle(element).fontSize),
+      ),
+    "390px hero heading remains readable",
+  ).toBeGreaterThanOrEqual(38);
   await expect(
     mobileHeader.getByRole("button", { name: "Open navigation" }),
   ).toBeVisible();
@@ -741,12 +761,44 @@ test("normal motion activates only visible ambient scenes and reveals finite sur
   await page.goto(origin);
 
   const hero = page.locator(".marketing-home-hero");
+  const heroFrame = page.locator(".marketing-home-hero__frame");
+  const heroMedia = page.locator(".marketing-home-hero__media");
   const workspace = page.locator(".marketing-product-console");
   await expect(hero).toHaveAttribute("data-motion-active", "true");
+  await expect(heroFrame).not.toHaveAttribute("data-spatial-stage");
+  await expect(heroFrame).not.toHaveAttribute("data-pointer-field");
+  await expect(heroMedia).not.toHaveAttribute("data-spatial-scroll");
+
+  const heroTransformBefore = await heroMedia.evaluate(
+    (element) => getComputedStyle(element).transform,
+  );
+  await page.evaluate(() => window.scrollTo(0, 420));
+  await expect
+    .poll(() => page.evaluate(() => window.scrollY))
+    .toBeGreaterThan(0);
+  await expect
+    .poll(() =>
+      heroMedia.evaluate((element) => getComputedStyle(element).transform),
+    )
+    .toBe(heroTransformBefore);
+  expect(
+    await page.evaluate(
+      () => getComputedStyle(document.documentElement).scrollSnapType,
+    ),
+  ).toBe("none");
 
   await workspace.scrollIntoViewIfNeeded();
   await expect(workspace).toHaveAttribute("data-motion-visible", "true");
   await expect(workspace).toHaveAttribute("data-motion-active", "true");
+  await expect(workspace).toHaveAttribute(
+    "data-spatial-scroll",
+    "product-console",
+  );
+  await expect
+    .poll(() =>
+      workspace.evaluate((element) => getComputedStyle(element).animationName),
+    )
+    .toContain("marketing-spatial-console-enter");
   await expect(hero).toHaveAttribute("data-motion-active", "false");
 
   const featureCard = page.locator(".marketing-feature-card").first();
@@ -762,6 +814,37 @@ test("normal motion activates only visible ambient scenes and reveals finite sur
       featureCard.evaluate((element) => getComputedStyle(element).transform),
     )
     .not.toBe("none");
+
+  await page.goto(`${origin}/product`);
+  const routeHeroMedia = page.locator('[data-spatial-scroll="route-hero"]');
+  await expect
+    .poll(() =>
+      routeHeroMedia.evaluate(
+        (element) => getComputedStyle(element).animationName,
+      ),
+    )
+    .toContain("marketing-spatial-route-enter");
+  const authorityStep = page
+    .locator(".marketing-authority-narrative__step")
+    .first();
+  await authorityStep.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      authorityStep.evaluate(
+        (element) => getComputedStyle(element).animationName,
+      ),
+    )
+    .toBe("marketing-authority-step-focus");
+  const authorityCard = authorityStep.locator(
+    '[data-spatial-scroll="authority-card"]',
+  );
+  await expect
+    .poll(() =>
+      authorityCard.evaluate(
+        (element) => getComputedStyle(element).animationName,
+      ),
+    )
+    .toContain("marketing-spatial-authority-enter");
 });
 
 test("motion preferences preserve static content and compact navigation remains reachable", async ({
@@ -794,6 +877,37 @@ test("motion preferences preserve static content and compact navigation remains 
       (voicePreview?.y ?? 0) + (voicePreview?.height ?? 0),
       `${viewport.width}px voice preview and hero note overlap`,
     ).toBeLessThanOrEqual(heroNote?.y ?? 0);
+
+    const signalViewport = page.locator(".marketing-signal-rail__viewport");
+    await signalViewport.scrollIntoViewIfNeeded();
+    const signalLayout = await signalViewport.evaluate((viewportElement) => {
+      const viewportRect = viewportElement.getBoundingClientRect();
+      const items = Array.from(
+        viewportElement.querySelectorAll(
+          ".marketing-signal-rail__sequence:first-child .marketing-signal-rail__item",
+        ),
+      ).map((item) => {
+        const rect = item.getBoundingClientRect();
+        return { left: rect.left, right: rect.right };
+      });
+
+      return {
+        items,
+        left: viewportRect.left,
+        right: viewportRect.right,
+      };
+    });
+    expect(signalLayout.items).toHaveLength(5);
+    for (const [index, item] of signalLayout.items.entries()) {
+      expect(
+        item.left,
+        `${viewport.width}px signal ${index} starts inside its viewport`,
+      ).toBeGreaterThanOrEqual(signalLayout.left - 1);
+      expect(
+        item.right,
+        `${viewport.width}px signal ${index} ends inside its viewport`,
+      ).toBeLessThanOrEqual(signalLayout.right + 1);
+    }
   }
 
   const tableScrollHint = page.getByText(
@@ -807,6 +921,9 @@ test("motion preferences preserve static content and compact navigation remains 
   const motionState = await page.evaluate(() => {
     const chat = document.querySelector(".marketing-hero-chat");
     const motionSurface = document.querySelector<HTMLElement>("[data-motion]");
+    const spatialSurface = document.querySelector<HTMLElement>(
+      "[data-spatial-scroll]",
+    );
     return {
       animationName: chat ? getComputedStyle(chat).animationName : null,
       motionScale: motionSurface ? getComputedStyle(motionSurface).scale : null,
@@ -814,12 +931,20 @@ test("motion preferences preserve static content and compact navigation remains 
         ? getComputedStyle(motionSurface).translate
         : null,
       scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+      spatialAnimationName: spatialSurface
+        ? getComputedStyle(spatialSurface).animationName
+        : null,
+      spatialTransform: spatialSurface
+        ? getComputedStyle(spatialSurface).transform
+        : null,
     };
   });
   expect(motionState.animationName).toBe("none");
   expect(motionState.scrollBehavior).toBe("auto");
   expect(["none", "1"]).toContain(motionState.motionScale);
   expect(["none", "0px"]).toContain(motionState.motionTranslate);
+  expect(motionState.spatialAnimationName).toBe("none");
+  expect(motionState.spatialTransform).toBe("none");
 
   await page.getByRole("button", { name: "Open navigation" }).click();
   const mobileMenu = page.locator(".marketing-mobile-menu");

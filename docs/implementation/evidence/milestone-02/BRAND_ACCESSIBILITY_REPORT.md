@@ -1,6 +1,6 @@
 # Milestone 2 brand and accessibility report
 
-**Evidence date:** 29 July 2026
+**Evidence date:** 1 August 2026
 **Overall state:** automated implementation-candidate checks pass;
 responsible-human brand and assistive-technology acceptance remains pending.
 
@@ -58,7 +58,7 @@ responsible-human brand and assistive-technology acceptance remains pending.
 | Reduced-motion representative paths | PASS |
 | Keyboard mobile navigation and demo controls | PASS |
 | Sticky navigation geometry at desktop and mobile | PASS |
-| Marketing component tests | PASS on current tree - 18 files / 114 tests |
+| Marketing component tests | PASS on current tree - 21 files / 128 tests |
 | Focused public marketing browser journeys | PASS on current tree - 38/38 Playwright checks |
 | Page-specific editorial desktop/mobile captures | PASS - 10/10 DPR-2 captures returned HTTP 200; no serious/critical Axe finding, console error, or horizontal overflow |
 
@@ -104,6 +104,29 @@ frame. Browser geometry checks cover the workspace, tiles, steps,
 conversation, documents, and support layouts at 414 and 320 CSS pixels and
 verify that scene content remains above its synthetic-data caption and
 disclosure.
+
+The premium layer keeps every H1 as one accessible heading and expresses
+workflow storytelling through ordered lists, articles, headings, and
+supporting asides. Kinetic word wrappers are presentational; raw heading text
+and accessible names remain complete. The signal rail has a single descriptive
+accessible equivalent, and its repeated visual sequence is hidden from
+assistive technology.
+
+Pointer-responsive depth changes only decorative or media layers and never
+moves the target, text, or hit area. Magnetic feedback is limited to primary
+calls to action and is unavailable in `lite` and `reduced` profiles. Reduced
+motion, slow update, coarse or no-hover input, Save-Data, hidden documents,
+unsupported scroll timelines, and narrow 390/320 layouts all retain complete
+static content. The static signal rail wraps without clipping at 390 and 320
+CSS pixels.
+
+Progressive spatial scrolling follows the same boundary. Perspective and
+shallow Z-axis transforms apply only to visual media and authority cards on
+desktop `full` profiles. Rotation is capped at four degrees; the settled state
+is flat. Native scrolling, reading order, sticky navigation, focus targets,
+links, forms, and reduced-motion content remain unchanged. Component tests
+verify the ordered-list and heading semantics, while the browser matrix verifies
+normal scroll progression, static reduced motion, and no horizontal overflow.
 
 ## Human/device checks still required
 
