@@ -90,23 +90,28 @@ glass                rgba(255,255,255,.72)
 ### Warm Horizon Sunset
 
 ```text
-page                 #FFF7F1
-page-secondary       #F9EFE8
-surface              #FFFDFC
-surface-raised       #FFF4EC
-text-primary         #182039
-text-secondary       #655F68
-text-muted           #847A7B
-border               #EADBD2
-border-strong        #DBC7BB
-primary              #164AEF
-primary-hover        #0A3DCC
-warm-accent          #FF9B66
-surface-peach        #FFE3D2
+page                 #FFF0E6
+page-secondary       #F8DED1
+surface              #FFFAF6
+surface-raised       #FFE8DC
+text-primary         #21182C
+text-secondary       #66505C
+text-muted           #7D626D
+border               #E7BEAB
+border-strong        #D5A28A
+primary              #3246D3
+primary-hover        #2435B7
+warm-accent          #E56A3A
+surface-peach        #FFDCC9
 surface-blue         #E8EEFF
 surface-aqua         #E5FBF8
-glass                rgba(255,248,243,.76)
+glass                rgba(255,250,246,.78)
 ```
+
+Sunset must read as a distinct warm evening environment at first glance, not
+as Cloud Light with a minor tint. Preserve the warm page field and coral
+ambient light while retaining accessible blue-violet actions and readable
+text contrast.
 
 ### Midnight Stay Dark
 

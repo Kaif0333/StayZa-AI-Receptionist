@@ -161,7 +161,7 @@ export function PublicHeader() {
             >
               Sign in
             </Link>
-            <Link className="marketing-header__cta" href="/demo">
+            <Link className="marketing-header__cta" data-magnetic href="/demo">
               Explore demo
               <ArrowUpRight aria-hidden="true" size={16} strokeWidth={2.2} />
             </Link>

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { SyntheticCallDemo } from "./synthetic-call-demo";
 
@@ -27,6 +27,40 @@ describe("SyntheticCallDemo", () => {
     expect(
       screen.getByText(/I will check the sample property system/i),
     ).toBeVisible();
+  });
+
+  it("keeps playback running when Enter starts the demo", async () => {
+    const originalMatchMedia = window.matchMedia;
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn(
+        (query: string) =>
+          ({
+            matches: false,
+            media: query,
+            onchange: null,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+            addListener: vi.fn(),
+            removeListener: vi.fn(),
+            dispatchEvent: vi.fn(() => true),
+          }) as unknown as MediaQueryList,
+      ),
+    );
+    const user = userEvent.setup();
+    try {
+      render(<SyntheticCallDemo />);
+
+      const startButton = screen.getByRole("button", { name: "Start demo" });
+      startButton.focus();
+      await user.keyboard("{Enter}");
+
+      expect(screen.getByText("Step 1 of 8")).toBeVisible();
+      expect(screen.getByRole("button", { name: "Pause" })).toBeVisible();
+      expect(screen.queryByRole("button", { name: "Resume" })).toBeNull();
+    } finally {
+      vi.stubGlobal("matchMedia", originalMatchMedia);
+    }
   });
 
   it("can restart without preserving a completed state", async () => {

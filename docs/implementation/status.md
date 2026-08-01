@@ -24,9 +24,11 @@ Repository recovery PR `#17` merged into `main` on 29 July 2026 at merge commit
 `5875d3c1925a1291e1f024f9b96e9b2f513afa8a` remains in the ancestry, preserving
 the validated Milestone 1 and recovery evidence.
 
-The public-marketing candidate remains on
-`codex/milestone-02-public-marketing`; PR `#18` now targets the recovered
-`main`. It replaces the placeholder with 25 candidate public routes, including
+Public-marketing PR `#18` merged into `main` at
+`b2931df2ef313299da7b59f9ad243fc93c39afc2`. The premium interaction
+follow-up is isolated on `codex/premium-marketing-motion-polish` pending its
+own reviewed commit and hosted checks. The merged baseline replaces the
+placeholder with 25 candidate public routes, including
 the factual `/company` page accepted under `CR-0002`, seven
 property contexts, three
 semantic themes, a deterministic synthetic demo, truthful pricing hypotheses,
@@ -34,21 +36,21 @@ explicit authority boundaries, SEO/system routes, self-hosted variable
 typography, a default-disabled encrypted business-lead boundary, and
 default-disabled aggregate first-party analytics.
 
-The 29 July current-tree verification passes root lint and strict typecheck,
-the frontend workspace portion of `pnpm test`, 18 marketing test files with
-114/114 tests, the selected Python suite with 362 passed and 53 deselected, and
-38/38 focused public-marketing Playwright checks. A direct marketing production
-build exits cleanly with 36/36 route/page entries. The root Turbo build printed
-14/14 successful workspace tasks and the marketing 36/36 generation result,
-then remained alive and was terminated; that root command is diagnostic
-evidence, not a clean-exit result. The complete current-tree browser matrix is
+The 1 August premium-candidate verification passes root lint and strict
+typecheck, the frontend workspace portion of `pnpm test`, 21 marketing test
+files with 128/128 tests, the selected Python suite with 363 passed and 53
+deselected, and 38/38 focused public-marketing Playwright checks. A direct
+marketing production
+build exits cleanly with 36/36 route/page entries. The premium candidate root
+Turbo build also exits cleanly after 14/14 successful workspace tasks and the
+marketing 36/36 generation result. The complete current-tree browser matrix is
 55 passed and 2 intentionally skipped because live public conversion is
 disabled, and the current-tree pinned-toolchain integration suite is 53/53.
 Evidence is recorded under
 `docs/implementation/evidence/milestone-02/`. Milestone 2 remains **NOT
-ACCEPTED**. `CR-0003` records the project owner's one-time authorization to
-integrate the exact technically verified candidate through PR `#18` after fresh
-green checks. That merge authorization does not bypass Milestone 2-specific
+ACCEPTED**. `CR-0003` records the project owner's one-time authorization used
+to integrate the technically verified baseline through PR `#18`. That merge
+authorization does not bypass Milestone 2-specific
 responsible-human, commercial, external, or product-release gates.
 `CR-0002` is `Accepted`, not `Implemented`; its current `/company` factual
 scope is active and must evolve with verified company and product facts.
@@ -79,6 +81,27 @@ public browser suite passes 38/38 current-tree Playwright checks. The complete
 current-tree browser matrix passes 55 tests with 2 live-conversion checks
 intentionally skipped. This remains candidate evidence, not Milestone 2
 acceptance or product-release authorization.
+
+The premium interaction follow-up adds semantic kinetic headings, a
+code-native operating-signal rail, sticky authority storytelling on Home,
+Product, and How It Works, shallow pointer-responsive decorative depth, and
+magnetic feedback limited to primary calls to action. One shared controller
+selects `full`, `lite`, or `reduced` behavior from motion preference, update
+rate, pointer/hover capability, Save-Data, document visibility, and
+intersection state. Native document scrolling, server-rendered reading order,
+focus targets, and claim boundaries remain intact. Scroll-jacking, custom
+cursor replacement, spatial audio, WebGPU/Three.js, and competing
+smooth-scroll runtimes remain intentionally excluded.
+
+The 1 August spatial enhancement adds native CSS perspective and shallow
+scroll-scrubbed Z-depth to selected route, editorial, synthetic-dashboard, and
+authority-card visual planes. The homepage hero is deliberately excluded: it
+remains edge-to-edge and two-dimensional without pointer tilt, scroll scaling,
+or receding media. The enhancement adds no runtime dependency or JavaScript
+scroll loop, caps downstream rotation at four degrees, and is disabled for
+widths at or below 62rem plus `lite` and `reduced` motion profiles. Browser
+coverage confirms normal document scrolling, a stable flat hero, no snapping,
+static reduced-motion transforms, and preserved compact-layout overflow bounds.
 
 The recovery live dependency audit originally found three high-severity
 transitive resolutions (`shell-quote 1.8.4`, `fast-uri 3.1.3`, and
@@ -560,10 +583,10 @@ Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted. The project owner's two
 exact statements and tested-tree scope are recorded in the Milestone 1
 acceptance report. This satisfies the Milestone 2 entry dependency without
 accepting Milestone 2 or authorizing hotel-product production use. Recovery PR
-`#17` is merged. Under accepted `CR-0003`, the immediate repository action is to
-push the CR-0002/deployment reconciliation to PR `#18`, require fresh exact-head
-CI and GitGuardian results against `main`, then complete the authorized PR
-merge if every check is green.
+`#17` is merged. Public-marketing PR `#18` is also merged. The immediate
+repository action is to validate and review the premium interaction follow-up
+through its own pull request against `main`; this follow-up does not change the
+Milestone 2 acceptance boundary.
 
 After repository integration, Milestone 2 still requires responsible-human
 brand/accessibility review, verified public contact ownership, legal/privacy

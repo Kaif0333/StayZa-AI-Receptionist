@@ -1,10 +1,11 @@
 # Milestone 2 public experience report
 
-**Evidence date:** 29 July 2026
+**Evidence date:** 1 August 2026
 
-**Documentation update:** 29 July 2026
+**Documentation update:** 1 August 2026
 
-**Candidate branch:** `codex/milestone-02-public-marketing`
+**Merged baseline:** PR `#18` at `b2931df`
+**Premium candidate branch:** `codex/premium-marketing-motion-polish`
 **Overall state:** verified local implementation candidate; Milestone 2 is not
 accepted and no production release is authorized.
 
@@ -28,11 +29,9 @@ eight-step browser demo.
 
 A direct current-tree marketing production build exited successfully and
 generated **36/36 route/page entries**. The 36 count includes account and system
-routes and must not be represented as 36 public marketing pages. The root Turbo
-build separately printed **14/14 successful workspace tasks** and the marketing
-**36/36** generation result, but its process remained alive after reporting
-completion and was terminated. The direct marketing command is the clean-exit
-build evidence; the root command is retained only as a diagnostic.
+routes and must not be represented as 36 public marketing pages. The premium
+candidate root Turbo build also exited successfully after **14/14 workspace
+tasks** and the marketing **36/36** generation result.
 
 ## Company and restored middle-page storytelling
 
@@ -91,6 +90,31 @@ soft or visually blocked.
 - Rendered-route tests reject configured fake-customer, certification,
   accuracy, uptime, autonomy, revenue, booking, and production-readiness claims.
 
+## Premium interaction architecture
+
+- Home and inner-page H1s remain one semantic heading while finite,
+  word-level reveal wrappers provide the visual treatment.
+- Home uses a semantic operating-signal description and an `ol`-based
+  five-stage authority story. Product and How It Works use ordered,
+  route-specific authority narratives while preserving their original
+  authority and safety copy.
+- One delegated controller provides `full`, `lite`, and `reduced` motion
+  profiles. Pointer work is restricted to fine-pointer, hover-capable,
+  non-Save-Data clients; optional ambient motion pauses offscreen and while the
+  document is hidden.
+- Native document scrolling and normal reading order remain the baseline.
+  CSS scroll timelines are progressive enhancement with complete static
+  fallbacks.
+- Selected downstream visual planes now use native CSS perspective and shallow
+  scroll-scrubbed Z-depth. Rotation is capped at four degrees and no text,
+  action, form, focus target, or sticky navigation surface is transformed. The
+  homepage hero is intentionally flat: its image and conversation surfaces do
+  not tilt, scale, or recede on pointer movement or scroll.
+- No GSAP, Three.js, Locomotive, Framer Motion, WebGPU, custom-cursor, or
+  spatial-audio runtime was added.
+- The premium layer introduces no new product, provider, customer, payment,
+  voice-quality, accuracy, uptime, or production-readiness claim.
+
 ## Conversion boundary
 
 The demo and Founding Hotel routes include a secure business-only lead path,
@@ -115,16 +139,16 @@ no visitor identifier, form content, IP address, user agent, referrer, or query.
 |---|---:|
 | Root lint and strict typecheck | PASS on current tree |
 | Frontend workspace suite within `pnpm test` | PASS |
-| Marketing unit/component suite | PASS - 18 files / 114 tests |
-| Selected Python/repository/security tests within `pnpm test` | PASS - 362 passed, 53 deselected |
+| Marketing unit/component suite | PASS - 21 files / 128 tests |
+| Selected Python/repository/security tests within `pnpm test` | PASS - 363 passed, 53 deselected |
 | Live PostgreSQL/Redis integration suite | PASS on current tree under pinned Node 24.18.0 - 53/53 |
 | Full Chromium matrix | PASS on current tree - 55 passed, 2 intentionally skipped because live public conversion is disabled |
 | Enabled lead/analytics browser profile | Previously recorded baseline - 2/2 |
 | Public route HTTP/claim/layout/Axe matrix | PASS on current tree - 25/25 routes |
 | Focused public marketing browser suite | PASS on current tree - 38/38 Playwright checks |
-| Sticky/motion/mobile browser regression suite | PASS - desktop and 390px sticky geometry, initial no-shift geometry, breakpoint focus recovery, 320 x 568 menu, normal/offscreen motion, preserved hover transitions, reduced motion, 414/390/320 hero collision checks, and six representative compact route-scene layouts |
+| Sticky/motion/mobile browser regression suite | PASS - desktop and 390px sticky geometry, flat-hero transform invariance, downstream native spatial-scroll progression without snapping, initial no-shift geometry, breakpoint focus recovery, 320 x 568 menu, normal/offscreen motion, preserved hover transitions, reduced/static spatial fallback, media-first 414/390/320 hero collision checks, and six representative compact route-scene layouts |
 | Direct marketing production build | PASS on current tree - clean exit; 36/36 route/page entries |
-| Root Turbo production-build command | Printed 14/14 successful tasks and marketing 36/36, then lingered and was terminated; not a clean-exit result |
+| Root Turbo production-build command | PASS on the premium candidate - clean exit; 14/14 successful workspace tasks and marketing 36/36 |
 | Migration lifecycle | PASS - 2/2 |
 | OpenAPI/client drift | PASS — SHA-256 `b28de9616d24a2947f3159223c891079d66725dd36e410f133a9c60e7876fdf0` |
 | Page-specific editorial capture matrix | PASS - Product, Solutions, Pricing, Resources, and Company at desktop and mobile DPR-2; 10/10 returned HTTP 200 with no serious/critical Axe finding, console error, or horizontal overflow |
@@ -160,6 +184,12 @@ system. Its six compact scene layouts are geometry-tested at 414 and 320 CSS
 pixels, while the homepage conversation stack is separately checked at 414,
 390, and 320. No new product, provider, customer, certification, accuracy,
 uptime, or production claim was introduced.
+
+The refreshed premium follow-up adds durable desktop captures for Home, Product, and How
+It Works, dedicated Home/Product/How It Works authority-story captures, and
+390/320 homepage captures under `screenshots/premium-*.png`. These are
+synthetic local implementation evidence; they are not field-performance,
+customer, deployment, or responsible-human acceptance evidence.
 
 The evidence directory also retains baseline, mobile contact, deterministic
 demo, and representative page-system captures. `design-qa.md` records the local

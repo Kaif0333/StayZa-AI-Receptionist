@@ -1,12 +1,18 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  BadgeCheck,
   Bot,
   DatabaseZap,
   Handshake,
+  LayoutDashboard,
+  ListChecks,
+  MessageCircleMore,
+  PhoneIncoming,
   ShieldCheck,
 } from "lucide-react";
 
+import { AuthorityNarrative } from "../../components/public-site/authority-narrative";
 import {
   CtaBand,
   Disclosure,
@@ -24,6 +30,22 @@ export const metadata = createPublicMetadata({
     "Follow StayZa's intended hotel enquiry-to-booking workflow and see which system or person holds authority at every step.",
   path: "/how-it-works",
 });
+
+const workflowIcons = [
+  PhoneIncoming,
+  ListChecks,
+  DatabaseZap,
+  Bot,
+  MessageCircleMore,
+  BadgeCheck,
+  LayoutDashboard,
+] as const;
+
+const workflowNarrativeSteps = workflowSteps.map((step, index) => ({
+  ...step,
+  Icon: workflowIcons[index] ?? ShieldCheck,
+  boundary: step.safetyNote,
+}));
 
 export default function HowItWorksPage() {
   return (
@@ -43,27 +65,21 @@ export default function HowItWorksPage() {
         eyebrow="Enquiry to safe follow-through"
         title="A visible authority boundary at every step"
       >
-        <section className="marketing-section">
+        <section
+          aria-labelledby="workflow-story-title"
+          className="marketing-section"
+        >
           <div className="marketing-container">
             <SectionHeading
               description="Each step below names both the active authority and the safety condition that must remain true."
               eyebrow="Seven-step product story"
+              id="workflow-story-title"
               title="From first question to hotel workspace"
             />
-            <ol className="marketing-workflow">
-              {workflowSteps.map((step) => (
-                <li key={step.id}>
-                  <span className="marketing-workflow__number">
-                    {step.step}
-                  </span>
-                  <div>
-                    <span className="marketing-pill">{step.authority}</span>
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <AuthorityNarrative
+              id="workflow-authority"
+              items={workflowNarrativeSteps}
+            />
           </div>
         </section>
 
