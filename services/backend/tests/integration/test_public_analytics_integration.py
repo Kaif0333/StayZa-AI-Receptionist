@@ -9,7 +9,7 @@ import httpx
 import pytest
 from pydantic import SecretStr
 from sqlalchemy import text
-from stayza.config import Settings, get_settings
+from stayza.config import Settings, get_migration_settings, get_settings
 from stayza.infrastructure.database import create_database_engine
 from stayza.main import create_app
 
@@ -37,7 +37,7 @@ def enabled_settings(
 
 
 async def clear_metrics() -> None:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.begin() as connection:
             await connection.execute(text("DELETE FROM public.public_marketing_metrics"))
@@ -69,7 +69,7 @@ async def test_public_analytics_stores_only_bounded_aggregates_and_purges_retent
 ) -> None:
     del tmp_path
     await clear_metrics()
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.begin() as connection:
             await connection.execute(
@@ -107,7 +107,7 @@ async def test_public_analytics_stores_only_bounded_aggregates_and_purges_retent
         )
 
     assert first.status_code == second.status_code == another.status_code == 202
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             rows = (

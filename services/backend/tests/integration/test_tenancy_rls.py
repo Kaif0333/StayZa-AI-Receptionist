@@ -5,7 +5,7 @@ import uuid
 import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
-from stayza.config import get_settings
+from stayza.config import get_migration_settings, get_settings
 from stayza.infrastructure.database import create_database_engine
 from stayza.infrastructure.tenant_context import TenantContext, apply_tenant_context
 
@@ -24,19 +24,21 @@ TENANT_TABLES = (
 @pytest.mark.integration
 @pytest.mark.asyncio
 async def test_runtime_role_cannot_bypass_forced_rls() -> None:
-    settings = get_settings()
-    owner_engine = create_database_engine(settings.migration_database_url)
+    owner_engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with owner_engine.connect() as connection:
             role = (
                 await connection.execute(
                     text(
-                        "SELECT rolsuper, rolcreatedb, rolcreaterole, rolinherit, rolbypassrls "
+                        "SELECT rolsuper, rolcreatedb, rolcreaterole, rolinherit, "
+                        "rolreplication, rolbypassrls, "
+                        "NOT EXISTS (SELECT 1 FROM pg_auth_members "
+                        "WHERE member = pg_roles.oid) "
                         "FROM pg_roles WHERE rolname = 'stayza_app'"
                     )
                 )
             ).one()
-            assert tuple(role) == (False, False, False, False, False)
+            assert tuple(role) == (False, False, False, False, False, False, True)
 
             policies = (
                 await connection.execute(
@@ -87,7 +89,7 @@ async def test_runtime_role_has_only_approved_global_privileges() -> None:
 @pytest.mark.asyncio
 async def test_runtime_role_isolates_organizations_and_properties() -> None:
     settings = get_settings()
-    owner_engine = create_database_engine(settings.migration_database_url)
+    owner_engine = create_database_engine(get_migration_settings().migration_database_url)
     app_engine = create_database_engine(settings.database_url)
     user_id = uuid.uuid4()
     organization_a = uuid.uuid4()
@@ -216,7 +218,7 @@ async def test_runtime_role_isolates_organizations_and_properties() -> None:
 @pytest.mark.asyncio
 async def test_audit_events_are_function_appended_and_immutable_to_runtime() -> None:
     settings = get_settings()
-    owner_engine = create_database_engine(settings.migration_database_url)
+    owner_engine = create_database_engine(get_migration_settings().migration_database_url)
     app_engine = create_database_engine(settings.database_url)
     user_id = uuid.uuid4()
     organization_id = uuid.uuid4()

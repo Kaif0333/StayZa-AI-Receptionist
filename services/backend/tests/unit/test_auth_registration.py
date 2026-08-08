@@ -185,6 +185,11 @@ def test_public_registration_schema_accepts_one_identifier(
 def test_production_app_fails_closed_without_an_approved_notifier() -> None:
     settings = Settings(
         app_env="production",
+        public_marketing_url="https://stayza.example.com",
+        public_hotel_url="https://app.stayza.example.com",
+        public_admin_url="https://admin.stayza.example.com",
+        public_api_url="https://api.stayza.example.com",
+        browser_cookie_site_domain="stayza.example.com",
         csrf_signing_key="production-test-key-with-at-least-32-bytes",
         password_pepper=SecretStr("production-password-pepper-with-at-least-32-bytes"),
         verification_token_pepper=SecretStr("production-token-pepper-with-at-least-32-bytes"),
@@ -197,7 +202,22 @@ def test_production_app_fails_closed_without_an_approved_notifier() -> None:
         jwt_active_key_id="production-test-key",
         jwt_private_key_path=Path("/production/secrets/jwt-private.pem"),
         jwt_public_keys={"production-test-key": Path("/production/secrets/jwt-public.pem")},
-        cors_allowed_origins=("https://app.stayza.example",),
+        cors_allowed_origins=(
+            "https://stayza.example.com",
+            "https://app.stayza.example.com",
+            "https://admin.stayza.example.com",
+        ),
+        database_provider="supabase",
+        database_runtime_connection_mode="session_pooler",
+        database_tls_ca_path=Path("/production/secrets/stayza-postgres-ca.crt"),
+        database_project_reference="projectref",
+        database_url=(
+            "postgresql+asyncpg://stayza_app.projectref:runtime-test-secret@"
+            "aws-0-ap-south-1.pooler.supabase.com:5432/postgres"
+        ),
+        redis_url=(
+            "rediss://default:production-test-redis-password@cache.stayza.example.com:6379/0"
+        ),
     )
 
     with pytest.raises(ValueError, match="approved auth notifier"):

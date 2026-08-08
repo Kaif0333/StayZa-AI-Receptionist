@@ -33,7 +33,7 @@ class MilestoneOneContractTest(unittest.TestCase):
 
     def test_authentication_dependencies_are_exact_and_locked(self) -> None:
         expected_direct_dependencies = {
-            "cryptography==49.0.0": ("cryptography", "49.0.0"),
+            "cryptography==50.0.0": ("cryptography", "50.0.0"),
             "email-validator==2.3.0": ("email-validator", "2.3.0"),
             "pwdlib[argon2]==0.3.0": ("pwdlib", "0.3.0"),
             "PyJWT[crypto]==2.13.0": ("pyjwt", "2.13.0"),
@@ -58,7 +58,7 @@ class MilestoneOneContractTest(unittest.TestCase):
         ).read_text(encoding="utf-8")
 
         for dependency in (
-            "cryptography 49.0.0",
+            "cryptography 50.0.0",
             "email-validator 2.3.0",
             "pwdlib 0.3.0",
             "PyJWT 2.13.0",
@@ -80,8 +80,10 @@ class MilestoneOneContractTest(unittest.TestCase):
 
         self.assertIn("MIGRATION_DATABASE_URL=postgresql+asyncpg://stayza_local:", environment)
         self.assertIn("DATABASE_URL=postgresql+asyncpg://stayza_app:", environment)
-        self.assertIn("migration_database_url: str", configuration)
-        self.assertIn("get_settings().migration_database_url", alembic_environment)
+        self.assertIn("class MigrationSettings(BaseSettings):", configuration)
+        self.assertIn("def get_migration_settings() -> MigrationSettings:", configuration)
+        self.assertIn("get_migration_settings().migration_database_url", alembic_environment)
+        self.assertNotIn("get_settings", alembic_environment)
         self.assertTrue(bootstrap_role.is_file())
         role_sql = bootstrap_role.read_text(encoding="utf-8")
         for contract in (
@@ -89,10 +91,12 @@ class MilestoneOneContractTest(unittest.TestCase):
             "NOCREATEDB",
             "NOCREATEROLE",
             "NOINHERIT",
+            "NOREPLICATION",
             "NOBYPASSRLS",
         ):
             with self.subTest(contract=contract):
                 self.assertIn(contract, role_sql)
+        self.assertIn("REVOKE TEMPORARY ON DATABASE", role_sql)
         self.assertIn("bootstrapDatabaseRole", platform)
 
     def test_auth_tenancy_migration_forces_rls_on_every_tenant_table(self) -> None:

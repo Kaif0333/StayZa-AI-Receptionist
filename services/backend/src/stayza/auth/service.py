@@ -34,6 +34,7 @@ from stayza.auth.notifier import (
     NotificationDeliveryError,
     PasswordResetDelivery,
     VerificationDelivery,
+    supports_delivery,
 )
 from stayza.auth.passwords import PasswordManager, PasswordPolicyError, validate_password
 from stayza.auth.rate_limit import (
@@ -165,6 +166,32 @@ class AuthService:
     ) -> RegistrationAccepted:
         email = self._canonical_email(request.email)
         phone = self._canonical_phone(request.phone)
+        requested_identifier_kind: IdentifierKind | None = None
+        if email is not None:
+            requested_identifier_kind = "email"
+        elif phone is not None:
+            requested_identifier_kind = "phone"
+        if requested_identifier_kind is not None and not supports_delivery(
+            self._notifier,
+            purpose="verification",
+            identifier_kind=requested_identifier_kind,
+        ):
+            field = "body.phone" if requested_identifier_kind == "phone" else "body.email"
+            message = (
+                "Phone account verification is not available. Use an email address."
+                if requested_identifier_kind == "phone"
+                else "Email account verification is not available."
+            )
+            raise APIError(
+                VALIDATION_ERROR,
+                field_errors=[
+                    FieldError(
+                        code="UNSUPPORTED_VERIFICATION_CHANNEL",
+                        field=field,
+                        message=message,
+                    )
+                ],
+            )
         await self._enforce_rate_limit(
             "register",
             email or phone or "missing-identifier",
@@ -314,6 +341,9 @@ class AuthService:
         async with self._session.begin():
             if canonical is not None:
                 user = await self._repository.user_by_identifier(canonical)
+                if user is not None:
+                    await self._repository.lock_user_session_mutations(user.id)
+                    user = await self._repository.user_by_id(user.id, for_update=True)
             candidate_hash = user.password_hash if user is not None else self._dummy_password_hash
             valid, upgraded_hash = await asyncio.to_thread(
                 self._password_manager.verify_and_update,
@@ -473,6 +503,7 @@ class AuthService:
         now = datetime.now(UTC)
         revoked = False
         async with self._session.begin():
+            await self._repository.lock_user_session_mutations(principal.user.id)
             method = await self._repository.mfa_method(principal.user.id, for_update=True)
             if method is not None and method.disabled_at is None:
                 can_revoke = method.confirmed_at is None
@@ -524,6 +555,7 @@ class AuthService:
         now = datetime.now(UTC)
         try:
             async with self._session.begin():
+                await self._repository.lock_user_session_mutations(challenge.user_id)
                 user = await self._repository.user_by_id(challenge.user_id, for_update=True)
                 method = await self._repository.mfa_method(challenge.user_id, for_update=True)
                 internal = await self._repository.is_internal_identity(challenge.user_id)
@@ -560,7 +592,13 @@ class AuthService:
         await self._clear_auth_failures("mfa-verify", rate_identifier)
         return authenticated
 
-    async def refresh(self, raw_refresh_token: str, client: ClientContext) -> AuthenticatedSession:
+    async def refresh(
+        self,
+        raw_refresh_token: str,
+        *,
+        expected_audience: Audience,
+        client: ClientContext,
+    ) -> AuthenticatedSession:
         rate_identifier = raw_refresh_token or "missing-refresh-token"
         await self._enforce_rate_limit("refresh", rate_identifier, client.ip_address)
         session_id = refresh_token_session_id(raw_refresh_token)
@@ -575,7 +613,15 @@ class AuthService:
         now = datetime.now(UTC)
         error: ErrorSpec | None = None
         authenticated: AuthenticatedSession | None = None
+        audience_mismatch = False
         async with self._session.begin():
+            session_user_id = (
+                await self._repository.session_user_id(session_id)
+                if session_id is not None
+                else None
+            )
+            if session_user_id is not None:
+                await self._repository.lock_user_session_mutations(session_user_id)
             current = (
                 await self._repository.session_by_id(session_id, for_update=True)
                 if session_id is not None
@@ -588,6 +634,10 @@ class AuthService:
                 error = AUTH_SESSION_EXPIRED
             elif current.status != "active":
                 if current.revoked_reason == "rotated":
+                    # A valid rotated token is a replay regardless of the
+                    # caller-supplied audience. Treating a wrong audience as a
+                    # harmless mismatch would let an attacker bypass family
+                    # compromise detection simply by changing the JSON body.
                     await self._repository.revoke_family(
                         current.family_id,
                         now=now,
@@ -610,6 +660,26 @@ class AuthService:
                     error = AUTH_REFRESH_REUSE_DETECTED
                 else:
                     error = AUTH_SESSION_REVOKED
+            elif current.audience != expected_audience:
+                audience_mismatch = True
+                await self._append_session_audit(
+                    user_id=current.user_id,
+                    audience=cast(Audience, current.audience),
+                    action="auth.refresh.audience_mismatch",
+                    outcome="failure",
+                    reason_code="refresh_audience_mismatch",
+                    session_id=current.id,
+                    client=client,
+                    severity="medium",
+                )
+                logger.warning(
+                    "Refresh audience mismatch session_fingerprint=%s "
+                    "session_audience=%s requested_audience=%s",
+                    self._client_fingerprint("session-log", str(current.id)),
+                    current.audience,
+                    expected_audience,
+                )
+                error = AUTH_SESSION_EXPIRED
             elif current.idle_expires_at <= now or current.absolute_expires_at <= now:
                 await self._repository.revoke_session(
                     current,
@@ -647,7 +717,7 @@ class AuthService:
                     )
                     authenticated = await self._create_session(
                         user=user,
-                        audience=cast(Audience, current.audience),
+                        audience=current.audience,
                         client=client,
                         now=now,
                         audit_action="auth.refresh.rotated",
@@ -656,6 +726,10 @@ class AuthService:
                         absolute_expires_at=current.absolute_expires_at,
                         mfa_level=cast(Literal["none", "totp", "recovery"], current.mfa_level),
                     )
+        if audience_mismatch:
+            # The request-window limiter already counts every refresh attempt;
+            # mismatch failures additionally enter bounded exponential backoff.
+            await self._record_auth_failure("refresh", rate_identifier)
         if error is not None:
             raise APIError(error)
         if authenticated is None:
@@ -722,6 +796,8 @@ class AuthService:
     async def logout(
         self,
         raw_refresh_token: str | None,
+        *,
+        expected_audience: Audience,
         client: ClientContext,
     ) -> None:
         if raw_refresh_token is None:
@@ -734,20 +810,25 @@ class AuthService:
             self._settings.session_token_pepper.get_secret_value(),
         )
         async with self._session.begin():
+            session_user_id = await self._repository.session_user_id(session_id)
+            if session_user_id is not None:
+                await self._repository.lock_user_session_mutations(session_user_id)
             session = await self._repository.session_by_id(session_id, for_update=True)
             if (
                 session is not None
-                and session.status == "active"
+                and (session.status == "active" or session.revoked_reason == "rotated")
+                and session.audience == expected_audience
                 and hmac.compare_digest(bytes(session.refresh_token_hash), expected_hash)
             ):
-                await self._repository.revoke_session(
-                    session,
+                await self._repository.revoke_family(
+                    session.family_id,
                     now=datetime.now(UTC),
                     reason="logout",
+                    status="revoked",
                 )
                 await self._append_session_audit(
                     user_id=session.user_id,
-                    audience=cast(Audience, session.audience),
+                    audience=expected_audience,
                     action="auth.logout.succeeded",
                     outcome="success",
                     reason_code=None,
@@ -775,14 +856,18 @@ class AuthService:
     ) -> bool:
         revoked_current = False
         async with self._session.begin():
+            session_user_id = await self._repository.session_user_id(session_id)
+            if session_user_id is not None:
+                await self._repository.lock_user_session_mutations(session_user_id)
             session = await self._repository.session_by_id(session_id, for_update=True)
             if session is None or session.user_id != principal.user.id:
                 raise APIError(RESOURCE_NOT_FOUND)
-            if session.status == "active":
-                await self._repository.revoke_session(
-                    session,
+            if session.status == "active" or session.revoked_reason == "rotated":
+                await self._repository.revoke_family(
+                    session.family_id,
                     now=datetime.now(UTC),
                     reason="user_revoked",
+                    status="revoked",
                 )
                 await self._append_session_audit(
                     user_id=session.user_id,
@@ -793,7 +878,7 @@ class AuthService:
                     session_id=session.id,
                     client=client,
                 )
-            revoked_current = session.id == principal.session.id
+                revoked_current = session.family_id == principal.session.family_id
         return revoked_current
 
     async def forgot_password(
@@ -801,10 +886,20 @@ class AuthService:
         identifier: str,
         client: ClientContext,
     ) -> ForgotPasswordAccepted:
+        if "password_reset" not in self._notifier.supported_delivery_purposes:
+            raise APIError(PROVIDER_UNAVAILABLE)
         canonical = self._login_identifier(identifier)
         rate_identifier = canonical or unicodedata.normalize("NFKC", identifier).casefold().strip()
         rate_identifier = rate_identifier or "invalid-identifier"
         await self._enforce_rate_limit("forgot-password", rate_identifier, client.ip_address)
+        if canonical is not None:
+            requested_kind: IdentifierKind = "email" if "@" in canonical else "phone"
+            if not supports_delivery(
+                self._notifier,
+                purpose="password_reset",
+                identifier_kind=requested_kind,
+            ):
+                raise APIError(PROVIDER_UNAVAILABLE)
         user: User | None = None
         raw_token: str | None = None
         try:
@@ -817,9 +912,10 @@ class AuthService:
                         seconds=self._settings.password_reset_token_ttl_seconds
                     )
                     raw_token = create_password_reset_token(user.id)
+                    delivery_id = uuid.uuid4()
                     await self._repository.create_password_reset_token(
                         NewPasswordResetToken(
-                            token_id=uuid.uuid4(),
+                            token_id=delivery_id,
                             user_id=user.id,
                             token_hash=hash_token(
                                 raw_token,
@@ -833,6 +929,7 @@ class AuthService:
                     identifier_kind, destination = self._preferred_destination(user)
                     await self._notifier.send_password_reset(
                         PasswordResetDelivery(
+                            delivery_id=delivery_id,
                             identifier_kind=identifier_kind,
                             destination=destination,
                             token=raw_token,
@@ -864,6 +961,8 @@ class AuthService:
         now = datetime.now(UTC)
         reset = False
         async with self._session.begin():
+            if user_id is not None:
+                await self._repository.lock_user_session_mutations(user_id)
             token = (
                 await self._repository.password_reset_token_for_update(
                     token_hash=token_hash,

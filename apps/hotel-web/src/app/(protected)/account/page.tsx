@@ -22,7 +22,9 @@ export default function AccountPage() {
     if (pending) return;
     setPending(true);
     try {
-      await hotelClient.request("logout_api_v1_auth_logout_post", {});
+      await hotelClient.request("logout_api_v1_auth_logout_post", {
+        body: { audience: "app" },
+      });
     } finally {
       const marketing =
         process.env.NEXT_PUBLIC_STAYZA_MARKETING_URL ?? "http://localhost:3000";

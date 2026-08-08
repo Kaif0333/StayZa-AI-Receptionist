@@ -20,7 +20,7 @@ from stayza.auth.verification_resend import (
     VerificationResendCommandCipher,
     VerificationResendCommandProcessor,
 )
-from stayza.config import get_settings
+from stayza.config import get_migration_settings, get_settings
 from stayza.infrastructure.database import create_database_engine
 from stayza.infrastructure.redis import create_redis_client
 from stayza.main import create_app
@@ -33,7 +33,7 @@ GENERIC_REGISTRATION_RESPONSE = {
 
 
 async def reset_auth_rows() -> None:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.begin() as connection:
             await connection.execute(
@@ -135,7 +135,7 @@ async def process_resend_commands(notifier: CapturingAuthNotifier) -> int:
 
 
 async def resend_command_snapshot() -> list[dict[str, Any]]:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             rows = (
@@ -175,7 +175,7 @@ async def post_registration(
 
 
 async def database_snapshot() -> dict[str, Any]:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             user = (
@@ -251,7 +251,7 @@ async def database_snapshot() -> dict[str, Any]:
 
 
 async def outbox_snapshot() -> list[dict[str, Any]]:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             rows = (
@@ -298,6 +298,8 @@ async def test_registration_and_verification_bootstrap_owner_atomically() -> Non
         assert outbox[0]["status"] == "delivered"
         assert outbox[0]["attempt_count"] == 1
         assert outbox[0]["delivered_at"] is not None
+        assert bytes(outbox[0]["encrypted_payload"]) == b"redacted"
+        assert outbox[0]["encryption_key_id"] == "redacted"
         assert b"owner@ocean-view.example.com" not in bytes(outbox[0]["encrypted_payload"])
         assert raw_token.encode() not in bytes(outbox[0]["encrypted_payload"])
 
@@ -444,7 +446,7 @@ async def test_pending_delivery_can_be_retried_by_a_fresh_provider_worker() -> N
             registered = await post_registration(client, csrf_token)
             assert registered.status_code == 202
 
-            owner_engine = create_database_engine(get_settings().migration_database_url)
+            owner_engine = create_database_engine(get_migration_settings().migration_database_url)
             try:
                 async with owner_engine.begin() as connection:
                     await connection.execute(
@@ -483,7 +485,7 @@ async def test_pending_delivery_can_be_retried_by_a_fresh_provider_worker() -> N
 @pytest.mark.integration
 @pytest.mark.asyncio
 async def test_verification_outbox_runtime_privileges_are_least_privilege() -> None:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             privileges = (
@@ -667,7 +669,7 @@ async def test_verification_resend_command_retries_and_cleans_up(
         assert rows[0]["attempt_count"] == 1
         assert rows[0]["last_error_code"] == "processing_error"
 
-        owner_engine = create_database_engine(get_settings().migration_database_url)
+        owner_engine = create_database_engine(get_migration_settings().migration_database_url)
         try:
             async with owner_engine.begin() as connection:
                 await connection.execute(
@@ -682,7 +684,7 @@ async def test_verification_resend_command_retries_and_cleans_up(
         assert await processor.process_pending(limit=1) == 1
         assert (await resend_command_snapshot())[0]["status"] == "completed"
 
-        owner_engine = create_database_engine(get_settings().migration_database_url)
+        owner_engine = create_database_engine(get_migration_settings().migration_database_url)
         try:
             async with owner_engine.begin() as connection:
                 await connection.execute(
@@ -740,7 +742,7 @@ async def test_expired_verification_and_internal_role_injection_do_not_activate_
         assert registered.status_code == 202
         raw_token = notifier.deliveries[0].token
 
-        owner_engine = create_database_engine(get_settings().migration_database_url)
+        owner_engine = create_database_engine(get_migration_settings().migration_database_url)
         try:
             async with owner_engine.begin() as connection:
                 await connection.execute(

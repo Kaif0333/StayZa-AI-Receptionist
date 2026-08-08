@@ -18,12 +18,13 @@ from sqlalchemy import text
 from stayza.auth.mfa import MfaCipher, generate_recovery_codes, hash_recovery_code
 from stayza.auth.notifier import CapturingAuthNotifier
 from stayza.auth.passwords import PasswordManager
-from stayza.config import get_settings
+from stayza.config import get_migration_settings, get_settings
 from stayza.infrastructure.database import create_database_engine
 from stayza.infrastructure.redis import create_redis_client
 from stayza.main import create_app
 
 ALLOWED_ORIGIN = "http://localhost:3001"
+ADMIN_ORIGIN = "http://localhost:3002"
 OWNER_EMAIL = "mfa-owner@ocean-view.example.com"
 OWNER_PASSWORD = "A unique MFA owner passphrase 2026"
 ADMIN_EMAIL = "synthetic-admin@internal.stayza.example.com"
@@ -35,7 +36,7 @@ LOCAL_AUTH_FIXTURE_FILE = ROOT / ".runtime/auth/local-auth-fixtures.json"
 
 async def reset_auth_rows() -> None:
     settings = get_settings()
-    engine = create_database_engine(settings.migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.begin() as connection:
             await connection.execute(
@@ -70,7 +71,11 @@ async def auth_client(
     application = create_app(auth_notifier=notifier)
     transport = httpx.ASGITransport(app=application, raise_app_exceptions=False)
     try:
-        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        async with httpx.AsyncClient(
+            transport=transport,
+            base_url="http://test",
+            headers={"Origin": ALLOWED_ORIGIN},
+        ) as client:
             yield client
     finally:
         await application.state.redis_client.aclose()
@@ -157,7 +162,7 @@ async def create_internal_admin() -> tuple[str, list[str], uuid.UUID]:
         )
         for code in recovery_codes
     ]
-    engine = create_database_engine(settings.migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.begin() as connection:
             await connection.execute(
@@ -227,8 +232,7 @@ async def create_internal_admin() -> tuple[str, list[str], uuid.UUID]:
 
 
 async def mfa_row(user_id: uuid.UUID) -> dict[str, object]:
-    settings = get_settings()
-    engine = create_database_engine(settings.migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             row = (
@@ -250,8 +254,7 @@ async def mfa_row(user_id: uuid.UUID) -> dict[str, object]:
 
 
 async def user_id_for_email(email: str) -> uuid.UUID:
-    settings = get_settings()
-    engine = create_database_engine(settings.migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             return uuid.UUID(
@@ -267,8 +270,7 @@ async def user_id_for_email(email: str) -> uuid.UUID:
 
 
 async def active_session_count(user_id: uuid.UUID, audience: str) -> int:
-    settings = get_settings()
-    engine = create_database_engine(settings.migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             return int(
@@ -380,7 +382,12 @@ async def test_admin_requires_mfa_rejects_replay_and_separates_app_admin_audienc
         assert raw_challenge not in stored_challenges[0][0]
         assert 0 < stored_challenges[0][1] <= 300
         assert await active_session_count(user_id, "admin") == 0
-        assert (await client.get("/api/v1/auth/admin/session")).status_code == 401
+        assert (
+            await client.get(
+                "/api/v1/auth/admin/session",
+                headers={"Origin": ADMIN_ORIGIN},
+            )
+        ).status_code == 401
 
         current_code = pyotp.TOTP(secret).now()
         verified = await mutate(
@@ -389,7 +396,10 @@ async def test_admin_requires_mfa_rejects_replay_and_separates_app_admin_audienc
             csrf_token,
             json={"code": current_code},
         )
-        admin_session = await client.get("/api/v1/auth/admin/session")
+        admin_session = await client.get(
+            "/api/v1/auth/admin/session",
+            headers={"Origin": ADMIN_ORIGIN},
+        )
         app_endpoint_with_admin_token = await client.get("/api/v1/auth/session")
 
         assert verified.status_code == 200
@@ -412,7 +422,10 @@ async def test_admin_requires_mfa_rejects_replay_and_separates_app_admin_audienc
                 "audience": "app",
             },
         )
-        app_token_on_admin_endpoint = await client.get("/api/v1/auth/admin/session")
+        app_token_on_admin_endpoint = await client.get(
+            "/api/v1/auth/admin/session",
+            headers={"Origin": ADMIN_ORIGIN},
+        )
         assert app_login.status_code == 200
         assert app_token_on_admin_endpoint.status_code == 401
 
@@ -466,7 +479,12 @@ async def test_admin_requires_mfa_rejects_replay_and_separates_app_admin_audienc
             json={"code": recovery_codes[0]},
         )
         assert recovered.status_code == 200
-        assert (await client.get("/api/v1/auth/admin/session")).json()["mfa_level"] == "recovery"
+        assert (
+            await client.get(
+                "/api/v1/auth/admin/session",
+                headers={"Origin": ADMIN_ORIGIN},
+            )
+        ).json()["mfa_level"] == "recovery"
         after_recovery = await mfa_row(user_id)
         assert len(cast(list[str], after_recovery["recovery_code_hashes"])) == 9
 
@@ -532,7 +550,10 @@ async def test_local_internal_fixture_is_idempotent_secret_safe_and_login_ready(
             csrf_token,
             json={"code": pyotp.TOTP(secret).now()},
         )
-        session = await client.get("/api/v1/auth/admin/session")
+        session = await client.get(
+            "/api/v1/auth/admin/session",
+            headers={"Origin": ADMIN_ORIGIN},
+        )
 
     assert challenge.status_code == 202
     assert verified.status_code == 200

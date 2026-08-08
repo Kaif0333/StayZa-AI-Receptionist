@@ -30,7 +30,20 @@ from stayza.auth.notifier import (
 _ENVELOPE_VERSION = b"avd1"
 _KEY_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 _KEY_DERIVATION_CONTEXT = b"stayza:auth:verification-delivery:aes-gcm:v1"
+_REDACTED_PAYLOAD = b"redacted"
+_REDACTED_KEY_ID = "redacted"
 logger = logging.getLogger("stayza.auth.verification_delivery")
+
+
+def redact_terminal_delivery(row: AuthVerificationOutbox) -> None:
+    """Tombstone sensitive fields in the current live row at terminal state.
+
+    This is application-visible redaction, not cryptographic erasure of MVCC,
+    WAL, replica, or backup history; those copies follow the database provider's
+    retention and encryption-key lifecycle.
+    """
+    row.encrypted_payload = _REDACTED_PAYLOAD
+    row.encryption_key_id = _REDACTED_KEY_ID
 
 
 class VerificationDeliveryCipherError(ValueError):
@@ -282,7 +295,7 @@ class VerificationDeliveryProcessor:
         self._max_retry_seconds = max_retry_seconds
 
     async def process_event(self, delivery_id: uuid.UUID) -> bool:
-        claimed = await self._claim(delivery_id=delivery_id)
+        _consumed, claimed = await self._claim(delivery_id=delivery_id)
         if claimed is None:
             return False
         return await self._dispatch_claimed(claimed)
@@ -292,12 +305,21 @@ class VerificationDeliveryProcessor:
             raise ValueError("Verification delivery batch limit must be between 1 and 100")
         delivered = 0
         for _ in range(limit):
-            claimed = await self._claim(delivery_id=None)
-            if claimed is None:
+            claimed, succeeded = await self.process_one_pending()
+            if not claimed:
                 break
-            if await self._dispatch_claimed(claimed):
+            if succeeded:
                 delivered += 1
         return delivered
+
+    async def process_one_pending(self) -> tuple[bool, bool]:
+        """Return whether a row was claimed and whether it was delivered."""
+        consumed, claimed = await self._claim(delivery_id=None)
+        if not consumed:
+            return False, False
+        if claimed is None:
+            return True, False
+        return True, await self._dispatch_claimed(claimed)
 
     async def _dispatch_claimed(self, claimed: ClaimedVerificationDelivery) -> bool:
         try:
@@ -321,16 +343,23 @@ class VerificationDeliveryProcessor:
                 claimed.delivery_id,
             )
             return False
-        except NotificationDeliveryError:
+        except NotificationDeliveryError as error:
             await self._finish_failure(
                 claimed,
-                error_code="provider_unavailable",
-                permanent=False,
+                error_code=("provider_unavailable" if error.retryable else "provider_error"),
+                permanent=not error.retryable,
             )
-            logger.warning(
-                "Verification delivery deferred delivery_id=%s reason=provider_unavailable",
-                claimed.delivery_id,
-            )
+            if error.retryable:
+                logger.warning(
+                    "Verification delivery deferred delivery_id=%s reason=provider_unavailable",
+                    claimed.delivery_id,
+                )
+            else:
+                logger.error(
+                    "Verification delivery rejected delivery_id=%s reason=%s",
+                    claimed.delivery_id,
+                    error.reason_code,
+                )
             return False
         except Exception:
             await self._finish_failure(claimed, error_code="provider_error", permanent=False)
@@ -339,14 +368,14 @@ class VerificationDeliveryProcessor:
                 claimed.delivery_id,
             )
             return False
-        await self._finish_success(claimed.delivery_id)
+        await self._finish_success(claimed)
         return True
 
     async def _claim(
         self,
         *,
         delivery_id: uuid.UUID | None,
-    ) -> ClaimedVerificationDelivery | None:
+    ) -> tuple[bool, ClaimedVerificationDelivery | None]:
         now = datetime.now(UTC)
         async with self._session_factory() as session:
             async with session.begin():
@@ -377,7 +406,7 @@ class VerificationDeliveryProcessor:
                         statement = statement.where(AuthVerificationOutbox.id == delivery_id)
                     row = (await session.execute(statement)).scalar_one_or_none()
                     if row is None:
-                        return None
+                        return False, None
                     token = await session.get(
                         VerificationToken,
                         row.verification_token_id,
@@ -395,49 +424,55 @@ class VerificationDeliveryProcessor:
                         row.lease_expires_at = None
                         row.last_error_code = "token_inactive"
                         row.updated_at = now
-                        if delivery_id is not None:
-                            return None
-                        continue
+                        redact_terminal_delivery(row)
+                        return True, None
                     if row.attempt_count >= self._max_attempts:
                         row.status = "dead_letter"
                         row.lease_expires_at = None
                         row.last_error_code = "attempts_exhausted"
                         row.updated_at = now
-                        if delivery_id is not None:
-                            return None
-                        continue
+                        redact_terminal_delivery(row)
+                        return True, None
                     row.status = "processing"
                     row.attempt_count += 1
                     row.lease_expires_at = now + timedelta(seconds=self._lease_seconds)
                     row.last_error_code = None
                     row.updated_at = now
                     await session.flush()
-                    return ClaimedVerificationDelivery(
-                        delivery_id=row.id,
-                        token_id=row.verification_token_id,
-                        user_id=row.user_id,
-                        organization_id=row.organization_id,
-                        identifier_kind=cast(IdentifierKind, row.identifier_kind),
-                        encrypted_payload=bytes(row.encrypted_payload),
-                        expires_at=token.expires_at,
-                        attempt_count=row.attempt_count,
+                    return (
+                        True,
+                        ClaimedVerificationDelivery(
+                            delivery_id=row.id,
+                            token_id=row.verification_token_id,
+                            user_id=row.user_id,
+                            organization_id=row.organization_id,
+                            identifier_kind=cast(IdentifierKind, row.identifier_kind),
+                            encrypted_payload=bytes(row.encrypted_payload),
+                            expires_at=token.expires_at,
+                            attempt_count=row.attempt_count,
+                        ),
                     )
 
-    async def _finish_success(self, delivery_id: uuid.UUID) -> None:
+    async def _finish_success(self, claimed: ClaimedVerificationDelivery) -> None:
         async with self._session_factory() as session:
             async with session.begin():
                 row = await session.get(
                     AuthVerificationOutbox,
-                    delivery_id,
+                    claimed.delivery_id,
                     with_for_update=True,
                 )
-                if row is None or row.status != "processing":
+                if (
+                    row is None
+                    or row.status != "processing"
+                    or row.attempt_count != claimed.attempt_count
+                ):
                     return
                 row.status = "delivered"
                 row.delivered_at = datetime.now(UTC)
                 row.lease_expires_at = None
                 row.last_error_code = None
                 row.updated_at = row.delivered_at
+                redact_terminal_delivery(row)
 
     async def _finish_failure(
         self,
@@ -453,7 +488,11 @@ class VerificationDeliveryProcessor:
                     claimed.delivery_id,
                     with_for_update=True,
                 )
-                if row is None or row.status != "processing":
+                if (
+                    row is None
+                    or row.status != "processing"
+                    or row.attempt_count != claimed.attempt_count
+                ):
                     return
                 exhausted = claimed.attempt_count >= self._max_attempts
                 row.status = "dead_letter" if permanent or exhausted else "pending"
@@ -467,6 +506,8 @@ class VerificationDeliveryProcessor:
                         self._max_retry_seconds,
                     )
                     row.available_at = row.updated_at + timedelta(seconds=delay)
+                else:
+                    redact_terminal_delivery(row)
 
 
 async def run_verification_delivery_dispatcher(
@@ -475,24 +516,28 @@ async def run_verification_delivery_dispatcher(
     poll_interval_seconds: float,
     batch_limit: int = 25,
 ) -> None:
-    """Continuously drain a bounded outbox batch until application shutdown."""
+    """Drain bounded single-item claims and stop claiming promptly on shutdown."""
     if poll_interval_seconds <= 0:
         raise ValueError("Verification delivery polling interval must be positive")
     if batch_limit < 1 or batch_limit > 100:
         raise ValueError("Verification delivery batch limit must be between 1 and 100")
 
     while True:
-        iteration = asyncio.create_task(processor.process_pending(limit=batch_limit))
-        try:
-            await asyncio.shield(iteration)
-        except asyncio.CancelledError:
+        for _ in range(batch_limit):
+            active_delivery = asyncio.create_task(processor.process_one_pending())
             try:
-                await iteration
+                claimed, _delivered = await asyncio.shield(active_delivery)
+            except asyncio.CancelledError:
+                try:
+                    await active_delivery
+                except Exception:
+                    logger.error("Verification delivery dispatcher iteration failed")
+                raise
             except Exception:
+                # Provider and storage exceptions may contain sensitive delivery context.
+                # Keep the operational log fixed and let the next bounded poll retry.
                 logger.error("Verification delivery dispatcher iteration failed")
-            raise
-        except Exception:
-            # Provider and storage exceptions may contain sensitive delivery context.
-            # Keep the operational log fixed and let the next bounded poll retry.
-            logger.error("Verification delivery dispatcher iteration failed")
+                break
+            if not claimed:
+                break
         await asyncio.sleep(poll_interval_seconds)

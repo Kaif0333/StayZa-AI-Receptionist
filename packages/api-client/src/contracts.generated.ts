@@ -23,6 +23,7 @@ export type InvitationAccepted = { "accepted"?: boolean; };
 export type InvitationCreate = { "email"?: (string) | (null); "phone"?: (string) | (null); "roles": Array<RoleAssignmentInput>; };
 export type InvitationIssued = { "accepted"?: boolean; };
 export type LoginRequest = { "audience"?: "app" | "admin"; "identifier": string; "password": string; };
+export type LogoutRequest = { "audience": "app" | "admin"; };
 export type MembershipList = { "items": Array<MembershipView>; "next_cursor"?: (string) | (null); };
 export type MembershipRoleUpdate = { "roles": Array<RoleAssignmentInput>; "version": number; };
 export type MembershipRoleView = { "property_id": (string) | (null); "role_code": RoleCode; };
@@ -48,6 +49,7 @@ export type ProviderKind = "telephony" | "stt" | "tts" | "llm" | "whatsapp" | "e
 export type PublicAnalyticsAccepted = { "accepted"?: true; };
 export type PublicAnalyticsEvent = { "consent_given": true; "consent_version": "stayza-public-analytics-v1"; "event_name": "page_view" | "primary_cta" | "lead_form_started" | "lead_form_submitted"; "route_path": string; };
 export type ReadinessStatus = { "checks": Array<CheckStatus>; "status": "ready" | "not_ready"; };
+export type RefreshRequest = { "audience": "app" | "admin"; };
 export type RegistrationAccepted = { "message"?: string; "status"?: string; };
 export type RegistrationRequest = { "email"?: (string) | (null); "organization_name": string; "password": string; "phone"?: (string) | (null); };
 export type ResetPasswordRequest = { "password": string; "token": string; };
@@ -264,7 +266,7 @@ export interface ApiOperations {
     pathParams: NoParameters;
     queryParams: NoParameters;
     headerParams: NoParameters;
-    body: undefined;
+    body: LogoutRequest;
     response: undefined;
   };
   "memberships_api_v1_organizations__organization_id__memberships_get": {
@@ -381,7 +383,7 @@ export interface ApiOperations {
     pathParams: NoParameters;
     queryParams: NoParameters;
     headerParams: NoParameters;
-    body: undefined;
+    body: RefreshRequest;
     response: AuthenticationCompleted;
   };
   "register_api_v1_auth_register_post": {
@@ -522,7 +524,7 @@ export interface ApiOperations {
 }
 
 export const operationDefinitions = {
-  "accept_invitation_api_v1_invitations_accept_post": { method: "POST", path: "/api/v1/invitations/accept", errorCodes: ["AUTH_INVALID_CREDENTIALS","CSRF_INVALID","INTERNAL_ERROR","REQUEST_REJECTED","VALIDATION_ERROR"] },
+  "accept_invitation_api_v1_invitations_accept_post": { method: "POST", path: "/api/v1/invitations/accept", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_INVALID_CREDENTIALS","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","REQUEST_REJECTED","VALIDATION_ERROR"] },
   "api_root_api_v1_get": { method: "GET", path: "/api/v1", errorCodes: ["INTERNAL_ERROR","VALIDATION_ERROR"] },
   "audit_events_api_v1_organizations__organization_id__audit_events_get": { method: "GET", path: "/api/v1/organizations/{organization_id}/audit-events", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR"] },
   "begin_mfa_enrollment_api_v1_auth_mfa_enrollment_post": { method: "POST", path: "/api/v1/auth/mfa/enrollment", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_MFA_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","VALIDATION_ERROR"] },
@@ -539,7 +541,7 @@ export const operationDefinitions = {
   "forgot_password_api_v1_auth_forgot_password_post": { method: "POST", path: "/api/v1/auth/forgot-password", errorCodes: ["AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "live_health_live_get": { method: "GET", path: "/health/live", errorCodes: [] },
   "login_api_v1_auth_login_post": { method: "POST", path: "/api/v1/auth/login", errorCodes: ["AUTH_INVALID_CREDENTIALS","AUTH_MFA_REQUIRED","AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
-  "logout_api_v1_auth_logout_post": { method: "POST", path: "/api/v1/auth/logout", errorCodes: ["CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
+  "logout_api_v1_auth_logout_post": { method: "POST", path: "/api/v1/auth/logout", errorCodes: ["AUTHENTICATION_REQUIRED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "memberships_api_v1_organizations__organization_id__memberships_get": { method: "GET", path: "/api/v1/organizations/{organization_id}/memberships", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR"] },
   "mfa_challenge_api_v1_auth_mfa_challenge_post": { method: "POST", path: "/api/v1/auth/mfa/challenge", errorCodes: ["AUTH_INVALID_CREDENTIALS","AUTH_MFA_REQUIRED","AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "mfa_verify_api_v1_auth_mfa_verify_post": { method: "POST", path: "/api/v1/auth/mfa/verify", errorCodes: ["AUTH_MFA_REQUIRED","AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
@@ -552,7 +554,7 @@ export const operationDefinitions = {
   "ready_health_ready_get": { method: "GET", path: "/health/ready", errorCodes: [] },
   "record_public_analytics_event_api_v1_public_analytics_post": { method: "POST", path: "/api/v1/public/analytics", errorCodes: ["CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","RATE_LIMITED","REQUEST_REJECTED","VALIDATION_ERROR"] },
   "redis_health_redis_get": { method: "GET", path: "/health/redis", errorCodes: [] },
-  "refresh_api_v1_auth_refresh_post": { method: "POST", path: "/api/v1/auth/refresh", errorCodes: ["AUTH_RATE_LIMITED","AUTH_REFRESH_REUSE_DETECTED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
+  "refresh_api_v1_auth_refresh_post": { method: "POST", path: "/api/v1/auth/refresh", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_RATE_LIMITED","AUTH_REFRESH_REUSE_DETECTED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "register_api_v1_auth_register_post": { method: "POST", path: "/api/v1/auth/register", errorCodes: ["AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },
   "replace_membership_roles_api_v1_memberships__membership_id__roles_put": { method: "PUT", path: "/api/v1/memberships/{membership_id}/roles", errorCodes: ["AUTHENTICATION_REQUIRED","AUTH_SESSION_EXPIRED","AUTH_SESSION_REVOKED","CSRF_INVALID","INTERNAL_ERROR","PERMISSION_DENIED","RESOURCE_NOT_FOUND","VALIDATION_ERROR","VERSION_CONFLICT"] },
   "resend_verification_api_v1_auth_verification_resend_post": { method: "POST", path: "/api/v1/auth/verification/resend", errorCodes: ["AUTH_RATE_LIMITED","CSRF_INVALID","INTERNAL_ERROR","PROVIDER_TEMPORARILY_UNAVAILABLE","VALIDATION_ERROR"] },

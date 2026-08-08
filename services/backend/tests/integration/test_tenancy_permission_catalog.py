@@ -5,7 +5,7 @@ import uuid
 import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import async_sessionmaker
-from stayza.config import get_settings
+from stayza.config import get_migration_settings, get_settings
 from stayza.infrastructure.database import create_database_engine
 from stayza.infrastructure.tenant_context import TenantContext, apply_tenant_context
 from stayza.properties.repository import PropertyRepository
@@ -58,7 +58,7 @@ async def test_database_role_permission_catalog_matches_approved_defaults() -> N
 @pytest.mark.asyncio
 async def test_runtime_membership_resolvers_are_narrow_and_identity_bound() -> None:
     settings = get_settings()
-    owner_engine = create_database_engine(settings.migration_database_url)
+    owner_engine = create_database_engine(get_migration_settings().migration_database_url)
     app_engine = create_database_engine(settings.database_url)
     user_id = uuid.uuid4()
     other_user_id = uuid.uuid4()
@@ -188,7 +188,7 @@ async def test_runtime_membership_resolvers_are_narrow_and_identity_bound() -> N
 @pytest.mark.asyncio
 async def test_direct_repository_queries_keep_relationship_and_bulk_scope() -> None:
     settings = get_settings()
-    owner_engine = create_database_engine(settings.migration_database_url)
+    owner_engine = create_database_engine(get_migration_settings().migration_database_url)
     app_engine = create_database_engine(settings.database_url)
     session_factory = async_sessionmaker(app_engine, expire_on_commit=False)
     user_id = uuid.uuid4()

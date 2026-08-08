@@ -88,6 +88,10 @@ describe("authentication runtime configuration", () => {
   it.each([
     "http://hotel.stayza.ai",
     "https://localhost:3001",
+    "https://localhost.:3001",
+    "https://foo.localhost.:3001",
+    "https://[::]:3001",
+    "https://[::ffff:127.0.0.1]:3001",
     "https://user:password@hotel.stayza.ai",
     "https://hotel.stayza.ai/workspace",
     "https://hotel.stayza.ai?tenant=demo",

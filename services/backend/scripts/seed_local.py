@@ -6,7 +6,7 @@ import pathlib
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import text
-from stayza.config import get_settings
+from stayza.config import get_migration_settings
 from stayza.infrastructure.database import assert_local_migration_target, create_database_engine
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -28,7 +28,7 @@ class SeedEnvironment(BaseSettings):
 async def seed() -> str:
     if SeedEnvironment().app_env != "local":
         raise RuntimeError("Local demo seed is permitted only when APP_ENV=local")
-    settings = get_settings()
+    settings = get_migration_settings()
     assert_local_migration_target(
         app_env=settings.app_env,
         database_url=settings.migration_database_url,

@@ -124,9 +124,18 @@ test("synthetic administrator completes the real separate MFA journey", async ({
 
   const tenantResponse = await page.request.get(
     `http://localhost:8000/api/v1/organizations/${fixture.organizations.primary.id}/properties`,
-    { headers: { Origin: "http://localhost:3002" } },
+    { headers: { Origin: "http://localhost:3001" } },
   );
   expect(tenantResponse.status()).toBe(401);
   const tenantPayload = (await tenantResponse.json()) as TenantErrorEnvelope;
   expect(tenantPayload.error.code).toBe("AUTH_SESSION_EXPIRED");
+
+  const wrongOriginResponse = await page.request.get(
+    `http://localhost:8000/api/v1/organizations/${fixture.organizations.primary.id}/properties`,
+    { headers: { Origin: "http://localhost:3002" } },
+  );
+  expect(wrongOriginResponse.status()).toBe(401);
+  const wrongOriginPayload =
+    (await wrongOriginResponse.json()) as TenantErrorEnvelope;
+  expect(wrongOriginPayload.error.code).toBe("AUTHENTICATION_REQUIRED");
 });

@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_FILE = ROOT / ".runtime/auth/local-auth-fixtures.json"
 BASE_URL = "http://127.0.0.1:8000"
 ORIGIN = "http://localhost:3001"
+ADMIN_ORIGIN = "http://localhost:3002"
 CONCURRENT_REFRESH_REQUESTS = 6
 LOGIN_ATTEMPTS = 14
 
@@ -27,8 +28,8 @@ def load_fixture() -> tuple[Mapping[str, Mapping[str, object]], Mapping[str, Map
     )
 
 
-async def issue_csrf(client: httpx.AsyncClient) -> str:
-    response = await client.get("/api/v1/security/csrf", headers={"Origin": ORIGIN})
+async def issue_csrf(client: httpx.AsyncClient, *, origin: str = ORIGIN) -> str:
+    response = await client.get("/api/v1/security/csrf", headers={"Origin": origin})
     if response.status_code != 200:
         raise AssertionError(f"CSRF bootstrap failed with HTTP {response.status_code}")
     return str(response.json()["csrf_token"])
@@ -39,10 +40,12 @@ async def mutate(
     path: str,
     csrf: str,
     body: Mapping[str, object] | None = None,
+    *,
+    origin: str = ORIGIN,
 ) -> httpx.Response:
     return await client.post(
         path,
-        headers={"Origin": ORIGIN, "X-CSRF-Token": csrf},
+        headers={"Origin": origin, "X-CSRF-Token": csrf},
         json=body,
     )
 
@@ -51,7 +54,11 @@ async def owner_journey(
     accounts: Mapping[str, Mapping[str, object]],
 ) -> tuple[dict[str, str], str]:
     owner = accounts["owner"]
-    async with httpx.AsyncClient(base_url=BASE_URL, timeout=10) as client:
+    async with httpx.AsyncClient(
+        base_url=BASE_URL,
+        headers={"Origin": ORIGIN},
+        timeout=10,
+    ) as client:
         csrf = await issue_csrf(client)
         login = await mutate(
             client,
@@ -76,12 +83,20 @@ async def owner_journey(
 
 async def concurrent_refresh(cookies: dict[str, str], csrf: str) -> None:
     clients = [
-        httpx.AsyncClient(base_url=BASE_URL, cookies=cookies, timeout=10)
+        httpx.AsyncClient(
+            base_url=BASE_URL,
+            cookies=cookies,
+            headers={"Origin": ORIGIN},
+            timeout=10,
+        )
         for _ in range(CONCURRENT_REFRESH_REQUESTS)
     ]
     try:
         responses = await asyncio.gather(
-            *(mutate(client, "/api/v1/auth/refresh", csrf) for client in clients)
+            *(
+                mutate(client, "/api/v1/auth/refresh", csrf, {"audience": "app"})
+                for client in clients
+            )
         )
         statuses = [response.status_code for response in responses]
         expected_statuses = [200, *(401 for _ in range(CONCURRENT_REFRESH_REQUESTS - 1))]
@@ -138,8 +153,12 @@ async def admin_journey(
     organizations: Mapping[str, Mapping[str, object]],
 ) -> None:
     admin = accounts["admin"]
-    async with httpx.AsyncClient(base_url=BASE_URL, timeout=10) as client:
-        csrf = await issue_csrf(client)
+    async with httpx.AsyncClient(
+        base_url=BASE_URL,
+        headers={"Origin": ADMIN_ORIGIN},
+        timeout=10,
+    ) as client:
+        csrf = await issue_csrf(client, origin=ADMIN_ORIGIN)
         challenge = await mutate(
             client,
             "/api/v1/auth/mfa/challenge",
@@ -149,20 +168,28 @@ async def admin_journey(
                 "password": admin["password"],
                 "audience": "admin",
             },
+            origin=ADMIN_ORIGIN,
         )
         if challenge.status_code != 202:
             raise AssertionError(
                 f"Synthetic admin challenge failed with HTTP {challenge.status_code}"
             )
         code = pyotp.TOTP(str(admin["totp_manual_entry_key"])).now()
-        verified = await mutate(client, "/api/v1/auth/mfa/verify", csrf, {"code": code})
+        verified = await mutate(
+            client,
+            "/api/v1/auth/mfa/verify",
+            csrf,
+            {"code": code},
+            origin=ADMIN_ORIGIN,
+        )
         session = await client.get("/api/v1/auth/admin/session")
         if verified.status_code != 200 or session.status_code != 200:
             raise AssertionError("Synthetic admin MFA journey failed")
         if session.json()["audience"] != "admin":
             raise AssertionError("Synthetic admin received the wrong session audience")
         tenant_response = await client.get(
-            f"/api/v1/organizations/{organizations['primary']['id']}/properties"
+            f"/api/v1/organizations/{organizations['primary']['id']}/properties",
+            headers={"Origin": ORIGIN},
         )
         tenant_error = (
             tenant_response.json().get("error", {}).get("code")

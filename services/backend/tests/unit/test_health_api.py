@@ -43,7 +43,11 @@ async def test_application_lifespan_closes_dependency_clients(
 ) -> None:
     engine = FakeEngine()
     redis_client = FakeRedisClient()
-    monkeypatch.setattr(main_module, "create_database_engine", lambda _url: engine)
+    monkeypatch.setattr(
+        main_module,
+        "create_database_engine",
+        lambda _url, **_options: engine,
+    )
     monkeypatch.setattr(main_module, "create_redis_client", lambda _url: redis_client)
 
     application = create_app()

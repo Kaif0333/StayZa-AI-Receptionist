@@ -10,7 +10,7 @@ import httpx
 import pytest
 from sqlalchemy import text
 from stayza.auth.notifier import CapturingAuthNotifier
-from stayza.config import get_settings
+from stayza.config import get_migration_settings, get_settings
 from stayza.infrastructure.database import create_database_engine
 from stayza.infrastructure.redis import create_redis_client
 from stayza.main import create_app
@@ -23,7 +23,7 @@ AGENT_PASSWORD = "A unique front desk agent passphrase 2026"
 
 async def reset_tenant_rows() -> None:
     settings = get_settings()
-    engine = create_database_engine(settings.migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.begin() as connection:
             await connection.execute(
@@ -59,7 +59,14 @@ async def tenant_clients(
 ) -> AsyncIterator[list[httpx.AsyncClient]]:
     application = create_app(auth_notifier=notifier)
     transport = httpx.ASGITransport(app=application, raise_app_exceptions=False)
-    clients = [httpx.AsyncClient(transport=transport, base_url="http://test") for _ in range(count)]
+    clients = [
+        httpx.AsyncClient(
+            transport=transport,
+            base_url="http://test",
+            headers={"Origin": ALLOWED_ORIGIN},
+        )
+        for _ in range(count)
+    ]
     try:
         yield clients
     finally:
@@ -149,7 +156,7 @@ async def create_property(
 
 
 async def audit_rows() -> list[dict[str, object]]:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             rows = (
@@ -526,7 +533,7 @@ async def test_cross_tenant_property_ids_are_indistinguishable_and_invites_expir
         )
         assert invitation.status_code == 202
         expired_token = notifier.invitation_deliveries[-1].token
-        engine = create_database_engine(get_settings().migration_database_url)
+        engine = create_database_engine(get_migration_settings().migration_database_url)
         try:
             async with engine.begin() as connection:
                 await connection.execute(

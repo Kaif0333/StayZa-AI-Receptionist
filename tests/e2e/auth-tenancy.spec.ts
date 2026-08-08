@@ -393,6 +393,7 @@ test("password recovery is generic and reset tokens are not rendered or stored",
 test("expired hotel sessions recover through the marketing sign-in page", async ({
   page,
 }) => {
+  await mockCsrf(page);
   await page.route(`${apiOrigin}/api/v1/auth/session`, (route) =>
     apiError(
       route,
@@ -405,6 +406,14 @@ test("expired hotel sessions recover through the marketing sign-in page", async 
     /^http:\/\/localhost:8000\/api\/v1\/organizations(?:\?.*)?$/,
     (route) => json(route, { items: [], next_cursor: null }),
   );
+  await page.route(`${apiOrigin}/api/v1/auth/refresh`, (route) =>
+    apiError(
+      route,
+      "AUTH_SESSION_REVOKED",
+      "Your session has ended. Sign in again.",
+      401,
+    ),
+  );
 
   await page.goto(`${hotelOrigin}/overview`);
   await expect(page).toHaveURL(new RegExp(`^${marketingOrigin}/login`));
@@ -414,6 +423,54 @@ test("expired hotel sessions recover through the marketing sign-in page", async 
   expect(new URL(page.url()).searchParams.get("returnTo")).toBe(
     `${hotelOrigin}/overview`,
   );
+});
+
+test("hotel workspace recovers one expired session without exposing tokens", async ({
+  page,
+}) => {
+  await mockCsrf(page);
+  let refreshRequests = 0;
+  let refreshed = false;
+  await page.route(`${apiOrigin}/api/v1/auth/session`, (route) =>
+    refreshed
+      ? json(route, session)
+      : apiError(
+          route,
+          "AUTH_SESSION_EXPIRED",
+          "Your session has expired. Sign in again.",
+          401,
+        ),
+  );
+  await page.route(`${apiOrigin}/api/v1/auth/refresh`, (route) => {
+    refreshRequests += 1;
+    expect(route.request().headers()["x-csrf-token"]).toBe("e2e-csrf");
+    refreshed = true;
+    return json(route, { status: "authenticated" });
+  });
+  await page.route(
+    /^http:\/\/localhost:8000\/api\/v1\/organizations(?:\?.*)?$/,
+    (route) => json(route, { items: organizations, next_cursor: null }),
+  );
+  await page.route(
+    /^http:\/\/localhost:8000\/api\/v1\/organizations\/[^/]+\/properties(?:\?.*)?$/,
+    (route) =>
+      json(route, {
+        items: [],
+        next_cursor: null,
+      }),
+  );
+
+  await page.goto(`${hotelOrigin}/overview`);
+
+  await expect(
+    page.getByRole("heading", { name: "Hotel access foundation" }),
+  ).toBeVisible();
+  expect(refreshRequests).toBe(1);
+  const storage = await page.evaluate(() => ({
+    local: Object.entries(localStorage),
+    session: Object.entries(sessionStorage),
+  }));
+  expect(JSON.stringify(storage)).not.toMatch(/token|cookie|bearer/i);
 });
 
 test("hotel context comes from the API and team permission denial has a recovery path", async ({

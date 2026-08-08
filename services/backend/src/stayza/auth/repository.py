@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import uuid
 from dataclasses import dataclass
@@ -429,6 +430,28 @@ class AuthRepository:
         if for_update:
             statement = statement.with_for_update()
         return (await self._session.execute(statement)).scalar_one_or_none()
+
+    async def session_user_id(self, session_id: uuid.UUID) -> uuid.UUID | None:
+        return cast(
+            uuid.UUID | None,
+            await self._session.scalar(select(Session.user_id).where(Session.id == session_id)),
+        )
+
+    async def lock_user_session_mutations(self, user_id: uuid.UUID) -> None:
+        """Serialize every session create, rotation, and revocation for one user."""
+        lock_key = int.from_bytes(
+            hashlib.blake2b(
+                user_id.bytes,
+                digest_size=8,
+                person=b"stayza-session",
+            ).digest(),
+            byteorder="big",
+            signed=True,
+        )
+        await self._session.execute(
+            text("SELECT pg_advisory_xact_lock(:lock_key)"),
+            {"lock_key": lock_key},
+        )
 
     async def list_user_sessions(self, user_id: uuid.UUID) -> tuple[Session, ...]:
         sessions = (

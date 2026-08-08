@@ -16,9 +16,10 @@ from stayza.analytics.rate_limit import RedisPublicAnalyticsRateLimiter
 from stayza.api.openapi_contract import build_openapi_schema
 from stayza.api.router import router as api_router
 from stayza.auth.csrf import CSRFMiddleware
+from stayza.auth.email_notifier import auth_notifier_from_settings
 from stayza.auth.jwt import jwt_service_from_settings
 from stayza.auth.mfa import MfaCipher, RedisMfaChallengeStore, generate_mfa_key_file
-from stayza.auth.notifier import AuthNotifier, LocalSimulatorAuthNotifier
+from stayza.auth.notifier import AuthNotifier, registration_verification_ready
 from stayza.auth.passwords import PasswordManager
 from stayza.auth.rate_limit import RedisAuthRateLimiter
 from stayza.auth.verification_delivery import (
@@ -37,7 +38,11 @@ from stayza.common.security_headers import SecurityHeadersMiddleware
 from stayza.config import Settings, get_settings
 from stayza.health.router import router as health_router
 from stayza.health.service import HealthService
-from stayza.infrastructure.database import DatabaseProbe, create_database_engine
+from stayza.infrastructure.database import (
+    DatabaseProbe,
+    assert_runtime_database_role,
+    create_database_engine,
+)
 from stayza.infrastructure.redis import RedisProbe, create_redis_client
 from stayza.leads.body_limit import PublicLeadBodyLimitMiddleware
 from stayza.leads.crypto import (
@@ -87,14 +92,16 @@ def create_app(
     auth_notifier: AuthNotifier | None = None,
 ) -> FastAPI:
     active = settings or get_settings()
-    if active.secure_cookies and (
-        auth_notifier is None or auth_notifier.production_ready is not True
-    ):
+    active_notifier = auth_notifier or auth_notifier_from_settings(active)
+    if active.secure_cookies and not registration_verification_ready(active_notifier):
         raise ValueError(
             "Staging and production require an explicitly configured approved auth notifier"
         )
-    active_notifier = auth_notifier or LocalSimulatorAuthNotifier()
-    database_engine = create_database_engine(active.database_url)
+    database_engine = create_database_engine(
+        active.database_url,
+        connection_mode=active.database_runtime_connection_mode,
+        tls_ca_path=active.database_tls_ca_path,
+    )
     database_session_factory = async_sessionmaker(database_engine, expire_on_commit=False)
     redis_client = create_redis_client(active.redis_url)
     jwt_service = jwt_service_from_settings(active)
@@ -188,6 +195,8 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        if active.app_env in {"staging", "production"}:
+            await assert_runtime_database_role(database_engine)
         dispatcher_task: asyncio.Task[None] | None = None
         if not verification_delivery_processor.process_inline:
             dispatcher_task = asyncio.create_task(

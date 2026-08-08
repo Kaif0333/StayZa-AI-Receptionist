@@ -20,7 +20,7 @@ from stayza.common.errors import (
     SUPPORT_GRANT_EXPIRED,
     SUPPORT_GRANT_REQUIRED,
 )
-from stayza.config import get_settings
+from stayza.config import get_migration_settings, get_settings
 from stayza.infrastructure.database import create_database_engine
 from stayza.infrastructure.redis import create_redis_client
 from stayza.infrastructure.tenant_context import TenantContext, apply_tenant_context
@@ -35,7 +35,7 @@ OWNER_PASSWORD = "A unique support grant owner passphrase 2026"
 
 async def reset_rows() -> None:
     settings = get_settings()
-    engine = create_database_engine(settings.migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.begin() as connection:
             await connection.execute(
@@ -70,7 +70,11 @@ async def support_clients(
 ) -> AsyncIterator[tuple[FastAPI, httpx.AsyncClient]]:
     application = create_app(auth_notifier=notifier)
     transport = httpx.ASGITransport(app=application, raise_app_exceptions=False)
-    client = httpx.AsyncClient(transport=transport, base_url="http://test")
+    client = httpx.AsyncClient(
+        transport=transport,
+        base_url="http://test",
+        headers={"Origin": ALLOWED_ORIGIN},
+    )
     try:
         yield application, client
     finally:
@@ -136,7 +140,7 @@ async def create_owner(
     assert logged_in.status_code == 200
     organizations = await client.get("/api/v1/organizations")
     organization_id = uuid.UUID(organizations.json()["items"][0]["id"])
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             owner_user_id = uuid.UUID(
@@ -178,7 +182,7 @@ async def create_property(
 async def seed_support_identity() -> uuid.UUID:
     settings = get_settings()
     password_manager = PasswordManager(settings.password_pepper.get_secret_value())
-    engine = create_database_engine(settings.migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     user_id = uuid.uuid4()
     organization_id = uuid.uuid4()
     membership_id = uuid.uuid4()
@@ -421,7 +425,7 @@ async def test_support_authorization_rechecks_scope_window_user_and_exact_permis
             )
             assert denied_write.error is PERMISSION_DENIED
 
-        engine = create_database_engine(get_settings().migration_database_url)
+        engine = create_database_engine(get_migration_settings().migration_database_url)
         try:
             async with engine.begin() as connection:
                 await connection.execute(

@@ -13,10 +13,37 @@ from pydantic import SecretStr
 from stayza.auth.cookies import clear_session_cookies, set_session_cookies
 from stayza.auth.jwt import JwtService, JwtValidationError
 from stayza.auth.rate_limit import fingerprint_dimension
+from stayza.auth.schemas import RefreshRequest
 from stayza.auth.sessions import create_refresh_token, hash_refresh_token, refresh_token_session_id
 from stayza.config import Settings
 
 TOKEN_PEPPER = "unit-session-token-pepper-with-at-least-32-bytes"
+
+
+@pytest.mark.unit
+def test_refresh_request_requires_one_explicit_supported_audience() -> None:
+    assert RefreshRequest.model_validate({"audience": "app"}).audience == "app"
+    assert RefreshRequest.model_validate({"audience": "admin"}).audience == "admin"
+    for body in ({}, {"audience": "marketing"}, {"audience": "app", "extra": True}):
+        with pytest.raises(ValueError):
+            RefreshRequest.model_validate(body)
+
+
+@pytest.mark.unit
+def test_public_application_origins_are_normalized_and_distinct() -> None:
+    settings = Settings(
+        public_marketing_url="HTTP://LOCALHOST:3000",
+        public_hotel_url="HTTP://LOCALHOST:3001",
+        public_admin_url="HTTP://LOCALHOST:3002",
+        public_api_url="HTTP://LOCALHOST:8000",
+    )
+    assert settings.public_marketing_url == "http://localhost:3000"
+    assert settings.public_hotel_url == "http://localhost:3001"
+    assert settings.public_admin_url == "http://localhost:3002"
+    assert settings.public_api_url == "http://localhost:8000"
+
+    with pytest.raises(ValueError, match="distinct origins"):
+        Settings(public_admin_url="http://localhost:3001")
 
 
 def jwt_service() -> tuple[JwtService, bytes, bytes]:
@@ -212,6 +239,11 @@ def test_production_configuration_rejects_local_jwt_key_files() -> None:
     with pytest.raises(ValueError, match="cannot use local JWT key files"):
         Settings(
             app_env="production",
+            public_marketing_url="https://stayza.example.com",
+            public_hotel_url="https://app.stayza.example.com",
+            public_admin_url="https://admin.stayza.example.com",
+            public_api_url="https://api.stayza.example.com",
+            browser_cookie_site_domain="stayza.example.com",
             csrf_signing_key="production-test-key-with-at-least-32-bytes",
             password_pepper=SecretStr("production-password-pepper-with-at-least-32-bytes"),
             verification_token_pepper=SecretStr("production-token-pepper-with-at-least-32-bytes"),
@@ -225,5 +257,9 @@ def test_production_configuration_rejects_local_jwt_key_files() -> None:
             mfa_key_paths={"production-mfa-key": Path("/production/secrets/mfa-aes.key")},
             jwt_active_key_id="production-test-key",
             jwt_public_keys={"production-test-key": Path("/production/secrets/jwt-public.pem")},
-            cors_allowed_origins=("https://app.stayza.example",),
+            cors_allowed_origins=(
+                "https://stayza.example.com",
+                "https://app.stayza.example.com",
+                "https://admin.stayza.example.com",
+            ),
         )

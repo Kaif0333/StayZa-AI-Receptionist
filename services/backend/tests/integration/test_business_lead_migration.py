@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from sqlalchemy import text
-from stayza.config import get_settings
+from stayza.config import get_migration_settings
 from stayza.infrastructure.database import create_database_engine
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -26,7 +26,7 @@ def run_alembic(*arguments: str) -> None:
 
 
 async def lead_boundary_state() -> tuple[set[str], bool, bool, bool, bool]:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             tables = {
@@ -80,7 +80,7 @@ async def lead_boundary_state() -> tuple[set[str], bool, bool, bool, bool]:
 
 
 async def analytics_boundary_state() -> tuple[bool, bool, bool]:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             exists = (

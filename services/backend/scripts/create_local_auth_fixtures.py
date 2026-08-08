@@ -22,7 +22,7 @@ from stayza.auth.mfa import (
     hash_recovery_code,
 )
 from stayza.auth.passwords import PasswordManager, validate_password
-from stayza.config import get_settings
+from stayza.config import get_migration_settings, get_settings
 from stayza.infrastructure.database import assert_local_migration_target, create_database_engine
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -527,21 +527,22 @@ async def _upsert_support_grants(
 async def create_fixture() -> None:
     if SeedEnvironment().app_env != "local":
         raise RuntimeError("Local authentication fixtures are permitted only when APP_ENV=local")
-    settings = get_settings()
+    migration_settings = get_migration_settings()
+    runtime_settings = get_settings()
     assert_local_migration_target(
-        app_env=settings.app_env,
-        database_url=settings.migration_database_url,
+        app_env=migration_settings.app_env,
+        database_url=migration_settings.migration_database_url,
     )
     accounts = load_or_create_accounts()
-    password_manager = PasswordManager(settings.password_pepper.get_secret_value())
+    password_manager = PasswordManager(runtime_settings.password_pepper.get_secret_value())
     cipher = MfaCipher.from_key_paths(
-        key_paths=settings.mfa_key_paths,
-        active_key_id=settings.mfa_active_key_id,
+        key_paths=runtime_settings.mfa_key_paths,
+        active_key_id=runtime_settings.mfa_active_key_id,
     )
     now = datetime.now(UTC)
     grant_windows = _grant_windows(now)
 
-    engine = create_database_engine(settings.migration_database_url)
+    engine = create_database_engine(migration_settings.migration_database_url)
     try:
         async with engine.begin() as connection:
             for account_key in ACCOUNT_ORDER:
@@ -595,7 +596,7 @@ async def create_fixture() -> None:
                     account_key=account_key,
                     account=account,
                     cipher=cipher,
-                    recovery_pepper=settings.mfa_recovery_pepper.get_secret_value(),
+                    recovery_pepper=runtime_settings.mfa_recovery_pepper.get_secret_value(),
                 )
             await _upsert_support_grants(
                 connection,

@@ -8,8 +8,10 @@ versioned StayZa API contract.
 - `client.ts` is the reviewed transport runtime. It sends cookies with
   `credentials: include`, manages signed CSRF values in memory, forwards abort
   signals, and returns request/trace identifiers.
-- Access and refresh tokens remain HttpOnly cookies. This package has no bearer
-  token, `localStorage`, or `sessionStorage` integration.
+- Access and refresh tokens remain HttpOnly cookies. This package never persists
+  tokens, credentials, CSRF values, or account data in browser storage. Its
+  cross-tab coordinator stores only a non-secret random generation marker in
+  `localStorage`; the marker carries no authentication authority.
 - Tenant IDs supplied in paths are routing inputs only; backend membership,
   permission checks, explicit scope predicates, and PostgreSQL RLS remain
   authoritative.

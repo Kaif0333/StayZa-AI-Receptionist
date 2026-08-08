@@ -2,6 +2,7 @@ import { en } from "@stayza/i18n";
 
 import { AuthSurface } from "../../../features/auth/auth-surface";
 import { RegisterForm } from "../../../features/auth/register-form";
+import { isPhoneRegistrationEnabled } from "../../../features/auth/registration-capabilities";
 
 export default function RegisterPage() {
   return (
@@ -17,7 +18,9 @@ export default function RegisterPage() {
       }
       title={en.auth.register.title}
     >
-      <RegisterForm />
+      <RegisterForm
+        phoneRegistrationEnabled={isPhoneRegistrationEnabled(process.env)}
+      />
     </AuthSurface>
   );
 }

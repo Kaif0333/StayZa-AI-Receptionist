@@ -136,7 +136,7 @@ class RepositoryContractTest(unittest.TestCase):
         lockfile = (ROOT / "pnpm-lock.yaml").read_text(encoding="utf-8")
 
         patched = {
-            "fast-uri": "3.1.4",
+            "fast-uri": "3.1.5",
             "sharp": "0.35.3",
             "shell-quote": "1.10.0",
         }

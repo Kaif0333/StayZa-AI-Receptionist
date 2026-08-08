@@ -319,6 +319,12 @@ function authAcceptance() {
     "python",
     "services/backend/scripts/clear_local_auth_state.py",
   ]);
+  runWithLocalApi(() => {
+    run(uv, ["run", "python", "tests/load/auth_boundaries.py"]);
+  });
+}
+
+function runWithLocalApi(task) {
   const api = spawn(
     uv,
     [
@@ -353,7 +359,7 @@ function authAcceptance() {
       "sys.exit(1)",
     ].join("\n");
     run(uv, ["run", "python", "-c", readinessProbe]);
-    run(uv, ["run", "python", "tests/load/auth_boundaries.py"]);
+    task();
   } finally {
     stopProcessTree(api.pid);
   }
@@ -436,7 +442,10 @@ function securityScan() {
 }
 
 function loadTest() {
-  run(uv, ["run", "python", "tests/load/health_smoke.py"]);
+  seedLocalAuthentication();
+  runWithLocalApi(() => {
+    run(uv, ["run", "python", "tests/load/health_smoke.py"]);
+  });
 }
 
 function supportedCommands() {

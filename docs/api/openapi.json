@@ -733,6 +733,24 @@
         "title": "LoginRequest",
         "type": "object"
       },
+      "LogoutRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "enum": [
+              "app",
+              "admin"
+            ],
+            "title": "Audience",
+            "type": "string"
+          }
+        },
+        "required": [
+          "audience"
+        ],
+        "title": "LogoutRequest",
+        "type": "object"
+      },
       "MembershipList": {
         "additionalProperties": false,
         "properties": {
@@ -1570,6 +1588,24 @@
           "checks"
         ],
         "title": "ReadinessStatus",
+        "type": "object"
+      },
+      "RefreshRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "audience": {
+            "enum": [
+              "app",
+              "admin"
+            ],
+            "title": "Audience",
+            "type": "string"
+          }
+        },
+        "required": [
+          "audience"
+        ],
+        "title": "RefreshRequest",
         "type": "object"
       },
       "RegistrationAccepted": {
@@ -3185,6 +3221,16 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LogoutRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "204": {
             "description": "Successful Response"
@@ -3302,6 +3348,7 @@
         ],
         "x-stayza-authentication": "refresh-cookie",
         "x-stayza-error-codes": [
+          "AUTHENTICATION_REQUIRED",
           "CSRF_INVALID",
           "INTERNAL_ERROR",
           "PROVIDER_TEMPORARILY_UNAVAILABLE",
@@ -4111,6 +4158,16 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
@@ -4235,6 +4292,7 @@
         ],
         "x-stayza-authentication": "refresh-cookie",
         "x-stayza-error-codes": [
+          "AUTHENTICATION_REQUIRED",
           "AUTH_RATE_LIMITED",
           "AUTH_REFRESH_REUSE_DETECTED",
           "AUTH_SESSION_EXPIRED",
@@ -5448,7 +5506,10 @@
         ],
         "x-stayza-authentication": "public-or-session-cookie",
         "x-stayza-error-codes": [
+          "AUTHENTICATION_REQUIRED",
           "AUTH_INVALID_CREDENTIALS",
+          "AUTH_SESSION_EXPIRED",
+          "AUTH_SESSION_REVOKED",
           "CSRF_INVALID",
           "INTERNAL_ERROR",
           "REQUEST_REJECTED",

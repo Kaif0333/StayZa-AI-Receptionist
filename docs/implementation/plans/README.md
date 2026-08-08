@@ -5,6 +5,15 @@ reviewable implementation steps after the current repository has been inspected.
 
 ## Current plan
 
+- [Authentication production-readiness follow-up](2026-08-04-auth-production-readiness.md) —
+  locally verified post-Milestone 1 candidate based on merged PR `#19` at
+  `4075144`. It prepares managed PostgreSQL, provider-backed verification email,
+  origin/audience-bound hotel session recovery, and future environment contracts
+  without activating remote Supabase, Resend, SMS, staging, production, or live
+  customer data. Full local validation is recorded under
+  `docs/implementation/evidence/auth-production-readiness/`; external activation
+  gates remain pending.
+
 - [Repository recovery and Milestone 1 closure](2026-07-22-repository-recovery-and-milestone-01-closure.md) — completed corrective plan. Recovery PR `#17` is merged into `main` with its reviewed ancestry preserved, and the accepted Milestone 1 evidence remains authoritative.
 
 - [Milestone 0 — Repository, Source of Truth, and Local Platform](MILESTONE_00_REPOSITORY_SOURCE_OF_TRUTH_AND_LOCAL_PLATFORM_IMPLEMENTATION_PLAN.md) — implemented, CI-validated, and accepted by the responsible human on 14 July 2026.
@@ -18,10 +27,12 @@ the responsible human for review. Milestone 1 and
 `HUM-M1-ACCESSIBILITY` are accepted from the project owner's direct
 test-and-accept attestation. Milestone 2 remains planned and unaccepted pending
 its own commercial, human, legal, operational, field-performance, and release
-gates. Recovery PR `#17` is merged. Accepted `CR-0003` permits PR `#18` to merge
-only through GitHub after fresh exact-head CI and GitGuardian checks. That
-repository-only integration does not accept Milestone 2, authorize Milestone 3,
-or activate hotel-product production.
+gates. Recovery PR `#17`, public-marketing PR `#18`, and premium interaction PR
+`#19` are merged; PR `#19` is the `4075144` base of the current authentication
+candidate. Those repository integrations do not accept Milestone 2, authorize
+Milestone 3, or activate hotel-product production.
+`CR-0003` records only the previously approved public-marketing integration;
+it does not accept this authentication follow-up or any production activation.
 
 Future plans must be generated one milestone at a time using:
 

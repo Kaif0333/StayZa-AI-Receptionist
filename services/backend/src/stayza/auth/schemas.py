@@ -71,6 +71,18 @@ class AuthenticationCompleted(BaseModel):
     status: str = "authenticated"
 
 
+class RefreshRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    audience: Literal["app", "admin"]
+
+
+class LogoutRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    audience: Literal["app", "admin"]
+
+
 class MfaChallengeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 

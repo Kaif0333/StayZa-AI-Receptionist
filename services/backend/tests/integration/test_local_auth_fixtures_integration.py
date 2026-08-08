@@ -15,7 +15,7 @@ from typing import cast
 import pytest
 from redis.asyncio import Redis
 from sqlalchemy import text
-from stayza.config import get_settings
+from stayza.config import get_migration_settings, get_settings
 from stayza.infrastructure.database import create_database_engine
 from stayza.support.policy import GrantWindowState, evaluate_grant_window
 
@@ -132,7 +132,7 @@ async def test_local_auth_fixture_matches_roles_property_scopes_and_grant_states
         "support": ("STAYZA_SUPPORT", None),
         "admin": ("STAYZA_ADMIN", None),
     }
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             for account_key, (role_code, property_id) in expected_roles.items():

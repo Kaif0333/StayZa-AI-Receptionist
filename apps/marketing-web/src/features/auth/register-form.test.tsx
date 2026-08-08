@@ -30,7 +30,8 @@ describe("RegisterForm", () => {
     render(<RegisterForm />);
 
     expect(screen.getByText("Step 1 of 2", { exact: true })).toBeVisible();
-    expect(screen.getByLabelText("Work email")).toBeChecked();
+    expect(screen.queryByLabelText("Work email")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("Mobile number")).not.toBeInTheDocument();
     expect(screen.getByLabelText(/^Work email address/)).toBeVisible();
     expect(
       screen.queryByLabelText(/^Mobile number for verification/),
@@ -68,7 +69,7 @@ describe("RegisterForm", () => {
       traceId: "trace-id",
     });
     const user = userEvent.setup();
-    render(<RegisterForm />);
+    render(<RegisterForm phoneRegistrationEnabled />);
 
     await user.type(
       screen.getByLabelText(/^Hotel or organization name/),
@@ -111,7 +112,7 @@ describe("RegisterForm", () => {
 
   it("rejects a phone shape the API cannot canonicalize before asking for a password", async () => {
     const user = userEvent.setup();
-    render(<RegisterForm />);
+    render(<RegisterForm phoneRegistrationEnabled />);
 
     await user.type(
       screen.getByLabelText(/^Hotel or organization name/),
@@ -160,6 +161,49 @@ describe("RegisterForm", () => {
       "correct horse battery staple",
     );
     expect(screen.getByText("Janhvi Residency")).toBeVisible();
+  });
+
+  it("submits an email-only payload when phone registration is unavailable", async () => {
+    apiMocks.request.mockResolvedValueOnce({
+      data: { status: "accepted" },
+      requestId: "request-id",
+      status: 202,
+      traceId: "trace-id",
+    });
+    const user = userEvent.setup();
+    render(<RegisterForm />);
+
+    expect(screen.queryByLabelText("Mobile number")).not.toBeInTheDocument();
+    expect(
+      screen.queryByLabelText(/^Mobile number for verification/),
+    ).not.toBeInTheDocument();
+    await user.type(
+      screen.getByLabelText(/^Hotel or organization name/),
+      "Janhvi Residency",
+    );
+    await user.type(
+      screen.getByLabelText(/^Work email address/),
+      "owner@janhvi.example",
+    );
+    await user.click(screen.getByRole("button", { name: "Continue securely" }));
+    await user.type(
+      screen.getByLabelText(/^Create a password/),
+      "correct horse battery staple",
+    );
+    await user.click(screen.getByRole("button", { name: "Create account" }));
+
+    await waitFor(() => expect(apiMocks.request).toHaveBeenCalledTimes(1));
+    expect(apiMocks.request).toHaveBeenCalledWith(
+      "register_api_v1_auth_register_post",
+      {
+        body: {
+          email: "owner@janhvi.example",
+          organization_name: "Janhvi Residency",
+          password: "correct horse battery staple",
+          phone: null,
+        },
+      },
+    );
   });
 
   it("requests a fresh verification message without revealing account state", async () => {

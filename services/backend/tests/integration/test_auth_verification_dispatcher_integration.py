@@ -6,17 +6,21 @@ from pathlib import Path
 
 import httpx
 import pytest
+import stayza.config as config_module
 from pydantic import SecretStr
 from sqlalchemy import text
 from stayza.auth.jwt import generate_ed25519_key_files
 from stayza.auth.mfa import generate_mfa_key_file
 from stayza.auth.notifier import CapturingAuthNotifier, VerificationDelivery
-from stayza.config import Settings, get_settings
+from stayza.auth.verification_delivery import VerificationDeliveryProcessor
+from stayza.config import Settings, get_migration_settings, get_settings
 from stayza.infrastructure.database import create_database_engine
 from stayza.infrastructure.redis import create_redis_client
 from stayza.main import create_app
 
-ALLOWED_ORIGIN = "https://hotel.stayza.test"
+ALLOWED_ORIGIN = "https://hotel.stayza.example.com"
+MARKETING_ORIGIN = "https://stayza.example.com"
+ADMIN_ORIGIN = "https://admin.stayza.example.com"
 
 
 class ProductionReadyCapturingAuthNotifier(CapturingAuthNotifier):
@@ -40,7 +44,12 @@ def non_local_settings(tmp_path: Path) -> Settings:
     generate_mfa_key_file(mfa_key)
     return Settings(
         app_env="staging",
-        cors_allowed_origins=(ALLOWED_ORIGIN,),
+        public_marketing_url=MARKETING_ORIGIN,
+        public_hotel_url=ALLOWED_ORIGIN,
+        public_admin_url=ADMIN_ORIGIN,
+        public_api_url="https://api.stayza.example.com",
+        browser_cookie_site_domain="stayza.example.com",
+        cors_allowed_origins=(MARKETING_ORIGIN, ALLOWED_ORIGIN, ADMIN_ORIGIN),
         csrf_signing_key="dispatcher-test-csrf-key-with-at-least-32-bytes",
         password_pepper=SecretStr("dispatcher-test-password-pepper-with-at-least-32-bytes"),
         verification_token_pepper=SecretStr(
@@ -58,7 +67,6 @@ def non_local_settings(tmp_path: Path) -> Settings:
         jwt_private_key_path=jwt_private_key,
         jwt_public_keys={"dispatcher-test-jwt-key": jwt_public_key},
         database_url=local.database_url,
-        migration_database_url=local.migration_database_url,
         redis_url=local.redis_url,
         verification_delivery_poll_interval_seconds=0.1,
     )
@@ -66,7 +74,7 @@ def non_local_settings(tmp_path: Path) -> Settings:
 
 async def reset_auth_state() -> None:
     settings = get_settings()
-    engine = create_database_engine(settings.migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.begin() as connection:
             await connection.execute(
@@ -157,7 +165,21 @@ async def test_local_lifespan_resend_worker_reaches_capturing_notifier() -> None
 @pytest.mark.asyncio
 async def test_non_local_lifespan_dispatches_pending_verification_and_stops(
     tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    # This test needs non-local worker scheduling against the isolated local
+    # integration database. Managed-target validation has dedicated unit
+    # coverage and remains active in every application/runtime path.
+    monkeypatch.setattr(
+        config_module,
+        "validate_runtime_database_configuration",
+        lambda **_values: None,
+    )
+    monkeypatch.setattr(
+        config_module,
+        "validate_nonlocal_redis_configuration",
+        lambda **_values: None,
+    )
     notifier = ProductionReadyCapturingAuthNotifier()
     application = create_app(non_local_settings(tmp_path), auth_notifier=notifier)
     transport = httpx.ASGITransport(app=application, raise_app_exceptions=False)
@@ -168,7 +190,7 @@ async def test_non_local_lifespan_dispatches_pending_verification_and_stops(
         assert dispatcher_task is not None
         assert not dispatcher_task.done()
         async with httpx.AsyncClient(
-            transport=transport, base_url="https://api.stayza.test"
+            transport=transport, base_url="https://api.stayza.example.com"
         ) as client:
             csrf = await client.get(
                 "/api/v1/security/csrf",
@@ -195,7 +217,7 @@ async def test_non_local_lifespan_dispatches_pending_verification_and_stops(
     assert application.state.verification_delivery_dispatcher_task is None
     assert len(notifier.deliveries) == 1
 
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             status = (
@@ -204,3 +226,123 @@ async def test_non_local_lifespan_dispatches_pending_verification_and_stops(
     finally:
         await engine.dispose()
     assert status == "delivered"
+
+
+@pytest.mark.integration
+@pytest.mark.asyncio
+async def test_expired_delivery_worker_cannot_finalize_a_newer_claim(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        config_module,
+        "validate_runtime_database_configuration",
+        lambda **_values: None,
+    )
+    monkeypatch.setattr(
+        config_module,
+        "validate_nonlocal_redis_configuration",
+        lambda **_values: None,
+    )
+    application = create_app(
+        non_local_settings(tmp_path),
+        auth_notifier=ProductionReadyCapturingAuthNotifier(),
+    )
+    transport = httpx.ASGITransport(app=application, raise_app_exceptions=False)
+    processor: VerificationDeliveryProcessor = application.state.verification_delivery_processor
+
+    try:
+        async with httpx.AsyncClient(
+            transport=transport,
+            base_url="https://api.stayza.example.com",
+        ) as client:
+            csrf = await client.get(
+                "/api/v1/security/csrf",
+                headers={"Origin": ALLOWED_ORIGIN},
+            )
+            registered = await client.post(
+                "/api/v1/auth/register",
+                headers={
+                    "Origin": ALLOWED_ORIGIN,
+                    "X-CSRF-Token": str(csrf.json()["csrf_token"]),
+                },
+                json={
+                    "organization_name": "Claim Fence Test Hotel",
+                    "email": "claim-fence-owner@example.com",
+                    "password": "A unique claim fence integration passphrase",
+                },
+            )
+            assert registered.status_code == 202
+
+        first_consumed, first_claim = await processor._claim(delivery_id=None)
+        assert first_consumed is True
+        assert first_claim is not None
+
+        engine = create_database_engine(get_migration_settings().migration_database_url)
+        try:
+            async with engine.begin() as connection:
+                await connection.execute(
+                    text(
+                        "UPDATE auth_verification_outbox "
+                        "SET lease_expires_at = now() - interval '1 second' "
+                        "WHERE id = :delivery_id"
+                    ),
+                    {"delivery_id": first_claim.delivery_id},
+                )
+        finally:
+            await engine.dispose()
+
+        second_consumed, second_claim = await processor._claim(delivery_id=None)
+        assert second_consumed is True
+        assert second_claim is not None
+        assert second_claim.delivery_id == first_claim.delivery_id
+        assert second_claim.attempt_count == first_claim.attempt_count + 1
+
+        await processor._finish_success(first_claim)
+
+        engine = create_database_engine(get_migration_settings().migration_database_url)
+        try:
+            async with engine.connect() as connection:
+                active = (
+                    (
+                        await connection.execute(
+                            text(
+                                "SELECT status, attempt_count, encrypted_payload "
+                                "FROM auth_verification_outbox WHERE id = :delivery_id"
+                            ),
+                            {"delivery_id": first_claim.delivery_id},
+                        )
+                    )
+                    .mappings()
+                    .one()
+                )
+        finally:
+            await engine.dispose()
+        assert active["status"] == "processing"
+        assert active["attempt_count"] == second_claim.attempt_count
+        assert bytes(active["encrypted_payload"]) != b"redacted"
+
+        await processor._finish_success(second_claim)
+
+        engine = create_database_engine(get_migration_settings().migration_database_url)
+        try:
+            async with engine.connect() as connection:
+                terminal = (
+                    (
+                        await connection.execute(
+                            text(
+                                "SELECT status, encrypted_payload FROM auth_verification_outbox "
+                                "WHERE id = :delivery_id"
+                            ),
+                            {"delivery_id": first_claim.delivery_id},
+                        )
+                    )
+                    .mappings()
+                    .one()
+                )
+        finally:
+            await engine.dispose()
+        assert terminal["status"] == "delivered"
+        assert bytes(terminal["encrypted_payload"]) == b"redacted"
+    finally:
+        await application.state.database_engine.dispose()

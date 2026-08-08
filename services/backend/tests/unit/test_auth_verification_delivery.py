@@ -95,13 +95,13 @@ class RecordingVerificationDeliveryProcessor:
         self.called = asyncio.Event()
         self._fail_once = fail_once
 
-    async def process_pending(self, *, limit: int = 25) -> int:
-        self.batch_limits.append(limit)
+    async def process_one_pending(self) -> tuple[bool, bool]:
+        self.batch_limits.append(1)
         self.called.set()
         if self._fail_once:
             self._fail_once = False
             raise RuntimeError("provider payload that must not reach logs")
-        return 0
+        return False, False
 
 
 @pytest.mark.unit
@@ -110,13 +110,13 @@ async def test_verification_delivery_dispatcher_is_bounded_and_stops_on_cancella
     processor = RecordingVerificationDeliveryProcessor()
     release_iteration = asyncio.Event()
 
-    async def process_pending(*, limit: int = 25) -> int:
-        processor.batch_limits.append(limit)
+    async def process_one_pending() -> tuple[bool, bool]:
+        processor.batch_limits.append(1)
         processor.called.set()
         await release_iteration.wait()
-        return 0
+        return False, False
 
-    processor.process_pending = process_pending  # type: ignore[method-assign]
+    processor.process_one_pending = process_one_pending  # type: ignore[method-assign]
     task = asyncio.create_task(
         run_verification_delivery_dispatcher(
             processor,  # type: ignore[arg-type]
@@ -134,7 +134,7 @@ async def test_verification_delivery_dispatcher_is_bounded_and_stops_on_cancella
         await task
 
     assert task.cancelled()
-    assert processor.batch_limits == [7]
+    assert processor.batch_limits == [1]
 
 
 @pytest.mark.unit
@@ -146,16 +146,13 @@ async def test_verification_delivery_dispatcher_retries_without_logging_provider
     processor = RecordingVerificationDeliveryProcessor(fail_once=True)
     second_call = asyncio.Event()
 
-    async def process_pending(*, limit: int = 25) -> int:
-        result = await RecordingVerificationDeliveryProcessor.process_pending(
-            processor,
-            limit=limit,
-        )
+    async def process_one_pending() -> tuple[bool, bool]:
+        result = await RecordingVerificationDeliveryProcessor.process_one_pending(processor)
         if len(processor.batch_limits) == 2:
             second_call.set()
         return result
 
-    monkeypatch.setattr(processor, "process_pending", process_pending)
+    monkeypatch.setattr(processor, "process_one_pending", process_one_pending)
     task = asyncio.create_task(
         run_verification_delivery_dispatcher(
             processor,  # type: ignore[arg-type]
@@ -173,4 +170,4 @@ async def test_verification_delivery_dispatcher_retries_without_logging_provider
     rendered = caplog.text.lower()
     assert "verification delivery dispatcher iteration failed" in rendered
     assert "provider payload that must not reach logs" not in rendered
-    assert processor.batch_limits == [5, 5]
+    assert processor.batch_limits == [1, 1]

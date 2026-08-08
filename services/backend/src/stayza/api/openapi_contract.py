@@ -138,6 +138,7 @@ OPERATION_CONTRACTS: dict[tuple[str, str], OperationContract] = {
         "refresh-cookie",
         errors=(
             *_CSRF,
+            "AUTHENTICATION_REQUIRED",
             "AUTH_SESSION_EXPIRED",
             "AUTH_SESSION_REVOKED",
             "AUTH_REFRESH_REUSE_DETECTED",
@@ -145,7 +146,8 @@ OPERATION_CONTRACTS: dict[tuple[str, str], OperationContract] = {
         ),
     ),
     ("POST", "/api/v1/auth/logout"): _contract(
-        "refresh-cookie", errors=(*_CSRF, "PROVIDER_TEMPORARILY_UNAVAILABLE")
+        "refresh-cookie",
+        errors=(*_CSRF, "AUTHENTICATION_REQUIRED", "PROVIDER_TEMPORARILY_UNAVAILABLE"),
     ),
     ("GET", "/api/v1/auth/session"): _contract("session-cookie", errors=_SESSION),
     ("GET", "/api/v1/auth/admin/session"): _contract("session-cookie", errors=_SESSION),
@@ -187,7 +189,7 @@ OPERATION_CONTRACTS: dict[tuple[str, str], OperationContract] = {
     ),
     ("POST", "/api/v1/invitations/accept"): _contract(
         "public-or-session-cookie",
-        errors=(*_CSRF, "REQUEST_REJECTED", "AUTH_INVALID_CREDENTIALS"),
+        errors=(*_CSRF, *_SESSION, "REQUEST_REJECTED", "AUTH_INVALID_CREDENTIALS"),
     ),
     ("PATCH", "/api/v1/memberships/{membership_id}"): _contract(
         "session-cookie",

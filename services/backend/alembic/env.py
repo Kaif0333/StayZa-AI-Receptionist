@@ -7,7 +7,8 @@ import stayza.models  # noqa: F401
 from alembic import context
 from sqlalchemy import Connection, pool
 from sqlalchemy.ext.asyncio import async_engine_from_config
-from stayza.config import get_settings
+from stayza.config import get_migration_settings
+from stayza.infrastructure.database import database_connect_args
 from stayza.infrastructure.models import Base
 
 config = context.config
@@ -20,7 +21,7 @@ target_metadata = Base.metadata
 
 def run_migrations_offline() -> None:
     context.configure(
-        url=get_settings().migration_database_url,
+        url=get_migration_settings().migration_database_url,
         target_metadata=target_metadata,
         literal_binds=True,
         dialect_opts={"paramstyle": "named"},
@@ -38,12 +39,17 @@ def run_sync_migrations(connection: Connection) -> None:
 
 
 async def run_migrations_online() -> None:
+    settings = get_migration_settings()
     configuration = config.get_section(config.config_ini_section) or {}
-    configuration["sqlalchemy.url"] = get_settings().migration_database_url
+    configuration["sqlalchemy.url"] = settings.migration_database_url
     connectable = async_engine_from_config(
         configuration,
         prefix="sqlalchemy.",
         poolclass=pool.NullPool,
+        connect_args=database_connect_args(
+            connection_mode="direct",
+            tls_ca_path=settings.database_tls_ca_path,
+        ),
     )
 
     try:

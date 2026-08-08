@@ -37,6 +37,25 @@ n8n is not a first-pilot prerequisite. If later admitted at M15, it is isolated 
 
 Before live data, verify eligible funding, data/legal decisions, property scope, provider eligibility, secret source, backup/PITR, restore evidence, encryption/signing-key recovery, voice isolation, support coverage, cost caps, observability, incident and rollback drills, and both M16 human decisions. Migrations run as a controlled one-shot job, are backward-compatible across the deployment window, and have tested downgrade or forward-repair behavior.
 
+Managed PostgreSQL uses two independently injected connections. Runtime API and
+worker processes use only the pooled `stayza_app` credential; the controlled
+migration job uses only a direct schema-owner credential and `NullPool`. Both
+connections require hostname-verifying TLS and an integrity-controlled CA root.
+The runtime starts only after querying PostgreSQL itself to prove
+`session_user = current_user = stayza_app`, `NOSUPERUSER NOCREATEDB
+NOCREATEROLE NOINHERIT NOREPLICATION NOBYPASSRLS`, no inbound/outbound role
+membership, no database-object ownership in any catalog class, no effective
+database/schema `CREATE` or database `TEMPORARY`, no grant option, and no object
+access outside the exact public-schema manifest of 23 named relations and 12
+named function signatures. Direct sequence/type/column grants, extra relation
+or function privileges, and effective or `PUBLIC` access through accessible
+non-system schemas all fail closed. The pre-migration bootstrap removes role
+memberships and known destructive grants and revokes database `TEMPORARY` from
+`PUBLIC` in the dedicated database; provider-service compatibility must be
+proved in synthetic staging. Startup still rejects unknown ACL catalog entries
+or drift. Provider routing usernames and repository integrations are not proof
+of that role boundary.
+
 Deployments use immutable artifacts, checksum plus signature or attestation, exact configuration revision, least-privilege identities, health/readiness checks, and staged smoke tests. Active calls are drained rather than cut. Failed verification pauses promotion and restores the last known-safe revision or manual/supervised mode.
 
 ## Capacity progression

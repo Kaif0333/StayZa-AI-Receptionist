@@ -4,6 +4,10 @@ import {
   type ApiErrorCode,
   type ApiOperations,
 } from "./contracts.generated";
+import {
+  SessionRefreshCoordinationError,
+  SessionRefreshCoordinator,
+} from "./session-refresh";
 
 export interface StayZaFieldError {
   code: string;
@@ -72,9 +76,12 @@ export type OperationInput<K extends OperationId> = ParameterInput<
   };
 
 export interface StayZaClientOptions {
+  automaticSessionRefresh?: boolean;
   baseUrl: string;
   fetchImplementation?: typeof fetch;
   idFactory?: () => string;
+  sessionAudience?: "admin" | "app";
+  sessionRefreshCoordinator?: SessionRefreshCoordinator;
 }
 
 interface RuntimeInput {
@@ -128,18 +135,31 @@ const safeErrorPayload = (
 };
 
 const defaultIdFactory = (): string => globalThis.crypto.randomUUID();
+const SESSION_REFRESH_TIMEOUT_MS = 10_000;
+const SESSION_REFRESH_TIMEOUT = Symbol("session-refresh-timeout");
 
 export class StayZaClient {
+  readonly #automaticSessionRefresh: boolean;
   readonly #baseUrl: string;
   readonly #fetch: typeof fetch;
   readonly #idFactory: () => string;
+  readonly #sessionAudience: "admin" | "app";
+  readonly #sessionRefreshCoordinator: SessionRefreshCoordinator;
   #csrfToken: string | undefined;
 
   constructor(options: StayZaClientOptions) {
+    // Refresh rotation is a privileged browser capability. New consumers must
+    // opt in explicitly so a public or differently-audienced origin cannot
+    // acquire it accidentally.
+    this.#automaticSessionRefresh = options.automaticSessionRefresh ?? false;
     this.#baseUrl = options.baseUrl.replace(/\/+$/, "");
     this.#fetch =
       options.fetchImplementation ?? globalThis.fetch.bind(globalThis);
     this.#idFactory = options.idFactory ?? defaultIdFactory;
+    this.#sessionAudience = options.sessionAudience ?? "app";
+    this.#sessionRefreshCoordinator =
+      options.sessionRefreshCoordinator ??
+      new SessionRefreshCoordinator(this.#baseUrl);
   }
 
   async request<K extends OperationId>(
@@ -153,31 +173,121 @@ export class StayZaClient {
       await this.#refreshCsrf(runtimeInput.signal);
     }
 
-    let result = await this.#send(definition, runtimeInput, requiresCsrf);
-    if (!result.response.ok) {
+    const observedRefreshGeneration =
+      this.#sessionRefreshCoordinator.generation();
+    let csrfRetried = false;
+    let sessionRetried = false;
+
+    while (true) {
+      let result = await this.#send(definition, runtimeInput, requiresCsrf);
+      if (result.response.ok) {
+        return this.#success<Operation<K>["response"]>(
+          result.response,
+          result.metadata,
+        );
+      }
+
       let error = await this.#error(result.response, result.metadata);
       if (
+        !csrfRetried &&
         requiresCsrf &&
         (error.code === "CSRF_INVALID" ||
           error.code === "CSRF_VALIDATION_FAILED")
       ) {
+        csrfRetried = true;
         this.#csrfToken = undefined;
         await this.#refreshCsrf(runtimeInput.signal);
         result = await this.#send(definition, runtimeInput, true);
-        if (!result.response.ok)
-          error = await this.#error(result.response, result.metadata);
-        else
+        if (result.response.ok) {
           return this.#success<Operation<K>["response"]>(
             result.response,
             result.metadata,
           );
+        }
+        error = await this.#error(result.response, result.metadata);
       }
+
+      if (
+        this.#automaticSessionRefresh &&
+        !sessionRetried &&
+        operationId !== "refresh_api_v1_auth_refresh_post" &&
+        error.code === "AUTH_SESSION_EXPIRED"
+      ) {
+        sessionRetried = true;
+        const recoveryController = new AbortController();
+        let rejectBoundary: (reason: unknown) => void = () => undefined;
+        const boundary = new Promise<never>((_resolve, reject) => {
+          rejectBoundary = reject;
+        });
+        const timeout = globalThis.setTimeout(() => {
+          recoveryController.abort();
+          rejectBoundary(SESSION_REFRESH_TIMEOUT);
+        }, SESSION_REFRESH_TIMEOUT_MS);
+        const abortRecovery = () => {
+          const reason =
+            runtimeInput.signal?.reason ??
+            new DOMException("The request was aborted", "AbortError");
+          recoveryController.abort(reason);
+          rejectBoundary(reason);
+        };
+        runtimeInput.signal?.addEventListener("abort", abortRecovery, {
+          once: true,
+        });
+        if (runtimeInput.signal?.aborted === true) abortRecovery();
+        try {
+          await Promise.race([
+            this.#sessionRefreshCoordinator.run(
+              observedRefreshGeneration,
+              recoveryController.signal,
+              (sharedSignal) => this.#isSessionCurrent(sharedSignal),
+              (sharedSignal) => this.#refreshSession(sharedSignal),
+            ),
+            boundary,
+          ]);
+        } catch (refreshError) {
+          throw refreshError === SESSION_REFRESH_TIMEOUT ||
+            refreshError instanceof SessionRefreshCoordinationError
+            ? error
+            : refreshError;
+        } finally {
+          globalThis.clearTimeout(timeout);
+          runtimeInput.signal?.removeEventListener("abort", abortRecovery);
+        }
+
+        // A rotated session also rotates its CSRF binding. Never reuse the
+        // previous in-memory value, including when another tab refreshed.
+        this.#csrfToken = undefined;
+        if (requiresCsrf) await this.#refreshCsrf(runtimeInput.signal);
+        continue;
+      }
+
       throw error;
     }
-    return this.#success<Operation<K>["response"]>(
-      result.response,
-      result.metadata,
+  }
+
+  async #isSessionCurrent(signal: AbortSignal): Promise<boolean> {
+    const definition =
+      operationDefinitions[
+        this.#sessionAudience === "admin"
+          ? "current_admin_session_api_v1_auth_admin_session_get"
+          : "current_session_api_v1_auth_session_get"
+      ];
+    const result = await this.#send(definition, { signal }, false);
+    return result.response.ok;
+  }
+
+  async #refreshSession(signal: AbortSignal): Promise<void> {
+    if (this.#csrfToken === undefined) await this.#refreshCsrf(signal);
+    const definition = operationDefinitions.refresh_api_v1_auth_refresh_post;
+    const result = await this.#send(
+      definition,
+      { body: { audience: this.#sessionAudience }, signal },
+      true,
     );
+    if (!result.response.ok) {
+      throw await this.#error(result.response, result.metadata);
+    }
+    this.#csrfToken = undefined;
   }
 
   async #refreshCsrf(signal?: AbortSignal): Promise<void> {

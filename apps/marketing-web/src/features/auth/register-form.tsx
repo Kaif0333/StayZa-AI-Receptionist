@@ -30,6 +30,10 @@ import { authClient, describeAuthFailure } from "./api";
 type ContactMethod = "email" | "phone";
 type RegistrationStep = "details" | "security";
 
+interface RegisterFormProps {
+  readonly phoneRegistrationEnabled?: boolean;
+}
+
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const e164Pattern = /^\+[1-9][0-9]{7,14}$/;
 const controlCharacterPattern = /[\u0000-\u001f\u007f]/;
@@ -59,10 +63,15 @@ function isValidNewPassword(value: string): boolean {
   );
 }
 
-export function RegisterForm() {
+export function RegisterForm({
+  phoneRegistrationEnabled = false,
+}: RegisterFormProps) {
   const hydrated = useHydrated();
   const [step, setStep] = useState<RegistrationStep>("details");
   const [contactMethod, setContactMethod] = useState<ContactMethod>("email");
+  const activeContactMethod: ContactMethod = phoneRegistrationEnabled
+    ? contactMethod
+    : "email";
   const [organizationName, setOrganizationName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -91,7 +100,9 @@ export function RegisterForm() {
   }, [step, success]);
 
   function updateContactMethod(event: ChangeEvent<HTMLInputElement>) {
-    setContactMethod(event.currentTarget.value as ContactMethod);
+    const requestedMethod = event.currentTarget.value as ContactMethod;
+    if (requestedMethod === "phone" && !phoneRegistrationEnabled) return;
+    setContactMethod(requestedMethod);
     setFieldErrors({});
     setMessages([]);
   }
@@ -106,7 +117,7 @@ export function RegisterForm() {
       nextErrors.organization_name = en.auth.register.organizationRequired;
       nextMessages.push(en.auth.register.organizationRequired);
     }
-    if (contactMethod === "email") {
+    if (activeContactMethod === "email") {
       if (normalizedEmail === "") {
         nextErrors.email = en.auth.register.emailRequired;
         nextMessages.push(en.auth.register.emailRequired);
@@ -150,10 +161,10 @@ export function RegisterForm() {
     try {
       await authClient.request("register_api_v1_auth_register_post", {
         body: {
-          email: contactMethod === "email" ? email.trim() : null,
+          email: activeContactMethod === "email" ? email.trim() : null,
           organization_name: organizationName.trim(),
           password,
-          phone: contactMethod === "phone" ? phone.trim() : null,
+          phone: activeContactMethod === "phone" ? phone.trim() : null,
         },
       });
       setPassword("");
@@ -182,7 +193,7 @@ export function RegisterForm() {
 
     try {
       const identifier =
-        contactMethod === "email" ? email.trim() : phone.trim();
+        activeContactMethod === "email" ? email.trim() : phone.trim();
       const response = await authClient.request(
         "resend_verification_api_v1_auth_verification_resend_post",
         { body: { identifier } },
@@ -301,35 +312,37 @@ export function RegisterForm() {
             required
             value={organizationName}
           />
-          <fieldset className="stayza-contact-method">
-            <legend>{en.auth.register.contactMethodLegend}</legend>
-            <p>{en.auth.register.contactMethodHint}</p>
-            <div className="stayza-contact-method__options">
-              <label>
-                <input
-                  checked={contactMethod === "email"}
-                  name="contact_method"
-                  onChange={updateContactMethod}
-                  type="radio"
-                  value="email"
-                />
-                <Mail aria-hidden="true" size={18} />
-                <span>{en.auth.register.emailChoice}</span>
-              </label>
-              <label>
-                <input
-                  checked={contactMethod === "phone"}
-                  name="contact_method"
-                  onChange={updateContactMethod}
-                  type="radio"
-                  value="phone"
-                />
-                <Phone aria-hidden="true" size={18} />
-                <span>{en.auth.register.phoneChoice}</span>
-              </label>
-            </div>
-          </fieldset>
-          {contactMethod === "email" ? (
+          {phoneRegistrationEnabled ? (
+            <fieldset className="stayza-contact-method">
+              <legend>{en.auth.register.contactMethodLegend}</legend>
+              <p>{en.auth.register.contactMethodHint}</p>
+              <div className="stayza-contact-method__options">
+                <label>
+                  <input
+                    checked={activeContactMethod === "email"}
+                    name="contact_method"
+                    onChange={updateContactMethod}
+                    type="radio"
+                    value="email"
+                  />
+                  <Mail aria-hidden="true" size={18} />
+                  <span>{en.auth.register.emailChoice}</span>
+                </label>
+                <label>
+                  <input
+                    checked={activeContactMethod === "phone"}
+                    name="contact_method"
+                    onChange={updateContactMethod}
+                    type="radio"
+                    value="phone"
+                  />
+                  <Phone aria-hidden="true" size={18} />
+                  <span>{en.auth.register.phoneChoice}</span>
+                </label>
+              </div>
+            </fieldset>
+          ) : null}
+          {activeContactMethod === "email" ? (
             <TextField
               autoComplete="email"
               error={fieldErrors.email}
@@ -377,7 +390,9 @@ export function RegisterForm() {
               <div>
                 <dt>{en.auth.register.verifyUsing}</dt>
                 <dd>
-                  {contactMethod === "email" ? email.trim() : phone.trim()}
+                  {activeContactMethod === "email"
+                    ? email.trim()
+                    : phone.trim()}
                 </dd>
               </div>
             </dl>

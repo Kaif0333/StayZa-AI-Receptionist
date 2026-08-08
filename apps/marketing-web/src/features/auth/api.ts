@@ -1,4 +1,9 @@
-import { createStayZaClient, StayZaApiError } from "@stayza/api-client";
+import {
+  createStayZaClient,
+  isUnsafeLocalHostname,
+  resolveStayZaApiBaseUrl,
+  StayZaApiError,
+} from "@stayza/api-client";
 
 const LOCAL_API_BASE_URL = "http://localhost:8000";
 const LOCAL_HOTEL_ORIGIN = "http://localhost:3001";
@@ -21,20 +26,8 @@ function isDevelopmentOrTest(environment: AuthRuntimeEnvironment): boolean {
   return nodeEnvironment === "development" || nodeEnvironment === "test";
 }
 
-function isLoopbackHostname(hostname: string): boolean {
-  const normalizedHostname = hostname.toLowerCase();
-  return (
-    normalizedHostname === "localhost" ||
-    normalizedHostname.endsWith(".localhost") ||
-    normalizedHostname === "[::1]" ||
-    normalizedHostname === "::1" ||
-    normalizedHostname === "0.0.0.0" ||
-    normalizedHostname.startsWith("127.")
-  );
-}
-
 function configurationError(
-  variableName: "NEXT_PUBLIC_STAYZA_API_URL" | "NEXT_PUBLIC_STAYZA_HOTEL_URL",
+  variableName: "NEXT_PUBLIC_STAYZA_HOTEL_URL",
   localRuntime: boolean,
 ): Error {
   const requirement = localRuntime
@@ -47,7 +40,7 @@ function configurationError(
 }
 
 function resolveAuthOrigin(
-  variableName: "NEXT_PUBLIC_STAYZA_API_URL" | "NEXT_PUBLIC_STAYZA_HOTEL_URL",
+  variableName: "NEXT_PUBLIC_STAYZA_HOTEL_URL",
   configuredValue: string | undefined,
   localDefault: string,
   localRuntime: boolean,
@@ -65,7 +58,7 @@ function resolveAuthOrigin(
     throw configurationError(variableName, localRuntime);
   }
 
-  const loopback = isLoopbackHostname(url.hostname);
+  const loopback = isUnsafeLocalHostname(url.hostname);
   const permittedProtocol = localRuntime
     ? url.protocol === "https:" || (url.protocol === "http:" && loopback)
     : url.protocol === "https:" && !loopback;
@@ -90,11 +83,12 @@ export function getAuthRuntimeConfig(
   const localRuntime = isDevelopmentOrTest(environment);
 
   return {
-    apiBaseUrl: resolveAuthOrigin(
-      "NEXT_PUBLIC_STAYZA_API_URL",
-      environment.NEXT_PUBLIC_STAYZA_API_URL,
+    apiBaseUrl: resolveStayZaApiBaseUrl(
+      {
+        NODE_ENV: environment.NODE_ENV,
+        NEXT_PUBLIC_STAYZA_API_URL: environment.NEXT_PUBLIC_STAYZA_API_URL,
+      },
       LOCAL_API_BASE_URL,
-      localRuntime,
     ),
     hotelOrigin: resolveAuthOrigin(
       "NEXT_PUBLIC_STAYZA_HOTEL_URL",
@@ -131,6 +125,7 @@ function readAuthRuntimeState():
 function createUnavailableAuthClient(failure: Error) {
   const rejectRequest: typeof fetch = () => Promise.reject(failure);
   return createStayZaClient({
+    automaticSessionRefresh: false,
     baseUrl: UNAVAILABLE_AUTH_ORIGIN,
     fetchImplementation: rejectRequest,
   });
@@ -141,7 +136,10 @@ const authRuntimeState = readAuthRuntimeState();
 export const authClient =
   authRuntimeState.config === null
     ? createUnavailableAuthClient(authRuntimeState.failure)
-    : createStayZaClient({ baseUrl: authRuntimeState.config.apiBaseUrl });
+    : createStayZaClient({
+        automaticSessionRefresh: false,
+        baseUrl: authRuntimeState.config.apiBaseUrl,
+      });
 
 export interface AuthFailure {
   fieldErrors: Record<string, string>;

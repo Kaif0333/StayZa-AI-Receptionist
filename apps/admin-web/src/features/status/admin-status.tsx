@@ -42,7 +42,9 @@ export function AdminStatus() {
 
   async function signOut() {
     try {
-      await adminClient.request("logout_api_v1_auth_logout_post", {});
+      await adminClient.request("logout_api_v1_auth_logout_post", {
+        body: { audience: "admin" },
+      });
     } finally {
       adminSignIn();
     }

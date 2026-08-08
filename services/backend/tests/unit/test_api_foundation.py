@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import re
+import ssl
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
 import pytest
+import stayza.infrastructure.database as database_module
 from fastapi import FastAPI
 from pydantic import BaseModel, SecretStr, ValidationError
 from stayza.auth.csrf import create_csrf_token, validate_csrf_token
@@ -199,6 +201,7 @@ def test_cors_configuration_rejects_wildcards_and_insecure_production_origins() 
     with pytest.raises(ValidationError):
         Settings(
             app_env="production",
+            public_marketing_url="https://stayza.example",
             csrf_signing_key="production-test-key-with-at-least-32-bytes",
             cors_allowed_origins=("http://app.stayza.example",),
         )
@@ -349,7 +352,15 @@ def test_csrf_token_is_bound_signed_and_expiring() -> None:
 
 @pytest.mark.unit
 @pytest.mark.asyncio
-async def test_production_responses_enable_hsts(tmp_path: Path) -> None:
+async def test_production_responses_enable_hsts(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(
+        database_module,
+        "create_verified_tls_context",
+        lambda _path: ssl.create_default_context(),
+    )
     private_key = tmp_path / "production-private.pem"
     public_key = tmp_path / "production-public.pem"
     generate_ed25519_key_files(private_key, public_key)
@@ -357,6 +368,11 @@ async def test_production_responses_enable_hsts(tmp_path: Path) -> None:
     generate_mfa_key_file(mfa_key)
     settings = Settings(
         app_env="production",
+        public_marketing_url="https://stayza.example.com",
+        public_hotel_url="https://app.stayza.example.com",
+        public_admin_url="https://admin.stayza.example.com",
+        public_api_url="https://api.stayza.example.com",
+        browser_cookie_site_domain="stayza.example.com",
         csrf_signing_key="production-test-key-with-at-least-32-bytes",
         password_pepper=SecretStr("production-password-pepper-with-at-least-32-bytes"),
         verification_token_pepper=SecretStr("production-token-pepper-with-at-least-32-bytes"),
@@ -369,18 +385,33 @@ async def test_production_responses_enable_hsts(tmp_path: Path) -> None:
         jwt_active_key_id="production-test-key",
         jwt_private_key_path=private_key,
         jwt_public_keys={"production-test-key": public_key},
-        cors_allowed_origins=("https://app.stayza.example",),
+        cors_allowed_origins=(
+            "https://stayza.example.com",
+            "https://app.stayza.example.com",
+            "https://admin.stayza.example.com",
+        ),
+        database_provider="supabase",
+        database_runtime_connection_mode="session_pooler",
+        database_tls_ca_path=Path("/production/secrets/stayza-postgres-ca.crt"),
+        database_project_reference="projectref",
+        database_url=(
+            "postgresql+asyncpg://stayza_app.projectref:runtime-test-secret@"
+            "aws-0-ap-south-1.pooler.supabase.com:5432/postgres"
+        ),
+        redis_url=(
+            "rediss://default:production-test-redis-password@cache.stayza.example.com:6379/0"
+        ),
     )
     transport = httpx.ASGITransport(
         app=create_app(settings, auth_notifier=ProductionReadyTestNotifier())
     )
     async with httpx.AsyncClient(
-        transport=transport, base_url="https://api.stayza.example"
+        transport=transport, base_url="https://api.stayza.example.com"
     ) as client:
         response = await client.get("/api/v1")
         csrf = await client.get(
             "/api/v1/security/csrf",
-            headers={"Origin": "https://app.stayza.example"},
+            headers={"Origin": "https://app.stayza.example.com"},
         )
         docs = await client.get("/docs")
         schema = await client.get("/openapi.json")

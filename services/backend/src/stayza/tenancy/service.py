@@ -13,8 +13,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from stayza.auth.notifier import (
     AuthNotifier,
+    IdentifierKind,
     MembershipInvitationDelivery,
     NotificationDeliveryError,
+    supports_delivery,
 )
 from stayza.auth.passwords import PasswordManager, PasswordPolicyError, validate_password
 from stayza.auth.repository import AuthRepository
@@ -571,6 +573,13 @@ class TenancyService:
         metadata: AuditMetadata,
     ) -> InvitationIssued:
         self._validate_idempotency_key(idempotency_key)
+        invitation_kind: IdentifierKind = "email" if request.email is not None else "phone"
+        if not supports_delivery(
+            self._notifier,
+            purpose="membership_invitation",
+            identifier_kind=invitation_kind,
+        ):
+            raise APIError(PROVIDER_UNAVAILABLE)
         pepper = self._settings.verification_token_pepper.get_secret_value()
         idempotency_hash = hash_token(
             idempotency_key,
@@ -683,6 +692,7 @@ class TenancyService:
                             if destination is None:
                                 raise APIError(REQUEST_REJECTED)
                             delivery = MembershipInvitationDelivery(
+                                delivery_id=invitation_id,
                                 identifier_kind=("email" if request.email is not None else "phone"),
                                 destination=destination,
                                 organization_name=decision.access.organization.display_name,

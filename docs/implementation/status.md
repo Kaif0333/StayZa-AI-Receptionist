@@ -25,10 +25,10 @@ Repository recovery PR `#17` merged into `main` on 29 July 2026 at merge commit
 the validated Milestone 1 and recovery evidence.
 
 Public-marketing PR `#18` merged into `main` at
-`b2931df2ef313299da7b59f9ad243fc93c39afc2`. The premium interaction
-follow-up is isolated on `codex/premium-marketing-motion-polish` pending its
-own reviewed commit and hosted checks. The merged baseline replaces the
-placeholder with 25 candidate public routes, including
+`b2931df2ef313299da7b59f9ad243fc93c39afc2`. Premium interaction follow-up PR
+`#19` also merged into `main` at
+`4075144d5e6615dd829cf5e151d1757599b7d5fc`. The merged candidate replaces the
+placeholder with 25 public routes, including
 the factual `/company` page accepted under `CR-0002`, seven
 property contexts, three
 semantic themes, a deterministic synthetic demo, truthful pricing hypotheses,
@@ -54,6 +54,38 @@ authorization does not bypass Milestone 2-specific
 responsible-human, commercial, external, or product-release gates.
 `CR-0002` is `Accepted`, not `Implemented`; its current `/company` factual
 scope is active and must evolve with verified company and product facts.
+
+The current `codex/auth-production-readiness` branch is a locally verified,
+post-Milestone 1 authentication hardening candidate based on the PR `#19`
+merge. Milestone 1 and `HUM-M1-ACCESSIBILITY` remain accepted; this follow-up
+does not reopen them, accept Milestone 2, or authorize hotel-product production
+use. Supabase is prepared only as a managed PostgreSQL host while FastAPI
+retains authentication authority. The normal runtime contract requires
+`stayza_app.<PROJECT_REF>` on the Supabase session pooler at port `5432`, with a
+separate owner/secret on the same project's direct port `5432` endpoint for
+Alembic; transaction-pooler port `6543` remains an explicit prepared-cache-off
+exception. Non-local browser/API origins must share an owned, Public Suffix
+List-aware registrable site. Automatic refresh remains hotel-only; protected
+requests, refresh, and logout are bound to the exact audience origin; terminal
+verification deliveries tombstone sensitive ciphertext in the live row while
+historical encrypted MVCC/WAL/backup copies remain governed by retention and key
+lifecycle; and public admin activation plus simultaneous hotel/admin browser
+sessions remain blocked.
+
+The candidate also separates runtime and migration secret contracts, verifies
+the real `stayza_app` PostgreSQL identity, rejects memberships, ownership,
+database `TEMPORARY`, grant options, and every object privilege outside the
+exact 23-relation/12-function runtime manifest, requires authenticated TLS
+Redis outside local/test, and serializes all session-family
+creation/rotation/revocation per user. The complete local gates pass: 441
+non-integration Python/repository/security checks, 205 JavaScript tests, 62 live
+PostgreSQL/Redis integration tests, 56 Chromium journeys with two intentionally
+disabled public-conversion checks skipped, 14 build tasks, migration/OpenAPI,
+security/dependency/SBOM, bounded authentication, and bounded HTTP smoke. Exact
+evidence is in
+`docs/implementation/evidence/auth-production-readiness/TEST_REPORT.md`. No
+remote Supabase connection or migration, Resend delivery, SMS activation,
+customer-funded staging activation, or production activation has occurred.
 
 The refreshed public homepage now matches the approved visual board through the
 v5 resort-assistant hero composition, compact capability grid, and dense
@@ -203,7 +235,7 @@ do not authorize merge or Milestone 2.
 - Task 1 red-green repository contract added for accepted ADR status, exact
   authentication dependencies, lockfile resolution, and license registration.
 - `pwdlib[argon2]` 0.3.0, PyJWT 2.13.0, email-validator 2.3.0, PyOTP 2.10.0,
-  and cryptography 49.0.0 added with exact pins and a regenerated `uv.lock`.
+  and cryptography 50.0.0 added with exact pins and a regenerated `uv.lock`.
 - Authentication dependency license/data-handling implications added to the
   third-party register from authoritative package metadata.
 - Task 1 formatting, lint, strict type checking, 40 non-integration Python
@@ -583,12 +615,15 @@ Milestone 1 and `HUM-M1-ACCESSIBILITY` are accepted. The project owner's two
 exact statements and tested-tree scope are recorded in the Milestone 1
 acceptance report. This satisfies the Milestone 2 entry dependency without
 accepting Milestone 2 or authorizing hotel-product production use. Recovery PR
-`#17` is merged. Public-marketing PR `#18` is also merged. The immediate
-repository action is to validate and review the premium interaction follow-up
-through its own pull request against `main`; this follow-up does not change the
-Milestone 2 acceptance boundary.
+`#17` is merged. Public-marketing PR `#18` and premium interaction PR `#19` are
+also merged.
+The immediate repository action is review/integration of the verified
+`codex/auth-production-readiness` candidate through the protected GitHub path.
+Its local results do not authorize a remote Supabase migration, Resend or SMS
+activation, staging or production activation, or any change to the Milestone 2
+acceptance boundary.
 
-After repository integration, Milestone 2 still requires responsible-human
+Separately, Milestone 2 still requires responsible-human
 brand/accessibility review, verified public contact ownership, legal/privacy
 approval, production lead-key/monitoring/backup/deletion/incident ownership,
 and the contractual discovery, LOI, and field-performance evidence before

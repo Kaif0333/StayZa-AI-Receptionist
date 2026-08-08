@@ -247,8 +247,10 @@ artifact and permission/error types from the validated machine catalogs. Its
 small handwritten fetch runtime always uses cookie credentials, keeps CSRF only
 in memory, refreshes CSRF once after a validation rejection, propagates aborts,
 and exposes request/trace IDs and typed safe errors. It has no bearer-token or
-browser-storage path, and organization/property IDs in paths are never treated
-as backend authority.
+credential-persistence path. Cross-tab refresh coordination stores only a
+non-secret random generation marker in `localStorage`; no token, CSRF value,
+identity, or tenant data is stored there. Organization/property IDs in paths
+are never treated as backend authority.
 
 Run `pnpm openapi:generate` after an approved additive API change and
 `pnpm openapi:check` in review/CI. A stale artifact or generated client fails the

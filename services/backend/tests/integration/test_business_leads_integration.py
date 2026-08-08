@@ -13,12 +13,13 @@ import pyotp
 import pytest
 from pydantic import SecretStr
 from sqlalchemy import text
-from stayza.config import Settings, get_settings
+from stayza.config import Settings, get_migration_settings, get_settings
 from stayza.infrastructure.database import create_database_engine
 from stayza.leads.crypto import LeadCipher
 from stayza.main import create_app
 
 ORIGIN = "http://localhost:3000"
+ADMIN_ORIGIN = "http://localhost:3002"
 ROOT = Path(__file__).resolve().parents[4]
 LOCAL_AUTH_FIXTURE_SCRIPT = ROOT / "services/backend/scripts/create_local_auth_fixtures.py"
 LOCAL_AUTH_FIXTURE_FILE = ROOT / ".runtime/auth/local-auth-fixtures.json"
@@ -80,7 +81,7 @@ def enabled_settings(
 
 
 async def clear_business_leads() -> None:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.begin() as connection:
             await connection.execute(text("DELETE FROM public.business_lead_admin_events"))
@@ -108,7 +109,7 @@ def mutation_headers(token: str, idempotency_key: str) -> dict[str, str]:
 
 
 async def lead_rows() -> list[dict[str, Any]]:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             return [
@@ -129,7 +130,7 @@ async def lead_rows() -> list[dict[str, Any]]:
 
 
 async def submission_count() -> int:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             return int(
@@ -142,7 +143,7 @@ async def submission_count() -> int:
 
 
 async def admin_event_count() -> int:
-    engine = create_database_engine(get_settings().migration_database_url)
+    engine = create_database_engine(get_migration_settings().migration_database_url)
     try:
         async with engine.connect() as connection:
             return int(
@@ -406,29 +407,29 @@ async def test_authorized_admin_export_delete_and_bounded_retention_purge(
 
         challenge = await client.post(
             "/api/v1/auth/mfa/challenge",
-            headers={"Origin": ORIGIN, "X-CSRF-Token": token},
+            headers={"Origin": ADMIN_ORIGIN, "X-CSRF-Token": token},
             json={"identifier": email, "password": password, "audience": "admin"},
         )
         verified = await client.post(
             "/api/v1/auth/mfa/verify",
-            headers={"Origin": ORIGIN, "X-CSRF-Token": token},
+            headers={"Origin": ADMIN_ORIGIN, "X-CSRF-Token": token},
             json={"code": pyotp.TOTP(totp_secret).now()},
         )
         admin_csrf = client.cookies["stayza_csrf"]
         exported = await client.post(
             f"/api/v1/admin/business-leads/{first_lead_id}/export",
-            headers={"Origin": ORIGIN, "X-CSRF-Token": admin_csrf},
+            headers={"Origin": ADMIN_ORIGIN, "X-CSRF-Token": admin_csrf},
             json={"reason": "Approved business-contact export request"},
         )
         deleted = await client.request(
             "DELETE",
             f"/api/v1/admin/business-leads/{first_lead_id}",
-            headers={"Origin": ORIGIN, "X-CSRF-Token": admin_csrf},
+            headers={"Origin": ADMIN_ORIGIN, "X-CSRF-Token": admin_csrf},
             json={"reason": "Approved business-contact deletion request"},
         )
         export_after_delete = await client.post(
             f"/api/v1/admin/business-leads/{first_lead_id}/export",
-            headers={"Origin": ORIGIN, "X-CSRF-Token": admin_csrf},
+            headers={"Origin": ADMIN_ORIGIN, "X-CSRF-Token": admin_csrf},
             json={"reason": "Approved post-deletion verification"},
         )
 
@@ -441,7 +442,7 @@ async def test_authorized_admin_export_delete_and_bounded_retention_purge(
             ),
         )
         second_lead_id = next(row["id"] for row in await lead_rows() if row["status"] == "new")
-        engine = create_database_engine(get_settings().migration_database_url)
+        engine = create_database_engine(get_migration_settings().migration_database_url)
         try:
             async with engine.begin() as connection:
                 await connection.execute(
@@ -456,7 +457,7 @@ async def test_authorized_admin_export_delete_and_bounded_retention_purge(
             await engine.dispose()
         purged = await client.post(
             "/api/v1/admin/business-leads/retention/purge",
-            headers={"Origin": ORIGIN, "X-CSRF-Token": admin_csrf},
+            headers={"Origin": ADMIN_ORIGIN, "X-CSRF-Token": admin_csrf},
             json={"limit": 1},
         )
 

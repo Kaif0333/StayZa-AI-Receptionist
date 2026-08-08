@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import secrets
 import uuid
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Request, Response, status
 from fastapi.responses import JSONResponse
@@ -27,12 +27,13 @@ from stayza.auth.cookies import (
     set_mfa_challenge_cookie,
     set_session_cookies,
 )
-from stayza.auth.csrf import create_csrf_token, set_csrf_cookies
+from stayza.auth.csrf import browser_source_origin, create_csrf_token, set_csrf_cookies
 from stayza.auth.schemas import (
     AuthenticationCompleted,
     ForgotPasswordAccepted,
     ForgotPasswordRequest,
     LoginRequest,
+    LogoutRequest,
     MfaChallengeIssued,
     MfaChallengeRequest,
     MfaEnrollmentConfirmed,
@@ -40,6 +41,7 @@ from stayza.auth.schemas import (
     MfaEnrollmentStarted,
     MfaVerificationRequest,
     PasswordResetCompleted,
+    RefreshRequest,
     RegistrationAccepted,
     RegistrationRequest,
     ResetPasswordRequest,
@@ -108,11 +110,28 @@ def client_context(request: Request) -> ClientContext:
     )
 
 
+def require_audience_origin(
+    request: Request,
+    settings: SettingsDependency,
+    *,
+    audience: Literal["app", "admin"],
+) -> None:
+    expected_origin = (
+        settings.public_admin_url if audience == "admin" else settings.public_hotel_url
+    )
+    source_origin = browser_source_origin(request.headers)
+    if source_origin is None or not secrets.compare_digest(source_origin, expected_origin):
+        # Do not reveal whether a protected cookie exists to another allowed
+        # StayZa browser origin. Audience and origin must both match.
+        raise APIError(AUTHENTICATION_REQUIRED)
+
+
 async def current_app_principal(
     request: Request,
     settings: SettingsDependency,
     service: AuthServiceDependency,
 ) -> AuthenticatedPrincipal:
+    require_audience_origin(request, settings, audience="app")
     access_token = request.cookies.get(settings.access_cookie_name)
     if access_token is None:
         raise APIError(AUTHENTICATION_REQUIRED)
@@ -124,6 +143,7 @@ async def current_admin_principal(
     settings: SettingsDependency,
     service: AuthServiceDependency,
 ) -> AuthenticatedPrincipal:
+    require_audience_origin(request, settings, audience="admin")
     access_token = request.cookies.get(settings.access_cookie_name)
     if access_token is None:
         raise APIError(AUTHENTICATION_REQUIRED)
@@ -144,6 +164,7 @@ async def optional_current_app_principal(
     access_token = request.cookies.get(settings.access_cookie_name)
     if access_token is None:
         return None
+    require_audience_origin(request, settings, audience="app")
     return await service.authenticate_access(access_token, audience="app")
 
 
@@ -312,14 +333,17 @@ async def revoke_mfa_enrollment(
 
 @router.post("/refresh", response_model=AuthenticationCompleted)
 async def refresh(
+    body: RefreshRequest,
     request: Request,
     response: Response,
     settings: SettingsDependency,
     service: AuthServiceDependency,
 ) -> AuthenticationCompleted:
+    require_audience_origin(request, settings, audience=body.audience)
     authenticated = await service.refresh(
         request.cookies.get(settings.refresh_cookie_name, ""),
-        client_context(request),
+        expected_audience=body.audience,
+        client=client_context(request),
     )
     set_authenticated_cookies(response, settings, authenticated)
     return AuthenticationCompleted()
@@ -327,14 +351,17 @@ async def refresh(
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 async def logout(
+    body: LogoutRequest,
     request: Request,
     response: Response,
     settings: SettingsDependency,
     service: AuthServiceDependency,
 ) -> None:
+    require_audience_origin(request, settings, audience=body.audience)
     await service.logout(
         request.cookies.get(settings.refresh_cookie_name),
-        client_context(request),
+        expected_audience=body.audience,
+        client=client_context(request),
     )
     set_anonymous_cookies(response, settings)
 

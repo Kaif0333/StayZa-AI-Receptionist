@@ -1,8 +1,44 @@
-import { createStayZaClient, StayZaApiError } from "@stayza/api-client";
+import {
+  createStayZaClient,
+  resolveStayZaApiBaseUrl,
+  StayZaApiError,
+  type StayZaApiRuntimeEnvironment,
+} from "@stayza/api-client";
 
-export const hotelClient = createStayZaClient({
-  baseUrl: process.env.NEXT_PUBLIC_STAYZA_API_URL ?? "http://localhost:8000",
-});
+const UNAVAILABLE_API_ORIGIN =
+  "https://stayza-hotel-api-configuration-unavailable.invalid";
+
+export function getHotelApiBaseUrl(
+  environment: StayZaApiRuntimeEnvironment = process.env,
+): string {
+  return resolveStayZaApiBaseUrl(environment);
+}
+
+function configuredHotelClient() {
+  try {
+    return createStayZaClient({
+      automaticSessionRefresh: true,
+      baseUrl: getHotelApiBaseUrl({
+        NODE_ENV: process.env.NODE_ENV,
+        NEXT_PUBLIC_STAYZA_API_URL: process.env.NEXT_PUBLIC_STAYZA_API_URL,
+      }),
+      sessionAudience: "app",
+    });
+  } catch (error) {
+    const failure =
+      error instanceof Error
+        ? error
+        : new Error("StayZa hotel API configuration is unavailable.");
+    return createStayZaClient({
+      automaticSessionRefresh: false,
+      baseUrl: UNAVAILABLE_API_ORIGIN,
+      fetchImplementation: () => Promise.reject(failure),
+      sessionAudience: "app",
+    });
+  }
+}
+
+export const hotelClient = configuredHotelClient();
 
 export function isSessionFailure(error: unknown): boolean {
   return (
