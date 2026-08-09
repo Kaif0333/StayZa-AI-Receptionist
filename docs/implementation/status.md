@@ -26,6 +26,9 @@ The controls and bounded public-reference research are recorded in
 The voice-provider shortlist remains an evaluation strategy, not a provider
 selection, and is recorded in
 `docs/04-voice-ai/VOICE_STACK_EVALUATION_STRATEGY.md`.
+The exact pre-main quality, security, build, clean-bootstrap, migration,
+integration, Chromium, authentication-acceptance, and load evidence is recorded
+in `docs/implementation/evidence/pre-main-2026-08-09/TEST_REPORT.md`.
 
 The synchronized candidate is recorded in
 `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`. CR-0001 and

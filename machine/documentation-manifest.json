@@ -2490,8 +2490,8 @@
     },
     {
       "path": "docs/implementation/evidence/pre-main-2026-08-09/TEST_REPORT.md",
-      "size_bytes": 3382,
-      "sha256": "bfd8a65cdcb6a097700e7fd6ddb21d0dea8839097f5d77c0c934bd7114507320"
+      "size_bytes": 4497,
+      "sha256": "0f0f96adc611bf7f18872e75f15b306e8de00314123e72aad565070b1b2a4639"
     },
     {
       "path": "docs/implementation/evidence/repository-recovery/BRANCH_AND_WORKTREE_AUDIT.md",
@@ -2560,8 +2560,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 45967,
-      "sha256": "20d50211534adbdcdb14d275449fdbd0f961411f321ac2b8e294b9fcf23a166b"
+      "size_bytes": 46190,
+      "sha256": "1ca9a075bc6d0d9963790a07fbeac9d76688c608bd8b7e2588f3ef927b506c66"
     },
     {
       "path": "docs/implementation/templates/milestone-02/CANDIDATE_PROPERTY_BASELINE_TEMPLATE.md",

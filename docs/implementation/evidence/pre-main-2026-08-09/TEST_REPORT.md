@@ -51,9 +51,25 @@ Resend, SMS, staging, pilot, hotel production, or provider activation evidence.
   evaluation register.
 - No new package is imported by application source.
 
-## Runtime gate status
+## Exact-commit runtime gates
 
-Exact-commit clean-worktree bootstrap, migration lifecycle, live
-PostgreSQL/Redis integration, Chromium E2E, and bounded authentication
-acceptance will be appended after the candidate commit is created. Main must
-not be updated if any of those gates fails.
+The following gates ran from a clean detached worktree at
+`f2e995decedd5f52cc118121d6743aef3acabd09` under Node 24.18.0 and pnpm
+11.13.0.
+
+| Gate | Result | Evidence |
+|---|---:|---|
+| Frozen pnpm install | PASS | Supply-chain policy passed; 954 packages installed or reused |
+| Frozen uv synchronization | PASS | Python 3.13.14 environment; 102 packages |
+| `pnpm bootstrap` | PASS | Containers healthy; migrations, local keys, private synthetic object bucket, and fixtures ready |
+| `pnpm migration:check` | PASS | 2/2 upgrade/downgrade lifecycle tests |
+| `pnpm test:integration` | PASS | 62 passed; 444 non-integration tests deselected |
+| Chromium installation | PASS | Pinned Playwright Chromium available |
+| `pnpm test:e2e` | PASS | 56 passed; 2 public-conversion checks intentionally skipped while that boundary remains disabled |
+| `pnpm auth:acceptance` | PASS | Six concurrent refresh requests and bounded 14-attempt login limit passed |
+| `pnpm load:test` | PASS | `/health/live` 200/200 and `/health/ready` 50/50; zero failures |
+| `pnpm stop` | PASS | Cleanup ran from `finally`; no StayZa container or network remained |
+
+The exact-commit runtime sequence exited zero. The subsequent evidence-only
+commit changes this report and the generated documentation manifest; it does
+not change application, dependency, runtime, migration, or test behavior.
