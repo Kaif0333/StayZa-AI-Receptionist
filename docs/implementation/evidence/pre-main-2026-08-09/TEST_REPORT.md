@@ -1,7 +1,7 @@
 # Pre-main dependency and authentication-readiness verification
 
-**Evidence date:** 9 August 2026  
-**Base commit:** `09acd635666f592e69a6cab1b43c455d7621bdf9`  
+**Evidence date:** 9 August 2026
+**Base commit:** `09acd635666f592e69a6cab1b43c455d7621bdf9`
 **Scope:** authentication-readiness follow-up, blank optional-email configuration fix,
 development-only experience evaluation toolkit, research records, and test-hardening
 

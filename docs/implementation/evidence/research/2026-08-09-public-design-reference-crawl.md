@@ -1,7 +1,7 @@
 # Public design-reference crawl
 
-**Evidence date:** 9 August 2026  
-**Purpose:** bounded, anonymous research for StayZa's frontend evaluation  
+**Evidence date:** 9 August 2026
+**Purpose:** bounded, anonymous research for StayZa's frontend evaluation
 **Result:** 49 of 49 supplied public HTTPS sites completed
 
 ## Method and limits

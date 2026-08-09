@@ -2,8 +2,8 @@
 
 ## Status and boundary
 
-**Review date:** 9 August 2026  
-**Owner:** StayZa product engineering  
+**Review date:** 9 August 2026
+**Owner:** StayZa product engineering
 **Approval:** development evaluation only
 
 The dependencies in this register are exact-pinned development dependencies.

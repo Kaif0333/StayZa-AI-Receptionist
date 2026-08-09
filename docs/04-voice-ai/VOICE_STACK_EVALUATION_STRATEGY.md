@@ -2,7 +2,7 @@
 
 ## Decision status
 
-**Research date:** 9 August 2026  
+**Research date:** 9 August 2026
 **Status:** candidate strategy; no production provider selected
 
 Documentation and vendor demonstrations cannot establish the best speech stack

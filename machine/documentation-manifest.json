@@ -1550,8 +1550,8 @@
     },
     {
       "path": "docs/04-voice-ai/VOICE_STACK_EVALUATION_STRATEGY.md",
-      "size_bytes": 6347,
-      "sha256": "bed4feaf5fec50117cc30574fcf6c2d60fd5d81e40bcfa0dea639096ca690649"
+      "size_bytes": 6345,
+      "sha256": "bbcc9d562bdd80df1cd3ecb6517ac4c094d9a7aa78d1f51d136b35cba58a86ac"
     },
     {
       "path": "docs/05-automation-messaging/BACKGROUND_JOBS.md",
@@ -1700,8 +1700,8 @@
     },
     {
       "path": "docs/07-engineering/EXPERIENCE_DEPENDENCY_EVALUATION_REGISTER.md",
-      "size_bytes": 7937,
-      "sha256": "9eec3544e8d3efd5999ec9fd095039a21429f2f07c891cb81ad51f3b509d16f0"
+      "size_bytes": 7933,
+      "sha256": "b881cd363a824ac19b4abcfb2c9ba1ca61b57465f33df37550eb6d50ece4b81b"
     },
     {
       "path": "docs/07-engineering/FINOPS_AND_COST_CONTROLS.md",
@@ -2490,8 +2490,8 @@
     },
     {
       "path": "docs/implementation/evidence/pre-main-2026-08-09/TEST_REPORT.md",
-      "size_bytes": 3386,
-      "sha256": "b284d99bbe8d4c6700b3aa2f8d1a0351971c2ab2f4ede77c2b82ded3cbe41ac8"
+      "size_bytes": 3382,
+      "sha256": "bfd8a65cdcb6a097700e7fd6ddb21d0dea8839097f5d77c0c934bd7114507320"
     },
     {
       "path": "docs/implementation/evidence/repository-recovery/BRANCH_AND_WORKTREE_AUDIT.md",
@@ -2515,8 +2515,8 @@
     },
     {
       "path": "docs/implementation/evidence/research/2026-08-09-public-design-reference-crawl.md",
-      "size_bytes": 2954,
-      "sha256": "38dfa626cf54109ed1795d801d12f4d9fb2bbb05e5a464468b9549addc9280a5"
+      "size_bytes": 2950,
+      "sha256": "7cab0f5624ceb8959cb88d4ed7107cea6a15200d6d2fa60717410ae188ed1a25"
     },
     {
       "path": "docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md",
