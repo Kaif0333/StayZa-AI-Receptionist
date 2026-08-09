@@ -49,6 +49,7 @@
     "prettier": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "shadcn": "catalog:",
     "turbo": "2.10.5",
     "typescript": "catalog:"
   }

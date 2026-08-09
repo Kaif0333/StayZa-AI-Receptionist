@@ -21,6 +21,8 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@assistant-ui/react": "catalog:",
+    "@assistant-ui/react-ai-sdk": "catalog:",
     "@tailwindcss/postcss": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",

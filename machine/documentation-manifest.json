@@ -2,10 +2,10 @@
   "pack": "StayZa Complete Development Documentation Pack",
   "version": "3.1",
   "generated": "2026-07-14",
-  "last_verified": "2026-08-08",
+  "last_verified": "2026-08-09",
   "audit_result": "PASS_WITH_DECLARED_GAPS",
   "self_entry_excluded": true,
-  "file_count_excluding_manifest": 790,
+  "file_count_excluding_manifest": 794,
   "received_manifest_notes": [
     "The received v3.1 manifest omitted six root governance files that were physically present.",
     "The received v3.1 manifest referenced three review or audit reports that were physically absent; a new current final review report now occupies one of those paths.",
@@ -365,8 +365,8 @@
     },
     {
       "path": "apps/admin-web/package.json",
-      "size_bytes": 889,
-      "sha256": "de521c4eab2b3fbe8e14e7cf185385d8217edc8599a3ed6b3402204346c7d2a4"
+      "size_bytes": 932,
+      "sha256": "33a1fc396d5dc3350559cb5fac3a24f1b9775f7d6148a9c36ca846163df930a9"
     },
     {
       "path": "apps/admin-web/postcss.config.mjs",
@@ -465,8 +465,8 @@
     },
     {
       "path": "apps/hotel-web/package.json",
-      "size_bytes": 889,
-      "sha256": "7dc99a26e9002e781bb39e124bffd2193bf28092d95b1d4786880c0ac36601b1"
+      "size_bytes": 974,
+      "sha256": "7784a046ebc656484508b86c1ecdaa7550f8b086a8ad55b3c31b8c36ee9e133d"
     },
     {
       "path": "apps/hotel-web/postcss.config.mjs",
@@ -565,8 +565,8 @@
     },
     {
       "path": "apps/marketing-web/package.json",
-      "size_bytes": 1141,
-      "sha256": "2eed60c840d0147c938a456f3441c7478458f12b1107e426e4e5d57ec461c142"
+      "size_bytes": 1478,
+      "sha256": "37d3be27c344e7abc6892704ee97d2e6186ceaf4fd00a972119e696eca73987a"
     },
     {
       "path": "apps/marketing-web/postcss.config.mjs",
@@ -1055,8 +1055,8 @@
     },
     {
       "path": "apps/marketing-web/src/features/leads/business-lead-form.test.tsx",
-      "size_bytes": 7567,
-      "sha256": "1691fd0cc0920ce091f9525910469f92c2087bed2c8581f8de21508f724d9b09"
+      "size_bytes": 7781,
+      "sha256": "e9d4c2eebf2fc1df139417ff7c3f527cdda51f4818fc340156b5388061880996"
     },
     {
       "path": "apps/marketing-web/src/features/leads/business-lead-form.tsx",
@@ -1549,6 +1549,11 @@
       "sha256": "95c90a13e94ca2aae6a79b3e870909319519c77ce9f780dc604886ec1003a056"
     },
     {
+      "path": "docs/04-voice-ai/VOICE_STACK_EVALUATION_STRATEGY.md",
+      "size_bytes": 6347,
+      "sha256": "bed4feaf5fec50117cc30574fcf6c2d60fd5d81e40bcfa0dea639096ca690649"
+    },
+    {
       "path": "docs/05-automation-messaging/BACKGROUND_JOBS.md",
       "size_bytes": 3029,
       "sha256": "354ce1cb82b46a665eec56808a91dc127dc815156c342ce83f95bd0417141211"
@@ -1694,6 +1699,11 @@
       "sha256": "41dd32c1c68db8a7649cf54fd49a9a781ab864afffea0088e3efe16fa7294e50"
     },
     {
+      "path": "docs/07-engineering/EXPERIENCE_DEPENDENCY_EVALUATION_REGISTER.md",
+      "size_bytes": 7937,
+      "sha256": "9eec3544e8d3efd5999ec9fd095039a21429f2f07c891cb81ad51f3b509d16f0"
+    },
+    {
       "path": "docs/07-engineering/FINOPS_AND_COST_CONTROLS.md",
       "size_bytes": 2104,
       "sha256": "6d259aeaaf98b29c8fbf03267041cee2acd7605665f278abde65ffd806534525"
@@ -1775,8 +1785,8 @@
     },
     {
       "path": "docs/07-engineering/THIRD_PARTY_LICENSE_REGISTER.md",
-      "size_bytes": 18741,
-      "sha256": "d5f59bb39f0d730952a4b75b383114f13464379a05d20b917259ff72960b262f"
+      "size_bytes": 24656,
+      "sha256": "1866a808de6f60d06166df8a5ed4e2becad1368ba6f1f6a701e739b0d0c0bf9b"
     },
     {
       "path": "docs/08-roadmap/CUSTOMER_ONBOARDING_AND_SUCCESS_PLAYBOOK.md",
@@ -2479,6 +2489,11 @@
       "sha256": "d3415d4e869a80c5697b8ca754ceeff516c9dba7529cd32b2425fb145d2ceec9"
     },
     {
+      "path": "docs/implementation/evidence/pre-main-2026-08-09/TEST_REPORT.md",
+      "size_bytes": 3386,
+      "sha256": "b284d99bbe8d4c6700b3aa2f8d1a0351971c2ab2f4ede77c2b82ded3cbe41ac8"
+    },
+    {
       "path": "docs/implementation/evidence/repository-recovery/BRANCH_AND_WORKTREE_AUDIT.md",
       "size_bytes": 7075,
       "sha256": "b84018e8abbee434127a69905b73d4a4b2caad66442e4456b84174496960cfa3"
@@ -2497,6 +2512,11 @@
       "path": "docs/implementation/evidence/repository-recovery/TEST_REPORT.md",
       "size_bytes": 6901,
       "sha256": "ae72ae0c4918e9b258df08b917c7b34a63fa50a2dacd6aa56b361fde876d7ef6"
+    },
+    {
+      "path": "docs/implementation/evidence/research/2026-08-09-public-design-reference-crawl.md",
+      "size_bytes": 2954,
+      "sha256": "38dfa626cf54109ed1795d801d12f4d9fb2bbb05e5a464468b9549addc9280a5"
     },
     {
       "path": "docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md",
@@ -2540,8 +2560,8 @@
     },
     {
       "path": "docs/implementation/status.md",
-      "size_bytes": 44977,
-      "sha256": "d267afb1f79d2bc66d7b7d5c8612f8f4bb35b3e3d79a27d25859b04078069341"
+      "size_bytes": 45967,
+      "sha256": "20d50211534adbdcdb14d275449fdbd0f961411f321ac2b8e294b9fcf23a166b"
     },
     {
       "path": "docs/implementation/templates/milestone-02/CANDIDATE_PROPERTY_BASELINE_TEMPLATE.md",
@@ -2745,8 +2765,8 @@
     },
     {
       "path": "package.json",
-      "size_bytes": 2540,
-      "sha256": "27e464651a81dd84cc13ded6fcdb15594028b337580da7c2616bd1558c91bb1d"
+      "size_bytes": 2566,
+      "sha256": "241d507a649cb9e7a28787dea5cf1209686950e8b87c69331df96c56e9459763"
     },
     {
       "path": "packages/api-client/README.md",
@@ -2910,8 +2930,8 @@
     },
     {
       "path": "packages/ui/package.json",
-      "size_bytes": 1403,
-      "sha256": "90fc70e3ea0faf0b3fdc1d071482658930d0a091e6bcd92031a90c8e7b4050fd"
+      "size_bytes": 1429,
+      "sha256": "348c858d2594112a75c31ec507905602d2556defdc9f0328f0b4613611165eae"
     },
     {
       "path": "packages/ui/scripts/generate-tokens.mjs",
@@ -3035,13 +3055,13 @@
     },
     {
       "path": "pnpm-lock.yaml",
-      "size_bytes": 238161,
-      "sha256": "108099208ca2cc32b80bae01e9fd8e2e41d5169b3d6d6af28327618d23d71cb8"
+      "size_bytes": 411680,
+      "sha256": "4669b6f3329d50f6d04c97b6c7ea4f34e6912fdd0229c9e5d8239e2d7493eb7a"
     },
     {
       "path": "pnpm-workspace.yaml",
-      "size_bytes": 1813,
-      "sha256": "27afded0b46c876ae8b0dd95391da23180e16ba3dbe4263063747823fdc0c289"
+      "size_bytes": 2331,
+      "sha256": "9de31085e3861dc2698a3d27ca46a4cf17dbdc37b7ccf815329138586986378b"
     },
     {
       "path": "pyproject.toml",
@@ -3450,8 +3470,8 @@
     },
     {
       "path": "services/backend/src/stayza/config.py",
-      "size_bytes": 38839,
-      "sha256": "0478eca38e254e33a8ab5c0e15f8ef3196addd69c81093c65f5281268138514c"
+      "size_bytes": 39095,
+      "sha256": "4e4a6052d86874451183c2c05ddcf93b70fb556acdd445cfa264f8728eab752d"
     },
     {
       "path": "services/backend/src/stayza/health/__init__.py",
@@ -3760,8 +3780,8 @@
     },
     {
       "path": "services/backend/tests/unit/test_auth_email_notifier.py",
-      "size_bytes": 16833,
-      "sha256": "dfbebd8bf50b51f29470c2acc1c12130cbd41281151c336da61d74b3179db890"
+      "size_bytes": 17436,
+      "sha256": "22d2f9b7a8f72a106ce20821e9c76c9cd062f9d3c1161cb48302969d5d1f2d41"
     },
     {
       "path": "services/backend/tests/unit/test_auth_mfa.py",

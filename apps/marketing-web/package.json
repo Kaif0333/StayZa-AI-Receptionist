@@ -23,6 +23,10 @@
     "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@babylonjs/core": "catalog:",
+    "@barba/core": "catalog:",
+    "@react-three/drei": "catalog:",
+    "@react-three/fiber": "catalog:",
     "@tailwindcss/postcss": "catalog:",
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
@@ -30,10 +34,17 @@
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@types/three": "catalog:",
+    "animejs": "catalog:",
     "eslint": "catalog:",
     "eslint-config-next": "catalog:",
+    "gsap": "catalog:",
     "jsdom": "catalog:",
+    "lenis": "catalog:",
+    "locomotive-scroll": "catalog:",
+    "motion": "catalog:",
     "tailwindcss": "catalog:",
+    "three": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

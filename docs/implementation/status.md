@@ -12,6 +12,21 @@ external gates. The project owner separately authorized the current
 public-marketing repository integration and pre-revenue Vercel showcase; this
 does not authorize hotel production use.
 
+On 9 August 2026, exact-pinned frontend, assistant-UI, notification,
+custom-domain, and source-generator packages were added as a development-only
+evaluation toolkit. No StayZa source imports them and no production bundle,
+runtime architecture, provider, feature, or product claim is approved by their
+presence. Competing animation, scrolling, routing, and 3D engines must not be
+activated together. Promotion requires the implementation, an explicit
+decision record, accessibility and device-tier performance evidence, a static
+fallback, dependency/license review, regenerated SBOMs, and rollback proof.
+The controls and bounded public-reference research are recorded in
+`docs/07-engineering/EXPERIENCE_DEPENDENCY_EVALUATION_REGISTER.md` and
+`docs/implementation/evidence/research/2026-08-09-public-design-reference-crawl.md`.
+The voice-provider shortlist remains an evaluation strategy, not a provider
+selection, and is recorded in
+`docs/04-voice-ai/VOICE_STACK_EVALUATION_STRATEGY.md`.
+
 The synchronized candidate is recorded in
 `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`. CR-0001 and
 ADR-0012 are both `Accepted`; CR-0001 must not be marked `Implemented` until the
