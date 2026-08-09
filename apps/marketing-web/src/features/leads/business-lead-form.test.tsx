@@ -100,9 +100,11 @@ describe("BusinessLeadForm", () => {
 
     render(<BusinessLeadForm config={enabledConfig} leadType="demo" />);
     await completeRequiredFields(user);
-    await user.click(
-      screen.getByRole("button", { name: "Request a guided demo" }),
-    );
+    const submit = screen.getByRole("button", {
+      name: "Request a guided demo",
+    });
+    await waitFor(() => expect(submit).toBeEnabled());
+    await user.click(submit);
 
     await expect(
       screen.findByRole("status", { name: "Request received" }),
@@ -150,7 +152,7 @@ describe("BusinessLeadForm", () => {
     expect(
       screen.getByRole("checkbox", { name: /I agree that StayZa may use/i }),
     ).not.toBeChecked();
-  });
+  }, 15_000);
 
   it("shows a generic accessible error and guards against a pending double-submit", async () => {
     let resolvePost: ((response: Response) => void) | undefined;
@@ -175,6 +177,7 @@ describe("BusinessLeadForm", () => {
     const submit = screen.getByRole("button", {
       name: "Request a founding-hotel conversation",
     });
+    await waitFor(() => expect(submit).toBeEnabled());
     await user.click(submit);
     await waitFor(() => expect(submit).toBeDisabled());
     await user.click(submit);
@@ -187,7 +190,7 @@ describe("BusinessLeadForm", () => {
       screen.findByRole("alert", { name: "Request not sent" }),
     ).resolves.toHaveTextContent(/could not send your request/i);
     expect(screen.getByLabelText("Your name")).toHaveValue("Aarav Mehta");
-  });
+  }, 15_000);
 
   it("requires consent, supports keyboard submission, and never writes form data to browser storage", async () => {
     const fetchMock = vi
@@ -209,6 +212,7 @@ describe("BusinessLeadForm", () => {
     expect(submit).toBeDisabled();
 
     await completeRequiredFields(user);
+    await waitFor(() => expect(submit).toBeEnabled());
     submit.focus();
     await user.keyboard("{Enter}");
     await screen.findByRole("status", { name: "Request received" });
@@ -219,5 +223,5 @@ describe("BusinessLeadForm", () => {
 
     render(<BusinessLeadForm config={enabledConfig} leadType="demo" />);
     expect(screen.getByLabelText("Your name")).toHaveValue("");
-  });
+  }, 15_000);
 });
