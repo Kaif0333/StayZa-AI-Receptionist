@@ -91,7 +91,7 @@ def production_settings(tmp_path: Path, **overrides: object) -> Settings:
         "migration_database_url": (
             "postgresql+asyncpg://stayza_migrator:migration-secret@admin.db.example:5432/stayza"
         ),
-        "database_tls_ca_path": Path("C:/run/secrets/provider-ca.pem"),
+        "database_tls_ca_path": tmp_path / "provider-ca.pem",
         "redis_url": (
             "rediss://default:production-test-redis-password@cache.stayza.example.com:6379/0"
         ),
