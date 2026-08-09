@@ -3780,8 +3780,8 @@
     },
     {
       "path": "services/backend/tests/unit/test_auth_email_notifier.py",
-      "size_bytes": 17436,
-      "sha256": "22d2f9b7a8f72a106ce20821e9c76c9cd062f9d3c1161cb48302969d5d1f2d41"
+      "size_bytes": 17426,
+      "sha256": "5a28a7fa2c119b9757b803e12e1050547f07c5e8d17b6fad233429036745bfa3"
     },
     {
       "path": "services/backend/tests/unit/test_auth_mfa.py",
