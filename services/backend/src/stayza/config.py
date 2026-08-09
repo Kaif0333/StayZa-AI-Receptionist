@@ -566,24 +566,35 @@ class Settings(BaseSettings):
     def validate_browser_cookie_site_domain(cls, domain: str) -> str:
         return normalize_site_domain(domain)
 
-    @field_validator("auth_email_resend_api_key")
+    @field_validator("auth_email_resend_api_key", mode="before")
     @classmethod
-    def validate_auth_email_api_key(cls, api_key: SecretStr | None) -> SecretStr | None:
+    def validate_auth_email_api_key(
+        cls,
+        api_key: SecretStr | str | None,
+    ) -> SecretStr | None:
         if api_key is None:
             return None
-        value = api_key.get_secret_value()
+        value = api_key.get_secret_value() if isinstance(api_key, SecretStr) else api_key
+        if not value.strip():
+            return None
         if (
             not value.startswith("re_")
             or len(value) < 20
             or any(character.isspace() or ord(character) < 32 for character in value)
         ):
             raise ValueError("Resend API key configuration is invalid")
-        return api_key
+        return SecretStr(value)
 
-    @field_validator("auth_email_from_address", "auth_email_reply_to_address")
+    @field_validator(
+        "auth_email_from_address",
+        "auth_email_reply_to_address",
+        mode="before",
+    )
     @classmethod
     def validate_auth_email_address(cls, address: str | None) -> str | None:
         if address is None:
+            return None
+        if not address.strip():
             return None
         try:
             return validate_email(address, check_deliverability=False).normalized

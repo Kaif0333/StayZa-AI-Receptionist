@@ -290,7 +290,9 @@ async def test_resend_transport_maps_errors_without_exposing_provider_body(
         {"auth_email_operational_ready": False},
         {"auth_email_provider": "simulated"},
         {"auth_email_resend_api_key": SecretStr("short")},
+        {"auth_email_resend_api_key": ""},
         {"auth_email_from_address": "not-an-email"},
+        {"auth_email_from_address": ""},
         {"public_marketing_url": "http://stayza.example"},
         {"public_api_url": "https://api.unrelated.example"},
         {"public_api_url": "https://admin.stayza.example.com"},
@@ -333,6 +335,22 @@ def test_auth_notifier_factory_preserves_local_simulator() -> None:
     notifier = auth_notifier_from_settings(Settings())
 
     assert notifier.production_ready is False
+
+
+@pytest.mark.unit
+def test_local_simulator_accepts_blank_optional_email_environment_values() -> None:
+    settings = Settings.model_validate(
+        {
+            "auth_email_provider": "simulated",
+            "auth_email_resend_api_key": "",
+            "auth_email_from_address": "   ",
+            "auth_email_reply_to_address": "",
+        }
+    )
+
+    assert settings.auth_email_resend_api_key is None
+    assert settings.auth_email_from_address is None
+    assert settings.auth_email_reply_to_address is None
 
 
 @pytest.mark.unit
