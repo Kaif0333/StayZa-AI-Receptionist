@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "as_of_date": "2026-07-18",
+  "as_of_date": "2026-08-13",
   "authority": "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md",
   "requirements": [
     {
@@ -33,8 +33,9 @@
         "QG-M03-CONFIGURATION-INTEGRITY",
         "QG-M06-PRIMARY-ROOM-VIEW"
       ],
-      "decision_ids": [],
+      "decision_ids": ["CR-0004"],
       "evidence_ids": [
+        "EVID-M03-PREP-SYNTHETIC-CONFIGURATION",
         "EVID-M03-CONFIGURATION",
         "EVID-M06-USABILITY-WORKSPACE"
       ],
@@ -495,13 +496,14 @@
     },
     {
       "milestone_id": "M03",
-      "decision_ids": [],
+      "decision_ids": ["CR-0004"],
       "gate_ids": [
         "QG-M03-CONFIGURATION-INTEGRITY",
         "QG-M03-IMPORT-MALWARE-SAFETY",
         "QG-M03-CROSS-TENANT-DENIAL"
       ],
       "evidence_ids": [
+        "EVID-M03-PREP-SYNTHETIC-CONFIGURATION",
         "EVID-M03-CONFIGURATION",
         "EVID-M03-IMPORT-MALWARE-SAFETY",
         "EVID-M03-RECOVERY"

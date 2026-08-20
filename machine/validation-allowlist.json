@@ -11,7 +11,7 @@
     },
     {
       "path": "START_HERE.md",
-      "line_number": 61,
+      "line_number": 69,
       "line_sha256": "9220d5b335f0ee3cb7c7b9c8c3012d54d695ae90537e1e10dab0bccd0a2972fa",
       "rule_ids": ["UNSUPPORTED-COMPLETION"],
       "rationale": "Orientation text explains that the repository is not production-ready.",
@@ -47,7 +47,7 @@
     },
     {
       "path": "docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md",
-      "line_number": 2835,
+      "line_number": 2848,
       "line_sha256": "400d9ee421d3a7db3be0c6e2e8b37855d3c2bf13a38021afe4fe227233c200bd",
       "rule_ids": ["UNSUPPORTED-COMPLETION"],
       "rationale": "The Bible prohibits calling the product production-ready without evidence.",

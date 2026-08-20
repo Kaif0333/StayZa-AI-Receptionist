@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timedelta
 
 from jsonschema import Draft202012Validator
 
@@ -20,11 +20,15 @@ from scripts.roadmap_contract import (
 )
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+CR0004_PATH = (
+    ROOT / "docs/00-governance/change-requests/CR-0004-assumption-gated-m03-preparation.md"
+)
 SCHEMA_NAMES = ("roadmap", "quality-gates", "human-decisions", "evidence-index")
 EXPECTED_DECISION_IDS = {
     "HUM-M1-ACCESSIBILITY",
     "COM-M2-ICP",
     "COM-M2-LOI",
+    "CR-0004",
     "COM-D-FUNDS",
     "LEGAL-D-ACTIVATION",
     "PROVIDER-D-ELIGIBILITY",
@@ -88,6 +92,25 @@ EXPECTED_SECURITY_EVIDENCE_IDS = {
     "EVID-M16-UPLOAD-MALWARE-REVALIDATION",
     "EVID-M16-RISK-ACCEPTANCE",
 }
+
+
+def cr0004_lifecycle() -> tuple[str, date | None]:
+    content = CR0004_PATH.read_text(encoding="utf-8")
+    match = re.search(r"(?m)^- Status: `([^`]+)`$", content)
+    if match is None or match.group(1) not in {"Accepted", "Implemented"}:
+        raise AssertionError("CR-0004 must be coherently Accepted or Implemented")
+    implementation_match = re.search(r"(?m)^- Implementation date: (.+)$", content)
+    if implementation_match is None:
+        raise AssertionError("CR-0004 must record an implementation date field")
+    if match.group(1) == "Accepted":
+        if implementation_match.group(1) != "Not recorded":
+            raise AssertionError("Accepted CR-0004 must not claim an implementation date")
+        return match.group(1), None
+    try:
+        implementation_date = date.fromisoformat(implementation_match.group(1))
+    except ValueError as error:
+        raise AssertionError("Implemented CR-0004 requires an ISO implementation date") from error
+    return match.group(1), implementation_date
 
 
 def load_schemas() -> dict[str, object]:
@@ -875,7 +898,7 @@ Disable.
         )
         self.assertTrue(
             all(
-                document["as_of_date"] == "2026-07-29"
+                document["as_of_date"] == "2026-08-13"
                 for document in (roadmap, quality, decisions, evidence)
             )
         )
@@ -888,8 +911,8 @@ Disable.
         )
         self.assertEqual(len(quality["gates"]), 94)
         self.assertEqual(len({record["id"] for record in quality["gates"]}), 94)
-        self.assertEqual(len(evidence["evidence"]), 63)
-        self.assertEqual(len({record["id"] for record in evidence["evidence"]}), 63)
+        self.assertEqual(len(evidence["evidence"]), 65)
+        self.assertEqual(len({record["id"] for record in evidence["evidence"]}), 65)
 
     def test_human_and_machine_m02_m22_contracts_are_exactly_equal(self) -> None:
         roadmap = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))
@@ -953,12 +976,33 @@ Disable.
             all(
                 record["status"] == "unresolved"
                 for decision_id, record in records.items()
-                if decision_id != "HUM-M1-ACCESSIBILITY"
+                if decision_id not in {"HUM-M1-ACCESSIBILITY", "CR-0004"}
             )
+        )
+        cr_status, implementation_date = cr0004_lifecycle()
+        self.assertEqual(
+            records["CR-0004"]["status"],
+            "pending_evidence" if cr_status == "Accepted" else "accepted",
+        )
+        self.assertIn(
+            "`i accept everything begin milestone 3`",
+            records["CR-0004"]["decision_wording"],
+        )
+        self.assertEqual(
+            records["CR-0004"]["evidence_ids"],
+            ["EVID-CR0004-SYNCHRONIZED-PROPAGATION"],
         )
         self.assertTrue(all(record["status"] == "unresolved" for record in instances.values()))
         for record in [*records.values(), *instances.values()]:
-            self.assertIsNone(record["expires_at"])
+            if record["id"] == "CR-0004":
+                self.assertEqual(
+                    record["expires_at"],
+                    None
+                    if implementation_date is None
+                    else (implementation_date + timedelta(days=90)).isoformat(),
+                )
+            else:
+                self.assertIsNone(record["expires_at"])
             self.assertTrue(record["owner"])
             self.assertTrue(record["approver_role"])
             self.assertTrue(record["due_date"] or record["due_boundary"])
@@ -981,8 +1025,26 @@ Disable.
         self.assertTrue(all(record["status"] == "verified" for record in m00))
         self.assertEqual(len(m01), 7)
         self.assertTrue(all(record["status"] == "verified" for record in m01))
-        self.assertEqual(len(future), 53)
-        self.assertTrue(all(record["status"] == "planned" for record in future))
+        self.assertEqual(len(future), 54)
+        future_by_id = {record["id"]: record for record in future}
+        self.assertTrue(all(record["status"] == "planned" for record in future_by_id.values()))
+        propagation = records["EVID-CR0004-SYNCHRONIZED-PROPAGATION"]
+        cr_status, implementation_date = cr0004_lifecycle()
+        self.assertEqual(
+            propagation["status"],
+            "pending_human" if cr_status == "Accepted" else "verified",
+        )
+        self.assertEqual(propagation["milestone_ids"], [])
+        self.assertEqual(propagation["decision_ids"], ["CR-0004"])
+        if cr_status == "Accepted":
+            self.assertIsNone(propagation["verified_at"])
+            self.assertIsNone(propagation["verified_by"])
+            self.assertIsNone(propagation["current_as_of"])
+        else:
+            self.assertIsNotNone(implementation_date)
+            self.assertEqual(propagation["verified_at"], implementation_date.isoformat())
+            self.assertEqual(propagation["current_as_of"], implementation_date.isoformat())
+            self.assertTrue(propagation["verified_by"])
         for record in records.values():
             if record["path"] is not None:
                 path = ROOT / record["path"]

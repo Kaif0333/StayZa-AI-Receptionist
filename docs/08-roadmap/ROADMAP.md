@@ -1,8 +1,8 @@
 # StayZa Development Roadmap
 
 > **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.
-> **Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
-> **As of:** 29 July 2026
+> **Master Bible SHA-256:** `15adfd30892667f51e569b7e2e5bb26418d2d75dded4b4fc8756dbbf9b2a8fc8`
+> **As of:** 13 August 2026
 > **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.
 > **Purpose:** Define the dependency-gated path from the accepted repository foundation to a safe paid pilot, evidence-controlled scale, and future-module selection.
 
@@ -13,6 +13,9 @@
 - Milestone 0 | Accepted
 - Milestone 1 | Accepted
 - Milestone 2 | Planned — technical candidate verified; commercial and M2-specific human gates open
+- Milestone 3 | Planned — full scope remains dependent on accepted M02;
+  implemented `CR-0004` activates only its bounded preparation lane through
+  11 November 2026 or an earlier revalidation trigger
 
 On 29 July 2026 the project owner stated `i accept milestone 1` for the
 Milestone 1 scope represented by recovery head `422e9e20`, later incorporated
@@ -29,6 +32,15 @@ Later on 29 July 2026, the owner accepted `CR-0002` for the current factual
 repository-integration sequence. Those later decisions do not accept Milestone
 2, authorize hotel-product production use, or unblock Milestone 3. The
 `/company` page must evolve as verified company and product facts progress.
+
+On 11 August 2026, the owner accepted the exact `CR-0004` decision with the
+statement `i accept everything begin milestone 3`. On 13 August 2026, the owner
+separately accepted validated synchronized candidate `7341734e…2526f6` and
+authorized the disclosed mechanical finalization. Implemented CR-0004 permits only bounded
+local/CI/preview, synthetic, provider-free, zero-recurring-spend M03
+preparation. M02 field and LOI gates, full M03 implementation and acceptance,
+M04 entry, imports, rates, inventory/booking/payment state, provider traffic,
+real hotel/guest/candidate data, and public-claim promotion remain blocked.
 
 Optional work may run in parallel only where the dependency graph permits it,
 but an acceptance gate cannot be bypassed. A later milestone number is not
@@ -53,7 +65,7 @@ blocking evidence is unresolved, expired, rejected, or stale.
 | M00 | A | Accepted | None | None | Local platform and repository evidence | Historical accepted baseline | Repository, source of truth, local services, CI, brand, and theme foundation preserved unchanged. |
 | M01 | A | Accepted | M00 | `HUM-M1-ACCESSIBILITY` | Local/CI/preview; deterministic auth and tenancy services | Historical implementation baseline | Authentication, tenancy, RBAC, audit, support-access, automated evidence, and responsible-human accessibility review accepted. |
 | M02 | B | Planned — technical candidate verified; own gates open | M01 | `HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI` | Pre-revenue public; internal/manual lead path and synthetic demo | `zero_recurring` | Founding-hotel discovery evidence, lean public experience, secure business-lead boundary, and unchanged hypothesis pricing. |
-| M03 | B | Planned | M02 | None | Local/CI/preview; deterministic simulators | `zero_recurring` | Property and commercial configuration with fail-closed controlled imports and no provider activation. |
+| M03 | B | Planned | M02 | CR-0004 | Local/CI/preview; deterministic simulators | `zero_recurring` | Property and commercial configuration; implemented CR-0004 may permit bounded pre-M02 preparation that excludes imports, rates, transactional state, providers, real data, public-claim promotion, and milestone acceptance. |
 | M04 | B | Planned | M03 | None | Local/CI; deterministic data | `zero_recurring` | Inventory authority, availability, quotation, tax, rate, policy, timezone, and stale-data truth. |
 | M05 | B | Planned | M04 | None | Local/CI; PostgreSQL, Redis, Celery, and Celery Beat local services | `zero_recurring` | Holds, reservations, concurrency protection, idempotent commands, outbox, workers, and repair paths. |
 | M06 | C | Planned | M05 | None | Preview; synthetic data | `zero_recurring` | Guided readiness and a thin accessible hotel/admin workspace selected through usability evidence. |
@@ -88,7 +100,7 @@ begins only in the paid supervised pilot after every applicable gate passes.
 M00 accepted
   -> M01 accepted + HUM-M1-ACCESSIBILITY accepted
        -> M02 discovery/public experience -> COM-M2-ICP + COM-M2-LOI
-            -> M03 property configuration
+            -> M03 full property configuration and acceptance
                  -> M04 availability/quotation truth
                       -> M05 holds/reservations/outbox/workers
                            -> M06 hotel workspace
@@ -111,12 +123,19 @@ M05 + M08 + M11 + LEGAL-M15-N8N-LICENSE -> M15
 M11 + M12 + M13 + M14 + M15 -> M16
 M16 + HUM-M16-SECURITY-ACCEPTANCE + HUM-M16-GO-LIVE -> M17
 M17 -> M18 -> M19 -> M20 -> M21 -> M22
+
+Implemented CR-0004 may branch from accepted M01 into bounded synthetic M03
+preparation while M02 evidence remains open. That branch rejoins the normal
+path only after M02 acceptance and field reconciliation; it has no edge to M04.
 ```
 
 ## Promotion and stop rules
 
 - Local, CI, preview, and pre-revenue public work uses synthetic or approved
   business-contact data only and defaults to `zero_recurring` spend.
+- CR-0004 preparation is active through 11 November 2026 or an earlier
+  revalidation trigger. It remains synthetic-only and cannot be promoted to M03 acceptance or
+  used to bypass M02, import, transactional-state, provider, or M04 gates.
 - Free or credit-backed provider access may produce non-binding feasibility
   evidence only. It does not establish production eligibility, quality,
   privacy, quota, support, payment-method, or continuity.

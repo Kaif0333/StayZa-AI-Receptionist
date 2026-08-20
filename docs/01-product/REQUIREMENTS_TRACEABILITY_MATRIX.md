@@ -46,7 +46,7 @@ The detailed mapping follows in the same stable order.
 | ID | Requirement | Milestones | Quality gates | Human/provider decisions | Evidence | Area | Verification | Implementation | Evidence state |
 |---|---|---|---|---|---|---|---|---|---|
 | `REQ-001` | Tenant isolation | `M01`, `M16`, `M17` | `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`; `QG-M17-PILOT-BOUNDARY` | `HUM-M16-SECURITY-ACCEPTANCE`; `HUM-M16-GO-LIVE` | `EVID-M01-SECURITY-MATRIX`; `EVID-M16-DAST-API-SECURITY`; `EVID-M16-RISK-ACCEPTANCE`; `EVID-M17-PAID-SUPERVISED-PILOT` | services/backend | Security tenant tests | implemented | pending_human |
-| `REQ-002` | Ten rooms create ten cards | `M03`, `M06` | `QG-M03-CONFIGURATION-INTEGRITY`; `QG-M06-PRIMARY-ROOM-VIEW` | None | `EVID-M03-CONFIGURATION`; `EVID-M06-USABILITY-WORKSPACE` | onboarding/rooms | Bulk room integration + UI test | planned | planned |
+| `REQ-002` | Ten rooms create ten cards | `M03`, `M06` | `QG-M03-CONFIGURATION-INTEGRITY`; `QG-M06-PRIMARY-ROOM-VIEW` | `CR-0004` | `EVID-M03-PREP-SYNTHETIC-CONFIGURATION`; `EVID-M03-CONFIGURATION`; `EVID-M06-USABILITY-WORKSPACE` | onboarding/rooms | Bulk room integration + UI test | planned | planned |
 | `REQ-003` | No overlapping allocations | `M05`, `M16`, `M17` | `QG-M05-ZERO-ALLOCATION-OVERLAP`; `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`; `QG-M17-INVENTORY-AUTHORITY` | `HUM-M16-SECURITY-ACCEPTANCE`; `HUM-M16-GO-LIVE` | `EVID-M05-BOOKING-INTEGRITY`; `EVID-M16-DAST-API-SECURITY`; `EVID-M16-RISK-ACCEPTANCE`; `EVID-M17-PAID-SUPERVISED-PILOT` | bookings/database | Concurrency/exclusion tests | planned | planned |
 | `REQ-004` | Verified online payment only | `M07`, `M12`, `M16`, `M17` | `QG-M07-WEBHOOK-SAFETY`; `QG-M07-ZERO-UNVERIFIED-CONFIRMATION`; `QG-M12-WEBHOOK-REAL-SLICE`; `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`; `QG-M17-SUPERVISED-PROGRESSION` | `PROVIDER-D-ELIGIBILITY`; `PROVIDER-D-ELIGIBILITY:property-payment`; `HUM-M16-SECURITY-ACCEPTANCE`; `HUM-M16-GO-LIVE` | `EVID-M07-WEBHOOK-SECURITY-SIMULATOR`; `EVID-M07-PAYMENT-BOOKING-INTEGRITY`; `EVID-M12-WEBHOOK-SECURITY-REAL-SLICE`; `EVID-M16-DAST-API-SECURITY`; `EVID-M16-RISK-ACCEPTANCE`; `EVID-M17-PAID-SUPERVISED-PILOT` | payments | Webhook/signature/idempotency tests | planned | planned |
 | `REQ-005` | Separate platform billing | `M10`, `M16`, `M17` | `QG-M10-BILLING-SEPARATION`; `QG-M16-RELEASE-SUPPLY-CHAIN-ASSURANCE`; `QG-M17-PILOT-BOUNDARY` | `HUM-M16-SECURITY-ACCEPTANCE`; `HUM-M16-GO-LIVE` | `EVID-M10-PLANS-PLATFORM-BILLING`; `EVID-M16-DAST-API-SECURITY`; `EVID-M16-RISK-ACCEPTANCE`; `EVID-M17-PAID-SUPERVISED-PILOT` | billing/payments | Merchant-context tests | planned | planned |
@@ -70,16 +70,17 @@ The detailed mapping follows in the same stable order.
 ## Roadmap decision, gate, and evidence coverage
 
 The rows below mirror every M00-M22 decision, quantitative-gate, and evidence
-link in `machine/roadmap.json`. M00 is accepted with verified evidence; M01 is
-implemented but still awaits human acceptance; M02-M22 implementation and
-evidence remain planned.
+link in `machine/roadmap.json`. M00 and M01 are implemented, accepted, and
+verified. M02-M22 remain planned. The implemented `CR-0004` preparation
+exception is active through 11 November 2026 or an earlier revalidation trigger;
+it does not accept M02 or M03 or create an M04 dependency edge.
 
 | Milestone | Decision IDs | Quality gate IDs | Evidence IDs | Implementation | Evidence state |
 |---|---|---|---|---|---|
 | `M00` | None | None | `EVID-M00-ACCEPTANCE`; `EVID-M00-TESTS` | implemented | verified |
 | `M01` | `HUM-M1-ACCESSIBILITY` | None | `EVID-M01-ACCEPTANCE`; `EVID-M01-TASK-10-TESTS`; `EVID-M01-TESTS`; `EVID-M01-API-EXAMPLES`; `EVID-M01-DATA-MODEL`; `EVID-M01-ROLLBACK`; `EVID-M01-SECURITY-MATRIX` | implemented | verified |
 | `M02` | `HUM-M1-ACCESSIBILITY`; `COM-M2-ICP`; `COM-M2-LOI` | `QG-M02-DISCOVERY-SAMPLE`; `QG-M02-LOI-SAMPLE`; `QG-M02-WEB-PERFORMANCE`; `QG-M02-ACCESSIBILITY`; `QG-M02-LEAD-CONTROL` | `EVID-M02-DISCOVERY`; `EVID-M02-LOI`; `EVID-M02-PUBLIC-EXPERIENCE`; `EVID-M02-LEAD-SECURITY`; `EVID-M02-BRAND-ACCESSIBILITY` | planned | planned |
-| `M03` | None | `QG-M03-CONFIGURATION-INTEGRITY`; `QG-M03-IMPORT-MALWARE-SAFETY`; `QG-M03-CROSS-TENANT-DENIAL` | `EVID-M03-CONFIGURATION`; `EVID-M03-IMPORT-MALWARE-SAFETY`; `EVID-M03-RECOVERY` | planned | planned |
+| `M03` | `CR-0004` | `QG-M03-CONFIGURATION-INTEGRITY`; `QG-M03-IMPORT-MALWARE-SAFETY`; `QG-M03-CROSS-TENANT-DENIAL` | `EVID-M03-PREP-SYNTHETIC-CONFIGURATION`; `EVID-M03-CONFIGURATION`; `EVID-M03-IMPORT-MALWARE-SAFETY`; `EVID-M03-RECOVERY` | planned | planned |
 | `M04` | None | `QG-M04-AVAILABILITY-TRUTH`; `QG-M04-QUOTE-TRUTH`; `QG-M04-TIMEZONE-TENANCY` | `EVID-M04-AVAILABILITY-QUOTATION`; `EVID-M04-INVENTORY-AUTHORITY`; `EVID-M04-TENANT-TIMEZONE` | planned | planned |
 | `M05` | None | `QG-M05-ZERO-ALLOCATION-OVERLAP`; `QG-M05-IDEMPOTENT-STATE-TRANSITIONS`; `QG-M05-OUTBOX-RECOVERY`; `QG-M05-TENANT-DEGRADED-OPERATION` | `EVID-M05-BOOKING-INTEGRITY`; `EVID-M05-IDEMPOTENCY-OUTBOX`; `EVID-M05-TENANT-RECOVERY` | planned | planned |
 | `M06` | None | `QG-M06-PRIMARY-ROOM-VIEW`; `QG-M06-ACCESSIBILITY`; `QG-M06-MOBILE-RECOVERY`; `QG-M06-PERMISSION-TENANCY` | `EVID-M06-USABILITY-WORKSPACE`; `EVID-M06-ACCESSIBILITY-THEMES`; `EVID-M06-MOBILE-DEGRADED`; `EVID-M06-PERMISSION-ADMIN` | planned | planned |

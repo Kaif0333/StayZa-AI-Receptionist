@@ -1,9 +1,9 @@
 # STAYZA MASTER PRODUCT & DEVELOPMENT BIBLE
 
 > **Classification:** Strictly Confidential — StayZa Internal Product, Engineering, Business, Voice AI, Design, Security, and Launch Specification  
-> **Version:** 1.4 — Revenue-Gated Roadmap and Launch Sequencing Edition
-> **Source-of-truth date:** 16 July 2026
-> **Last comprehensive review:** 16 July 2026
+> **Version:** 1.5 — Assumption-Gated Configuration Preparation Amendment
+> **Source-of-truth date:** 11 August 2026
+> **Last comprehensive review:** 11 August 2026
 > **Brand:** StayZa  
 > **Tagline:** **STAY. ARRIVE. CONNECT.**  
 > **Primary domains:** `stayza.ai`, `app.stayza.ai`, `admin.stayza.ai`  
@@ -1618,6 +1618,19 @@ Milestone 3 covers deterministic property and commercial configuration only.
 Telephony, WhatsApp, guest-payment, paid-provider, test-call, and final go-live
 activation are later milestone responsibilities and are not Milestone 3 exit
 criteria.
+
+Accepted `CR-0004` creates a narrower preparation exception only after that
+record reaches `Implemented`. Before Milestone 2 field acceptance, the exception
+may cover tenant-scoped property basics, optional building/wing/floor hierarchy,
+room types and physical rooms, amenities, meal plans, taxes, policies,
+knowledge, contacts, timezone, currency, locale, manual configuration,
+synthetic fixtures, draft/review/publish versioning, optimistic concurrency,
+RBAC, audit, tests, and rollback. It remains local/CI/preview,
+synthetic-only, provider-free, zero-recurring-spend, and reversible. It does not
+authorize imports, rates, availability, holds, reservations, payments,
+providers, real hotel or guest data, public-claim promotion, Milestone 2 or
+Milestone 3 acceptance, or Milestone 4 entry. Reviewed field evidence and a
+refreshed plan remain mandatory before Milestone 3 acceptance.
 
 ## 13.2 Onboarding states
 
@@ -4927,17 +4940,25 @@ Acceptance:
 - No fake claims, guest data, hotel-operational data, unsupported brand
   derivative, or unapproved pricing change.
 
-Both commercial gates block Milestone 2 acceptance. Because Milestone 3 depends
-on accepted Milestone 2, `COM-M2-LOI` also blocks Milestone 3 entry.
+Both commercial gates block Milestone 2 acceptance. They also block full
+Milestone 3 implementation and acceptance. Accepted `CR-0004` permits only its
+bounded preparation exception after the change record reaches `Implemented`;
+it does not close either commercial gate or authorize Milestone 4.
 
 ## Milestone 3 — Property and commercial configuration
 
-Dependency: accepted Milestone 2.
+Dependency: accepted Milestone 2 for full implementation and acceptance. After
+`CR-0004` reaches `Implemented`, its bounded, synthetic-only preparation lane
+may run before Milestone 2 acceptance under the exact exclusions above.
 
 Build organizations/properties connected to Milestone 1 security, buildings,
 floors, room types, rooms, amenities, meal plans, taxes, policies, knowledge,
 property-local time, bulk room generation, autosave, validation, versions,
 audit, and tenant isolation.
+
+Preparation evidence is recorded separately as
+`EVID-M03-PREP-SYNTHETIC-CONFIGURATION` and cannot satisfy Milestone 2 or
+Milestone 3 acceptance evidence by itself.
 
 Controlled import remains disabled until
 `QG-M03-IMPORT-MALWARE-SAFETY` passes with
@@ -5292,7 +5313,7 @@ marketplace.
 M0 accepted
   -> M1 implemented -> M1 human acceptance/integration gate
        -> M2 discovery and demand gate
-       -> M3 property configuration
+       -> M3 full property configuration and acceptance
             -> M4 availability and quotation
                  -> M5 holds and reservations
                       -> M6 hotel workspace
@@ -5307,13 +5328,17 @@ M6 + M10 + M13 -> M14 insights and billing UI
 M5 + M8 + M11 -> M15 safe automation
 M11-M15 -> M16 production readiness
 M16 -> M17 -> M18 -> M19 -> M20 -> M21 -> M22
+
+Implemented CR-0004 may branch from accepted M1 into bounded synthetic M3
+preparation while M2 field evidence remains open. It rejoins the normal path
+only after accepted M2 and field reconciliation, and it has no edge to M4.
 ```
 
 Commercial, legal, provider, native-review, and responsible-human decisions are
 first-class dependencies with owners, due dates or milestone-entry boundaries,
 evidence references, expiry/revalidation triggers, and concrete rollback or
 blocked-state consequences. The stable parent IDs are
-`HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI`, `COM-D-FUNDS`,
+`HUM-M1-ACCESSIBILITY`, `COM-M2-ICP`, `COM-M2-LOI`, `CR-0004`, `COM-D-FUNDS`,
 `LEGAL-D-ACTIVATION`, `PROVIDER-D-ELIGIBILITY`,
 `LEGAL-M15-N8N-LICENSE`, `HUM-M16-SECURITY-ACCEPTANCE`, and
 `HUM-M16-GO-LIVE`.
@@ -5522,6 +5547,11 @@ Mitigation:
 Mitigation:
 
 - `COM-M2-ICP` and `COM-M2-LOI`
+- CR-0004 preparation stays configurable, synthetic-only, reversible, and
+  blocked until its separately accepted synchronized propagation is
+  `Implemented`
+- Reconcile every preparation assumption against reviewed field evidence before
+  M3 acceptance; disable or migrate contradicted assumptions safely
 - Thin pilot-critical vertical slice
 - Paid evidence before broad feature expansion
 - Stop/revise decisions at every commercial gate
@@ -5661,6 +5691,9 @@ For every active milestone:
 
 - Inspect the repository and dependency graph first.
 - Maintain one approved implementation plan and one coherent evidence set.
+- Narrow exception: only after `CR-0004` reaches `Implemented`, its exact
+  synthetic-only M3 preparation plan may run beside unfinished M2 fieldwork.
+  This is not M3 acceptance and creates no M4 path.
 - Verify all required milestone dependencies, human/external gates, evidence
   status, and expiry/revalidation triggers.
 - Do not assume serial completion where the graph permits parallel work, and do
@@ -7493,7 +7526,29 @@ hotel, or convert the first pilot into a 30-day claim.
 
 ## APPENDIX S — REVIEW CHANGELOG AND REQUIREMENT TRACEABILITY
 
-### S.1 Version 1.4 revenue-gated roadmap and launch sequencing
+### S.1 Version 1.5 assumption-gated configuration preparation
+
+Accepted on 11 August 2026 through the exact CR-0004 decision. This edition:
+
+- preserves every M2 discovery, baseline, LOI, and acceptance gate;
+- preserves accepted M2 as the dependency for full M3 implementation and
+  acceptance, and accepted M3 as the dependency for M4;
+- conditionally permits only a local/CI/preview, synthetic-only,
+  zero-recurring-spend, provider-free, reversible M3 preparation lane after
+  CR-0004 becomes `Implemented` through separate synchronized-diff acceptance;
+- limits preparation to deterministic property/configuration foundations,
+  versioning, RBAC, audit, tests, rollback, and synthetic fixtures;
+- prohibits real hotel/guest/candidate data, imports, rates, availability,
+  bookings, payments, providers, public-claim promotion, and milestone
+  acceptance in that lane; and
+- requires field reconciliation and a refreshed full M3 plan before M3
+  acceptance.
+
+This amendment authorizes no production deployment, provider selection, public
+pricing change, production-language activation, live traffic, M2/M3
+acceptance, or M4 entry.
+
+### S.2 Version 1.4 revenue-gated roadmap and launch sequencing
 
 Approved on 16 July 2026 through atomic acceptance of CR-0001 and ADR-0012.
 This edition:
@@ -7521,7 +7576,7 @@ This revision authorizes no production deployment, provider selection, public
 pricing change, production-language activation, live guest traffic, or
 Milestone 1 acceptance.
 
-### S.2 Version 1.3 comprehensive review, Codex handoff, and license corrections
+### S.3 Version 1.3 comprehensive review, Codex handoff, and license corrections
 
 This reviewed edition:
 
@@ -7546,7 +7601,7 @@ This reviewed edition:
 - Clarifies the self-hosted n8n customer-credential restriction and commercial-license gate.
 - Clarifies Codex cloud secret availability and requires simulators or secret-manager-driven CI/CD for production integrations.
 
-### S.3 Requirement-to-implementation mapping
+### S.4 Requirement-to-implementation mapping
 
 | Requirement | Primary specification | Primary milestone |
 |---|---|---|
@@ -7573,7 +7628,7 @@ This reviewed edition:
 | Twenty-hotel activation gate | Sections 33, 40–41, R.2 | Milestone 21 |
 | Future-module portfolio selection | Sections 42–43 | Milestone 22 |
 
-### S.4 Dynamic validation gates
+### S.5 Dynamic validation gates
 
 The document is internally authoritative, but these external facts require a dated check before activation:
 
@@ -7657,6 +7712,12 @@ inspect the current repository and create a separate implementation plan for
 each milestone before that milestone begins. Plans follow actual dependencies
 and external gates rather than assuming simple serial execution.
 
+For CR-0004, decision acceptance and plan/implementation authority are
+separate. Do not create or execute the bounded M3 preparation plan until the
+complete synchronized propagation is separately accepted and CR-0004 is
+`Implemented`. After M2 acceptance, refresh that plan against reviewed field
+evidence before full M3 implementation or acceptance.
+
 Each plan must include:
 
 - Exact files to create or modify
@@ -7723,6 +7784,8 @@ Codex cannot independently certify production readiness. Human approval is requi
 
 - `HUM-M1-ACCESSIBILITY` and explicit Milestone 1 acceptance before Milestone 2
 - `COM-M2-ICP` and `COM-M2-LOI` before Milestone 2 acceptance
+- Separate synchronized-diff acceptance before CR-0004 becomes `Implemented`
+  and any bounded M3 preparation begins
 - `COM-D-FUNDS` and `LEGAL-D-ACTIVATION` before Milestone 11
 - Each nested `PROVIDER-D-ELIGIBILITY` slice before its Milestone 12 activation
 - `LEGAL-M15-N8N-LICENSE` before Milestone 15 n8n deployment
@@ -7741,9 +7804,9 @@ Codex cannot independently certify production readiness. Human approval is requi
 - Pricing after pilot cost measurement
 
 The two Milestone 16 decisions are distinct and both must be current. Approval
-of CR-0001/ADR-0012 is not Milestone 1 acceptance, product implementation
-approval, provider selection, production deployment, or final synchronized-diff
-acceptance.
+of CR-0001/ADR-0012 or the original CR-0004 decision is not product
+implementation approval, provider selection, production deployment, or final
+synchronized-diff acceptance.
 
 ### T.8 What Codex can and cannot complete
 

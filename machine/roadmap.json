@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "as_of_date": "2026-07-29",
+  "as_of_date": "2026-08-13",
   "stages": [
     {
       "id": "A",
@@ -218,6 +218,7 @@
       ],
       "optional_dependencies": [],
       "scope": [
+        "After `CR-0004` reaches `Implemented`, permit only its bounded pre-M02 preparation lane; keep full implementation and acceptance dependent on M02.",
         "Connect organizations and properties to the Milestone 1 authentication, tenancy, permission, membership, audit, and support-grant model.",
         "Configure property basics, buildings, optional wings, floors, room types, rooms, amenities, meal plans, taxes, policies, knowledge, contacts, and property-local time.",
         "Support bulk room generation and guided configuration without creating duplicate room identity or cross-property references.",
@@ -235,6 +236,7 @@
         "Cover negative paths for invalid timezone/date data, duplicate room numbers, stale versions, partial autosave, import failure, storage failure, scanner timeout, audit failure, denied permission, and cross-tenant access."
       ],
       "non_goals": [
+        "Using preparation work to accept M02 or M03, begin M04, enable imports, rates, availability, booking/payment state or providers, use real hotel, guest or candidate data, or promote public claims.",
         "Telephony, STT, TTS, LLM, WhatsApp, email, SMS, payment, or n8n provider credentials and activation.",
         "Test calls, live calls, production messaging, payment collection, or final go-live readiness.",
         "Availability, quote, hold, reservation, payment-confirmation, or booking-state authority.",
@@ -250,18 +252,21 @@
         "Scanner failure, timeout, unavailable required coverage, or ambiguous result is a hard failure, not a pass.",
         "Deletion failure blocks completion and creates a staff-visible remediation path without exposing the object."
       ],
-      "human_external_decisions": [],
+      "human_external_decisions": [
+        "CR-0004"
+      ],
       "quantitative_exit_gates": [
         "QG-M03-CONFIGURATION-INTEGRITY",
         "QG-M03-IMPORT-MALWARE-SAFETY",
         "QG-M03-CROSS-TENANT-DENIAL"
       ],
       "evidence_ids": [
+        "EVID-M03-PREP-SYNTHETIC-CONFIGURATION",
         "EVID-M03-CONFIGURATION",
         "EVID-M03-IMPORT-MALWARE-SAFETY",
         "EVID-M03-RECOVERY"
       ],
-      "rollback_disable_path": "Keep controlled import disabled until the required evidence is verified; on any\nscan, storage, deletion, tenant, or audit regression, disable new uploads,\nquarantine all unresolved objects, stop parsing/publication, preserve safe\nmanual form and bulk-generation configuration, revoke affected access, and\nrevert the milestone change without weakening tenant or audit history.",
+      "rollback_disable_path": "Keep controlled import disabled until the required evidence is verified; on any\nscan, storage, deletion, tenant, or audit regression, disable new uploads,\nquarantine all unresolved objects, stop parsing/publication, preserve safe\nmanual form and bulk-generation configuration, revoke affected access, and\nrevert the milestone change without weakening tenant or audit history.\nIf CR-0004 expires, is withdrawn, receives contradictory field evidence, or\ncrosses any prohibited boundary, disable the preparation surface, remove only\nits synthetic fixtures, downgrade its migrations through the tested path,\npreserve M00/M01 tenant and audit history, and return to the strict M02-before-\nM03 entry rule.",
       "owner": "Product and backend engineering owner",
       "reviewers": [
         "Project owner",

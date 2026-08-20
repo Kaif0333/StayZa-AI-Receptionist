@@ -1,7 +1,7 @@
 # End-to-End User Journeys
 
 > **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
-> **Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
+> **Master Bible SHA-256:** `15adfd30892667f51e569b7e2e5bb26418d2d75dded4b4fc8756dbbf9b2a8fc8`
 > **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
 > **Purpose:** Define hotel acquisition, guest booking, handoff, pilot, and go-live journeys.
 
@@ -37,8 +37,11 @@
 
 ### Guided configuration — M03
 
-1. Only after M02 acceptance does the authorized customer create guided
-   property and commercial configuration.
+1. Only after M02 acceptance does an authorized customer create full guided
+   property and commercial configuration. Once accepted `CR-0004` reaches
+   `Implemented`, only its local/CI/preview, synthetic-only preparation lane
+   may run earlier; it uses no customer, candidate, guest, or hotel-operational
+   data and cannot enable imports or transactional state.
 2. Drafts may be self-service and assisted; validation, tenant isolation,
    permissions, versions, audit, and safe import remain deterministic.
 3. Configuration completion does not activate telephony, WhatsApp, payments,

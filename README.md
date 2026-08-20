@@ -2,7 +2,7 @@
 
 **Pack version:** 3.1  
 **Generated:** 14 July 2026  
-**Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
+**Master Bible SHA-256:** `15adfd30892667f51e569b7e2e5bb26418d2d75dded4b4fc8756dbbf9b2a8fc8`
 **Classification:** Strictly Confidential — StayZa Internal
 
 This repository-ready documentation pack is designed for Codex, Claude Code, and approved human engineers. It converts the StayZa Master Bible into concise persistent instructions, focused specifications, architecture decisions, milestone contracts, prompts, templates, machine-readable references, and brand assets.
@@ -18,16 +18,18 @@ the owner then stated `i accept it and i tested it also` for tested tree
 `7109425dc341c6e6ce3e3057ebe8809080961902`. This accepts
 `HUM-M1-ACCESSIBILITY` and **Milestone 1**. **Milestone 2 remains planned and
 unaccepted pending its own commercial, human, legal, operational, and
-field-performance gates.**
+field-performance gates.** Implemented `CR-0004` activates only a bounded
+synthetic Milestone 3 preparation lane through 11 November 2026 or an earlier
+revalidation trigger. Full Milestone 3 remains dependent on accepted Milestone
+2, and Milestone 4 remains blocked.
 
-Repository recovery completed through PR `#17`, merged into `main` on
-29 July 2026 with its reviewed ancestry preserved. The public-marketing
-candidate remains isolated in PR `#18`, now targeting the recovered `main`.
-Accepted `CR-0003` permits that exact repository-only integration after fresh
-exact-head CI and GitGuardian checks; it does not accept Milestone 2 or activate
-hotel-product production. Treat `main` as server-unprotected until its GitHub
-rules and secret settings have dated external evidence, and continue to use
-reviewed pull requests rather than direct pushes.
+Repository recovery and public-marketing integration completed through PRs
+`#17`, `#18`, and `#19`. The verified candidate, local `main`, and
+`origin/main` are synchronized at
+`4afa383de3c8b0ea8cb5b6fe5e480965a87feda1`. This does not accept Milestone 2
+or activate hotel-product production. Treat `main` as server-unprotected until
+its GitHub rules and secret settings have dated external evidence, and continue
+to use reviewed pull requests rather than direct pushes.
 
 The **revenue-gated roadmap documentation redesign** (CR-0001 / ADR-0012) is an
 accepted design with a synchronized candidate on
@@ -38,8 +40,7 @@ at `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`.
 The pre-revenue public-marketing showcase is authorized and deployed to Vercel
 for founder-led hotel discovery. **No hotel-product production use, live guest
 traffic, provider activation, payment, booking, or inventory operation is
-authorized.** The Master Bible SHA-256 after the redesign is
-`22b2c9b939065a4085db14899f594c2894b1220a9f94ca866a6a07877735b029`.
+authorized.**
 
 Begin with `START_HERE.md`. The live execution state is in
 `docs/00-governance/EXECUTION_BASELINE.md`. The machine-readable roadmap and
@@ -68,12 +69,15 @@ No document pack can guarantee a flawless unattended production build. This pack
 5. `docs/00-governance/EXECUTION_BASELINE.md`
 6. `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md`
 7. The active milestone contract in `docs/08-roadmap/milestones/`
-8. The implementation plan generated after inspecting the actual repository
-9. `docs/implementation/plans/MILESTONE_02_PUBLIC_MARKETING_WEBSITE_IMPLEMENTATION_PLAN.md`
-10. `docs/implementation/evidence/milestone-02/FIELDWORK_READINESS_REPORT.md`
-11. The separate merge path in
+8. `docs/00-governance/change-requests/CR-0004-assumption-gated-m03-preparation.md`
+9. `docs/implementation/plans/MILESTONE_03_BOUNDED_SYNTHETIC_CONFIGURATION_PREPARATION_IMPLEMENTATION_PLAN.md`
+10. `docs/implementation/plans/M03_PREPARATION_V1_SCHEMA_APPENDIX.md`
+11. `docs/implementation/evidence/milestone-03-preparation/PLAN_APPROVAL.md`
+12. `docs/implementation/plans/MILESTONE_02_PUBLIC_MARKETING_WEBSITE_IMPLEMENTATION_PLAN.md`
+13. `docs/implementation/evidence/milestone-02/FIELDWORK_READINESS_REPORT.md`
+14. The historical merge path in
     `docs/implementation/plans/2026-07-22-repository-recovery-and-milestone-01-closure.md`
-12. Any closer nested `AGENTS.md` or `AGENTS.override.md`
+15. Any closer nested `AGENTS.md` or `AGENTS.override.md`
 
 ## First action
 
@@ -82,12 +86,13 @@ Use the appropriate master start prompt:
 - Codex: `STAYZA_MASTER_CODEX_START_PROMPT.md` (stable entry point for `docs/09-prompts/CODEX_MASTER_START.md`)
 - Claude Code: `docs/09-prompts/CLAUDE_MASTER_START.md`
 
-Milestones 0 and 1 are accepted. Recovery PR `#17` is merged. The current
-product task is the approved Milestone 2 technical candidate and founding-hotel
-discovery scope. Accepted `CR-0003` governs PR `#18` repository integration
-after fresh checks. Do not represent Milestone 2 as accepted, commercially
-validated, or ready for hotel-product production until its own gates pass; the
-existing Vercel surface is a pre-revenue public-marketing showcase only.
+Milestones 0 and 1 are accepted. Milestone 2 fieldwork remains open. CR-0004 is
+implemented, and its exact bounded synthetic M03 preparation bundle and approval
+record are synchronized. The current repository action is approved Task 0
+preservation and isolation; no preparation product code has begun. Do not
+represent Milestone 2 or Milestone 3 as accepted, commercially validated, or
+ready for hotel-product production; the existing Vercel surface remains a
+pre-revenue public-marketing showcase only.
 
 
 ## Version 3.0 additions

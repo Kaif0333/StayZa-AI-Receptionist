@@ -5,6 +5,17 @@ reviewable implementation steps after the current repository has been inspected.
 
 ## Current plan
 
+- Current repository action: execute approved Task 0 preservation and isolation
+  for the exact
+  [Milestone 3 bounded synthetic configuration preparation plan](MILESTONE_03_BOUNDED_SYNTHETIC_CONFIGURATION_PREPARATION_IMPLEMENTATION_PLAN.md)
+  together with its exact
+  [v1 schema appendix](M03_PREPARATION_V1_SCHEMA_APPENDIX.md). The two-file
+  planning bundle was prepared on 13 August 2026 under implemented `CR-0004`,
+  approved by the responsible human on 20 August 2026 as exact bundle
+  `af510cbba7336fc11a39b7884d66a4d347e791ebddaf6171f6a5efeeb13d0358`, and
+  synchronized in the separate approval record. No preparation product code has
+  begun. Full M03 remains dependent on accepted M02; M04 remains blocked.
+
 - [Authentication production-readiness follow-up](2026-08-04-auth-production-readiness.md) —
   locally verified post-Milestone 1 candidate based on merged PR `#19` at
   `4075144`. It prepares managed PostgreSQL, provider-backed verification email,
@@ -30,7 +41,8 @@ its own commercial, human, legal, operational, field-performance, and release
 gates. Recovery PR `#17`, public-marketing PR `#18`, and premium interaction PR
 `#19` are merged; PR `#19` is the `4075144` base of the current authentication
 candidate. Those repository integrations do not accept Milestone 2, authorize
-Milestone 3, or activate hotel-product production.
+full Milestone 3, or activate hotel-product production. Implemented `CR-0004`
+provides only its time-bounded synthetic preparation exception.
 `CR-0003` records only the previously approved public-marketing integration;
 it does not accept this authentication follow-up or any production activation.
 

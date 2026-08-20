@@ -2,7 +2,7 @@
 
 **Evidence date:** 1 August 2026
 
-**Documentation update:** 1 August 2026
+**Documentation update:** 11 August 2026
 
 **Merged baseline:** PR `#18` at `b2931df`
 
@@ -21,6 +21,7 @@ Milestone 2, authorizes hotel production use, or starts Milestone 3.
 
 | Area | Candidate state |
 |---|---|
+| Secondary market/operations/voice/regulatory research | COMPLETE for the 11 August 2026 public-source cut; creates provisional hypotheses and requirements only. It adds zero interviews, observations, baselines, LOIs, or pilotable properties and does not close `COM-M2-ICP` or `COM-M2-LOI` |
 | Public routes and truthful claim boundary | 25 candidate public routes are implemented, including factual `/company`; the current-tree focused public-marketing Playwright suite passed 38/38 |
 | Page-specific editorial-media boundary | Product uses a real code-rendered synthetic StayZa operations workspace; Solutions has separate desktop/mobile Indian-hospitality art direction; Pricing, Resources, and Company use purpose-specific illustrative India-hotel media. All six v2 PNG sources have prompt/capture, dimensions, byte size, and SHA-256 provenance; the current factual `/company` scope is accepted under `CR-0002` |
 | Responsive editorial delivery | PASS locally; quality `90` is explicitly allowlisted with `[75, 90]`. DPR-1 coverage selected `w=1200` on split desktop, `w=1920` on wide desktop, and `w=640` on compact layouts. The final DPR-2 matrix selected `w=3840` desktop descriptors and `w=1080` compact descriptors while the optimizer preserved each source limit. Product is contained rather than cover-cropped, and compact disclosures sit below rather than over the visual. |
@@ -56,6 +57,8 @@ The implementation evidence is detailed in:
 - [LEAD_SECURITY_REPORT.md](LEAD_SECURITY_REPORT.md)
 - [ROLLBACK_REPORT.md](ROLLBACK_REPORT.md)
 - [FIELDWORK_READINESS_REPORT.md](FIELDWORK_READINESS_REPORT.md)
+- [SECONDARY_RESEARCH_REPORT_2026-08-11.md](SECONDARY_RESEARCH_REPORT_2026-08-11.md)
+- [MILESTONE_03_PROVISIONAL_INPUTS_2026-08-11.md](MILESTONE_03_PROVISIONAL_INPUTS_2026-08-11.md)
 - [`design-qa.md`](../../../../design-qa.md)
 
 ## Unresolved acceptance gates
@@ -70,8 +73,8 @@ The implementation evidence is detailed in:
 - production lead-intake keys, monitoring, backup/restore, export/deletion,
   retention, incident, spend-cap, and contact-response ownership;
 - approved field Core Web Vitals and real-device/constrained-network evidence;
-- exact committed-head GitHub CI and independently verified GitGuardian
-  results for the premium follow-up pull request.
+- exact committed-head GitHub CI and independently verified secret-scanning
+  results for the candidate ultimately used for Milestone 2 acceptance.
 
 Blank, privacy-scoped interview, observation, baseline, competitor, wedge, LOI,
 pilotability, and provider-feasibility instrument definitions are available under
@@ -105,11 +108,22 @@ machine states.
 - **Field-performance decision:** Pending
 - **CR-0002 decision:** Accepted on 29 July 2026 for the current factual
   `/company` scope; final synchronized-diff acceptance remains pending
-- **Committed-head hosted checks:** PR `#18` baseline merged; pending for the
-  premium follow-up head
+- **Committed-head hosted checks:** PRs `#17`, `#18`, and `#19` and the later
+  authentication-readiness work are integrated at synchronized `main` commit
+  `4afa383de3c8b0ea8cb5b6fe5e480965a87feda1`; GitHub Actions run
+  `31309695765` passed all four jobs on that exact commit. Independent external
+  secret-scanning evidence remains a separate Milestone 2 acceptance input.
 - **Merge authorization:** Granted on 29 July 2026 for the exact PR `#17` then
   PR `#18` sequence recorded in `CR-0003`; this is not Milestone 2 acceptance
 - **Public showcase deployment authorization:** Granted and executed for the
   pre-revenue marketing site only; no hotel operations, provider activation,
   lead intake, or production product use is authorized
-- **Milestone 3 authorization:** Not granted
+- **Milestone 3 authorization:** Full implementation and acceptance not
+  granted; implemented CR-0004 activates only its bounded synthetic preparation
+  authority through 11 November 2026 or an earlier revalidation trigger
+- **Secondary-research decision:** Complete as non-gate-closing public-source
+  research; field sample remains zero
+- **CR-0004 decision:** Accepted by the project owner on 11 August 2026 with
+  exact wording `i accept everything begin milestone 3`, then implemented on
+  13 August 2026 after separate acceptance of validated candidate
+  `7341734e…2526f6`; this authorizes planning only until a bounded plan is reviewed

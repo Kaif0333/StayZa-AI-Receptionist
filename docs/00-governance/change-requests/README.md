@@ -16,3 +16,4 @@ diff is validated and separately accepted.
 | CR-0001 | Accepted | Revenue-gated roadmap and launch sequencing |
 | CR-0002 | Accepted | Public Company route and editorial scope |
 | CR-0003 | Accepted | One-time integration of the verified public-marketing candidate |
+| CR-0004 | Implemented | Assumption-gated Milestone 3 preparation before field validation; synchronized propagation separately accepted on 13 August 2026 |

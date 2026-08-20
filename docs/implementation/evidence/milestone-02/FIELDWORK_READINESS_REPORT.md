@@ -1,13 +1,22 @@
 # Milestone 2 fieldwork readiness report
 
-**Status date:** 29 July 2026
+**Status date:** 11 August 2026
 
-**Overall state:** AUTHORIZED TO PREPARE / FIELD EVIDENCE NOT YET COLLECTED
+**Overall state:** SECONDARY RESEARCH COMPLETE / FIELD EVIDENCE NOT YET COLLECTED
 
 The project owner directed the team to perform Milestone 2 founding-hotel
 discovery. This report records the truthful starting state and privacy boundary.
 It is not `EVID-M02-DISCOVERY`, `EVID-M02-LOI`, an accepted ICP, a candidate
 register, or evidence that any external participant has been contacted.
+
+Public market, operations, competitor, voice-feasibility, and regulatory
+research is recorded in
+[`SECONDARY_RESEARCH_REPORT_2026-08-11.md`](SECONDARY_RESEARCH_REPORT_2026-08-11.md).
+Its reversible design implications are recorded in
+[`MILESTONE_03_PROVISIONAL_INPUTS_2026-08-11.md`](MILESTONE_03_PROVISIONAL_INPUTS_2026-08-11.md).
+Those reports add no completed field sample and authorize no public claim,
+provider selection, hotel deployment, or full Milestone 3 implementation or
+acceptance.
 
 ## Recruitment hypothesis
 
@@ -39,6 +48,22 @@ the complete evidence sample is reviewed.
 
 No count may increase from a draft, inferred property characteristic,
 unreviewed note, unsigned intent, synthetic example, or agent-generated claim.
+
+## Secondary-research disposition
+
+The 11 August 2026 research cut supports Hyderabad and organized independent
+economy-to-midscale hotels as credible hypotheses. It also supports a cautious
+first workflow hypothesis: verified FAQ answers, structured enquiry capture,
+read-only availability, consented WhatsApp continuation, and human handoff.
+
+It does not establish the target hotels' call volume, missed-call rate, lost
+revenue, channel mix, staffing, system readiness, language mix, recognition
+accuracy, voice acceptance, willingness to pay, or pilotability. Those fields
+remain `unknown / field validation required`.
+
+The current 15–50-room recruitment cohort remains unchanged. A 51–100-room
+comparison stratum and western-Hyderabad-first sourcing order may be tested
+later, but neither is an accepted ICP or geography decision.
 
 ## Field-use safety boundary
 
@@ -97,4 +122,11 @@ Then:
    verify at least two properties as technically pilotable.
 
 Until those steps produce genuine reviewed evidence, `COM-M2-ICP`,
-`COM-M2-LOI`, Milestone 2 acceptance, and Milestone 3 remain blocked.
+`COM-M2-LOI`, Milestone 2 acceptance, and full Milestone 3 implementation and
+acceptance remain blocked.
+
+`CR-0004` separately defines a narrow synthetic, reversible Milestone 3
+preparation lane. The project owner accepted its decision on 11 August 2026 and
+separately accepted validated synchronized candidate `7341734e…2526f6` on
+13 August 2026. The implemented lane is active through 11 November 2026 or an
+earlier revalidation trigger, without changing any field count or M02 gate.

@@ -37,6 +37,14 @@
 - A pilot property must have a signed and tested inventory-authority
   arrangement. Reconciliation mode requires named staff approval before every
   confirmation.
+- Public secondary research and synthetic fixtures are provisional design
+  inputs, not hotel facts or Milestone 2 evidence. Only after `CR-0004` reaches
+  `Implemented` may its bounded Milestone 3 preparation lane proceed, and that
+  model must remain configurable, synthetic-only, reversible, and free of a
+  hard-coded wedge, geography, room band, language mix, channel mix, staffing
+  model, call volume, or willingness-to-pay assumption. Reviewed field
+  reconciliation remains mandatory before Milestone 3 acceptance, and the lane
+  expires or revalidates on every trigger recorded in `CR-0004`.
 
 ## Technical constraints
 

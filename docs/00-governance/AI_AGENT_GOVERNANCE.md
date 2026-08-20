@@ -20,6 +20,10 @@ Every session must:
 - Each scoped agent and approved implementation plan owns at most one active
   milestone. Dependency-independent workstreams may run in parallel under
   separate approved plans with non-overlapping scopes.
+- Narrow exception: only after `CR-0004` reaches `Implemented`, its exact
+  synthetic-only M03 preparation plan may run beside unfinished M02 fieldwork.
+  It is not full M03 entry and cannot accept M02/M03, begin M04, use real data,
+  enable imports/transactional state/providers, or promote public claims.
 - Exact repository-specific plan before implementation.
 - No giant one-pass product generation.
 - No silent scope expansion.

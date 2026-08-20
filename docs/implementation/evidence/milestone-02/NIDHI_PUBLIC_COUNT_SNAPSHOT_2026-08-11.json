@@ -1,0 +1,33 @@
+{
+  "evidence_class": "public_dynamic_api_observation",
+  "retrieved_at": "2026-08-11T17:58:44.8462233+05:30",
+  "source_endpoints": [
+    "https://nidhi.tourism.gov.in/api/dashboard/summary",
+    "https://nidhi.tourism.gov.in/api/dashboard/category-counts?categoryCode=01&stateCode=&subCategoryCode="
+  ],
+  "registered_accommodation_units": 62941,
+  "registration_verified": 57852,
+  "showcased": 2957,
+  "classified": 5375,
+  "subcategories": {
+    "apartment_hotel": 336,
+    "bed_and_breakfast": 14232,
+    "farm_stay": 1343,
+    "guest_house": 6079,
+    "heritage": 401,
+    "homestay": 7959,
+    "hotel": 27224,
+    "house_boat": 287,
+    "legacy_vintage": 2,
+    "lodge_and_tourist_home": 1918,
+    "motel": 34,
+    "resort": 2755,
+    "tented_accommodation": 351,
+    "timeshare_resort": 20
+  },
+  "limitations": [
+    "The API is mutable; requery before reuse.",
+    "Registration does not prove classification, current operation, room count, independence, commercial readiness, or StayZa fit.",
+    "This minimized observation is not a raw response and contains no candidate or personal data."
+  ]
+}

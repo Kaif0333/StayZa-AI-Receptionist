@@ -10,7 +10,7 @@ Repository precedence (highest to lowest):
 2. `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md` — product and engineering source of truth
 3. Accepted ADRs in `docs/11-adrs/` (includes ADR-0012 `Accepted`)
 4. Approved supplements (`docs/00-governance/APPROVED_SUPPLEMENTS.md`)
-5. Accepted change requests (CR-0001 `Accepted`; not yet `Implemented`)
+5. Accepted change requests (use the authoritative register at `docs/00-governance/change-requests/README.md` for CR-0001 through CR-0004 and each implementation state)
 6. Active milestone implementation plan
 7. Focused specification documents
 8. Implemented tests and code

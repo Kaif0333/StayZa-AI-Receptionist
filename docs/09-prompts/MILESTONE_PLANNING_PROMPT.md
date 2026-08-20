@@ -4,6 +4,16 @@ Plan one approved milestone at a time. Do not implement until the responsible
 human approves the exact plan, and do not treat plan approval as acceptance of
 the milestone or authorization outside its boundary.
 
+Narrow sequencing exception: only after `CR-0004` reaches `Implemented`, a
+separate bounded Milestone 3 preparation plan may be created while Milestone 2
+fieldwork remains the active milestone. That plan must remain synthetic-only,
+local/CI/preview, zero-recurring-spend, provider-free, reversible, and outside
+Milestone 2 or Milestone 3 acceptance. It must not authorize Milestone 4,
+imports, rates, availability, booking or payment state, real hotel/guest/
+candidate data, provider traffic, or public-claim promotion. Full Milestone 3
+planning and acceptance remain dependent on accepted Milestone 2 and field
+reconciliation.
+
 ## Required reading and precedence
 
 Read `docs/00-governance/SOURCE_OF_TRUTH.md`, then apply its complete precedence:

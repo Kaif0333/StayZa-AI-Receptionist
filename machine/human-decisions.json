@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "as_of_date": "2026-07-29",
+  "as_of_date": "2026-08-13",
   "decisions": [
     {
       "id": "HUM-M1-ACCESSIBILITY",
@@ -51,7 +51,7 @@
       "evidence_ids": ["EVID-M02-LOI"],
       "blocked_milestones": ["M02"],
       "decision_wording": "Accept only after three current signed same-wedge LOIs and two technically pilotable properties are verified.",
-      "rollback_consequence": "Keep M02 unaccepted; M03 remains blocked by the M02 dependency.",
+      "rollback_consequence": "Keep M02 and full M03 implementation/acceptance blocked by the M02 dependency; only the exact bounded preparation lane may run after CR-0004 reaches Implemented.",
       "revalidation_triggers": [
         "Evidence expiry or withdrawal",
         "Material scope, policy, provider, architecture, security, legal, funding, or operational change"
@@ -59,6 +59,29 @@
       "expires_at": null,
       "due_date": null,
       "due_boundary": "Before M02 acceptance",
+      "security_review": null,
+      "instances": []
+    },
+    {
+      "id": "CR-0004",
+      "scope": "Activate only the assumption-gated, synthetic-only Milestone 3 preparation lane defined by implemented CR-0004; full Milestone 3 remains dependent on accepted Milestone 2.",
+      "status": "accepted",
+      "owner": "Project owner / responsible human",
+      "approver_role": "Responsible human / project owner",
+      "evidence_ids": ["EVID-CR0004-SYNCHRONIZED-PROPAGATION"],
+      "blocked_milestones": ["M03"],
+      "decision_wording": "The project owner accepted the CR-0004 decision on 2026-08-11 with exact wording `i accept everything begin milestone 3`. On 2026-08-13 the project owner separately accepted validated candidate `7341734e0c573c3113e108b8f7cc8367fcd84bd545acd1bb8c074cee8f2526f6` with exact wording `I accept the complete validated CR-0004 synchronized propagation candidate 7341734e0c573c3113e108b8f7cc8367fcd84bd545acd1bb8c074cee8f2526f6 and authorize the disclosed mechanical finalization set to mark CR-0004 Implemented.` The decision excludes M02/M03 acceptance, M04 entry, field-evidence substitution, live/customer data, providers, recurring spend, imports, rates, transactional state, and public-claim promotion.",
+      "rollback_consequence": "Keep the preparation lane disabled; preserve M00/M01 and M02 evidence; keep M02/M03 unaccepted and M04 blocked.",
+      "revalidation_triggers": [
+        "Ninety days after CR-0004 becomes Implemented without responsible-human revalidation",
+        "Reviewed field evidence materially contradicts the preparation model",
+        "Real hotel, candidate, customer, or guest data enters the lane",
+        "Provider, recurring-spend, import, transactional-state, public-claim, or M04 work is proposed",
+        "Milestone 2 is accepted and a refreshed full Milestone 3 plan is required"
+      ],
+      "expires_at": "2026-11-11",
+      "due_date": null,
+      "due_boundary": "Before any CR-0004 Milestone 3 preparation implementation",
       "security_review": null,
       "instances": []
     },
