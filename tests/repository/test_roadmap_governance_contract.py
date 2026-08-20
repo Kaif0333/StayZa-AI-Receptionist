@@ -1,13 +1,56 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import pathlib
+import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 class RoadmapGovernanceContractTest(unittest.TestCase):
+    def test_cr0004_preserves_m02_m03_m04_and_preparation_boundaries(self) -> None:
+        cr = (
+            ROOT / "docs/00-governance/change-requests/CR-0004-assumption-gated-m03-preparation.md"
+        ).read_text(encoding="utf-8")
+        roadmap_document = (ROOT / "docs/08-roadmap/ROADMAP.md").read_text(encoding="utf-8")
+        roadmap = json.loads((ROOT / "machine/roadmap.json").read_text(encoding="utf-8"))
+        evidence = json.loads((ROOT / "machine/evidence-index.json").read_text(encoding="utf-8"))
+        milestones = {record["stable_id"]: record for record in roadmap["milestones"]}
+        evidence_by_id = {record["id"]: record for record in evidence["evidence"]}
+        status_match = re.search(r"(?m)^- Status: `([^`]+)`$", cr)
+
+        self.assertIsNotNone(status_match)
+        self.assertIn(status_match.group(1), {"Accepted", "Implemented"})  # type: ignore[union-attr]
+        self.assertEqual(milestones["M02"]["status"], "planned")
+        self.assertEqual(milestones["M03"]["status"], "planned")
+        self.assertEqual(milestones["M03"]["required_dependencies"], ["M02"])
+        self.assertEqual(milestones["M03"]["human_external_decisions"], ["CR-0004"])
+        self.assertEqual(milestones["M04"]["required_dependencies"], ["M03"])
+        self.assertIn("EVID-M03-PREP-SYNTHETIC-CONFIGURATION", milestones["M03"]["evidence_ids"])
+        self.assertNotIn("EVID-CR0004-SYNCHRONIZED-PROPAGATION", milestones["M03"]["evidence_ids"])
+        self.assertEqual(
+            evidence_by_id["EVID-M03-PREP-SYNTHETIC-CONFIGURATION"]["status"], "planned"
+        )
+        self.assertEqual(
+            evidence_by_id["EVID-CR0004-SYNCHRONIZED-PROPAGATION"]["milestone_ids"], []
+        )
+        self.assertRegex(
+            roadmap_document,
+            r"(?m)^\| M03 \| B \| Planned \| M02 \| CR-0004 \|",
+        )
+        normalized = " ".join(cr.split())
+        for marker in (
+            "accept or promote Milestone 2 or Milestone 3",
+            "begin Milestone 4",
+            "use customer, candidate, guest, or hotel-operational data",
+            "enable controlled imports",
+            "live availability, rates, holds, reservations, payments",
+            "change public website claims from synthetic/hypothesis to live or verified",
+        ):
+            self.assertIn(marker, normalized)
+
     def test_approved_design_and_accepted_governance_records_exist(self) -> None:
         design_path = (
             ROOT / "docs/superpowers/specs/2026-07-16-stayza-revenue-gated-roadmap-design.md"

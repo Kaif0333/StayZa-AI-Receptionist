@@ -1,6 +1,6 @@
 # Incremental risk register
 
-**Current approved Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
+**Current approved Master Bible SHA-256:** `15adfd30892667f51e569b7e2e5bb26418d2d75dded4b4fc8756dbbf9b2a8fc8`
 
 Risks are owned where exposure begins and revalidated at M16. Status must distinguish planned, mitigated with verified evidence, accepted through a current time-bounded exception, and blocked.
 

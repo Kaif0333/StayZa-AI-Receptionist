@@ -1,6 +1,6 @@
 # CI/CD and environment promotion
 
-**Current approved Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
+**Current approved Master Bible SHA-256:** `15adfd30892667f51e569b7e2e5bb26418d2d75dded4b4fc8756dbbf9b2a8fc8`
 
 > **Authority:** ADR-0012 and the active milestone contracts. Repository configuration does not prove external branch rules, protected environments, or private-reporting settings.
 

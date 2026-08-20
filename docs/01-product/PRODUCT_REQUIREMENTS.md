@@ -1,7 +1,7 @@
 # Product Requirements
 
 > **Authority:** Focused implementation view derived from the StayZa Master Product & Development Bible.  
-> **Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
+> **Master Bible SHA-256:** `15adfd30892667f51e569b7e2e5bb26418d2d75dded4b4fc8756dbbf9b2a8fc8`
 > **Conflict rule:** If this document conflicts with the Master Bible, the Master Bible wins.  
 > **Purpose:** Specify the complete MVP scope, roles, journeys, onboarding, and guest booking experience.
 
@@ -365,8 +365,11 @@ StayZa support access must be:
    fields without claiming an answer.
 4. `COM-M2-ICP` and `COM-M2-LOI` remain blocked until their exact interview,
    observation, baseline, LOI, and pilotability evidence exists.
-5. Only after M02 acceptance may an authenticated customer begin guided M03
-   property and commercial configuration.
+5. Only after M02 acceptance may an authenticated customer begin full guided
+   M03 property and commercial configuration. Once accepted `CR-0004` reaches
+   `Implemented`, its narrower synthetic-only preparation lane may run before
+   M02 acceptance without customer/candidate/hotel data, imports, rates,
+   availability, bookings, payments, providers, or public-claim promotion.
 6. Configuration completion does not activate telephony, WhatsApp, payment,
    language, or live traffic.
 7. Usage/cost, provider slices, language quality, staging, and independent M16

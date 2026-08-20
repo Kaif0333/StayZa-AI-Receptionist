@@ -22,6 +22,9 @@ The following decisions must not be revisited during ordinary implementation:
 - Production activation is customer-funded when founder funding is unavailable
 - Revenue-gated environment and provider promotion follows ADR-0012
 - Delivery follows the accepted M0–M22 dependency and external-gate model
+- Implemented CR-0004 creates only its bounded synthetic M03 preparation lane
+  through 11 November 2026 or an earlier revalidation trigger; it does not
+  accept M02/M03 or create an M04 path
 - Provider slices remain simulated until their own funding, eligibility,
   security, quality, and rollback evidence passes
 - Compact first-pilot compute is permitted only with logical boundaries,

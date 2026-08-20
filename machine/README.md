@@ -18,7 +18,7 @@ execute.
 ## Versioned roadmap catalogs
 
 The Task 12 roadmap catalog family remains at schema version `2.0.0`; its
-current synchronized decision snapshot is dated `2026-07-29`:
+current synchronized decision snapshot is dated `2026-08-13`:
 
 - `roadmap.json`, validated by `roadmap.schema.json`;
 - `quality-gates.json`, validated by `quality-gates.schema.json`;
@@ -30,8 +30,10 @@ The auxiliary Task 12 documents `requirements-traceability.json`,
 declare document version `2.0.0`. Their focused repository tests enforce the
 preserved requirement IDs and text, provider candidate-only boundary,
 fail-closed flags, exact state arrays, guards, and cross-catalog references.
-Their preserved research/check dates are not silently advanced by a roadmap
-decision-record update.
+`requirements-traceability.json` advances to 13 August 2026 to record the
+implemented `CR-0004` decision and planned preparation-evidence linkage. Unrelated
+provider, feature-flag, and state-machine research/check dates remain preserved
+and are not silently advanced by that decision-record update.
 Other JSON/YAML files retain their existing focused coverage and should not be
 treated as complete code-generation contracts unless their governing task says
 otherwise.

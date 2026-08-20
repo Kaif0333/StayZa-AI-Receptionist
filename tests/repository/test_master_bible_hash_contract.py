@@ -170,8 +170,16 @@ class MasterBibleHashContractTest(unittest.TestCase):
                     if "Master Bible SHA-256:**" in line:
                         self.assertEqual(line, line.rstrip())
 
-    def test_refresh_is_idempotent_when_repository_is_current(self) -> None:
-        self.assertEqual(0, refresh_current_hash_markers(ROOT))
+    def test_current_hash_check_is_nonmutating_when_repository_is_current(self) -> None:
+        inventory = json.loads(
+            (ROOT / "machine/master-bible-hash-inventory.json").read_text(encoding="utf-8")
+        )
+        before = {relative: (ROOT / relative).read_bytes() for relative in inventory["current"]}
+
+        self.assertEqual([], find_current_hash_mismatches(ROOT))
+
+        after = {relative: (ROOT / relative).read_bytes() for relative in inventory["current"]}
+        self.assertEqual(before, after)
 
 
 class MasterBibleInventoryMutationTest(unittest.TestCase):

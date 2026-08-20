@@ -1,10 +1,12 @@
 # StayZa Execution Baseline
 
-**Effective date:** 29 July 2026
+**Effective date:** 20 August 2026
 **Repository:** `Kaif0333/StayZa-AI-Receptionist`  
-**Stage:** Milestone 2 founding-hotel discovery and public-marketing candidate integration
-**Product implementation:** Milestones 0 and 1 accepted; Milestone 2 planned,
-with a verified technical candidate and its own acceptance gates open
+**Stage:** Milestone 2 field discovery plus approved CR-0004 bounded-preparation Task 0
+**Product implementation:** Milestones 0 and 1 accepted; Milestone 2 planned
+with its field gates open; Milestone 3 remains planned, and its bounded
+synthetic preparation lane is active through 11 November 2026 or an earlier
+CR-0004 revalidation trigger
 
 ## Purpose
 
@@ -14,7 +16,7 @@ This file records the live repository state that an engineer or agent must use b
 
 The canonical product source is `docs/source-of-truth/STAYZA_MASTER_PRODUCT_AND_DEVELOPMENT_BIBLE.md`.
 
-**Current approved Master Bible SHA-256:** `55343afa2670a5706d87380d2b9f6d09003d3ffde6f4b09975f4149f21d88706`
+**Current approved Master Bible SHA-256:** `15adfd30892667f51e569b7e2e5bb26418d2d75dded4b4fc8756dbbf9b2a8fc8`
 
 Repository normalization did not modify that file. Apply the precedence in `docs/00-governance/SOURCE_OF_TRUTH.md`; do not use this baseline to override a higher-authority rule.
 
@@ -78,14 +80,18 @@ The machine-readable files parse successfully, but several are partial mirrors r
   but its commercial discovery, M2-specific human review, legal/privacy,
   operational, field-performance, hosted-check, acceptance, and hotel-product
   production-activation gates remain open.
-- **Repository recovery completed** through PR `#17`, merged into `main` on
-  29 July 2026 at merge commit
-  `65e29ffaeef1e12a1dc5f42de036e405639f3a27`, with the reviewed recovery head
-  preserved in its ancestry. PR `#18` targets the recovered `main`; accepted
-  `CR-0003` permits its exact repository-only integration after fresh CI and
-  GitGuardian checks. No history rewrite or direct push to `main` is
-  authorized. Treat `main` as server-unprotected until GitHub-hosted rules and
-  secret settings are verified.
+- **CR-0004 was implemented on 13 August 2026.** The owner separately accepted
+  validated synchronized candidate
+  `7341734e0c573c3113e108b8f7cc8367fcd84bd545acd1bb8c074cee8f2526f6`.
+  Only its bounded synthetic Milestone 3 preparation lane is active, through
+  11 November 2026 or an earlier revalidation trigger. Full M03 implementation
+  and acceptance remain dependent on accepted M02; M04 remains blocked.
+- **Repository recovery and public-marketing integration completed** through
+  PRs `#17`, `#18`, and `#19`. The verified
+  `codex/auth-production-readiness` candidate, local `main`, and `origin/main`
+  are synchronized at `4afa383de3c8b0ea8cb5b6fe5e480965a87feda1`. No
+  history rewrite or direct push to `main` is authorized. Treat `main` as
+  server-unprotected until GitHub-hosted rules and secret settings are verified.
 - **Revenue-gated roadmap documentation redesign** remains on
   `codex/revenue-gated-roadmap-redesign` at `83e4e87`.
   CR-0001 and ADR-0012 are both `Accepted`; the final synchronized candidate

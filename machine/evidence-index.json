@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0.0",
-  "as_of_date": "2026-07-29",
+  "as_of_date": "2026-08-13",
   "evidence": [
     {
       "id": "EVID-M00-ACCEPTANCE",
@@ -295,6 +295,49 @@
       "milestone_ids": ["M02"],
       "gate_ids": ["QG-M02-ACCESSIBILITY"],
       "decision_ids": []
+    },
+    {
+      "id": "EVID-CR0004-SYNCHRONIZED-PROPAGATION",
+      "status": "verified",
+      "path": "docs/implementation/evidence/cr-0004/SYNCHRONIZED_PROPAGATION_REPORT.md",
+      "sha256": "07eb46b88a28ca444537d4cd7446e1944e00c6259523100d291aa195af05dba8",
+      "source": "Validated CR-0004 authority, derivative, machine, hash, manifest, and unchanged-runtime propagation candidate separately accepted by the project owner on 2026-08-13.",
+      "verified_at": "2026-08-13",
+      "verified_by": "Project owner / responsible human",
+      "owner": "Project owner / responsible human",
+      "expires_at": null,
+      "current_as_of": "2026-08-13",
+      "revalidation_triggers": [
+        "Any change to the accepted candidate identifier, CR authority, disclosed finalization set, evidence report, or bounded preparation scope",
+        "CR-0004 expiry, withdrawal, or responsible-human revalidation"
+      ],
+      "rollback_disable_consequence": "Disable the bounded preparation lane, preserve M00/M01/M02 history and M02/M03/M04 boundaries, and require current responsible-human revalidation before resumption.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": [],
+      "gate_ids": [],
+      "decision_ids": ["CR-0004"]
+    },
+    {
+      "id": "EVID-M03-PREP-SYNTHETIC-CONFIGURATION",
+      "status": "planned",
+      "path": null,
+      "sha256": null,
+      "source": "Planned preparation evidence required by implemented CR-0004; no implementation or milestone completion is claimed.",
+      "verified_at": null,
+      "verified_by": null,
+      "owner": "Product and backend engineering owner",
+      "expires_at": null,
+      "current_as_of": null,
+      "revalidation_triggers": [
+        "CR-0004 expiry, field contradiction, real-data exposure, provider/import/transactional-state proposal, M02 acceptance, or material preparation-scope change"
+      ],
+      "rollback_disable_consequence": "Disable the preparation surface, remove only synthetic fixtures, downgrade preparation migrations through the tested path, preserve M00/M01 tenant and audit history, keep M02/M03 unaccepted, and do not begin M04.",
+      "status_reason": null,
+      "superseded_by": null,
+      "milestone_ids": ["M03"],
+      "gate_ids": [],
+      "decision_ids": ["CR-0004"]
     },
     {
       "id": "EVID-M03-CONFIGURATION",

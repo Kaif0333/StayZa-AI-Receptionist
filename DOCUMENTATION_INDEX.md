@@ -8,7 +8,7 @@
 | 2 | Master Bible | Product and engineering source of truth |
 | 3 | Approved ADRs | Locked architecture decisions (includes ADR-0012) |
 | 4 | Approved supplements | Controlled specification additions |
-| 5 | Approved change requests | Accepted amendments (CR-0001, CR-0002, and CR-0003 are `Accepted`; not yet `Implemented`) |
+| 5 | Approved change requests | Controlled amendments (CR-0001 through CR-0003 are `Accepted`; CR-0004 is `Implemented`; consult the register for exact state) |
 | 6 | Active milestone implementation plan | Exact repository-specific execution plan |
 | 7 | Focused specification documents | Task-specific views of the Bible |
 | 8 | Code and automated tests | Implemented behavior and evidence |
@@ -25,6 +25,7 @@ governing human-authority document.
 | Milestone 0 | Implemented and accepted |
 | Milestone 1 | Implemented and accepted on 29 July 2026; `HUM-M1-ACCESSIBILITY` accepted by direct project-owner test-and-accept attestation |
 | Milestone 2 | Planned and unaccepted; technical public-marketing candidate verified, with commercial discovery, M2 human review, legal/privacy, lead operations, and field-performance gates still open |
+| Milestone 3 preparation | `CR-0004` implemented 13 August 2026 after separate acceptance of validated candidate `7341734e…`; bounded synthetic lane active through 11 November 2026 or an earlier trigger; full M03 remains dependent on M02 |
 | Repository recovery | Merged through PR `#17` on 29 July 2026 at `65e29ffaeef1e12a1dc5f42de036e405639f3a27`; PR-only and green-check policy is enforced manually because private-repository protection is unavailable on the current GitHub plan |
 | Roadmap redesign (CR-0001 / ADR-0012) | Preserved head `83e4e87`; awaiting distinct final responsible-human candidate acceptance |
 | Public marketing showcase | Vercel deployment authorized for the current pre-revenue marketing site only; no hotel-product production use |
@@ -33,6 +34,7 @@ Key redesign artifacts:
 - `docs/00-governance/change-requests/CR-0001-revenue-gated-roadmap-and-launch-sequencing.md`
 - `docs/11-adrs/ADR-0012-revenue-gated-environment-and-provider-promotion.md`
 - `docs/08-roadmap/ROADMAP.md` — revised M0–M22 dependency-driven roadmap
+- `docs/00-governance/change-requests/CR-0004-assumption-gated-m03-preparation.md` — bounded synthetic preparation exception and exclusions
 - `machine/roadmap.json` — machine-readable stage/dependency catalog
 - `machine/quality-gates.json`, `machine/human-decisions.json`, `machine/evidence-index.json`
 - `docs/implementation/evidence/roadmap-redesign/TEST_REPORT.md`

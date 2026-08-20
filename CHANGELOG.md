@@ -1,5 +1,35 @@
 # Documentation Pack Changelog
 
+## CR-0004 synchronized propagation implemented — 13 August 2026
+
+- Recorded the project owner's exact separate acceptance of validated candidate
+  `7341734e0c573c3113e108b8f7cc8367fcd84bd545acd1bb8c074cee8f2526f6`.
+- Marked CR-0004 `Implemented`, its machine decision `accepted`, and its
+  synchronized-propagation evidence `verified`.
+- Activated only the bounded synthetic M03 preparation authority through
+  11 November 2026 or an earlier revalidation trigger.
+- Preserved M02 and M03 as `planned`, full M03's M02 dependency, every field and
+  commercial gate, the M04 block, and all no-real-data/no-provider/no-import/
+  no-rate/no-transaction/no-public-claim boundaries.
+- Changed no application, website, database, migration, deployment, provider,
+  or runtime implementation and performed no commit or push.
+
+## CR-0004 decision acceptance and propagation candidate — 11 August 2026
+
+- Recorded the project owner's exact `i accept everything begin milestone 3`
+  decision acceptance for CR-0004.
+- Propagated the conditional, synthetic-only M03 preparation exception while
+  preserving M02 field/LOI gates, M03 `planned` status and full dependency on
+  M02, and the M03-before-M04 boundary.
+- Kept the preparation lane inactive pending validation and a separate
+  responsible-human acceptance of the synchronized final diff; the original
+  decision acceptance cannot be reused for that checkpoint.
+- Added secondary-research hypotheses and planned preparation evidence without
+  counting interviews, observations, baselines, LOIs, pilotability reviews, or
+  milestone acceptance.
+- Changed no application, website, provider, deployment, production-data, or
+  transactional-state implementation.
+
 ## CR-0002 acceptance and governed PR integration — 29 July 2026
 
 - Recorded the project owner's exact `yes i accept` confirmation for the

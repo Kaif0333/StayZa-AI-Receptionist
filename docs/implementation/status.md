@@ -12,6 +12,32 @@ external gates. The project owner separately authorized the current
 public-marketing repository integration and pre-revenue Vercel showcase; this
 does not authorize hotel production use.
 
+On 11 August 2026, a source-backed India/Hyderabad market, hotel-operations,
+competitor, voice-feasibility, privacy, telecom, and messaging research cut was
+completed. It supports provisional recruitment and product hypotheses but adds
+zero interviews, observations, baselines, LOIs, or technically pilotable
+properties. `COM-M2-ICP`, `COM-M2-LOI`, Milestone 2 acceptance, and the full
+Milestone 3 dependency remain open. The project owner accepted `CR-0004` on
+11 August 2026 with the exact statement `i accept everything begin milestone
+3`. On 13 August 2026, the owner separately accepted validated synchronized
+candidate `7341734e…2526f6`, marking CR-0004 `Implemented`. Its narrow synthetic
+and reversible Milestone 3 preparation authority is active through
+11 November 2026 or an earlier revalidation trigger.
+
+On 13 August 2026, the repository-specific
+`MILESTONE_03_BOUNDED_SYNTHETIC_CONFIGURATION_PREPARATION_IMPLEMENTATION_PLAN.md`
+and `M03_PREPARATION_V1_SCHEMA_APPENDIX.md` two-file planning bundle was
+prepared from the implemented CR-0004 boundary and the actual M01 backend,
+tenancy, RBAC, RLS, audit, API-client, hotel-web, test, migration, and fixture
+state. The responsible human approved exact bundle
+`af510cbba7336fc11a39b7884d66a4d347e791ebddaf6171f6a5efeeb13d0358` on 20
+August 2026, and the separate approval record is synchronized. No M03
+preparation product code has begun; approved Task 0 preservation and isolation
+is the next action. M02 and M03 remain planned, M04 remains blocked, field
+evidence remains zero, and no import, rate, availability, booking, payment,
+provider, real-data, deployment, public-claim, commit, push, or merge work is
+authorized by this approval.
+
 On 9 August 2026, exact-pinned frontend, assistant-UI, notification,
 custom-domain, and source-generator packages were added as a development-only
 evaluation toolkit. No StayZa source imports them and no production bundle,
@@ -635,18 +661,25 @@ acceptance report. This satisfies the Milestone 2 entry dependency without
 accepting Milestone 2 or authorizing hotel-product production use. Recovery PR
 `#17` is merged. Public-marketing PR `#18` and premium interaction PR `#19` are
 also merged.
-The immediate repository action is review/integration of the verified
-`codex/auth-production-readiness` candidate through the protected GitHub path.
-Its local results do not authorize a remote Supabase migration, Resend or SMS
-activation, staging or production activation, or any change to the Milestone 2
-acceptance boundary.
+The verified `codex/auth-production-readiness` candidate, local `main`, and
+`origin/main` are synchronized at
+`4afa383de3c8b0ea8cb5b6fe5e480965a87feda1`. The immediate repository action is
+approved Task 0 preservation and isolation for exact planning bundle
+`af510cbba7336fc11a39b7884d66a4d347e791ebddaf6171f6a5efeeb13d0358` under the
+implemented CR-0004 bounded synthetic Milestone 3 preparation lane. The
+approval record is synchronized and no preparation product code has begun.
+In parallel, Milestone 2 field evidence remains open. The synchronized repository
+state does not authorize a remote Supabase migration, Resend or SMS activation,
+staging or production activation, or any change to the Milestone 2 acceptance
+boundary.
 
 Separately, Milestone 2 still requires responsible-human
 brand/accessibility review, verified public contact ownership, legal/privacy
 approval, production lead-key/monitoring/backup/deletion/incident ownership,
 and the contractual discovery, LOI, and field-performance evidence before
-Milestone acceptance or hotel-product production release. Milestone 3 remains
-blocked.
+Milestone acceptance or hotel-product production release. Full Milestone 3
+implementation and acceptance remain blocked; implemented `CR-0004` authorizes
+only its exact preparation lane through 11 November 2026 or an earlier trigger.
 
 For the separate internal automation workstream, review
 `docs/implementation/plans/STAYZA_AUTOMATED_WORK_TRACKING_IMPLEMENTATION.md`.

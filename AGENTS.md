@@ -44,6 +44,12 @@ The Master Bible overrides older chats, drafts, mockups, and exploratory provide
 ## Execution method
 
 - Work one approved milestone at a time.
+- Narrow exception: only after `CR-0004` reaches `Implemented`, the exact
+  assumption-gated Milestone 3 preparation lane in that record may run while
+  Milestone 2 remains active. The exception is synthetic-only,
+  local/CI/preview, provider-free, zero-recurring-spend, reversible, and cannot
+  accept M02 or M03, begin M04, enable imports or transactional state, use real
+  hotel/guest/candidate data, or promote public claims.
 - Inspect the repository before creating the exact implementation plan.
 - Use failing tests first for booking, payments, tenancy, permissions, usage, and voice tools.
 - Keep business logic out of routes, React components, n8n, and provider adapters.

@@ -6,6 +6,9 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+CR0004_PATH = (
+    ROOT / "docs/00-governance/change-requests/CR-0004-assumption-gated-m03-preparation.md"
+)
 METRIC_FIELDS = (
     "Numerator",
     "Denominator",
@@ -251,6 +254,87 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         for milestone in ("M02", "M03", "M10", "M16", "M17"):
             self.assertIn(milestone, matrix)
         self.assertIn("planned and unverified", matrix)
+
+    def test_human_requirement_matrix_matches_machine_traceability(self) -> None:
+        matrix = (ROOT / "docs/01-product/REQUIREMENTS_TRACEABILITY_MATRIX.md").read_text(
+            encoding="utf-8"
+        )
+        machine = json.loads(
+            (ROOT / "machine/requirements-traceability.json").read_text(encoding="utf-8")
+        )
+
+        def ids(value: str) -> list[str]:
+            return re.findall(r"`([^`]+)`", value) if value != "None" else []
+
+        lines = matrix.splitlines()
+        requirement_header_line = (
+            "| ID | Requirement | Milestones | Quality gates | Human/provider decisions | "
+            "Evidence | Area | Verification | Implementation | Evidence state |"
+        )
+        requirement_start = lines.index(requirement_header_line)
+        requirement_table = []
+        while requirement_start < len(lines) and lines[requirement_start].startswith("|"):
+            requirement_table.append(lines[requirement_start])
+            requirement_start += 1
+        requirement_header = [cell.strip() for cell in requirement_table[0].strip("|").split("|")]
+        requirement_rows = [
+            dict(
+                zip(
+                    requirement_header,
+                    [cell.strip() for cell in line.strip("|").split("|")],
+                    strict=True,
+                )
+            )
+            for line in requirement_table[2:]
+        ]
+        self.assertEqual(
+            requirement_header,
+            [
+                "ID",
+                "Requirement",
+                "Milestones",
+                "Quality gates",
+                "Human/provider decisions",
+                "Evidence",
+                "Area",
+                "Verification",
+                "Implementation",
+                "Evidence state",
+            ],
+        )
+        requirement_by_id = {record["id"]: record for record in machine["requirements"]}
+        self.assertEqual(
+            {row["ID"].strip("`") for row in requirement_rows},
+            set(requirement_by_id),
+        )
+        for row in requirement_rows:
+            record = requirement_by_id[row["ID"].strip("`")]
+            with self.subTest(requirement=record["id"]):
+                self.assertEqual(row["Requirement"], record["requirement"])
+                self.assertEqual(ids(row["Milestones"]), record["milestone_ids"])
+                self.assertEqual(ids(row["Quality gates"]), record["gate_ids"])
+                self.assertEqual(ids(row["Human/provider decisions"]), record["decision_ids"])
+                self.assertEqual(ids(row["Evidence"]), record["evidence_ids"])
+                self.assertEqual(row["Area"], record["area"])
+                self.assertEqual(row["Verification"], record["verification"])
+                self.assertEqual(row["Implementation"], record["implementation_state"])
+                self.assertEqual(row["Evidence state"], record["evidence_state"])
+
+        _roadmap_header, roadmap_rows = self._table_rows(
+            matrix, "Roadmap decision, gate, and evidence coverage"
+        )
+        roadmap_by_id = {
+            record["milestone_id"]: record for record in machine["roadmap_contract_traceability"]
+        }
+        self.assertEqual({row["Milestone"].strip("`") for row in roadmap_rows}, set(roadmap_by_id))
+        for row in roadmap_rows:
+            record = roadmap_by_id[row["Milestone"].strip("`")]
+            with self.subTest(milestone=record["milestone_id"]):
+                self.assertEqual(ids(row["Decision IDs"]), record["decision_ids"])
+                self.assertEqual(ids(row["Quality gate IDs"]), record["gate_ids"])
+                self.assertEqual(ids(row["Evidence IDs"]), record["evidence_ids"])
+                self.assertEqual(row["Implementation"], record["implementation_state"])
+                self.assertEqual(row["Evidence state"], record["evidence_state"])
 
     def test_voice_work_is_synthetic_before_funded_provider_slices(self) -> None:
         spec = (ROOT / "docs/04-voice-ai/VOICE_AI_SPEC.md").read_text(encoding="utf-8")
@@ -1056,6 +1140,7 @@ class RoadmapDocumentContractTest(unittest.TestCase):
             "HUM-M1-ACCESSIBILITY",
             "COM-M2-ICP",
             "COM-M2-LOI",
+            "CR-0004",
             "COM-D-FUNDS",
             "LEGAL-D-ACTIVATION",
             "PROVIDER-D-ELIGIBILITY",
@@ -1074,12 +1159,20 @@ class RoadmapDocumentContractTest(unittest.TestCase):
         self.assertEqual({row["Decision ID"] for row in parent_rows}, expected_parents)
         self.assertEqual({row["Decision ID"] for row in provider_rows}, expected_provider_instances)
         status_by_id = {row["Decision ID"]: row["Status"] for row in [*parent_rows, *provider_rows]}
+        cr_match = re.search(r"(?m)^- Status: `([^`]+)`$", CR0004_PATH.read_text(encoding="utf-8"))
+        self.assertIsNotNone(cr_match)
+        cr_status = cr_match.group(1)  # type: ignore[union-attr]
+        self.assertIn(cr_status, {"Accepted", "Implemented"})
         self.assertEqual(status_by_id["HUM-M1-ACCESSIBILITY"], "accepted")
+        self.assertEqual(
+            status_by_id["CR-0004"],
+            "pending_evidence" if cr_status == "Accepted" else "accepted",
+        )
         self.assertTrue(
             all(
                 status == "unresolved"
                 for decision_id, status in status_by_id.items()
-                if decision_id != "HUM-M1-ACCESSIBILITY"
+                if decision_id not in {"HUM-M1-ACCESSIBILITY", "CR-0004"}
             )
         )
         for row in [*parent_rows, *provider_rows]:

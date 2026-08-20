@@ -80,6 +80,18 @@ The roadmap redesign documentation candidate awaits final responsible-human
 acceptance. CR-0001 and ADR-0012 are `Accepted`; neither is `Implemented` yet.
 No production deployment or provider activation was authorized.
 
+## Verified change-control evidence — CR-0004 synchronized propagation
+
+| Evidence ID | Status | Commit | Date | Artifact |
+|---|---|---|---|---|
+| `EVID-CR0004-SYNCHRONIZED-PROPAGATION` | `verified` | base `4afa383d`; accepted candidate `7341734e…`; uncommitted finalization | 13 Aug 2026 | `docs/implementation/evidence/cr-0004/SYNCHRONIZED_PROPAGATION_REPORT.md` |
+
+This is non-production change-control evidence. Its separate responsible-human
+acceptance activates only the bounded preparation lane through 11 November
+2026 or an earlier trigger. It does not accept Milestone 2 or Milestone 3,
+satisfy Milestone 3 acceptance evidence, begin Milestone 4, authorize real data,
+or authorize product code outside implemented CR-0004.
+
 ## Corrective evidence — repository recovery
 
 The recovery evidence under

@@ -8,6 +8,11 @@
 > editorial scope were accepted in `CR-0002` on 29 July 2026. The route is
 > active scope; CR-0002 remains `Accepted`, not `Implemented`, until its final
 > synchronized diff is separately accepted.
+> **Implemented sequencing amendment:** `CR-0004` was implemented on
+> 13 August 2026 after separate acceptance of its validated synchronized
+> propagation. It permits only the bounded synthetic M03 preparation lane
+> described in that record through 11 November 2026 or an earlier trigger;
+> every M02 gate remains open.
 
 | Field | Value |
 |---|---|
@@ -136,4 +141,8 @@ touching Milestone 0 or Milestone 1 history.
 - Owner: Product and commercial owner.
 - Reviewers: Project owner, security reviewer, accessibility reviewer, and brand reviewer.
 - Acceptance authority: Project owner / responsible human after all three external and human gates and all required evidence are current.
-- Next milestone boundary: Milestone 3 remains blocked until Milestone 2 is explicitly accepted.
+- Next milestone boundary: full Milestone 3 implementation and acceptance
+  remain blocked until Milestone 2 is explicitly accepted. Once `CR-0004`
+  reaches `Implemented`, only its bounded local/CI/preview, synthetic-only,
+  provider-free preparation lane may run; it cannot accept M02 or M03, enable
+  imports or transactional state, promote public claims, or begin M04.
