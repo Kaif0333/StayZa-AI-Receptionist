@@ -23,7 +23,7 @@ overrides:
   undici: 7.29.0
 
 catalog:
-  next: 16.2.12
+  next: 16.4.5
   react: 19.2.7
   react-dom: 19.2.7
   typescript: 6.0.3
@@ -31,9 +31,9 @@ catalog:
   "@tailwindcss/postcss": 4.3.2
   postcss: 8.5.23
   eslint: 9.39.5
-  eslint-config-next: 16.2.12
+  eslint-config-next: 16.4.5
   prettier: 3.9.5
-  vitest: 4.1.10
+  vitest: 4.1.11
   "@vitest/coverage-v8": 4.1.10
   "@testing-library/react": 16.3.2
   "@testing-library/jest-dom": 6.9.1
